@@ -1,0 +1,27 @@
+{
+ "hero": {
+  "title": "Monitor your solar installations with clarity",
+  "sub": "Production, consumption, alarms and interventions for all your sites, in one place.",
+  "short": "Monitor your solar installations"
+ },
+ "langGroup": "Langue / اللغة / Language",
+ "title": "Sign in",
+ "lead": "Access your STARK space.",
+ "error": "Incorrect e-mail or password.",
+ "suspended": "Your company’s access is suspended. Contact STARK: support@exemple.tn · +216 71 000 000.",
+ "email": "E-mail address",
+ "password": "Password",
+ "show": "Show",
+ "hide": "Hide",
+ "remember": "Keep me signed in",
+ "forgot": "Forgot password?",
+ "forgotToast": "A reset link was sent if the address exists.",
+ "submit": "Sign in",
+ "note": "After signing in, you go straight to your role’s space. Received an invitation? Use the link in your e-mail to activate your account.",
+ "welcome": "Welcome, {{name}}.",
+ "demo": {
+  "title": "Demo accounts (fictitious data)",
+  "hint": "Shared password: {{pwd}}",
+  "as": "Sign in as {{role}}"
+ }
+}

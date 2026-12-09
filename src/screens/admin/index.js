@@ -1,0 +1,5 @@
+// Screens of the « admin » family. Map: '<role>:<path>' → component (code-split with next/dynamic).
+// Each page component receives { role, params, session } — see docs/CONVENTIONS.md.
+// import dynamic from 'next/dynamic';
+// export const screens = { 'admin:sites': dynamic(() => import('./SitesPage')) };
+export const screens = {};

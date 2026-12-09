@@ -38,16 +38,16 @@ a:hover { color: #315493; }
 .app-dark :focus-visible { outline-color: #f6c344; }
 button { font: inherit; }
 
-/* Client app: dark glass over a night-sky hero */
-body.theme-client {
+/* Client app: dark glass over a night-sky hero (design: .bg) */
+.client-bg {
   background:
     radial-gradient(120% 60% at 100% 0%, rgba(127, 100, 197, .35), transparent 60%),
     linear-gradient(180deg, rgba(13, 24, 50, .15) 0px, rgba(13, 24, 50, .75) 260px, #0d1832 420px, #122347 100%),
     url('/img/solar-hero.jpg') 60% 0% / auto 440px no-repeat,
     #0d1832;
-  background-attachment: scroll;
 }
-body.theme-client a { color: #f6c344; }
+.client-bg a { color: #f6c344; }
+.tech-bg { background: transparent; }
 
 @layer components {
   /* ───────── glass surfaces (copied from the design) ───────── */

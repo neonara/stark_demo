@@ -11,8 +11,8 @@ const sa = '/v2/super-admin', ad = '/v2/admin', ex = '/v2/exploitant', ins = '/v
 
 export const ROUTE_MAP = {
   // ───────────── Commun ─────────────
-  'Commun — Connexion': { role: 'commun', route: '/login' },
-  'Commun — Connexion · mobile 390': { role: 'commun', route: '/login', query: '', state: 'mobile 390 px' },
+  'Commun — Connexion': { role: 'commun', route: '/login', query: 'etat=erreur', state: 'erreur d’identifiants (design)' },
+  'Commun — Connexion · mobile 390': { role: 'commun', route: '/login', query: 'etat=suspendu', state: 'mobile 390 px · accès suspendu' },
 
   // ───────────── Super Admin ─────────────
   'Super Admin — Tableau de bord plateforme': { role: 'super-admin', route: sa },

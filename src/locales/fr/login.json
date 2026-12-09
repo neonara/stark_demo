@@ -1,0 +1,27 @@
+{
+ "hero": {
+  "title": "Pilotez vos installations solaires en toute clarté",
+  "sub": "Production, consommation, alarmes et interventions de tous vos sites, au même endroit.",
+  "short": "Pilotez vos installations solaires"
+ },
+ "langGroup": "Langue / اللغة / Language",
+ "title": "Connexion",
+ "lead": "Accédez à votre espace STARK.",
+ "error": "E-mail ou mot de passe incorrect.",
+ "suspended": "L'accès de votre entreprise est suspendu. Contactez STARK : support@exemple.tn · +216 71 000 000.",
+ "email": "Adresse e-mail",
+ "password": "Mot de passe",
+ "show": "Afficher",
+ "hide": "Masquer",
+ "remember": "Rester connecté",
+ "forgot": "Mot de passe oublié ?",
+ "forgotToast": "Un lien de réinitialisation a été envoyé si l’adresse existe.",
+ "submit": "Se connecter",
+ "note": "Après connexion, vous êtes dirigé vers l’espace de votre rôle. Vous avez reçu une invitation ? Utilisez le lien reçu par e-mail pour activer votre compte.",
+ "welcome": "Bienvenue, {{name}}.",
+ "demo": {
+  "title": "Comptes de démonstration (données fictives)",
+  "hint": "Mot de passe commun : {{pwd}}",
+  "as": "Entrer comme {{role}}"
+ }
+}
