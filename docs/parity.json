@@ -1,0 +1,152 @@
+{
+ "base": "http://localhost:3100",
+ "totals": {
+  "elements": 14,
+  "present": 11,
+  "workable": 11,
+  "working": 11,
+  "bad": 3
+ },
+ "results": [
+  {
+   "stem": "Commun — Connexion · mobile 390",
+   "role": "commun",
+   "route": "/login",
+   "url": "/login?etat=suspendu",
+   "state": "mobile 390 px",
+   "rows": [
+    {
+     "kind": "input",
+     "label": "Adresse e-mail",
+     "loc": "main[Connexion]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Mot de passe",
+     "loc": "main[Connexion]",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "checkbox",
+     "label": "Rester connecté",
+     "loc": "main[Connexion]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Se connecter",
+     "loc": "main[Connexion]",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "link",
+     "label": "Mot de passe oublié ?",
+     "loc": "main[Connexion]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 11,
+    "missing": [
+     "L'accès de votre entreprise est suspendu. Contactez STARK : support@stark.tn · +216 71 000 000.",
+     "<!DOCTYPE html>",
+     "Connexion mobile"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Commun — Connexion",
+   "role": "commun",
+   "route": "/login",
+   "url": "/login?etat=erreur",
+   "state": null,
+   "rows": [
+    {
+     "kind": "button",
+     "label": "Français",
+     "loc": "section[Pilotez vos installations solaires en toute clar] › ",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "العربية",
+     "loc": "section[Pilotez vos installations solaires en toute clar] › ",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "English",
+     "loc": "section[Pilotez vos installations solaires en toute clar] › ",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Adresse e-mail",
+     "loc": "main[Connexion] › form",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Mot de passe Afficher",
+     "loc": "main[Connexion] › form",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "button",
+     "label": "Afficher",
+     "loc": "main[Connexion] › form",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "checkbox",
+     "label": "Rester connecté",
+     "loc": "main[Connexion] › form",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "link",
+     "label": "Mot de passe oublié ?",
+     "loc": "main[Connexion] › form",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Se connecter →",
+     "loc": "main[Connexion] › form",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 46,
+    "missing": [
+     "<!DOCTYPE html>"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "fab": "Assistant",
+ "home": {
+  "switcher": "Changer d'installation",
+  "myInstallations": "Mes installations",
+  "switched": "Installation affichée : {{name}}",
+  "switcherSuffix_one": "· {{count}} installation ▾",
+  "switcherSuffix_other": "· {{count}} installations ▾",
+  "greeting": "Bonjour {{name}},",
+  "title1": "Votre installation",
+  "title2": "fonctionne bien",
+  "inService": "En service ·",
+  "now": "en ce moment",
+  "solarAria": "{{pct}} % de votre consommation couverte par le soleil aujourd'hui",
+  "solar": "solaire",
+  "share": "Aujourd'hui, le soleil couvre {{pct}} % de ce que vous consommez.",
+  "asOf": "à {{time}} · quelques valeurs estimées",
+  "tiles": {
+   "produced": "Produit par vos panneaux",
+   "direct": "Utilisé directement chez vous",
+   "injected": "Envoyé au réseau",
+   "bought": "Acheté à la STEG"
+  },
+  "bill": "Facture STEG estimée · nov.–déc.",
+  "saving": "grâce au soleil",
+  "nextMaintenance": "Prochain entretien"
+ },
+ "alert": {
+  "back": "Accueil",
+  "badgeMinor": "ALERTE · MINEURE",
+  "badgeCritical": "ALERTE · CRITIQUE",
+  "title": "Votre installation produit moins que d'habitude",
+  "lead": "Depuis ce matin, {{name}} produit environ 30 % de moins qu'un jour ensoleillé. Ce n'est pas grave. Essayez ces étapes simples.",
+  "meta": "{{date}} · {{time}} · demande n° {{id}}",
+  "todo": "Que faire ?",
+  "steps": {
+   "1": {
+    "title": "Regardez le ciel",
+    "body": "Des nuages ou de la poussière de sable réduisent la production. Attendez une journée de soleil."
+   },
+   "2": {
+    "title": "Vérifiez l’écran de l’onduleur",
+    "body": "Le voyant doit être vert. S’il est rouge, choisissez « J’ai besoin d’un technicien »."
+   },
+   "3": {
+    "title": "Regardez vos panneaux depuis le sol",
+    "body": "Une ombre nouvelle (antenne, linge, arbre) peut gêner. Ne montez pas sur le toit."
+   },
+   "4": {
+    "title": "Revenez demain",
+    "body": "Si la production reste basse 2 jours de suite, demandez un technicien."
+   }
+  },
+  "caution": "Ne touchez jamais aux câbles ni à l'onduleur ouvert.",
+  "solved": "Problème résolu",
+  "needTech": "J'ai besoin d'un technicien",
+  "footnote": "« Problème résolu » ferme votre demande. Pour une alerte critique, ce bouton n'apparaît pas : un technicien intervient toujours.",
+  "solvedToast": "Demande {{id}} résolue. Merci !",
+  "techToast": "Un technicien a été demandé. Votre exploitant vous répond rapidement.",
+  "techAsked": "Technicien demandé",
+  "resolvedNotice": "Votre demande {{id}} est résolue.",
+  "seeRequests": "Voir mes demandes",
+  "aiOff": "Vous avez désactivé l'assistant IA : votre demande est traitée uniquement par des personnes. Demandez un technicien si besoin."
+ },
+ "assistant": {
+  "back": "Retour",
+  "name": "Assistant STARK",
+  "sub": "P2 · répond en quelques secondes",
+  "today": "Aujourd'hui, {{time}}",
+  "suggest1": "Ma production est-elle normale ?",
+  "suggest2": "Quand est le prochain entretien ?",
+  "question": "Votre question",
+  "placeholder": "Écrivez votre question…",
+  "send": "Envoyer",
+  "typing": "L'assistant écrit…",
+  "log": "Conversation avec l'assistant",
+  "suggestions": "Questions suggérées",
+  "links": {
+   "facture": "Voir ma facture estimée",
+   "maintenances": "Voir mes entretiens"
+  },
+  "off": "Vous avez désactivé l'assistant IA. Vos demandes sont traitées par des personnes : utilisez « Parler à un humain ».",
+  "offLink": "Le réactiver dans Mon compte",
+  "seed": {
+   "q1": "Pourquoi ma production a baissé le 4 décembre ?",
+   "a1": "Le 4 décembre, vos panneaux ont produit <b>{{kwh}}</b>, contre environ {{other}} kWh les autres jours. Le ciel était très nuageux à Kélibia ce jour-là. Aucune alarme n'a été enregistrée : votre installation a fonctionné normalement.",
+   "q2": "Et ma facture, elle va augmenter ?",
+   "a2": "Non, l'effet est très faible : votre facture estimée de novembre–décembre reste à <b>{{bill}}</b>."
+  },
+  "answers": {
+   "production": "Aujourd'hui, vos panneaux ont produit <b>{{produced}}</b>. C'est normal pour un jour ensoleillé en décembre. Aucune alarme n'est ouverte sur votre installation.",
+   "bill": "Votre facture STEG estimée de novembre–décembre est de <b>{{bill}}</b>. C'est une estimation : seule la facture officielle de la STEG fait foi.",
+   "maintenance": "Votre prochain entretien est prévu le <b>{{date}}</b>. Vous pouvez l'ajouter à votre agenda ou changer la date.",
+   "noAction": "Je ne peux pas agir sur votre installation : je réponds seulement à vos questions. Pour une intervention, demandez un technicien ou touchez « Parler à un humain ».",
+   "fallback": "Je n'ai pas la réponse à cette question. Touchez « Parler à un humain » : une personne de l'équipe vous répondra."
+  }
+ },
+ "maint": {
+  "sub": "{{name}} · P2",
+  "title": "Maintenances",
+  "next": "Prochain entretien",
+  "annual": "Entretien annuel",
+  "preventive": "Entretien préventif",
+  "repair": "Dépannage",
+  "annualDesc": "Entretien annuel : nettoyage des panneaux, contrôle de l'onduleur et des câbles. Durée environ {{duration}}.",
+  "addAgenda": "Ajouter à mon agenda",
+  "changeDate": "Changer la date",
+  "history": "Historique",
+  "report": "Rapport",
+  "notes": {
+   "cleaned": "panneaux nettoyés, tout est normal",
+   "inverter": "Onduleur redémarré après coupure",
+   "complete": "Contrôle complet · aucune anomalie"
+  },
+  "agendaToast": "Rendez-vous téléchargé : ouvrez le fichier pour l'ajouter à votre agenda.",
+  "dateToast": "Nouvelle date enregistrée : {{date}}. Votre exploitant en est informé.",
+  "dateHelp": "Choisissez une date à partir de demain. Votre exploitant sera prévenu.",
+  "newDate": "Nouvelle date",
+  "dateFuture": "Choisissez une date à partir de demain",
+  "reportOf": "Rapport : {{title}} du {{date}}",
+  "reportTitle": "Rapport · {{title}}",
+  "download": "Télécharger",
+  "reportToast": "Rapport téléchargé.",
+  "reports": {
+   "preventive": {
+    "summary": "Entretien préventif réalisé sur votre installation. Les panneaux ont été nettoyés et tout fonctionne normalement.",
+    "items": [
+     "Nettoyage des panneaux",
+     "Contrôle visuel de l'onduleur",
+     "Vérification des câbles apparents",
+     "Relevé de production : normal"
+    ]
+   },
+   "repair": {
+    "summary": "Dépannage après une coupure de courant : l'onduleur s'était éteint et a été redémarré.",
+    "items": [
+     "Redémarrage de l'onduleur",
+     "Contrôle du voyant : vert",
+     "Production revenue à la normale"
+    ]
+   },
+   "annual": {
+    "summary": "Contrôle complet de l'installation : aucune anomalie constatée.",
+    "items": [
+     "Nettoyage des panneaux",
+     "Contrôle de l'onduleur et des câbles",
+     "Test des protections",
+     "Relevé de production : normal"
+    ]
+   }
+  }
+ },
+ "requests": {
+  "head": "{{name}} · P2",
+  "title": "Mes demandes",
+  "new": "+ Nouvelle demande",
+  "emptyTitle": "Aucune demande",
+  "emptyText": "Créez une demande pour joindre votre exploitant.",
+  "today": "aujourd'hui",
+  "previous": "Demandes précédentes",
+  "guide": "Revoir le guide",
+  "techRequested": "Un technicien a été demandé.",
+  "status": {
+   "new": "Nouvelle",
+   "inprogress": "En cours",
+   "resolved": "Résolue",
+   "closed": "Clôturée"
+  },
+  "steps": {
+   "new": "Nouvelle",
+   "guide": "Guide envoyé",
+   "assigned": "Affectée",
+   "inprogress": "En cours",
+   "resolved": "Résolue",
+   "closed": "Clôturée"
+  },
+  "notes": {
+   "alertReceived": "alerte reçue",
+   "guideSteps": "4 étapes simples",
+   "techAssigned": "technicien : {{tech}}",
+   "remoteAnalysis": "analyse à distance",
+   "createdByYou": "demande créée par vous",
+   "answered": "réponse envoyée",
+   "closed": "demande clôturée",
+   "resolvedByYou": "résolu par vous"
+  },
+  "sub": {
+   "answeredBy": "réponse de {{org}}",
+   "resolvedByYou": "résolu par vous"
+  },
+  "seed": {
+   "production": "Production plus faible que d'habitude",
+   "bill": "Question sur la facture estimée",
+   "inverter": "Onduleur éteint après coupure"
+  },
+  "humanTitle": "Échange avec une personne",
+  "stepDone": "terminée",
+  "stepCurrent": "étape en cours",
+  "stepTodo": "à venir",
+  "created": "Demande {{id}} créée. Vous serez prévenu à chaque étape.",
+  "newTitle": "Nouvelle demande",
+  "newHelp": "Pour {{name}}. Décrivez votre problème : une personne vous répond.",
+  "category": "Sujet",
+  "description": "Votre message",
+  "descriptionPh": "Expliquez ce que vous constatez…",
+  "send": "Envoyer la demande",
+  "categories": {
+   "production": "Production plus faible que d'habitude",
+   "inverter": "Onduleur : voyant ou message d'erreur",
+   "bill": "Question sur la facture estimée",
+   "other": "Autre question"
+  }
+ },
+ "account": {
+  "language": "Langue",
+  "info": "Mes informations",
+  "password": "Mot de passe",
+  "sessions": "Mes sessions",
+  "download": "Télécharger mes données",
+  "logout": "Déconnexion",
+  "installations_one": "{{count}} installation",
+  "installations_other": "{{count}} installations",
+  "ai": "L'assistant IA",
+  "aiUse": "Utiliser l'assistant IA",
+  "aiUseSub": "Réponses à vos questions et guides en cas d'alerte",
+  "aiNote": "L'assistant lit les mesures de votre installation et vos demandes. Il ne voit pas les autres clients. Si vous le désactivez, vos demandes sont traitées uniquement par des personnes.",
+  "aiMore": "En savoir plus sur l'IA et mes données",
+  "aiMoreTitle": "L'IA et mes données",
+  "aiFacts": {
+   "1": "Elle lit les mesures de votre installation (production, consommation) et vos demandes.",
+   "2": "Elle ne voit jamais les données des autres clients.",
+   "3": "Elle répond seulement : elle ne commande ni ne modifie rien sur votre installation.",
+   "4": "Toute réponse est signalée « Généré par IA » et doit être vérifiée."
+  },
+  "aiOnToast": "Assistant IA activé.",
+  "aiOffToast": "Assistant IA désactivé : vos demandes sont traitées par des personnes.",
+  "notifications": "Notifications",
+  "notifAlerts": "Alertes de mon installation",
+  "notifBill": "Facture estimée disponible",
+  "notifMonthly": "Bilan mensuel par e-mail",
+  "nav": "Mon compte",
+  "exportHelp": "Vous recevez un fichier avec les données que vous choisissez ci-dessous. Vous pouvez le demander à tout moment.",
+  "exportWhat": "Données à inclure",
+  "exportParts": {
+   "measures": "Mes mesures d'énergie",
+   "requests": "Mes demandes",
+   "profile": "Mes informations de compte"
+  },
+  "exportBtn": "Télécharger",
+  "exportDone": "Vos données ont été téléchargées.",
+  "exportAudit": "Chaque téléchargement est enregistré dans le journal d'audit."
+ },
+ "sessions": {
+  "places": {
+   "kelibia": "Kélibia",
+   "nabeul": "Nabeul",
+   "tunis": "Tunis"
+  }
+ },
+ "names": {
+  "rania": "Rania",
+  "dar-kelibia": "Dar Kélibia",
+  "atelier-kelibia": "Atelier Kélibia"
+ }
+}

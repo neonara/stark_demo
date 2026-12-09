@@ -54,18 +54,18 @@ export default function LoginPage() {
         {t('password')}
         <span className="relative flex">
           <input type={show ? 'text' : 'password'} autoComplete="current-password" aria-invalid={errors.password || invalid ? true : undefined} aria-required="true"
-            className={cx('flex-1 h-12 border rounded-field text-[14px] font-normal bg-white ps-4 pe-[88px]', errors.password || invalid ? 'border-danger' : 'border-line')}
+            className={cx('flex-1 h-12 border rounded-field text-[14px] font-normal bg-white ps-4 pe-[88px] max-md:pe-4', errors.password || invalid ? 'border-danger' : 'border-line')}
             {...register('password', { required: tc('form.required') })} />
-          <button type="button" onClick={() => setShow((s) => !s)} aria-pressed={show} className="absolute end-2 top-2 h-8 min-w-touch text-brand text-[13px] font-semibold">{show ? t('hide') : t('show')}</button>
+          <button type="button" onClick={() => setShow((s) => !s)} aria-pressed={show} className="absolute end-2 top-2 h-8 min-w-touch text-brand text-[13px] font-semibold max-md:hidden">{show ? t('hide') : t('show')}</button>
         </span>
         {errors.password ? <span role="alert" className="text-[12px] font-semibold text-danger">{errors.password.message}</span> : null}
       </label>
-      <div className="flex justify-between items-center gap-3 text-[13px]">
-        <label className="flex gap-2 items-center min-h-touch"><input type="checkbox" className="w-[18px] h-[18px]" {...register('remember')} /> {t('remember')}</label>
-        <button type="button" onClick={() => notify.info(t('forgotToast'))} className="font-semibold underline text-brand min-h-touch">{t('forgot')}</button>
+      <div className="flex justify-between items-center gap-3 text-[13px] max-md:contents">
+        <label className="flex gap-2 items-center min-h-touch max-md:order-1"><input type="checkbox" className="w-[18px] h-[18px]" {...register('remember')} /> {t('remember')}</label>
+        <button type="button" onClick={() => notify.info(t('forgotToast'))} className="font-semibold underline text-brand min-h-touch max-md:order-3 max-md:self-center">{t('forgot')}</button>
       </div>
-      <button type="submit" className="h-[52px] rounded-field bg-brand hover:bg-brand-dark text-white text-[15px] font-bold flex items-center justify-center gap-2 cursor-pointer">
-        {t('submit')} <span className="rtl-flip" aria-hidden="true">→</span>
+      <button type="submit" className="h-[52px] rounded-field bg-brand hover:bg-brand-dark text-white text-[15px] font-bold flex items-center justify-center gap-2 cursor-pointer max-md:order-2">
+        {t('submit')} <span className="rtl-flip max-md:hidden" aria-hidden="true">→</span>
       </button>
     </form>
   );

@@ -1,0 +1,263 @@
+{
+  "title": "Support",
+  "sub": "A question about the platform? The STARK team answers. Support stays available in read-only mode.",
+  "ticketsNote": "A problem on an installation (failure, alarm, lower production)? It is handled by a ticket, not by support.",
+  "ticketsLink": "Go to tickets",
+  "human": {
+    "text": "Live chat with a STARK adviser. Monday to Saturday, 08:00 – 18:00.",
+    "available": "2 advisers available · estimated wait 5 min",
+    "start": "Start the chat"
+  },
+  "write": {
+    "title": "Write a request",
+    "text": "Written answer within 1 working day. Follow it in “My requests”.",
+    "new": "+ New request"
+  },
+  "ai": {
+    "title": "AI assistant",
+    "text": "Immediate answer about your data. It does not replace an adviser.",
+    "ask": "Ask a question",
+    "sub": "It answers and suggests links. It never acts on your behalf.",
+    "close": "Close",
+    "send": "Send",
+    "suggest": {
+      "missing": "Why “Missing data”?",
+      "trial": "What happens at the end of the trial?",
+      "action": "Can you act for me?"
+    },
+    "answer": {
+      "missing": "When a meter stops sending measurements, the period is never counted as zero. It appears hatched and totals say they are incomplete.",
+      "trial": "At the end of the 15-day trial, the account becomes read-only: you view and export your data but nothing can be changed. Only STARK changes this status; write to support.",
+      "action": "No. I answer and suggest links, but I do not create, change or close anything.",
+      "invite": "An invitation is sent by e-mail. If it does not arrive, check the address and the spam folder, then write to support.",
+      "fallback": "I do not have enough information to answer with certainty. For a problem on an installation, open a ticket; otherwise, talk to a human."
+    },
+    "ticketsLink": "Go to tickets",
+    "noAction": "The assistant takes no technical action on your behalf."
+  },
+  "chat": {
+    "title": "Talk to a human",
+    "sub": "Live chat with a STARK adviser",
+    "end": "End the chat",
+    "connecting": "Connecting to an adviser…",
+    "joined": "Sana K. joined the chat",
+    "hello": "Hello, I am a STARK adviser. How can I help you?",
+    "reply": "Thank you for your message, I am looking into it right away.",
+    "adviser": "Sana K. · STARK Support",
+    "write": "Write a message…",
+    "send": "Send"
+  },
+  "list": {
+    "title": "My requests",
+    "count_enterprise_one": "{{count}} request · your whole company",
+    "count_enterprise_other": "{{count}} requests · your whole company",
+    "count_team_one": "{{count}} request · yours and your team’s",
+    "count_team_other": "{{count}} requests · yours and your team’s",
+    "count_mine_one": "{{count}} request · yours",
+    "count_mine_other": "{{count}} requests · yours",
+    "empty": "No request yet",
+    "emptyHint": "Write a request or talk to a human.",
+    "col": {
+      "request": "Request",
+      "status": "Status",
+      "last": "Last activity"
+    }
+  },
+  "category": {
+    "account": "Account and access",
+    "data": "Data and measurements",
+    "reports": "Reports and exports",
+    "bills": "Estimated bills",
+    "other": "Other question"
+  },
+  "status": {
+    "waitStark": "Waiting for STARK",
+    "answered": "Answer received",
+    "inProgress": "In progress",
+    "resolved": "Resolved"
+  },
+  "when": {
+    "today": "Today, {{time}}",
+    "yesterday": "Yesterday, {{time}}"
+  },
+  "thread": {
+    "opened": "{{id}} · opened on {{date}} at {{time}}",
+    "adviser": "{{name}} · STARK Support",
+    "attachment": "Attachment: {{name}}",
+    "replyLabel": "Reply",
+    "replyPh": "Reply to support…",
+    "send": "Send",
+    "sent": "Message sent to support."
+  },
+  "form": {
+    "title": "New request",
+    "category": "Category",
+    "site": "Related site",
+    "optional": "(optional)",
+    "noSite": "No particular site",
+    "subject": "Subject",
+    "subjectPh": "E.g. a user does not receive their e-mail",
+    "description": "Description",
+    "descriptionPh": "Describe what is happening and since when.",
+    "attach": "+ Add a screenshot",
+    "removeFile": "Remove the screenshot",
+    "submit": "Send the request",
+    "copy": "Copy sent to {{email}}",
+    "sent": "Request {{id}} sent to the STARK team."
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "missing": {
+      "q": "Why do some values show “Missing data”?",
+      "a": "When a meter stops sending measurements, the period is never counted as zero. It appears hatched and totals say they are incomplete."
+    },
+    "trial": {
+      "q": "What happens at the end of the 15-day trial?",
+      "a": "The account becomes read-only: you view and export your data but can no longer change anything. Only STARK can change this status; write to support."
+    },
+    "ai": {
+      "q": "Can the AI assistant act for me?",
+      "a": "No. It answers and suggests links but creates, changes and closes nothing. Its answers must be checked."
+    },
+    "meter": {
+      "q": "How do I attach a meter to a new site?",
+      "a": "In Commissioning, step “Meter”, choose the proposed meter. The first measurements arrive within 15 minutes."
+    }
+  },
+  "seed": {
+    "r0185": {
+      "subject": "Extend the free 15-day trial",
+      "m1": "Our trial ends tomorrow. We need a few more days to finish the commissioning.",
+      "m2": "Received. Your request is forwarded to the STARK manager who can extend the trial. Answer within 24 h."
+    },
+    "r0179": {
+      "subject": "A user does not receive their invitation e-mail",
+      "m1": "A technician invited yesterday does not receive the invitation e-mail. Can you check the address?",
+      "m2": "We have sent the invitation again. Remember to check the spam folder."
+    },
+    "r0158": {
+      "subject": "Gap between estimated bill and STEG bill",
+      "m1": "The estimated October bill is 4 % higher than the STEG bill received.",
+      "m2": "The gap comes from a REPORT that was not validated. It is fixed and the estimated bill is recalculated."
+    },
+    "r0188": {
+      "subject": "A technician does not see their tasks",
+      "m1": "Rami (technician) has seen no task since this morning although I assigned him two.",
+      "m2": "His access was limited to a single site. It is fixed on the STARK side: he now sees his 2 tasks. Can you confirm?"
+    },
+    "r0181": {
+      "subject": "Incomplete CSV export for Maison Korba",
+      "m1": "The CSV export of Maison Korba stops on 03/12. The last 3 days are missing.",
+      "m2": "We are looking at the export. Missing days stay empty, never zero. Feedback tomorrow."
+    },
+    "r0163": {
+      "subject": "Unknown fault code on an inverter",
+      "m1": "The inverter of Ferme Grombalia shows a fault code I cannot find in the reference list.",
+      "m2": "The code is added to the reference list with its description. It appears in tickets."
+    },
+    "r0190": {
+      "subject": "The meter of the Kélibia site does not appear",
+      "m1": "I finished the commissioning in Kélibia but no measurement has arrived for 2 days.",
+      "m2": "The meter is properly declared. We are checking its link with the data source and will come back to you today."
+    },
+    "r0176": {
+      "subject": "Invite an end client by e-mail",
+      "m1": "How do I invite an end client who has no e-mail address yet?",
+      "m2": "The client needs an e-mail address to receive their access. You can fill it in under My clients."
+    }
+  },
+  "l2": {
+    "title": "Level 2 support",
+    "sub": "The requests that organisations escalate to STARK.",
+    "kpi": {
+      "open": "Open",
+      "openSub_one": "of which {{count}} high",
+      "openSub_other": "of which {{count}} high",
+      "waiting": "Waiting for the organisation",
+      "waitingSub": "reminder after 48 h",
+      "first": "First answer",
+      "firstSub": "average time",
+      "resolved": "Resolved 30 days"
+    },
+    "filterLabel": "Filter by status",
+    "filter": {
+      "all": "All",
+      "new": "New",
+      "inProgress": "In progress",
+      "waiting": "Waiting",
+      "resolved": "Resolved"
+    },
+    "empty": "No request in this view",
+    "col": {
+      "id": "No.",
+      "subject": "Subject",
+      "org": "Organisation",
+      "requester": "Requester",
+      "category": "Category",
+      "priority": "Priority",
+      "status": "Status",
+      "assignee": "Assigned",
+      "age": "Age"
+    },
+    "requester": {
+      "admin": "Client admin",
+      "exploitant": "Operator",
+      "installateur": "Installer"
+    },
+    "category": {
+      "data": "Data",
+      "account": "Account",
+      "bills": "Estimated bill",
+      "ai": "AI"
+    },
+    "priority": {
+      "high": "High",
+      "normal": "Normal",
+      "low": "Low"
+    },
+    "status": {
+      "new": "New",
+      "inProgress": "In progress",
+      "waiting": "Waiting",
+      "escalated": "Escalated",
+      "resolved": "Resolved"
+    },
+    "ageNow": "< 1 h",
+    "ageH": "{{count}} h",
+    "ageD": "{{count}} d",
+    "member": "Member",
+    "internalNote": "Internal note",
+    "attachment": "Attachment: {{name}}",
+    "reply": "Reply",
+    "replyRequired": "Write a message before sending.",
+    "internal": "Internal note (invisible to the organisation)",
+    "changeStatus": "Change the status",
+    "send": "Reply",
+    "addNote": "Add the note",
+    "context": "Context",
+    "noteSaved": "Internal note saved.",
+    "replySent": "Answer sent to {{org}}.",
+    "statusChanged": "{{id}}: status “{{status}}”."
+  },
+  "l2seed": {
+    "l0142": {
+      "subject": "Growatt production vs meter gap",
+      "m1": "On Villa Hammamet, the production read on the inverter exceeds the meter’s by 8 % since Monday. Screenshot attached.",
+      "m2": "Check the current transformer ratio on PZ-0192.",
+      "m3": "Thank you. We are analysing the week’s measurements and will come back to you tomorrow."
+    },
+    "l0141": {
+      "subject": "Client does not receive the invitation",
+      "m1": "Our client has received no invitation e-mail for two hours."
+    },
+    "l0139": {
+      "subject": "Estimated bill too high",
+      "m1": "The estimated November bill seems too high compared with last month.",
+      "m2": "Can you tell us the date of the last real STEG bill?"
+    },
+    "l0137": {
+      "subject": "Assistant answers in English",
+      "m1": "The assistant answers in English although the organisation’s language is French."
+    }
+  }
+}

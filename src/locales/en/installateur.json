@@ -1,0 +1,277 @@
+{
+  "phase": {
+    "tri": "Three-phase",
+    "mono": "Single-phase"
+  },
+  "dash": {
+    "hello": "Hello {{name}},",
+    "sub_one": "{{clients}} clients · {{sites}} sites · {{count}} commissioning in progress",
+    "sub_other": "{{clients}} clients · {{sites}} sites · {{count}} commissionings in progress",
+    "newClient": "+ New client",
+    "kpi": {
+      "clients": "My clients",
+      "clientsSub_one": "{{count}} client access not activated",
+      "clientsSub_other": "{{count}} client accesses not activated",
+      "sites": "My sites",
+      "sitesSub": "{{ok}} in service · {{mes}} in MES",
+      "mes": "MES in progress",
+      "mesSub": "waiting for the operator",
+      "tickets": "Open tickets",
+      "ticketsSub": "on my sites"
+    },
+    "mes": {
+      "title": "Commissioning in progress",
+      "link": "View the MES",
+      "client": "Client: {{client}} · {{phase}}",
+      "status": "Waiting for validation",
+      "waiting": "waiting",
+      "none": "No commissioning waiting for validation.",
+      "step": {
+        "created": "Site created",
+        "equipment": "Equipment added",
+        "installed": "Installation done",
+        "sent": "MES checklist sent",
+        "validation": "Operator validation",
+        "inService": "In service"
+      }
+    },
+    "quick": {
+      "title": "Quick actions",
+      "access": "+ Create a client access",
+      "site": "+ Create a site and its equipment",
+      "plan": "Schedule a commissioning"
+    },
+    "sites": {
+      "title": "My sites",
+      "link": "All my sites",
+      "today": "produced today",
+      "status": {
+        "inService": "In service",
+        "fault": "Faulty",
+        "offline": "Offline",
+        "mes": "In MES"
+      }
+    }
+  },
+  "clients": {
+    "title": "My clients",
+    "sub": "Each client gets an access to follow their installation. They only see their own sites.",
+    "create": "+ Create a client access",
+    "searchLabel": "Search a client",
+    "searchPh": "Search a client, a city…",
+    "col": {
+      "client": "Client",
+      "phone": "Phone",
+      "sites": "Sites",
+      "access": "Access",
+      "ai": "AI assistant",
+      "created": "Created on",
+      "actions": "Actions",
+      "mail": "E-mail address"
+    },
+    "access": {
+      "active": "Active",
+      "invited": "Invitation sent"
+    },
+    "ai": {
+      "uses": "Uses AI",
+      "refused": "Declined AI",
+      "none": "Not chosen yet"
+    },
+    "view": "View",
+    "resend": "Resend",
+    "resent": "Invitation resent to {{email}}.",
+    "noSite": "No site yet"
+  },
+  "create": {
+    "title": "Create a client access",
+    "type": "Client type",
+    "type_person": "Individual",
+    "type_pro": "Business",
+    "first": "First name",
+    "last": "Last name",
+    "mail": "E-mail address",
+    "mailInvalid": "Invalid e-mail address.",
+    "tel": "Phone",
+    "city": "City",
+    "createSite": "Create their site right after (you can also do it later)",
+    "note": "The client will receive an invitation by e-mail. They can choose whether or not to use the AI assistant from their account.",
+    "submit": "Create and invite",
+    "done": "Access created for {{name}}: invitation sent to {{email}}."
+  },
+  "site": {
+    "title": "Create a site",
+    "back": "Back",
+    "prev": "Back",
+    "next": "Continue",
+    "create": "Create the site",
+    "created": "Site created: {{name}} (commissioning).",
+    "steps": {
+      "client": "Client and address",
+      "install": "Installation",
+      "equipment": "Equipment",
+      "sources": "Measurement sources",
+      "recap": "Summary"
+    },
+    "complete": "✓ Complete",
+    "incomplete": "Incomplete",
+    "s1": {
+      "title": "Client and address",
+      "sub": "Choose the client and say where the installation is.",
+      "client": "Client",
+      "clientHint": "The client does not exist yet?",
+      "newClient": "Create a client access",
+      "pick": "Choose a client",
+      "name": "Site name",
+      "address": "Address",
+      "city": "City"
+    },
+    "s2": {
+      "title": "Installation",
+      "sub": "Power and connection of the site.",
+      "kwc": "Installed power (kWc)",
+      "phase": "Connection",
+      "exploitant": "Operator",
+      "exploitantHint": "Set by your organisation."
+    },
+    "s3": {
+      "title": "Site equipment",
+      "subTri": "Three-phase site: an inverter and one consumption meter per phase are required.",
+      "subMono": "Single-phase site: an inverter and a consumption meter are required.",
+      "inverter": "Inverter · production",
+      "brand": "Brand",
+      "model": "Model",
+      "serial": "Serial no.",
+      "power": "Power (kW)",
+      "meter": "Consumption meter · Phase {{phase}}",
+      "phase": "Phase",
+      "phaseN": "Phase {{n}}",
+      "add": "+ Add equipment",
+      "remove": "Remove this equipment",
+      "type": "Type"
+    },
+    "extra": {
+      "inverter": "Additional inverter",
+      "meterProd": "Production meter",
+      "meterCons": "Consumption meter",
+      "gateway": "Gateway"
+    },
+    "meterSerialRequired": "Enter the meter serial number.",
+    "s4": {
+      "title": "Measurement sources",
+      "sub": "Each piece of equipment becomes a measurement source to connect.",
+      "gateway": "Gateway serial no.",
+      "gatewayHint": "Shown on the gateway label.",
+      "toLink": "To connect"
+    },
+    "srcInverter": "Inverter {{model}}",
+    "srcMeter": "Meter phase {{phase}} · {{serial}}",
+    "s5": {
+      "title": "Check before creating",
+      "sub": "The site then appears in your scope.",
+      "inverter": "Inverter"
+    },
+    "recap": {
+      "title": "Summary",
+      "client": "Client",
+      "site": "Site",
+      "address": "Address",
+      "power": "Power",
+      "phase": "Connection",
+      "exploitant": "Operator",
+      "status": "The site will be created with the status “Commissioning”. Measurements will appear after the sources are connected.",
+      "note": "The site will be created with the status “Commissioning”. Measurements will appear after the sources are connected."
+    }
+  },
+  "mes": {
+    "title": "Commissioning",
+    "sub": "Move each commissioning forward. The operator validates the final step.",
+    "plan": "+ Schedule a MES"
+  },
+  "col": {
+    "planned": "Planned",
+    "inProgress": "In progress",
+    "toValidate": "To be validated by the operator",
+    "toFix": "To fix",
+    "empty": "No commissioning here."
+  },
+  "card": {
+    "when": {
+      "planned": "Planned for {{date}}",
+      "inProgress": "Started on {{date}}",
+      "toValidate": "Sent on {{date}}",
+      "toFix": "Returned on {{date}}"
+    },
+    "progress": "Progress: {{done}} of {{total}}",
+    "action": {
+      "start": "Start the MES",
+      "continue": "Continue the checklist",
+      "view": "View the checklist",
+      "fix": "Fix and send again"
+    },
+    "started": "Commissioning started: {{site}}.",
+    "korbousNote": "AC board photo missing"
+  },
+  "check": {
+    "title": "Checklist · {{site}}",
+    "sub": "{{done}} / {{total}} · {{state}}",
+    "section": {
+      "equipment": "Equipment",
+      "link": "Connection and measurements",
+      "proof": "Photos and report",
+      "client": "Client"
+    },
+    "item": {
+      "inverterDeclared": "Inverter declared",
+      "inverterSerial": "Inverter serial number noted",
+      "panelsDeclared": "Panels declared",
+      "meterL1": "Phase 1 meter installed",
+      "meterL2": "Phase 2 meter installed",
+      "meterL3": "Phase 3 meter installed",
+      "gatewayInstalled": "Gateway installed",
+      "sourcesLinked": "Sources linked to the platform",
+      "firstMeasure": "First measurement received",
+      "phasesPresent": "All 3 phases present",
+      "measures24h": "Measurements received over 24 h",
+      "photosPanels": "Photos of the panels",
+      "photoInverter": "Photo of the inverter",
+      "photoAcBoard": "Photo of the AC board",
+      "photoDcBoard": "Photo of the DC board",
+      "pvSigned": "Report signed by the client",
+      "clientLinked": "Client linked to the site",
+      "clientBriefed": "Client briefed on how it works"
+    },
+    "done": "Done",
+    "todo": "To do",
+    "missing": "Missing: to fix",
+    "returned": "Returned by the operator",
+    "waiting": "Checklist sent: the operator is checking it.",
+    "remaining_one": "{{count}} step left before sending.",
+    "remaining_other": "{{count}} steps left before sending.",
+    "close": "Close",
+    "send": "Send to the operator",
+    "resend": "Send again to the operator",
+    "sent": "Checklist sent to the operator: {{site}}."
+  },
+  "plan": {
+    "title": "Schedule a commissioning",
+    "sub": "The operator of {{org}} is notified and then validates the MES.",
+    "site": "Site",
+    "ext": "{{site}} · extension +{{kwc}} kWc",
+    "extShort": "extension",
+    "date": "Date",
+    "slot": "Time slot",
+    "fullDay": "Full day",
+    "team": "Team on site",
+    "teamHelp": "Anis Bouzid + 1 helper",
+    "teamAlone": "Anis Bouzid alone",
+    "notify": "Client notified",
+    "notifyYes": "Yes, by SMS and e-mail",
+    "notifyNo": "No",
+    "remarks": "Remarks for the operator",
+    "remarksPh": "Access, equipment to bring…",
+    "hint": "On the day, follow the steps in “Commissioning”: equipment, linked meter, photos and signed report.",
+    "submit": "Schedule",
+    "done": "Commissioning scheduled: {{site}} on {{date}}."
+  }
+}

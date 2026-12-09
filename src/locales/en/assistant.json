@@ -1,0 +1,60 @@
+{
+  "title": "STARK Assistant",
+  "sub": "{{org}} · your {{count}} sites",
+  "status": "Replies in a few seconds",
+  "close": "Close the assistant",
+  "conversation": "Conversation with the assistant",
+  "day": "Today, 21:36",
+  "typing": "The assistant is writing…",
+  "inputLabel": "Your question",
+  "inputPlaceholder": "Write your question…",
+  "send": "Send",
+  "disclaimer": "The assistant takes no action on your behalf and only sees your company’s data.",
+  "refuse": "I do not want to use the assistant",
+  "refusedTitle": "Assistant disabled for your account",
+  "refusedBody": "No question is sent to the AI. You can re-enable it at any time, or talk to a human.",
+  "reenable": "Re-enable the assistant",
+  "refusedToast": "Assistant disabled: no question is sent to the AI any more.",
+  "enabledToast": "Assistant re-enabled.",
+  "seed": {
+    "q1": "Which sites produced less than expected this week?",
+    "q2": "Create a ticket for Korba.",
+    "redacted": "[message hidden: it contained a technical name]"
+  },
+  "suggest": {
+    "bills": "Bills to validate this month?",
+    "tomorrow": "Tomorrow’s interventions"
+  },
+  "answers": {
+    "underproduction": {
+      "intro": "Two sites are below their usual production (30/11 – 06/12):",
+      "korba": "Critical inverter alarm since 12:33 (insulation fault).",
+      "missing": "Missing data",
+      "villa": "No measurement since 11:35: the missing production is not counted.",
+      "open": "Open Villa Hammamet ›"
+    },
+    "ticket": {
+      "text1": "I cannot create a ticket myself. A ticket already exists:",
+      "text2": ", critical, unassigned for 2 h 14.",
+      "see": "See the ticket",
+      "warn": "Notify the operator",
+      "warned": "The operator is notified of ticket TK-2026-1042."
+    },
+    "bills": {
+      "text": "5 estimated bills for November are ready to be validated by your team.",
+      "open": "Open the bills to validate ›"
+    },
+    "tomorrow": {
+      "text": "No maintenance intervention is planned tomorrow (Tue 08/12). The next date in the schedule is the commissioning of Kiosque Soliman, on Wednesday 09/12.",
+      "open": "Open the schedule ›"
+    },
+    "status": {
+      "text": "Today: {{ok}} in service, {{fault}} faulty, {{offline}} offline, {{commissioning}} being commissioned.",
+      "open": "Open the sites list ›"
+    },
+    "noAction": "I cannot perform any technical action or change your data: I can only inform you. To act, use the STARK screens or talk to a human.",
+    "technical": "I never show database names or queries. Ask your question in plain language.",
+    "human": "To talk to the STARK team, use the “Talk to a human” button at the top of this window.",
+    "fallback": "I do not have enough reliable information to answer this question. Rephrase it, or talk to a human."
+  }
+}

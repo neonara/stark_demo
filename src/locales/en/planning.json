@@ -1,0 +1,235 @@
+{
+ "title": "MES/MNT planning",
+ "sub": {
+  "admin": "Commissioning (MES) and maintenance (MNT) of your sites. The operator schedules; you see everything.",
+  "exploitant": "Commissioning (MES) and maintenance (MNT) of your sites. Drag a « To schedule » request onto a day to assign it to a technician.",
+  "installateur": "Your upcoming commissionings and the maintenance of your installations."
+ },
+ "prevWeek": "Previous week",
+ "today": "Today",
+ "nextWeek": "Next week",
+ "week": "Week of {{from}} to {{to}}",
+ "legend": {
+  "mes": "Commissioning",
+  "mnt": "Maintenance"
+ },
+ "toPlan": "To schedule",
+ "requests_one": "{{count}} request",
+ "requests_other": "{{count}} requests",
+ "col": {
+  "site": "Site",
+  "type": "Type",
+  "reason": "Reason",
+  "before": "Wanted before",
+  "report": "Report",
+  "period": "Period",
+  "sites": "Sites",
+  "created": "Created on",
+  "frequency": "Frequency",
+  "recipients": "Recipients",
+  "state": "State"
+ },
+ "noRequests": "No request to schedule",
+ "noRequestsHint": "New maintenance requests will appear here.",
+ "dragHint": "Drag onto a day to schedule",
+ "pendingValidation": "To be validated by the operator",
+ "days": {
+  "short": [
+   "Mon",
+   "Tue",
+   "Wed",
+   "Thu",
+   "Fri",
+   "Sat",
+   "Sun"
+  ],
+  "long": [
+   "Monday",
+   "Tuesday",
+   "Wednesday",
+   "Thursday",
+   "Friday",
+   "Saturday",
+   "Sunday"
+  ]
+ },
+ "detail": {
+  "type": "Type",
+  "when": "Date and time",
+  "tech": "Technician",
+  "note": "Remarks",
+  "status": "Status",
+  "planned": "Scheduled",
+  "cancel": "Cancel this slot",
+  "cancelled": "Slot cancelled."
+ },
+ "plan": {
+  "action": "Schedule…",
+  "title": "Schedule the request",
+  "date": "Date",
+  "time": "Time",
+  "tech": "Technician",
+  "techPlaceholder": "Choose a technician",
+  "submit": "Schedule",
+  "before": "Wanted before {{date}}.",
+  "done": "{{site}} scheduled with {{name}}.",
+  "errors": {
+   "date": "Choose a date",
+   "time": "Enter the time",
+   "tech": "Choose a technician"
+  }
+ },
+ "mes": {
+  "button": "+ Schedule a MES",
+  "title": "Schedule a commissioning",
+  "sub": "The operator of {{org}} is notified and then validates the MES.",
+  "site": "Site",
+  "date": "Date",
+  "slot": "Time slot",
+  "fullDay": "Full day",
+  "team": "On-site team",
+  "teamHelp": "{{name}} + 1 helper",
+  "teamAlone": "{{name}} alone",
+  "notified": "Customer notified",
+  "notifiedYes": "Yes, by SMS and e-mail",
+  "notifiedNo": "No",
+  "remarks": "Remarks for the operator",
+  "remarksPh": "Access, equipment to bring…",
+  "hint": "On the day, follow the steps in « Commissioning »: equipment, linked meter, photos and signed report.",
+  "submit": "Schedule",
+  "done": "MES scheduled for {{site}}: the operator is notified.",
+  "targetNew": "{{name}} · {{kwc}} kWc · {{phase}}",
+  "targetExt": "{{name}} · extension +{{ext}} kWc",
+  "errors": {
+   "site": "Choose a site",
+   "date": "Choose a date",
+   "past": "The date must be today or later"
+  }
+ },
+ "phase": {
+  "mono": "Single-phase",
+  "tri": "Three-phase"
+ },
+ "addr": {
+  "villa-hammamet": "Route touristique, Hammamet",
+  "maison-korba": "Route de Menzel Bouzelfa, Korba",
+  "kiosque-soliman": "Avenue Habib Bourguiba, Soliman",
+  "dar-kelibia": "Route de la plage, Kélibia",
+  "residence-nabeul-centre": "Avenue Farhat Hached, Nabeul",
+  "ferme-grombalia": "Route de Grombalia, Grombalia",
+  "atelier-menzel-temime": "Zone artisanale, Menzel Temime"
+ },
+ "dur": {
+  "h": "{{h}} h",
+  "hm": "{{h}} h {{m}}"
+ },
+ "tech": {
+  "weekOf": "Week of {{from}} to {{to}}",
+  "title": "My schedule",
+  "days": "Days of the week",
+  "count_one": "{{count}} intervention",
+  "count_other": "{{count}} interventions",
+  "today": "Today · {{day}} {{date}}",
+  "type": {
+   "critical": "Critical",
+   "major": "Major",
+   "maintenance": "Maintenance",
+   "mes": "Commissioning",
+   "unavail": "Unavailable"
+  },
+  "openJob": "Open the intervention",
+  "unavail": "Declare unavailability",
+  "unavailSub": "You will not be scheduled in this slot.",
+  "unavailSubmit": "Declare",
+  "unavailDone": "Unavailability saved.",
+  "from": "Start",
+  "to": "End",
+  "reason": "Reason",
+  "errors": {
+   "order": "The end time must be after the start time"
+  },
+  "empty": "Nothing planned",
+  "emptyHint": "No intervention scheduled for this period."
+ },
+ "fx": {
+  "repair": "Repair",
+  "annualCheck": "Annual check",
+  "phase3": "Phase 3",
+  "endMes": "End of MES",
+  "cleaning": "Cleaning",
+  "extension": "2 kWc extension",
+  "isolation": "Inverter insulation fault",
+  "semestrial": "Six-monthly maintenance",
+  "repairIso": "Repair · insulation fault",
+  "offlineGateway": "Site offline · gateway",
+  "endMesWith": "End of commissioning, with {{who}}",
+  "cleaningPanels": "Panel cleaning",
+  "mes": "Commissioning",
+  "monthly": "Monthly summary",
+  "availability": "Site availability",
+  "dailyExport": "Daily measurements export",
+  "monthlyShort": "Monthly summary",
+  "availabilityShort": "Availability"
+ },
+ "reports": {
+  "title": "Reports",
+  "sub": "Reports of your sites, ready to download or sent automatically.",
+  "generated": "Generated reports",
+  "auto": "Automatic sends",
+  "none": "No reports",
+  "noneHint": "Create a report with the form.",
+  "noAuto": "No automatic send",
+  "noAutoHint": "Tick « Send automatically every month » when creating a report."
+ },
+ "download": "Download",
+ "formatPages_one": "{{format}} · {{count}} page",
+ "formatPages_other": "{{format}} · {{count}} pages",
+ "sitesCount_one": "{{count}} site",
+ "sitesCount_other": "{{count}} sites",
+ "freq": {
+  "monthly1": "On the 1st of each month",
+  "weekly1": "Every Monday"
+ },
+ "state": {
+  "active": "Active",
+  "paused": "Paused"
+ },
+ "auto": {
+  "pause": "Pause sending",
+  "resume": "Resume sending",
+  "remove": "Delete",
+  "paused": "Sending paused.",
+  "resumed": "Sending resumed.",
+  "removed": "Automatic send deleted."
+ },
+ "type": {
+  "energy": "Energy summary",
+  "availability": "Site availability",
+  "tickets": "Tickets and interventions",
+  "measures": "Measurements export"
+ },
+ "create": {
+  "title": "Create a report",
+  "type": "Type",
+  "sites": "Sites",
+  "allSites": "All my sites ({{count}})",
+  "period": "Period",
+  "format": "Format",
+  "excel": "Excel (.xlsx)",
+  "auto": "Send automatically every month",
+  "submit": "Create the report",
+  "done": "Report « {{name}} » created.",
+  "autoOn": "Monthly automatic send enabled.",
+  "errors": {
+   "type": "Choose a report type",
+   "sites": "Choose the sites",
+   "period": "Choose a period",
+   "measuresFormat": "The measurements export is available as CSV or Excel."
+  }
+ },
+ "csv": {
+  "date": "Date",
+  "site": "Site",
+  "production": "Production (kWh)"
+ }
+}

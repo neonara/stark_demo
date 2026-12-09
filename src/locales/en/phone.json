@@ -1,0 +1,37 @@
+{
+ "close": "Close",
+ "suggestions": "Suggested questions",
+ "question": "Your question",
+ "placeholder": "Type your question…",
+ "send": "Send",
+ "typing": "The assistant is typing…",
+ "log": "Conversation with the assistant",
+ "language": {
+  "title": "Language",
+  "saved": "Language saved: {{lang}}"
+ },
+ "password": {
+  "title": "Password",
+  "current": "Current password",
+  "next": "New password",
+  "confirm": "Confirm the new password",
+  "mismatch": "The two passwords do not match",
+  "done": "Password changed."
+ },
+ "profile": {
+  "title": "My information",
+  "name": "Name",
+  "email": "E-mail address",
+  "phone": "Phone",
+  "changePassword": "Change my password"
+ },
+ "sessions": {
+  "title": "My sessions",
+  "current": "This device",
+  "revoke": "Sign out",
+  "revokeAria": "Sign out {{device}}",
+  "revoked": "Session closed: {{device}}",
+  "revokeOthers": "Sign out everywhere except this device",
+  "revokedAll": "The other sessions are closed."
+ }
+}

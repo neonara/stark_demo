@@ -1,5 +1,5 @@
 'use client';
-import { Area, Bar, CartesianGrid, ComposedChart, Legend, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Area, Bar, CartesianGrid, ComposedChart, Legend, Line, ReferenceArea, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useTranslation } from 'react-i18next';
 
 /**
@@ -8,8 +8,9 @@ import { useTranslation } from 'react-i18next';
  *   • a missing day has NO bar
  *   • the tooltip says « Donnée manquante » instead of 0
  * series: [{ key, name, color, type: 'line'|'area'|'bar', stackId?, yAxisId? }]  (use the fixed SERIES colours)
+ * bands (optional): [{ x1, x2, label }] — shaded « missing data » zones on the x axis (x1/x2 are values of xKey)
  */
-export default function TimeChart({ data, xKey = 'x', series, height = 260, unit = '', ariaLabel, legend = true, className = '' }) {
+export default function TimeChart({ data, xKey = 'x', series, height = 260, unit = '', ariaLabel, legend = true, bands = [], className = '' }) {
   const { t } = useTranslation();
   const fmt = (v) => (v === null || v === undefined ? t('table.missing') : `${v}${unit ? ' ' + unit : ''}`);
   return (
@@ -20,6 +21,7 @@ export default function TimeChart({ data, xKey = 'x', series, height = 260, unit
           <XAxis dataKey={xKey} tick={{ fontSize: 11, fill: '#5f6d88' }} tickLine={false} axisLine={false} />
           <YAxis tick={{ fontSize: 11, fill: '#5f6d88' }} tickLine={false} axisLine={false} width={40} unit={unit ? '' : undefined} />
           <Tooltip formatter={(v, n) => [fmt(v), n]} />
+          {bands.map((b, i) => <ReferenceArea key={i} x1={b.x1} x2={b.x2} fill="#8a96ac" fillOpacity={0.14} stroke="none" ifOverflow="extendDomain" label={b.label ? { value: b.label, position: 'insideTop', fontSize: 11, fill: '#5f6d88' } : undefined} />)}
           {legend ? <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} /> : null}
           {series.map((s) => s.type === 'bar'
             ? <Bar key={s.key} dataKey={s.key} name={s.name} fill={s.color} stackId={s.stackId} radius={[4, 4, 0, 0]} isAnimationActive={false} />

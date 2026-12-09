@@ -1,5 +1,12 @@
-// Screens of the « support » family. Map: '<role>:<path>' → component (code-split with next/dynamic).
-// Each page component receives { role, params, session } — see docs/CONVENTIONS.md.
-// import dynamic from 'next/dynamic';
-// export const screens = { 'admin:sites': dynamic(() => import('./SitesPage')) };
-export const screens = {};
+// Screens of the « support » family. ONE component for the four roles (prop `role`):
+// admin · exploitant · installateur (member view) and super-admin (« Support niveau 2 »).
+import dynamic from 'next/dynamic';
+
+const SupportPage = dynamic(() => import('./SupportPage'));
+
+export const screens = {
+  'admin:support': SupportPage,
+  'exploitant:support': SupportPage,
+  'installateur:support': SupportPage,
+  'super-admin:support': SupportPage,
+};

@@ -1,0 +1,51 @@
+{
+  "title": "Assistant STARK",
+  "sub": "{{org}} · vos {{count}} sites",
+  "status": "Répond en quelques secondes",
+  "close": "Fermer l’assistant",
+  "conversation": "Conversation avec l’assistant",
+  "day": "Aujourd’hui, 21:36",
+  "typing": "L’assistant écrit…",
+  "inputLabel": "Votre question",
+  "inputPlaceholder": "Écrivez votre question…",
+  "send": "Envoyer",
+  "disclaimer": "L’assistant ne fait aucune action à votre place et ne voit que les données de votre entreprise.",
+  "refuse": "Je ne souhaite pas utiliser l’assistant",
+  "refusedTitle": "Assistant désactivé pour votre compte",
+  "refusedBody": "Aucune question n’est envoyée à l’IA. Vous pouvez la réactiver à tout moment, ou parler à un humain.",
+  "reenable": "Réactiver l’assistant",
+  "refusedToast": "Assistant désactivé : plus aucune question n’est envoyée à l’IA.",
+  "enabledToast": "Assistant réactivé.",
+  "seed": {
+    "q1": "Quels sites ont produit moins que prévu cette semaine ?",
+    "q2": "Crée un ticket pour Korba.",
+    "redacted": "[message masqué : il contenait un nom technique]"
+  },
+  "suggest": {
+    "bills": "Factures à valider ce mois ?",
+    "tomorrow": "Interventions de demain"
+  },
+  "answers": {
+    "underproduction": {
+      "intro": "Deux sites sont en dessous de leur production habituelle (30/11 – 06/12) :",
+      "korba": "Alarme critique onduleur depuis 12:33 (défaut d’isolement).",
+      "missing": "Données manquantes",
+      "villa": "Aucune mesure depuis 11:35 : la production manquante n’est pas comptée.",
+      "open": "Ouvrir Villa Hammamet ›"
+    },
+    "ticket": {
+      "text1": "Je ne peux pas créer de ticket moi-même. Un ticket existe déjà :",
+      "text2": ", critique, non affecté depuis 2 h 14.",
+      "see": "Voir le ticket",
+      "warn": "Prévenir l’exploitant",
+      "warned": "L’exploitant est prévenu du ticket TK-2026-1042."
+    },
+    "bills": { "text": "5 factures estimées de novembre sont prêtes à être validées par votre équipe.", "open": "Ouvrir les factures à valider ›" },
+    "tomorrow": { "text": "Aucune intervention de maintenance n’est planifiée demain (mar. 08/12). La prochaine date au planning est la mise en service de Kiosque Soliman, mercredi 09/12.", "open": "Ouvrir le planning ›" },
+    "status": { "text": "Aujourd’hui : {{ok}} en service, {{fault}} en défaut, {{offline}} hors ligne, {{commissioning}} en mise en service.", "open": "Ouvrir la liste des sites ›" },
+    "noAction": "Je ne peux effectuer aucune action technique ni modifier vos données : je peux seulement vous renseigner. Pour agir, utilisez les écrans de STARK ou parlez à un humain.",
+    "technical": "Je n’affiche jamais de noms de bases de données ni de requêtes. Posez votre question en langage courant.",
+    "human": "Pour parler à l’équipe STARK, utilisez le bouton « Parler à un humain » en haut de cette fenêtre.",
+    "fallback": "Je n’ai pas assez d’éléments fiables pour répondre à cette question. Reformulez-la, ou parlez à un humain."
+  }
+}

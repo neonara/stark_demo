@@ -1,0 +1,384 @@
+{
+ "title": "Tickets and alarms",
+ "sub": {
+  "admin": "Each alarm opens a ticket. The operator assigns it to a technician; you follow and comment.",
+  "installateur": "Tickets about your installations: commissioning reservations, warranty and operator requests.",
+  "exploitant": "Each alarm opens a ticket. Assign it to a technician of your team."
+ },
+ "excelHint": "Formatted table, one sheet per site",
+ "reportBtn": "+ Report a problem",
+ "openBtn": "+ Open a ticket",
+ "kpi": {
+  "open": "Open",
+  "openSub_one": "including {{count}} critical",
+  "openSub_other": "including {{count}} critical",
+  "unassigned": "Unassigned",
+  "since": "for {{age}}",
+  "none": "none",
+  "inField": "In the field",
+  "inFieldSub": "technician on site or scheduled",
+  "resolved": "Resolved this month",
+  "avg": "average time {{duration}}"
+ },
+ "tab": {
+  "open": "Open",
+  "unassigned": "Unassigned",
+  "inProgress": "In progress",
+  "resolved": "Resolved",
+  "all": "All"
+ },
+ "tabEx": {
+  "toAssign": "To assign",
+  "assigned": "Assigned",
+  "inProgress": "In progress",
+  "waiting": "On hold",
+  "resolved": "Resolved 7 d"
+ },
+ "tabsLabel": "Filter tickets",
+ "search": "Search for a ticket or a site",
+ "filter": {
+  "site": "Site",
+  "severity": "Severity",
+  "exploitant": "Operator",
+  "allSites": "All sites",
+  "allSeverities": "All severities",
+  "allExploitants": "All operators"
+ },
+ "col": {
+  "severity": "Severity",
+  "ticket": "Ticket",
+  "site": "Site",
+  "opened": "Opened",
+  "status": "Status",
+  "assignee": "Assigned to",
+  "age": "Age",
+  "technician": "Technician",
+  "date": "Date",
+  "reason": "Reason"
+ },
+ "openLink": "Open ›",
+ "ago": "{{age}} ago",
+ "toAssignLabel": "To assign",
+ "aiRule": "The AI assistant can neither create nor close a critical ticket.",
+ "warranty": "(warranty?)",
+ "severity": {
+  "critical": "Critical",
+  "major": "Major",
+  "minor": "Minor",
+  "info": "Info"
+ },
+ "status": {
+  "new": "Unassigned",
+  "assigned": "Assigned",
+  "in_progress": "In progress",
+  "waiting": "On hold",
+  "planned": "Intervention scheduled",
+  "closed": "Resolved"
+ },
+ "statusEx": {
+  "new": "New",
+  "assigned": "Assigned",
+  "in_progress": "In progress",
+  "waiting": "On hold",
+  "planned": "Scheduled",
+  "closed": "Resolved"
+ },
+ "kind": {
+  "autoAlarm": "automatic alarm",
+  "noData": "no measurements",
+  "meter": "meter",
+  "request": "request",
+  "dataCheck": "data check",
+  "client": "customer",
+  "manual": "report"
+ },
+ "kindEx": {
+  "autoAlarm": "alarm",
+  "noData": "alarm",
+  "meter": "meter",
+  "request": "request",
+  "dataCheck": "data check",
+  "client": "customer",
+  "manual": "report"
+ },
+ "empty": {
+  "title": "No tickets",
+  "hint": "Change the filters or the tab to see other tickets."
+ },
+ "csv": {
+  "title": "Subject"
+ },
+ "detail": {
+  "label": "Ticket details",
+  "drawerTitle": "Ticket details",
+  "none": "Select a ticket",
+  "criticalRule": "The customer cannot close this ticket themselves (critical).",
+  "closedOn": "Ticket closed on {{date}}."
+ },
+ "tl": {
+  "alarm": "Alarm received",
+  "opened": "Ticket opened",
+  "openedAuto": "Ticket opened automatically",
+  "openedBy": "Ticket opened by {{name}}",
+  "assigned": "Assigned to {{name}}",
+  "started": "Taken over by {{name}}",
+  "planned": "Intervention scheduled",
+  "plannedFor": "Intervention planned on {{date}}",
+  "waiting": "Put on hold",
+  "closed": "Ticket closed",
+  "unassigned": "Unassigned",
+  "since": "for {{age}}"
+ },
+ "assign": {
+  "to": "Assign to",
+  "note": "Note for the technician",
+  "submit": "Assign the ticket",
+  "reassign": "Reassign the ticket",
+  "placeholder": "Choose a technician",
+  "error": "Choose a technician",
+  "busy": "on a job, free at {{time}}",
+  "free": "available",
+  "done": "Ticket {{ref}} assigned to {{name}}."
+ },
+ "hold": {
+  "button": "Put on hold",
+  "reason": "Waiting for a part or for access",
+  "done": "Ticket {{ref}} put on hold."
+ },
+ "close": {
+  "button": "Close the ticket",
+  "title": "Close the ticket",
+  "resolution": "Resolution",
+  "error": "Describe the resolution before closing",
+  "submit": "Close",
+  "done": "Ticket {{ref}} closed.",
+  "criticalNote": "Critical ticket: closing is recorded in the audit log."
+ },
+ "comment": {
+  "title": "Comments",
+  "none": "No comments yet.",
+  "label": "Add a comment",
+  "placeholder": "Write a comment…",
+  "submit": "Comment",
+  "error": "Enter a comment",
+  "done": "Comment added."
+ },
+ "create": {
+  "titleReport": "Report a problem",
+  "titleOpen": "Open a ticket",
+  "sub": "A person creates the ticket; the AI assistant cannot.",
+  "site": "Site",
+  "sitePlaceholder": "Choose a site",
+  "severity": "Severity",
+  "subject": "Subject",
+  "description": "Description",
+  "descriptionHint": "What you observe, since when, and the impact.",
+  "submitReport": "Report",
+  "submitOpen": "Open the ticket",
+  "done": "Ticket {{ref}} created.",
+  "errors": {
+   "site": "Choose a site",
+   "severity": "Choose a severity",
+   "title": "Enter the ticket subject",
+   "description": "Describe the problem"
+  }
+ },
+ "intTitle": "Interventions",
+ "intSub": {
+  "admin": "Technician interventions on your sites: scheduled, in progress and finished.",
+  "exploitant": "Your team’s interventions: you schedule them and follow the technicians’ work."
+ },
+ "intTab": {
+  "upcoming": "Upcoming",
+  "ongoing": "In progress",
+  "done": "Finished"
+ },
+ "today": "Today",
+ "toConfirm": "to be confirmed",
+ "unassigned": "Unassigned",
+ "intStatus": {
+  "enroute": "On the way",
+  "planned": "Scheduled",
+  "toPlan": "To schedule",
+  "done": "Finished"
+ },
+ "intEmpty": "No interventions",
+ "intEmptyHint": "Nothing in this tab for now.",
+ "report": {
+  "title": "Intervention report",
+  "detail": "Intervention details",
+  "motif": "Reason",
+  "finding": "Findings",
+  "duration": "Time on site",
+  "result": "Result",
+  "slot": "Time slot",
+  "noReportYet": "Report",
+  "noReportHint": "Available once the intervention is closed.",
+  "photos": "See the photos ({{count}})",
+  "pdf": "Download the PDF",
+  "photosTitle": "Intervention photos",
+  "photoAlt": "Photo {{n}}"
+ },
+ "plan": {
+  "plan": "Schedule…",
+  "replan": "Reschedule…",
+  "seeReport": "See details",
+  "title": "Schedule the intervention",
+  "date": "Date",
+  "from": "Start",
+  "to": "End",
+  "submit": "Schedule",
+  "done": "Intervention {{ref}} scheduled.",
+  "errors": {
+   "date": "Choose a date",
+   "time": "Enter the time",
+   "order": "The end time must be after the start time"
+  }
+ },
+ "tech": {
+  "alarmsTitle": "Alarms and tickets",
+  "all": "All",
+  "sev": {
+   "critical": "Critical",
+   "major": "Major",
+   "minor": "Minor"
+  },
+  "filter": "Filter by severity",
+  "sorted": "Sorted by severity, then by age · sites assigned to you",
+  "empty": "No alarm to handle",
+  "emptyHint": "New alarms from your sites appear here.",
+  "take": "Take over",
+  "taken": "Ticket {{ref}} taken over.",
+  "openJob": "Open the intervention ›",
+  "orgPicker": "Change organisation: {{org}}"
+ },
+ "techStatus": {
+  "mine": "Assigned to you",
+  "unassigned": "Unassigned",
+  "new": "Unassigned",
+  "assigned": "Assigned",
+  "in_progress": "In progress",
+  "waiting": "On hold",
+  "planned": "Scheduled",
+  "closed": "Closed"
+ },
+ "job": {
+  "back": "My tasks",
+  "state": {
+   "planned": "Scheduled",
+   "in_progress": "In progress",
+   "closed": "Finished"
+  },
+  "duration": "Duration",
+  "status": "Status",
+  "maintenance": "Maintenance",
+  "maintenanceTitle": "Preventive maintenance",
+  "checklist": "Mandatory checklist",
+  "required": "Required",
+  "doneAt": "Done at {{time}}",
+  "photos": "Photos",
+  "photosCount": "{{n}} of {{min}} minimum",
+  "addPhoto": "+ Photo",
+  "parts": "Parts used",
+  "noParts": "No part used.",
+  "addPart": "+ Add a part",
+  "less": "Fewer: {{part}}",
+  "more": "More: {{part}}",
+  "partAdded": "{{part}} added.",
+  "report": "Report",
+  "errors": {
+   "report": "Write the report before closing"
+  },
+  "reassign": "Request a reassignment",
+  "reassignSub": "The operator is notified and picks another technician.",
+  "reassignReason": "Reason",
+  "reassignSubmit": "Send the request",
+  "reassignDone": "Reassignment request sent to the operator.",
+  "reassignSent": "Reassignment requested: the operator has been notified.",
+  "close": "Close the intervention",
+  "hintChecklist_one": "Complete the checklist ({{count}} item left) to close.",
+  "hintChecklist_other": "Complete the checklist ({{count}} items left) to close.",
+  "hintPhotos_one": "Add {{count}} more photo to close.",
+  "hintPhotos_other": "Add {{count}} more photos to close.",
+  "hintReady": "All set: you can close.",
+  "start": "Start the intervention",
+  "started": "Intervention started.",
+  "closedToast": "Intervention closed. The ticket is resolved.",
+  "closedAt": "Intervention closed at {{time}}.",
+  "notFound": "Intervention not found",
+  "durationFmt": "{{h}} h {{m}}"
+ },
+ "age": {
+  "dh": "{{d}} d {{h}} h",
+  "d": "{{d}} d",
+  "hm": "{{h}} h {{m}}",
+  "m": "{{m}} min"
+ },
+ "fx": {
+  "isolation": "Inverter insulation fault",
+  "offline": "Site offline",
+  "highVoltage": "High grid voltage",
+  "estimatedRepeated": "Repeated estimated values",
+  "estimatedBill": "Question about the estimated bill",
+  "phase3": "Phase 3 not responding",
+  "commissioning": "Commissioning to finish",
+  "lowProduction": "Production drop",
+  "meterOffline": "Meter disconnected",
+  "inverterRestart": "Inverter restarted",
+  "cleaning": "Panel cleaning",
+  "safetyStop": "Inverter in safety shutdown",
+  "noMeasure": "No measurements received",
+  "gridHigh": "Grid voltage above the threshold",
+  "waitingPart": "Waiting for a part",
+  "resolved": "Problem resolved",
+  "gateway": "Gateway",
+  "meter": "Meter",
+  "fourSources": "4 sources",
+  "megohmmeter": "Bring the megohmmeter.",
+  "maintenance": "Maintenance",
+  "photoNew": "Photo added",
+  "photoPanels": "Photo of the panels",
+  "photoInverter": "Photo of the inverter",
+  "offlineGateway": "Site offline · gateway",
+  "endCommissioning": "End of commissioning",
+  "cleaningCheck": "Panel cleaning and connector check",
+  "dustConnectors": "Heavy dust, 2 MC4 connectors tightened",
+  "prodUp": "Production +6% the next day",
+  "gatewayReset": "Gateway restart",
+  "gatewayFound": "Gateway stuck, power restored",
+  "dataBack": "Measurements back within one hour",
+  "meterReplace": "Meter replacement",
+  "meterFound": "Faulty meter",
+  "readingsOk": "Readings in line",
+  "inverterCheck": "Inverter check",
+  "inverterFound": "Clogged fan cleaned",
+  "noFault": "No fault after the check",
+  "c": {
+   "cutInverter": "Switch off the inverter and the DC isolator",
+   "measureIso": "Measure the insulation of each string",
+   "chain2": "String 2: 0.3 MΩ",
+   "inspect": "Inspect connectors and cables",
+   "defectFound": "Fault found",
+   "replace": "Replace the faulty part",
+   "mc4": "MC4 connector",
+   "remeasure": "Measure again (≥ 1 MΩ)",
+   "restart": "Restart and check production",
+   "powerGateway": "Check the gateway power supply",
+   "checkRouter": "Check the router and the connection",
+   "restartGateway": "Restart the gateway",
+   "checkUplink": "Check that measurements come back",
+   "confirmData": "Confirm recovery with the operator",
+   "visual": "Visual check of the panels",
+   "clean": "Clean the panels",
+   "torque": "Check connector tightness",
+   "logs": "Read the inverter logs"
+  },
+  "p": {
+   "mc4": "MC4 connector (pair)",
+   "fuse": "10 A fuse",
+   "cable": "Solar cable 6 mm² (m)",
+   "spd": "DC surge protector",
+   "breaker": "DC breaker"
+  }
+ }
+}

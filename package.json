@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "locales": "node scripts/gen-locales.mjs",
     "inventory": "node scripts/inventory.mjs",
     "parity": "node scripts/parity.mjs"
   },

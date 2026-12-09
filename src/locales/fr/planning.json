@@ -1,0 +1,235 @@
+{
+ "title": "Planning MES/MNT",
+ "sub": {
+  "admin": "Mises en service (MES) et maintenances (MNT) de vos sites. L’exploitant planifie ; vous voyez tout.",
+  "exploitant": "Mises en service (MES) et maintenances (MNT) de vos sites. Glissez une demande « À planifier » dans un jour pour l’affecter à un technicien.",
+  "installateur": "Vos mises en service à venir et les maintenances de vos installations."
+ },
+ "prevWeek": "Semaine précédente",
+ "today": "Aujourd’hui",
+ "nextWeek": "Semaine suivante",
+ "week": "Semaine du {{from}} au {{to}}",
+ "legend": {
+  "mes": "Mise en service",
+  "mnt": "Maintenance"
+ },
+ "toPlan": "À planifier",
+ "requests_one": "{{count}} demande",
+ "requests_other": "{{count}} demandes",
+ "col": {
+  "site": "Site",
+  "type": "Type",
+  "reason": "Motif",
+  "before": "Souhaité avant",
+  "report": "Rapport",
+  "period": "Période",
+  "sites": "Sites",
+  "created": "Créé le",
+  "frequency": "Fréquence",
+  "recipients": "Destinataires",
+  "state": "État"
+ },
+ "noRequests": "Aucune demande à planifier",
+ "noRequestsHint": "Les nouvelles demandes de maintenance apparaîtront ici.",
+ "dragHint": "Glisser vers un jour pour planifier",
+ "pendingValidation": "À valider par l’exploitant",
+ "days": {
+  "short": [
+   "Lun",
+   "Mar",
+   "Mer",
+   "Jeu",
+   "Ven",
+   "Sam",
+   "Dim"
+  ],
+  "long": [
+   "Lundi",
+   "Mardi",
+   "Mercredi",
+   "Jeudi",
+   "Vendredi",
+   "Samedi",
+   "Dimanche"
+  ]
+ },
+ "detail": {
+  "type": "Type",
+  "when": "Date et heure",
+  "tech": "Technicien",
+  "note": "Remarques",
+  "status": "Statut",
+  "planned": "Planifié",
+  "cancel": "Annuler ce créneau",
+  "cancelled": "Créneau annulé."
+ },
+ "plan": {
+  "action": "Planifier…",
+  "title": "Planifier la demande",
+  "date": "Date",
+  "time": "Heure",
+  "tech": "Technicien",
+  "techPlaceholder": "Choisir un technicien",
+  "submit": "Planifier",
+  "before": "Souhaité avant le {{date}}.",
+  "done": "{{site}} planifié avec {{name}}.",
+  "errors": {
+   "date": "Choisissez une date",
+   "time": "Indiquez l’heure",
+   "tech": "Choisissez un technicien"
+  }
+ },
+ "mes": {
+  "button": "+ Planifier une MES",
+  "title": "Planifier une mise en service",
+  "sub": "L’exploitant de {{org}} est prévenu et valide ensuite la MES.",
+  "site": "Site",
+  "date": "Date",
+  "slot": "Créneau",
+  "fullDay": "Journée entière",
+  "team": "Équipe sur place",
+  "teamHelp": "{{name}} + 1 aide",
+  "teamAlone": "{{name}} seul",
+  "notified": "Client prévenu",
+  "notifiedYes": "Oui, par SMS et e-mail",
+  "notifiedNo": "Non",
+  "remarks": "Remarques pour l’exploitant",
+  "remarksPh": "Accès, matériel à prévoir…",
+  "hint": "Le jour J, suivez les étapes dans « Mise en service » : équipements, compteur relié, photos et procès-verbal signé.",
+  "submit": "Planifier",
+  "done": "MES planifiée pour {{site}} : l’exploitant est prévenu.",
+  "targetNew": "{{name}} · {{kwc}} kWc · {{phase}}",
+  "targetExt": "{{name}} · extension +{{ext}} kWc",
+  "errors": {
+   "site": "Choisissez un site",
+   "date": "Choisissez une date",
+   "past": "La date doit être aujourd’hui ou plus tard"
+  }
+ },
+ "phase": {
+  "mono": "Monophasé",
+  "tri": "Triphasé"
+ },
+ "addr": {
+  "villa-hammamet": "Route touristique, Hammamet",
+  "maison-korba": "Route de Menzel Bouzelfa, Korba",
+  "kiosque-soliman": "Avenue Habib Bourguiba, Soliman",
+  "dar-kelibia": "Route de la plage, Kélibia",
+  "residence-nabeul-centre": "Avenue Farhat Hached, Nabeul",
+  "ferme-grombalia": "Route de Grombalia, Grombalia",
+  "atelier-menzel-temime": "Zone artisanale, Menzel Temime"
+ },
+ "dur": {
+  "h": "{{h}} h",
+  "hm": "{{h}} h {{m}}"
+ },
+ "tech": {
+  "weekOf": "Semaine du {{from}} au {{to}}",
+  "title": "Mon planning",
+  "days": "Jours de la semaine",
+  "count_one": "{{count}} intervention",
+  "count_other": "{{count}} interventions",
+  "today": "Aujourd’hui · {{day}} {{date}}",
+  "type": {
+   "critical": "Critique",
+   "major": "Majeure",
+   "maintenance": "Maintenance",
+   "mes": "Mise en service",
+   "unavail": "Indisponible"
+  },
+  "openJob": "Ouvrir l’intervention",
+  "unavail": "Déclarer une indisponibilité",
+  "unavailSub": "Vous ne serez pas planifié sur ce créneau.",
+  "unavailSubmit": "Déclarer",
+  "unavailDone": "Indisponibilité enregistrée.",
+  "from": "Début",
+  "to": "Fin",
+  "reason": "Motif",
+  "errors": {
+   "order": "L’heure de fin doit suivre l’heure de début"
+  },
+  "empty": "Rien de prévu",
+  "emptyHint": "Aucune intervention planifiée pour cette période."
+ },
+ "fx": {
+  "repair": "Dépannage",
+  "annualCheck": "Contrôle annuel",
+  "phase3": "Phase 3",
+  "endMes": "Fin de MES",
+  "cleaning": "Nettoyage",
+  "extension": "Extension 2 kWc",
+  "isolation": "Défaut d’isolement onduleur",
+  "semestrial": "Maintenance semestrielle",
+  "repairIso": "Dépannage · défaut d’isolement",
+  "offlineGateway": "Site hors ligne · passerelle",
+  "endMesWith": "Fin de mise en service, avec {{who}}",
+  "cleaningPanels": "Nettoyage des panneaux",
+  "mes": "Mise en service",
+  "monthly": "Bilan mensuel",
+  "availability": "Disponibilité des sites",
+  "dailyExport": "Export mesures journalières",
+  "monthlyShort": "Bilan mensuel",
+  "availabilityShort": "Disponibilité"
+ },
+ "reports": {
+  "title": "Rapports",
+  "sub": "Rapports de vos sites, prêts à télécharger ou envoyés automatiquement.",
+  "generated": "Rapports générés",
+  "auto": "Envois automatiques",
+  "none": "Aucun rapport",
+  "noneHint": "Créez un rapport avec le formulaire.",
+  "noAuto": "Aucun envoi automatique",
+  "noAutoHint": "Cochez « Envoyer automatiquement chaque mois » en créant un rapport."
+ },
+ "download": "Télécharger",
+ "formatPages_one": "{{format}} · {{count}} page",
+ "formatPages_other": "{{format}} · {{count}} pages",
+ "sitesCount_one": "{{count}} site",
+ "sitesCount_other": "{{count}} sites",
+ "freq": {
+  "monthly1": "Le 1er de chaque mois",
+  "weekly1": "Chaque lundi"
+ },
+ "state": {
+  "active": "Actif",
+  "paused": "Suspendu"
+ },
+ "auto": {
+  "pause": "Suspendre l’envoi",
+  "resume": "Reprendre l’envoi",
+  "remove": "Supprimer",
+  "paused": "Envoi suspendu.",
+  "resumed": "Envoi repris.",
+  "removed": "Envoi automatique supprimé."
+ },
+ "type": {
+  "energy": "Bilan énergétique",
+  "availability": "Disponibilité des sites",
+  "tickets": "Tickets et interventions",
+  "measures": "Export des mesures"
+ },
+ "create": {
+  "title": "Créer un rapport",
+  "type": "Type",
+  "sites": "Sites",
+  "allSites": "Tous mes sites ({{count}})",
+  "period": "Période",
+  "format": "Format",
+  "excel": "Excel (.xlsx)",
+  "auto": "Envoyer automatiquement chaque mois",
+  "submit": "Créer le rapport",
+  "done": "Rapport « {{name}} » créé.",
+  "autoOn": "Envoi automatique mensuel activé.",
+  "errors": {
+   "type": "Choisissez un type de rapport",
+   "sites": "Choisissez les sites",
+   "period": "Choisissez une période",
+   "measuresFormat": "L’export des mesures est disponible en CSV ou Excel."
+  }
+ },
+ "csv": {
+  "date": "Date",
+  "site": "Site",
+  "production": "Production (kWh)"
+ }
+}

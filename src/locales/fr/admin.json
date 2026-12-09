@@ -1,0 +1,436 @@
+{
+ "head": {
+  "p1": "P1",
+  "w7": "W7",
+  "p2": "P2"
+ },
+ "dash": {
+  "greeting": "Bonjour {{name}},",
+  "sub": "Voici la performance de vos {{count}} installations aujourd'hui.",
+  "kpi": {
+   "prod": "Production aujourd’hui",
+   "auto": "Autoconsommation",
+   "inj": "Injection réseau",
+   "steg": "Complément STEG"
+  },
+  "vsYesterday": "{{arrow}} {{pct}} % vs hier",
+  "atTime": "à {{time}}",
+  "autoRate": "Taux d’autoconsommation {{pct}} %",
+  "surplus": "surplus envoyé au réseau",
+  "coverRate": "Taux de couverture {{pct}} %",
+  "evolution": "Évolution énergétique",
+  "periodsLabel": "Période du graphique",
+  "periods": {
+   "day": "Jour",
+   "week": "Semaine",
+   "month": "Mois",
+   "year": "Année",
+   "custom": "Personnalisé"
+  },
+  "from": "Du",
+  "to": "Au",
+  "seriesProd": "Production",
+  "seriesCons": "Consommation",
+  "seriesAuto": "Autoconsommation",
+  "chartAria": {
+   "day": "Courbe du jour par quart d'heure jusqu'à 14 h 45, tous sites",
+   "week": "Courbe des 7 derniers jours, tous sites",
+   "month": "Courbe des 30 derniers jours, tous sites",
+   "year": "Courbe des 12 derniers mois, tous sites",
+   "custom": "Courbe de la période choisie, tous sites"
+  },
+  "now": "maintenant",
+  "chartNote": {
+   "day": "kWh par quart d'heure · 7 sites · Villa Hammamet sans mesure depuis 11:35 (non comptée)",
+   "days": "kWh par jour · 7 sites · Villa Hammamet sans mesure depuis 11:35 (non comptée)",
+   "months": "kWh par mois · 7 sites · Villa Hammamet sans mesure depuis 11:35 (non comptée)"
+  },
+  "cover": {
+   "title": "Couverture de la consommation",
+   "center": "couverture",
+   "aria": "{{solar}} % de la consommation couverte par le solaire, {{steg}} % par la STEG"
+  },
+  "alerts": {
+   "title": "Alertes récentes",
+   "seeAll": "Voir tout →",
+   "missing": "Données manquantes",
+   "missingSub": "Villa Hammamet · depuis 11:35",
+   "attention": "Attention",
+   "critical": "Alarme critique onduleur",
+   "criticalSub": "Maison Korba · défaut d’isolement",
+   "criticalBadge": "Critique",
+   "commissioning": "Mise en service en cours",
+   "commissioningSub": "Kiosque Soliman · mesures partielles",
+   "info": "Info"
+  },
+  "sites": {
+   "title": "Mes sites",
+   "seeAll": "Voir tous →",
+   "ok": "En service",
+   "fault": "En défaut",
+   "detail": "{{kwc}} kWc · {{kwh}} kWh"
+  },
+  "quality": {
+   "title": "Qualité des données",
+   "of30": "de mesures reçues sur 30 jours",
+   "detail": "1 site avec données manquantes · 1 site avec valeurs estimées"
+  },
+  "assistant": {
+   "title": "Assistant IA",
+   "sub": "Posez vos questions sur vos sites, vos tickets ou vos factures estimées.",
+   "cta": "▸ Discuter maintenant",
+   "footer": "✦ Généré par IA · À vérifier avant toute décision"
+  }
+ },
+ "users": {
+  "invite": "+ Inviter un utilisateur",
+  "searchLabel": "Rechercher un utilisateur",
+  "searchPlaceholder": "Rechercher un nom, un e-mail…",
+  "filtersLabel": "Filtrer par rôle",
+  "chips": {
+   "all": "Tous",
+   "exploitant": "Exploitants",
+   "installateur": "Installateurs",
+   "technicien": "Techniciens",
+   "client": "Clients",
+   "invited": "Invitations"
+  },
+  "col": {
+   "user": "Utilisateur",
+   "role": "Rôle",
+   "attached": "Rattaché à",
+   "state": "État",
+   "lastLogin": "Dernière connexion",
+   "actions": "Actions"
+  },
+  "status": {
+   "active": "Actif",
+   "invited": "Invitation en attente",
+   "disabled": "Désactivé"
+  },
+  "justNow": "à l’instant",
+  "never": "jamais",
+  "act": {
+   "disable": "Désactiver",
+   "enable": "Réactiver",
+   "resend": "Renvoyer",
+   "remove": "Retirer",
+   "none": "—",
+   "for": "{{action}} : {{name}}"
+  },
+  "toast": {
+   "invited": "Invitation envoyée à {{email}}.",
+   "invitedExisting": "Invitation envoyée à {{email}} : ce technicien garde son compte existant.",
+   "resent": "Invitation renvoyée à {{email}}.",
+   "disabled": "Accès de {{name}} désactivé.",
+   "enabled": "Accès de {{name}} réactivé.",
+   "removed": "{{name}} a été retiré de votre entreprise."
+  },
+  "confirm": {
+   "disableTitle": "Désactiver {{name}} ?",
+   "disableBody": "{{name}} ne pourra plus se connecter. Vous pourrez réactiver l’accès à tout moment.",
+   "removeTitle": "Retirer {{name}} ?",
+   "removeBody": "{{name}} sera retiré de votre entreprise. Son historique reste dans le journal d’audit."
+  },
+  "drawer": {
+   "title": "Inviter un utilisateur",
+   "email": "Adresse e-mail",
+   "knownElsewhere": "Ce technicien travaille déjà pour une autre entreprise. Il recevra une invitation à rejoindre Cap Bon Énergie, sans créer de nouveau compte.",
+   "firstName": "Prénom",
+   "lastName": "Nom",
+   "role": "Rôle",
+   "attached": "Rattaché à",
+   "cancel": "Annuler",
+   "send": "Envoyer l'invitation",
+   "alreadyMember": "Cette adresse appartient déjà à un utilisateur de votre entreprise.",
+   "attachedRequired": "Choisissez un rattachement",
+   "adminSelf": "Sana Ferchichi (Admin client)"
+  },
+  "roleNames": {
+   "exploitant": "Exploitant",
+   "installateur": "Installateur",
+   "technicien": "Technicien",
+   "client": "Client",
+   "admin": "Admin client"
+  },
+  "attachedOption": "{{name}} ({{role}})",
+  "audit": {
+   "invite": "Invitation envoyée à {{email}} ({{role}})",
+   "disable": "Accès désactivé",
+   "enable": "Accès réactivé",
+   "remove": "Utilisateur retiré",
+   "resend": "Invitation renvoyée à {{email}}",
+   "objUser": "Utilisateur"
+  }
+ },
+ "ai": {
+  "sub": "Réglez l’assistant IA pour votre entreprise. Certaines règles sont fixées par STARK et ne peuvent pas être changées.",
+  "stats": {
+   "questions": "Questions ce mois",
+   "questionsSub": "par {{count}} utilisateurs",
+   "handed": "Transmises à un humain",
+   "handedSub": "{{pct}} % des conversations",
+   "refused": "Clients ayant refusé l’IA",
+   "refusedSub": "sur {{count}} clients"
+  },
+  "access": {
+   "title": "Accès à l’assistant",
+   "enabled": "Assistant activé",
+   "enabledSub": "Pour toute l’organisation",
+   "admin": "Admin client",
+   "adminSub": "Vous",
+   "exploitant": "Exploitants",
+   "exploitantSub": "Med Trabelsi, Ines Gharsalli",
+   "technicien": "Techniciens",
+   "technicienSub": "Dans l’application mobile",
+   "installateur": "Installateurs",
+   "installateurSub": "Anis Bouzid",
+   "client": "Clients finaux",
+   "clientSub": "Chaque client peut refuser l’IA dans son compte",
+   "disabledHint": "Activez l’assistant pour régler les accès par rôle."
+  },
+  "fixed": {
+   "title": "Règles fixes",
+   "imposed": "Imposé par STARK",
+   "generated": "Mention « Généré par IA » sur chaque réponse",
+   "verify": "Rappel « À vérifier avant toute décision »",
+   "human": "Bouton « Parler à un humain » toujours visible",
+   "noAction": "Aucune action technique par l’IA",
+   "noActionSub": "Elle ne crée, ne modifie et ne ferme rien"
+  },
+  "reads": {
+   "title": "Ce que l’IA peut lire",
+   "only": "Uniquement les données de Cap Bon Énergie",
+   "i1": "Mesures et bilans de vos 7 sites",
+   "i2": "Tickets, interventions et planning",
+   "i3": "Factures estimées",
+   "i4": "Jamais les données d’une autre entreprise",
+   "recent": "Voir les conversations récentes"
+  },
+  "lang": {
+   "title": "Langue des réponses",
+   "group": "Langue des réponses de l’IA",
+   "hint": "Par défaut, l’IA répond dans la langue de l’utilisateur."
+  },
+  "toast": {
+   "on": "« {{label}} » activé.",
+   "off": "« {{label}} » désactivé.",
+   "lang": "Langue des réponses : {{lang}}."
+  },
+  "audit": {
+   "object": "IA de mon organisation",
+   "toggle": "{{label}} : {{from}} → {{to}}",
+   "on": "activé",
+   "off": "désactivé",
+   "lang": "Langue des réponses : {{lang}}"
+  },
+  "drawer": {
+   "title": "Conversations récentes",
+   "sub": "Questions posées à l’assistant par vos utilisateurs.",
+   "handed": "Transmise à un humain",
+   "by": "{{name}} · {{when}}",
+   "empty": "Aucune conversation récente.",
+   "conv": {
+    "c1q": "Quelle est la production de Résidence Nabeul Centre aujourd’hui ?",
+    "c1a": "Résidence Nabeul Centre a produit 58,2 kWh à 14:47, soit 6 % de plus qu’hier.",
+    "c2q": "Pourquoi Villa Hammamet n’envoie plus de mesures ?",
+    "c2a": "Aucune mesure n’a été reçue depuis 11:35. Une intervention est prévue aujourd’hui à 14:00.",
+    "c3q": "Peux-tu fermer le ticket de Maison Korba ?",
+    "c3a": "Je ne peux effectuer aucune action technique. Un humain de l’équipe STARK va vous répondre.",
+    "c4q": "Quelle est ma facture STEG estimée de novembre ?",
+    "c4a": "Votre facture estimée de novembre est prête dans « Factures à valider »."
+   }
+  }
+ },
+ "org": {
+  "trialBadge": "Essai gratuit",
+  "activeBadge": "Compte actif",
+  "readOnlyBadge": "Lecture seule",
+  "suspendedBadge": "Compte suspendu",
+  "daysLeft_one": "jour restant",
+  "daysLeft_other": "jours restants",
+  "daysLeft_zero": "jour restant",
+  "elapsed": "{{done}} jours écoulés sur {{total}}",
+  "heroTrialDay": "Votre essai se termine demain, le {{date}}",
+  "heroTrialToday": "Votre essai se termine aujourd’hui, le {{date}}",
+  "heroTrialDays": "Votre essai se termine dans {{count}} jours, le {{date}}",
+  "heroTrialBody": "Pour continuer à créer et modifier, demandez l'activation de votre compte à STARK. L'activation est faite par l'équipe STARK, aucun paiement ne se fait sur la plateforme.",
+  "heroReadOnly": "Votre compte est en lecture seule",
+  "heroReadOnlyBody": "Votre essai de 15 jours est terminé. Vous consultez et exportez vos données, mais vous ne pouvez plus rien modifier. Seul STARK peut changer ce statut : écrivez à l’équipe STARK pour demander l’activation.",
+  "heroActive": "Votre compte est actif",
+  "heroActiveBody": "Toutes les fonctions sont disponibles. Seule l’équipe STARK peut changer le statut de votre organisation.",
+  "heroSuspended": "L’accès de votre entreprise est suspendu",
+  "heroSuspendedBody": "Contactez STARK pour connaître le motif et réactiver votre accès. Seule l’équipe STARK peut changer ce statut.",
+  "how": {
+   "title": "Comment activer mon compte ?",
+   "s1": "Contactez l'équipe STARK par e-mail ou par téléphone.",
+   "s2": "STARK vous indique les modalités et confirme votre activation.",
+   "s3": "Votre statut passe à « Actif » : toutes les fonctions restent disponibles.",
+   "write": "Écrire à STARK",
+   "phone": "+216 71 000 000",
+   "hours": "support@stark.tn · du lundi au vendredi, 8:30 – 17:30",
+   "toConfirm": "(coordonnées à confirmer)",
+   "active": "Votre compte est déjà actif : rien à faire. Pour toute question, contactez l’équipe STARK."
+  },
+  "after": {
+   "title": "Et si l'essai se termine ?",
+   "pre": "Votre compte passe en",
+   "bold": "lecture seule",
+   "post": ": vos sites, mesures et historiques restent visibles, mais les boutons créer, modifier et supprimer sont désactivés.",
+   "example": "Exemple :",
+   "addSite": "+ Ajouter un site"
+  },
+  "company": {
+   "title": "Mon entreprise",
+   "legal": "Raison sociale",
+   "legalValue": "Cap Bon Énergie SARL · B2B",
+   "taxId": "Matricule fiscal",
+   "address": "Adresse",
+   "addressValue": "Rue Habib Bourguiba, Nabeul",
+   "trial": "Essai",
+   "trialValue": "du {{from}} au {{to}}",
+   "usage": "Usage",
+   "usageValue": "{{sites}} sites · {{users}} utilisateurs",
+   "status": "Statut"
+  }
+ },
+ "lang": {
+  "title": "Langues et sens d'écriture",
+  "intro": "Trois langues : français (par défaut), العربية (de droite à gauche) et English. Chaque utilisateur choisit sa langue ; tout l'écran bascule sans recharger la page.",
+  "switcher": "Sélecteur de langue ·",
+  "desktopBar": "Barre du haut (bureau)",
+  "listLabel": "Langue",
+  "arabicRtl": "Arabe · RTL",
+  "english": "Anglais",
+  "mobileLogin": "Page de connexion et mobile",
+  "ownLanguage": "Chaque langue est écrite dans sa propre langue, pour que l'utilisateur la reconnaisse. Le choix est enregistré dans « Mon compte ». À la première visite, la langue du navigateur est proposée.",
+  "previewLabel": "Aperçu en arabe (de droite à gauche)",
+  "rulesTitle": "Règles pour l'équipe front-end",
+  "rules": {
+   "r1": {
+    "t": "Aucun texte en dur",
+    "d": "Tous les libellés viennent de fichiers de traduction (fr, ar, en) par clé, y compris les messages d’erreur, toasts et e-mails."
+   },
+   "r2": {
+    "t": "Sens de lecture",
+    "d": "En arabe, la page passe en dir=\"rtl\" : menu à droite, colonnes et boutons inversés. Utiliser les propriétés logiques (margin-inline, inset-inline-end)."
+   },
+   "r3": {
+    "t": "Icônes",
+    "d": "Les flèches, chevrons et « Période précédente / suivante » sont inversés en RTL. Le logo, les icônes de statut et les graphiques ne le sont pas."
+   },
+   "r4": {
+    "t": "Graphiques",
+    "d": "L’axe du temps reste de gauche à droite dans toutes les langues ; seuls les titres, légendes et infobulles sont traduits."
+   },
+   "r5": {
+    "t": "Nombres et unités",
+    "d": "Chiffres 0-9 dans les trois langues. Format 1 234,5 kWh en français et en arabe, 1,234.5 kWh en anglais. Les valeurs avec unité restent isolées en LTR."
+   },
+   "r6": {
+    "t": "Dates et heures",
+    "d": "Format JJ/MM/AAAA en français et en arabe, fuseau Africa/Tunis. Noms des jours et des mois traduits."
+   },
+   "r7": {
+    "t": "Polices",
+    "d": "Inter pour le français et l’anglais, Noto Sans Arabic pour l’arabe. Prévoir des textes 30 % plus longs (anglais/arabe) sans couper les boutons."
+   },
+   "r8": {
+    "t": "Assistant IA",
+    "d": "L’assistant répond dans la langue choisie. Les badges « Généré par IA » et « À vérifier avant toute décision » sont traduits."
+   }
+  },
+  "preview": {
+   "nav": "القائمة",
+   "dashboard": "لوحة القيادة",
+   "energy": "الطاقة",
+   "sites": "المواقع",
+   "users": "المستخدمون",
+   "org": "مؤسستي",
+   "hello": "مرحبًا سناء،",
+   "langName": "العربية ▾",
+   "prod": "الإنتاج",
+   "self": "الاستهلاك الذاتي",
+   "inj": "الحقن في الشبكة",
+   "steg": "تكملة الستاغ",
+   "chartTitle": "الإنتاج والاستهلاك · 7 أيام",
+   "chartLink": "‹ الطاقة"
+  },
+  "pick": "Langue choisie : {{lang}}"
+ },
+ "expert": {
+  "title": "Mode expert",
+  "intro": "Un interrupteur dans la barre du haut, comme la bêta d'OVHcloud. Le mode simple reste le mode par défaut ; le choix est gardé pour chaque utilisateur. Le mode expert ajoute seulement des éléments, il n'en retire aucun.",
+  "s1": "1 · Interrupteur « Mode expert »",
+  "off": "Désactivé (par défaut)",
+  "on": "Activé",
+  "onLabel": "Mode expert activé",
+  "phone": "Téléphone : dans le menu de l'avatar",
+  "feedbackLink": "Donner mon avis sur la bêta",
+  "violetLine": "En mode expert, une fine ligne violette sous l'en-tête rappelle le mode, avec le lien d'avis. Le Client final ne voit jamais l'interrupteur.",
+  "s2": "2 · Première activation",
+  "dlgBody1": "Le mode expert ajoute l'Explorateur de données et des détails techniques sur les pages d'énergie : valeurs brutes, tension et courant par phase, heure de la dernière mesure.",
+  "dlgBody2": "Rien ne change dans vos données ni vos réglages, et vous pouvez revenir au mode simple à tout moment.",
+  "stay": "Rester en mode simple",
+  "enable": "Activer le mode expert",
+  "s3": "3 · Avis sur la bêta",
+  "fbTitle": "Votre avis sur le mode expert",
+  "fbLabel": "Qu'est-ce qui vous aide ou vous gêne ?",
+  "fbSample": "Pouvoir comparer deux phases sur la même courbe est très utile.",
+  "fbCancel": "Annuler",
+  "fbSend": "Envoyer",
+  "fbThanks": "✓ Merci pour votre avis",
+  "fbEmpty": "Écrivez quelques mots avant d’envoyer.",
+  "s4": "4 · Ajouts sur les pages d'énergie",
+  "techDetails": "Détails techniques",
+  "openExplorer": "∿ Ouvrir dans l'explorateur",
+  "lastMeasure": "Dernière mesure : 07/12/2026 11:35 · Villa Hammamet",
+  "pProduced": "Puissance produite",
+  "pConsumed": "Puissance consommée",
+  "thPhase": "Phase",
+  "thVoltage": "Tension",
+  "thCurrent": "Courant",
+  "thActive": "Puissance active",
+  "thPf": "Facteur de puissance",
+  "phase": "Phase {{n}}",
+  "s5": "5 · Nouvelle entrée de menu",
+  "menuOrg": "Mon organisation",
+  "menuExplorer": "Explorateur de données",
+  "menuNote": "Visible seulement en mode expert, pour Super Admin, Admin client, Exploitant, Installateur et Technicien.",
+  "rulesTitle": "Règles de l'explorateur",
+  "rules": {
+   "r1": {
+    "t": "Le navigateur ne lit jamais la base",
+    "d": "Pas de client InfluxDB ni de requête Flux dans l’application : tout passe par le service énergie du backend, en lecture seule."
+   },
+   "r2": {
+    "t": "Des noms métier seulement",
+    "d": "L’écran affiche puissance, énergie, tension, courant… jamais les noms techniques des mesures ou des champs."
+   },
+   "r3": {
+    "t": "Aucune zone de requête libre",
+    "d": "L’utilisateur choisit dans des listes limitées à son périmètre : une entreprise ne lit jamais les données d’une autre."
+   },
+   "r4": {
+    "t": "6 courbes, 2 unités",
+    "d": "Au-delà, les cases sont désactivées avec une explication. Deux axes Y au maximum (par exemple kW et V)."
+   },
+   "r5": {
+    "t": "Les trous restent visibles",
+    "d": "Une mesure manquante n’est jamais remplacée par zéro : zone hachurée et badge « Données manquantes » au-delà de 5 %."
+   },
+   "r6": {
+    "t": "Lien partageable",
+    "d": "Tous les choix sont dans l’adresse : « Copier le lien » rouvre exactement la même vue."
+   },
+   "r7": {
+    "t": "Lecture seule",
+    "d": "« Exporter CSV » reste possible ; « Enregistrer la vue » est désactivé avec « Compte en lecture seule »."
+   },
+   "r8": {
+    "t": "Retour au mode simple",
+    "d": "Depuis l’explorateur, l’utilisateur revient à son tableau de bord ; aucune donnée ni aucun réglage ne change."
+   }
+  }
+ }
+}

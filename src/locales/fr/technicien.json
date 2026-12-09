@@ -1,0 +1,152 @@
+{
+ "header": {
+  "changeOrg": "Changer d'organisation, actuelle : {{name}}"
+ },
+ "tasks": {
+  "title": "Mes tâches du jour",
+  "stats": {
+   "interventions_one": "intervention",
+   "interventions_other": "interventions",
+   "done_one": "terminée",
+   "done_other": "terminées",
+   "critical_one": "critique",
+   "critical_other": "critiques"
+  },
+  "severity": {
+   "critical": "Critique",
+   "major": "Majeure",
+   "done": "Terminée"
+  },
+  "titles": {
+   "isolation": "Dépannage · défaut d’isolement",
+   "meters": "Contrôle compteurs · site hors ligne",
+   "mnt": "Maintenance préventive (MNT)",
+   "inverterCheck": "Contrôle onduleur",
+   "meterReading": "Relevé de compteur"
+  },
+  "addresses": {
+   "korba": "Route de Menzel Bouzelfa, Korba",
+   "hammamet": "Route touristique, Hammamet",
+   "kelibia": "Rue de la Plage, Kélibia"
+  },
+  "doneAt": "Terminée à {{time}} · checklist envoyée",
+  "start": "Démarrer l’intervention",
+  "resume": "Reprendre l’intervention",
+  "route": "Itinéraire",
+  "routeToast": "Itinéraire vers {{site}} ({{address}}) ouvert dans votre application de cartes.",
+  "emptyTitle": "Aucune tâche aujourd’hui",
+  "emptyText": "Rien n’est prévu pour vous chez {{org}} aujourd’hui."
+ },
+ "more": {
+  "kicker": "Compte et réglages",
+  "title": "Plus",
+  "work": "Travail",
+  "myOrg": "Mon organisation",
+  "change": "changer",
+  "done": "Interventions terminées",
+  "doneSub": "{{count}} ce mois",
+  "doneMore": "{{shown}} dernières interventions affichées sur {{count}} ce mois.",
+  "availability": "Mes disponibilités",
+  "absent": "Absent le {{date}}",
+  "noAbsence": "Aucune absence prévue",
+  "docs": "Documents techniques",
+  "docsSub": "Fiches onduleurs, schémas",
+  "app": "Application",
+  "notifications": "Notifications",
+  "notificationsSub": "Alarmes critiques et nouvelles tâches",
+  "language": "Langue",
+  "offline": "Mode hors ligne",
+  "offlineSub": "Tâches du jour téléchargées à {{time}}",
+  "help": "Aide",
+  "assistant": "Assistant IA",
+  "assistantSub": "Généré par IA · à vérifier",
+  "human": "Parler à un humain",
+  "humanSub": "Support STARK, 08:00 – 18:00",
+  "privacy": "Confidentialité",
+  "logout": "Se déconnecter",
+  "version": "STARK Technicien · version {{version}}"
+ },
+ "org": {
+  "title": "Changer d'organisation",
+  "lead": "Vos tâches, alarmes et sites changent selon l'organisation choisie.",
+  "sub_one": "Technicien · {{count}} organisation",
+  "sub_other": "Technicien · {{count}} organisations",
+  "exploitant": "Exploitant",
+  "today_one": "{{count}} intervention aujourd’hui",
+  "today_other": "{{count}} interventions aujourd’hui",
+  "noTask": "Aucune tâche aujourd’hui",
+  "critical_one": "{{count}} critique",
+  "critical_other": "{{count}} critiques",
+  "invite": "Nouvelle demande : <b>{{name}}</b> vous invite à rejoindre son équipe.",
+  "refuse": "Refuser",
+  "accept": "Accepter",
+  "account": "Mon compte",
+  "sessions": "Mes sessions",
+  "nav": "Mon compte",
+  "back": "Retour à Plus",
+  "switched": "Organisation active : {{name}}",
+  "joined": "Vous avez rejoint {{name}}.",
+  "declined": "Invitation de {{name}} refusée."
+ },
+ "availability": {
+  "reasons": {
+   "leave": "Congé",
+   "training": "Formation",
+   "other": "Autre"
+  },
+  "none": "Aucune absence prévue",
+  "date": "Date d'absence",
+  "reason": "Motif",
+  "add": "Ajouter l'absence",
+  "added": "Absence ajoutée le {{date}}.",
+  "removed": "Absence supprimée.",
+  "remove": "Supprimer",
+  "removeAria": "Supprimer l'absence du {{date}}",
+  "past": "Choisissez une date à partir d'aujourd'hui"
+ },
+ "docs": {
+  "inverters": "Fiches onduleurs",
+  "diagrams": "Schémas électriques",
+  "checklist": "Checklist de maintenance",
+  "download": "Télécharger",
+  "downloaded": "{{name}} téléchargé.",
+  "placeholder": "Document de démonstration (contenu fictif)."
+ },
+ "notif": {
+  "critical": {
+   "title": "Alarmes critiques",
+   "sub": "Immédiat, même hors ligne"
+  },
+  "tasks": {
+   "title": "Nouvelles tâches",
+   "sub": "Dès qu'une intervention vous est affectée"
+  }
+ },
+ "assistant": {
+  "suggest1": "Que signifie un défaut d’isolement ?",
+  "suggest2": "Que vérifier sur l’onduleur ?",
+  "question": "Votre question",
+  "placeholder": "Écrivez votre question…",
+  "send": "Envoyer",
+  "typing": "L'assistant écrit…",
+  "log": "Conversation avec l'assistant",
+  "suggestions": "Questions suggérées",
+  "answers": {
+   "isolation": "Un défaut d’isolement signifie qu’un courant s’échappe vers la terre. Coupez la production côté DC avant toute intervention et mesurez la résistance d’isolement de chaque chaîne.",
+   "inverter": "Sur l’onduleur, vérifiez le voyant, le code défaut affiché et la tension des chaînes. Notez-les dans la checklist avant de redémarrer quoi que ce soit.",
+   "noAction": "Je ne peux rien commander ni modifier sur l’installation : je réponds seulement. Pour une aide humaine, touchez « Parler à un humain ».",
+   "fallback": "Je n’ai pas la réponse à cette question. Touchez « Parler à un humain » : le support STARK vous répond."
+  }
+ },
+ "privacy": {
+  "p1": "STARK n’affiche que les sites de votre organisation active et de votre périmètre.",
+  "p2": "Vos positions et vos actions sont enregistrées dans le journal d’audit de votre organisation.",
+  "p3": "L’assistant IA ne voit pas les données des autres organisations et n’exécute aucune action technique."
+ },
+ "sessions": {
+  "places": {
+   "korba": "Korba",
+   "nabeul": "Nabeul"
+  }
+ }
+}

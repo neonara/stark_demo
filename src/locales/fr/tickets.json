@@ -1,0 +1,384 @@
+{
+ "title": "Tickets et alarmes",
+ "sub": {
+  "admin": "Chaque alarme ouvre un ticket. L’exploitant les affecte à un technicien ; vous suivez et commentez.",
+  "installateur": "Tickets qui concernent vos installations : réserves de mise en service, garantie et demandes de l’exploitant.",
+  "exploitant": "Chaque alarme ouvre un ticket. Affectez-le à un technicien de votre équipe."
+ },
+ "excelHint": "Tableau mis en forme, une feuille par site",
+ "reportBtn": "+ Signaler un problème",
+ "openBtn": "+ Ouvrir un ticket",
+ "kpi": {
+  "open": "Ouverts",
+  "openSub_one": "dont {{count}} critique",
+  "openSub_other": "dont {{count}} critiques",
+  "unassigned": "Non affectés",
+  "since": "depuis {{age}}",
+  "none": "aucun",
+  "inField": "En intervention",
+  "inFieldSub": "technicien sur place ou planifié",
+  "resolved": "Résolus ce mois",
+  "avg": "délai moyen {{duration}}"
+ },
+ "tab": {
+  "open": "Ouverts",
+  "unassigned": "Non affectés",
+  "inProgress": "En cours",
+  "resolved": "Résolus",
+  "all": "Tous"
+ },
+ "tabEx": {
+  "toAssign": "À affecter",
+  "assigned": "Affectés",
+  "inProgress": "En cours",
+  "waiting": "En attente",
+  "resolved": "Résolus 7 j"
+ },
+ "tabsLabel": "Filtrer les tickets",
+ "search": "Rechercher un ticket ou un site",
+ "filter": {
+  "site": "Site",
+  "severity": "Sévérité",
+  "exploitant": "Exploitant",
+  "allSites": "Tous les sites",
+  "allSeverities": "Toutes les sévérités",
+  "allExploitants": "Tous les exploitants"
+ },
+ "col": {
+  "severity": "Sévérité",
+  "ticket": "Ticket",
+  "site": "Site",
+  "opened": "Ouvert",
+  "status": "Statut",
+  "assignee": "Affecté à",
+  "age": "Âge",
+  "technician": "Technicien",
+  "date": "Date",
+  "reason": "Motif"
+ },
+ "openLink": "Ouvrir ›",
+ "ago": "il y a {{age}}",
+ "toAssignLabel": "À affecter",
+ "aiRule": "L’assistant IA ne peut ni créer ni fermer un ticket critique.",
+ "warranty": "(garantie ?)",
+ "severity": {
+  "critical": "Critique",
+  "major": "Majeure",
+  "minor": "Mineure",
+  "info": "Info"
+ },
+ "status": {
+  "new": "Non affecté",
+  "assigned": "Affecté",
+  "in_progress": "En cours",
+  "waiting": "En attente",
+  "planned": "Intervention planifiée",
+  "closed": "Résolu"
+ },
+ "statusEx": {
+  "new": "Nouvelle",
+  "assigned": "Affectée",
+  "in_progress": "En cours",
+  "waiting": "En attente",
+  "planned": "Planifiée",
+  "closed": "Résolue"
+ },
+ "kind": {
+  "autoAlarm": "alarme automatique",
+  "noData": "plus de mesures",
+  "meter": "compteur",
+  "request": "demande",
+  "dataCheck": "contrôle données",
+  "client": "client",
+  "manual": "signalement"
+ },
+ "kindEx": {
+  "autoAlarm": "alarme",
+  "noData": "alarme",
+  "meter": "compteur",
+  "request": "demande",
+  "dataCheck": "contrôle données",
+  "client": "client",
+  "manual": "signalement"
+ },
+ "empty": {
+  "title": "Aucun ticket",
+  "hint": "Modifiez les filtres ou l’onglet pour revoir d’autres tickets."
+ },
+ "csv": {
+  "title": "Objet"
+ },
+ "detail": {
+  "label": "Détail du ticket",
+  "drawerTitle": "Détail du ticket",
+  "none": "Sélectionnez un ticket",
+  "criticalRule": "Le client ne peut pas clôturer ce ticket lui-même (critique).",
+  "closedOn": "Ticket clôturé le {{date}}."
+ },
+ "tl": {
+  "alarm": "Alarme reçue",
+  "opened": "Ticket ouvert",
+  "openedAuto": "Ticket ouvert automatiquement",
+  "openedBy": "Ticket ouvert par {{name}}",
+  "assigned": "Affecté à {{name}}",
+  "started": "Pris en charge par {{name}}",
+  "planned": "Intervention planifiée",
+  "plannedFor": "Intervention prévue le {{date}}",
+  "waiting": "Mis en attente",
+  "closed": "Ticket clôturé",
+  "unassigned": "Non affecté",
+  "since": "depuis {{age}}"
+ },
+ "assign": {
+  "to": "Affecter à",
+  "note": "Note pour le technicien",
+  "submit": "Affecter le ticket",
+  "reassign": "Réaffecter le ticket",
+  "placeholder": "Choisir un technicien",
+  "error": "Choisissez un technicien",
+  "busy": "en intervention, libre à {{time}}",
+  "free": "disponible",
+  "done": "Ticket {{ref}} affecté à {{name}}."
+ },
+ "hold": {
+  "button": "Mettre en attente",
+  "reason": "En attente d’une pièce ou d’un accès",
+  "done": "Ticket {{ref}} mis en attente."
+ },
+ "close": {
+  "button": "Clôturer le ticket",
+  "title": "Clôturer le ticket",
+  "resolution": "Résolution",
+  "error": "Décrivez la résolution avant de clôturer",
+  "submit": "Clôturer",
+  "done": "Ticket {{ref}} clôturé.",
+  "criticalNote": "Ticket critique : la clôture est inscrite au journal d’audit."
+ },
+ "comment": {
+  "title": "Commentaires",
+  "none": "Aucun commentaire pour le moment.",
+  "label": "Ajouter un commentaire",
+  "placeholder": "Écrire un commentaire…",
+  "submit": "Commenter",
+  "error": "Saisissez un commentaire",
+  "done": "Commentaire ajouté."
+ },
+ "create": {
+  "titleReport": "Signaler un problème",
+  "titleOpen": "Ouvrir un ticket",
+  "sub": "Un humain crée le ticket ; l’assistant IA ne peut pas le faire.",
+  "site": "Site",
+  "sitePlaceholder": "Choisir un site",
+  "severity": "Sévérité",
+  "subject": "Objet",
+  "description": "Description",
+  "descriptionHint": "Ce que vous observez, depuis quand, et l’impact.",
+  "submitReport": "Signaler",
+  "submitOpen": "Ouvrir le ticket",
+  "done": "Ticket {{ref}} créé.",
+  "errors": {
+   "site": "Choisissez un site",
+   "severity": "Choisissez une sévérité",
+   "title": "Indiquez l’objet du ticket",
+   "description": "Décrivez le problème"
+  }
+ },
+ "intTitle": "Interventions",
+ "intSub": {
+  "admin": "Interventions des techniciens sur vos sites : planifiées, en cours et terminées.",
+  "exploitant": "Interventions de votre équipe : vous les planifiez et suivez le travail des techniciens."
+ },
+ "intTab": {
+  "upcoming": "À venir",
+  "ongoing": "En cours",
+  "done": "Terminées"
+ },
+ "today": "Aujourd’hui",
+ "toConfirm": "à confirmer",
+ "unassigned": "Non affecté",
+ "intStatus": {
+  "enroute": "En route",
+  "planned": "Planifiée",
+  "toPlan": "À planifier",
+  "done": "Terminée"
+ },
+ "intEmpty": "Aucune intervention",
+ "intEmptyHint": "Rien dans cet onglet pour le moment.",
+ "report": {
+  "title": "Rapport d’intervention",
+  "detail": "Détail de l’intervention",
+  "motif": "Motif",
+  "finding": "Constat",
+  "duration": "Durée sur place",
+  "result": "Résultat",
+  "slot": "Créneau",
+  "noReportYet": "Rapport",
+  "noReportHint": "Disponible à la clôture de l’intervention.",
+  "photos": "Voir les photos ({{count}})",
+  "pdf": "Télécharger le PDF",
+  "photosTitle": "Photos de l’intervention",
+  "photoAlt": "Photo {{n}}"
+ },
+ "plan": {
+  "plan": "Planifier…",
+  "replan": "Replanifier…",
+  "seeReport": "Voir le détail",
+  "title": "Planifier l’intervention",
+  "date": "Date",
+  "from": "Début",
+  "to": "Fin",
+  "submit": "Planifier",
+  "done": "Intervention {{ref}} planifiée.",
+  "errors": {
+   "date": "Choisissez une date",
+   "time": "Indiquez l’heure",
+   "order": "L’heure de fin doit suivre l’heure de début"
+  }
+ },
+ "tech": {
+  "alarmsTitle": "Alarmes et tickets",
+  "all": "Tous",
+  "sev": {
+   "critical": "Critique",
+   "major": "Majeure",
+   "minor": "Mineure"
+  },
+  "filter": "Filtrer par gravité",
+  "sorted": "Triés par gravité, puis par ancienneté · sites qui vous sont affectés",
+  "empty": "Aucune alarme à traiter",
+  "emptyHint": "Les nouvelles alarmes de vos sites apparaissent ici.",
+  "take": "Prendre en charge",
+  "taken": "Ticket {{ref}} pris en charge.",
+  "openJob": "Ouvrir l’intervention ›",
+  "orgPicker": "Changer d’organisation : {{org}}"
+ },
+ "techStatus": {
+  "mine": "Affectée à vous",
+  "unassigned": "Non affectée",
+  "new": "Non affectée",
+  "assigned": "Affectée",
+  "in_progress": "En cours",
+  "waiting": "En attente",
+  "planned": "Planifiée",
+  "closed": "Clôturée"
+ },
+ "job": {
+  "back": "Mes tâches",
+  "state": {
+   "planned": "Planifiée",
+   "in_progress": "En cours",
+   "closed": "Terminée"
+  },
+  "duration": "Durée",
+  "status": "Statut",
+  "maintenance": "Maintenance",
+  "maintenanceTitle": "Maintenance préventive",
+  "checklist": "Checklist obligatoire",
+  "required": "Obligatoire",
+  "doneAt": "Fait à {{time}}",
+  "photos": "Photos",
+  "photosCount": "{{n}} sur {{min}} minimum",
+  "addPhoto": "+ Photo",
+  "parts": "Pièces utilisées",
+  "noParts": "Aucune pièce utilisée.",
+  "addPart": "+ Ajouter une pièce",
+  "less": "Moins : {{part}}",
+  "more": "Plus : {{part}}",
+  "partAdded": "{{part}} ajoutée.",
+  "report": "Compte rendu",
+  "errors": {
+   "report": "Rédigez le compte rendu avant de clôturer"
+  },
+  "reassign": "Demander une réaffectation",
+  "reassignSub": "L’exploitant est prévenu et choisit un autre technicien.",
+  "reassignReason": "Motif",
+  "reassignSubmit": "Envoyer la demande",
+  "reassignDone": "Demande de réaffectation envoyée à l’exploitant.",
+  "reassignSent": "Réaffectation demandée : l’exploitant a été prévenu.",
+  "close": "Clôturer l'intervention",
+  "hintChecklist_one": "Terminez la checklist ({{count}} point restant) pour clôturer.",
+  "hintChecklist_other": "Terminez la checklist ({{count}} points restants) pour clôturer.",
+  "hintPhotos_one": "Ajoutez {{count}} photo pour clôturer.",
+  "hintPhotos_other": "Ajoutez {{count}} photos pour clôturer.",
+  "hintReady": "Tout est prêt : vous pouvez clôturer.",
+  "start": "Démarrer l’intervention",
+  "started": "Intervention démarrée.",
+  "closedToast": "Intervention clôturée. Le ticket est résolu.",
+  "closedAt": "Intervention clôturée à {{time}}.",
+  "notFound": "Intervention introuvable",
+  "durationFmt": "{{h}} h {{m}}"
+ },
+ "age": {
+  "dh": "{{d}} j {{h}} h",
+  "d": "{{d}} j",
+  "hm": "{{h}} h {{m}}",
+  "m": "{{m}} min"
+ },
+ "fx": {
+  "isolation": "Défaut d’isolement onduleur",
+  "offline": "Site hors ligne",
+  "highVoltage": "Tension réseau élevée",
+  "estimatedRepeated": "Valeurs estimées répétées",
+  "estimatedBill": "Question sur la facture estimée",
+  "phase3": "Phase 3 sans réponse",
+  "commissioning": "Mise en service à terminer",
+  "lowProduction": "Production en baisse",
+  "meterOffline": "Compteur déconnecté",
+  "inverterRestart": "Onduleur redémarré",
+  "cleaning": "Nettoyage des panneaux",
+  "safetyStop": "Onduleur en arrêt de sécurité",
+  "noMeasure": "Plus de mesures reçues",
+  "gridHigh": "Tension réseau au-dessus du seuil",
+  "waitingPart": "En attente d’une pièce",
+  "resolved": "Problème résolu",
+  "gateway": "Passerelle",
+  "meter": "Compteur",
+  "fourSources": "4 sources",
+  "megohmmeter": "Prévoir le mégohmmètre.",
+  "maintenance": "Maintenance",
+  "photoNew": "Photo ajoutée",
+  "photoPanels": "Photo des panneaux",
+  "photoInverter": "Photo de l'onduleur",
+  "offlineGateway": "Site hors ligne · passerelle",
+  "endCommissioning": "Fin de mise en service",
+  "cleaningCheck": "Nettoyage des panneaux et contrôle des connecteurs",
+  "dustConnectors": "Poussière importante, 2 connecteurs MC4 serrés",
+  "prodUp": "Production +6 % le lendemain",
+  "gatewayReset": "Redémarrage de la passerelle",
+  "gatewayFound": "Passerelle bloquée, alimentation rétablie",
+  "dataBack": "Mesures revenues en moins d’une heure",
+  "meterReplace": "Remplacement du compteur",
+  "meterFound": "Compteur défectueux",
+  "readingsOk": "Relevés conformes",
+  "inverterCheck": "Contrôle de l’onduleur",
+  "inverterFound": "Ventilateur encrassé nettoyé",
+  "noFault": "Aucun défaut après contrôle",
+  "c": {
+   "cutInverter": "Couper l’onduleur et le sectionneur DC",
+   "measureIso": "Mesurer l’isolement de chaque chaîne",
+   "chain2": "Chaîne 2 : 0,3 MΩ",
+   "inspect": "Inspecter connecteurs et câbles",
+   "defectFound": "Défaut trouvé",
+   "replace": "Remplacer la pièce défectueuse",
+   "mc4": "Connecteur MC4",
+   "remeasure": "Mesurer à nouveau (≥ 1 MΩ)",
+   "restart": "Redémarrer et vérifier la production",
+   "powerGateway": "Vérifier l’alimentation de la passerelle",
+   "checkRouter": "Contrôler le routeur et la connexion",
+   "restartGateway": "Redémarrer la passerelle",
+   "checkUplink": "Vérifier la remontée des mesures",
+   "confirmData": "Confirmer la reprise avec l’exploitant",
+   "visual": "Contrôle visuel des panneaux",
+   "clean": "Nettoyer les panneaux",
+   "torque": "Contrôler le serrage des connecteurs",
+   "logs": "Relever les journaux de l’onduleur"
+  },
+  "p": {
+   "mc4": "Connecteur MC4 (paire)",
+   "fuse": "Fusible 10 A",
+   "cable": "Câble solaire 6 mm² (m)",
+   "spd": "Parafoudre DC",
+   "breaker": "Disjoncteur DC"
+  }
+ }
+}

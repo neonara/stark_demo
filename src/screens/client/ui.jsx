@@ -1,0 +1,100 @@
+'use client';
+// Small building blocks of the Client app (dark glass). Values copied from the design.
+import Link from 'next/link';
+import { useId } from 'react';
+import { Switch } from '@headlessui/react';
+import { useTranslation } from 'react-i18next';
+import '@/mocks/client';
+import { useSlice } from '@/mocks/store';
+import { useWriteProps } from '@/components/ui';
+import { cx } from '@/components/ui/cx';
+import Icon from '@/components/ui/Icon';
+
+export const HOME = '/v2/client';
+
+/** client slice + the active installation + current language */
+export function useClient() {
+  const [c, setC] = useSlice('client');
+  const { i18n } = useTranslation();
+  const { t } = useTranslation('client');
+  const found = c.installations.find((i) => i.id === c.activeId) || c.installations[0];
+  const name = (i) => t(`names.${i.id}`, { defaultValue: i.name });
+  const active = { ...found, name: name(found) };
+  return { c, setC, active, name, firstName: c.profile.firstName === 'Rania' ? t('names.rania') : c.profile.firstName, lng: i18n.language?.slice(0, 2) || 'fr' };
+}
+
+/** title block: « Dar Kélibia · P2 » + H1 (design: 28/800 with a soft shadow) */
+export function PageHead({ sub, title }) {
+  return (
+    <div className="pt-2 px-1 pb-1">
+      <div className="text-[13px] text-white/80">{sub}</div>
+      <h1 className="mt-0.5 mb-0 text-[28px] font-extrabold" style={{ textShadow: '0 2px 12px rgba(0,0,0,.35)' }}>{title}</h1>
+    </div>
+  );
+}
+
+/** « › » chevron that mirrors in RTL */
+export const Chev = ({ size = 16, className = '' }) => <Icon name="chevron" size={size} className={cx('rtl:-scale-x-100 opacity-70', className)} />;
+
+/** floating assistant button (white disc, sun ring) — bottom of the phone column, above the tabs */
+export function AssistantFab() {
+  const { t } = useTranslation('client');
+  const { c } = useClient();
+  if (!c.aiEnabled) return null; // the client refused the AI: no shortcut to it
+  return (
+    <div className="fixed inset-x-0 bottom-[98px] mx-auto max-w-phone h-0 z-30 pointer-events-none">
+      <Link href={`${HOME}/assistant`} aria-label={t('fab')}
+        className="pointer-events-auto absolute bottom-0 end-[18px] w-[62px] h-[62px] rounded-full bg-white overflow-hidden border-[3px] border-sun flex items-start justify-center shadow-[0_12px_30px_rgba(246,195,68,.45)]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/img/assistant-mascot.svg" alt="" className="w-[46px] mt-2.5" />
+      </Link>
+    </div>
+  );
+}
+
+/** primary (sun) / secondary (outline) / success (green) buttons of the design */
+const BTN = {
+  sun: 'bg-sun text-navy-2 font-extrabold',
+  outline: 'border border-white/35 bg-white/[.08] text-white font-bold',
+  green: 'bg-gradient-to-br from-[#2fb985] to-ok text-white font-extrabold shadow-[0_12px_30px_rgba(22,135,96,.4)]',
+  glass: 'border border-white/25 bg-white/10 text-white font-bold',
+};
+export function DarkButton({ variant = 'sun', tall = false, write = false, href, className = '', children, ...rest }) {
+  const guard = useWriteProps(write);
+  const cls = cx('inline-flex items-center justify-center gap-2 rounded-[14px] px-4 text-[14px] cursor-pointer text-center', tall ? 'min-h-[54px] rounded-[16px] text-[16px]' : 'min-h-[46px]', BTN[variant], 'disabled:opacity-50 disabled:cursor-not-allowed no-underline', className);
+  if (href && !guard.disabled) return <Link href={href} className={cls} {...rest}>{children}</Link>;
+  return <button type="button" className={cls} {...guard} {...rest}>{children}</button>;
+}
+
+/** labelled field for the dark modals */
+export function DarkField({ label, error, children, className = '' }) {
+  const id = useId();
+  const aria = { id, 'aria-invalid': error ? true : undefined, 'aria-describedby': error ? `${id}-e` : undefined };
+  return (
+    <div className={cx('flex flex-col gap-1.5', className)}>
+      <label htmlFor={id} className="text-[13px] font-semibold text-white">{label}</label>
+      {typeof children === 'function' ? children(aria) : children}
+      {error ? <div id={`${id}-e`} role="alert" className="text-[12px] font-semibold text-[#ff9aa1]">{error}</div> : null}
+    </div>
+  );
+}
+
+/** 52×30 switch of the design (green when on) */
+export function DarkSwitch({ checked, onChange, label, write = false, className = '' }) {
+  const guard = useWriteProps(write);
+  return (
+    <Switch checked={checked} onChange={onChange} aria-label={label} {...guard}
+      className={cx('relative inline-flex flex-none w-[52px] h-[30px] rounded-[15px] transition-colors data-[disabled]:opacity-50', checked ? 'bg-[#2fb985]' : 'bg-white/25', className)}>
+      <span aria-hidden="true" className={cx('absolute top-[3px] w-6 h-6 rounded-full bg-white transition-all', checked ? 'end-[3px]' : 'start-[3px]')} />
+    </Switch>
+  );
+}
+
+/** pill badge of the design (11/700, radius 12) */
+export function Pill({ tone = 'sun', children, className = '' }) {
+  const T = { sun: 'bg-sun/90 text-navy-2', green: 'bg-[#2fb985]/85 text-white', blue: 'bg-brand/90 text-white', glass: 'bg-white/[.15] text-white' };
+  return <span className={cx('inline-flex items-center text-[11px] font-bold px-2.5 py-1 rounded-xl whitespace-nowrap', T[tone], className)}>{children}</span>;
+}
+
+/** label of a request / maintenance etc. that may be a translation key (seed data) or a plain string (typed by the user) */
+export const txt = (t, key, plain, values) => (key ? t(key, values) : plain);

@@ -12,10 +12,11 @@ import { RowMenu } from './DropMenu';
  *             `cell` may return a node; a null/undefined value renders « — » (NEVER 0).
  *   rowActions(row) → DropMenu items → a « ⋯ » column (header is visually hidden but present)
  *   globalFilter : string to filter every column (pass your own search input's value)
+ *   rowClassName(rowData) → extra classes for a row (e.g. selected row highlight)
  *   Sorting: header buttons with aria-sort. Pagination: « 1–7 sur 7 » + previous/next when > 1 page.
  */
 export default function DataTable({
-  columns, data, pageSize = 10, globalFilter = '', initialSort, rowActions, rowName, caption, empty, onRowClick, getRowId, footerExtra, className = '', dense = false,
+  columns, data, pageSize = 10, globalFilter = '', initialSort, rowActions, rowName, caption, empty, onRowClick, getRowId, footerExtra, className = '', dense = false, rowClassName,
 }) {
   const { t } = useTranslation();
   const [sorting, setSorting] = useState(initialSort ? [initialSort] : []);
@@ -66,7 +67,7 @@ export default function DataTable({
           </thead>
           <tbody>
             {table.getRowModel().rows.map((row) => (
-              <tr key={row.id} onClick={onRowClick ? () => onRowClick(row.original) : undefined} className={onRowClick ? 'cursor-pointer' : undefined}>
+              <tr key={row.id} onClick={onRowClick ? () => onRowClick(row.original) : undefined} className={cx(onRowClick && 'cursor-pointer', rowClassName?.(row.original)) || undefined}>
                 {row.getVisibleCells().map((cell) => {
                   const v = cell.getValue();
                   const custom = cell.column.columnDef.cell;

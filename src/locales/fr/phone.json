@@ -1,0 +1,37 @@
+{
+ "close": "Fermer",
+ "suggestions": "Questions suggérées",
+ "question": "Votre question",
+ "placeholder": "Écrivez votre question…",
+ "send": "Envoyer",
+ "typing": "L'assistant écrit…",
+ "log": "Conversation avec l'assistant",
+ "language": {
+  "title": "Langue",
+  "saved": "Langue enregistrée : {{lang}}"
+ },
+ "password": {
+  "title": "Mot de passe",
+  "current": "Mot de passe actuel",
+  "next": "Nouveau mot de passe",
+  "confirm": "Confirmer le nouveau mot de passe",
+  "mismatch": "Les deux mots de passe ne correspondent pas",
+  "done": "Mot de passe modifié."
+ },
+ "profile": {
+  "title": "Mes informations",
+  "name": "Nom",
+  "email": "Adresse e-mail",
+  "phone": "Téléphone",
+  "changePassword": "Changer mon mot de passe"
+ },
+ "sessions": {
+  "title": "Mes sessions",
+  "current": "Cet appareil",
+  "revoke": "Déconnecter",
+  "revokeAria": "Déconnecter {{device}}",
+  "revoked": "Session fermée : {{device}}",
+  "revokeOthers": "Tout déconnecter sauf cet appareil",
+  "revokedAll": "Les autres sessions sont fermées."
+ }
+}

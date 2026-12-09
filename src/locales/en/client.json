@@ -1,0 +1,265 @@
+{
+ "fab": "Assistant",
+ "home": {
+  "switcher": "Change installation",
+  "myInstallations": "My installations",
+  "switched": "Installation shown: {{name}}",
+  "switcherSuffix_one": "· {{count}} installation ▾",
+  "switcherSuffix_other": "· {{count}} installations ▾",
+  "greeting": "Hello {{name}},",
+  "title1": "Your installation",
+  "title2": "is working well",
+  "inService": "In service ·",
+  "now": "right now",
+  "solarAria": "{{pct}} % of your consumption covered by the sun today",
+  "solar": "solar",
+  "share": "Today, the sun covers {{pct}} % of what you consume.",
+  "asOf": "at {{time}} · some values are estimated",
+  "tiles": {
+   "produced": "Produced by your panels",
+   "direct": "Used directly at home",
+   "injected": "Sent to the grid",
+   "bought": "Bought from STEG"
+  },
+  "bill": "Estimated STEG bill · Nov.–Dec.",
+  "saving": "thanks to the sun",
+  "nextMaintenance": "Next maintenance"
+ },
+ "alert": {
+  "back": "Home",
+  "badgeMinor": "ALERT · MINOR",
+  "badgeCritical": "ALERT · CRITICAL",
+  "title": "Your installation is producing less than usual",
+  "lead": "Since this morning, {{name}} has been producing about 30 % less than on a sunny day. It is not serious. Try these simple steps.",
+  "meta": "{{date}} · {{time}} · request no. {{id}}",
+  "todo": "What to do?",
+  "steps": {
+   "1": {
+    "title": "Look at the sky",
+    "body": "Clouds or sand dust reduce production. Wait for a sunny day."
+   },
+   "2": {
+    "title": "Check the inverter screen",
+    "body": "The light should be green. If it is red, choose “I need a technician”."
+   },
+   "3": {
+    "title": "Look at your panels from the ground",
+    "body": "A new shadow (antenna, laundry, tree) can get in the way. Do not climb on the roof."
+   },
+   "4": {
+    "title": "Come back tomorrow",
+    "body": "If production stays low for 2 days in a row, ask for a technician."
+   }
+  },
+  "caution": "Never touch the cables or the open inverter.",
+  "solved": "Problem solved",
+  "needTech": "I need a technician",
+  "footnote": "“Problem solved” closes your request. For a critical alert this button does not appear: a technician always steps in.",
+  "solvedToast": "Request {{id}} resolved. Thank you!",
+  "techToast": "A technician has been requested. Your operator will reply shortly.",
+  "techAsked": "Technician requested",
+  "resolvedNotice": "Your request {{id}} is resolved.",
+  "seeRequests": "See my requests",
+  "aiOff": "You turned off the AI assistant: your request is handled by people only. Ask for a technician if needed."
+ },
+ "assistant": {
+  "back": "Back",
+  "name": "STARK Assistant",
+  "sub": "P2 · answers in a few seconds",
+  "today": "Today, {{time}}",
+  "suggest1": "Is my production normal?",
+  "suggest2": "When is the next maintenance?",
+  "question": "Your question",
+  "placeholder": "Type your question…",
+  "send": "Send",
+  "typing": "The assistant is typing…",
+  "log": "Conversation with the assistant",
+  "suggestions": "Suggested questions",
+  "links": {
+   "facture": "See my estimated bill",
+   "maintenances": "See my maintenance visits"
+  },
+  "off": "You turned off the AI assistant. Your requests are handled by people: use “Talk to a human”.",
+  "offLink": "Turn it back on in My account",
+  "seed": {
+   "q1": "Why did my production drop on 4 December?",
+   "a1": "On 4 December, your panels produced <b>{{kwh}}</b>, compared with about {{other}} kWh on other days. The sky was very cloudy in Kélibia that day. No alarm was recorded: your installation worked normally.",
+   "q2": "And my bill, will it go up?",
+   "a2": "No, the effect is very small: your estimated bill for November–December stays at <b>{{bill}}</b>."
+  },
+  "answers": {
+   "production": "Today your panels produced <b>{{produced}}</b>. That is normal for a sunny day in December. No alarm is open on your installation.",
+   "bill": "Your estimated STEG bill for November–December is <b>{{bill}}</b>. It is an estimate: only the official STEG bill counts.",
+   "maintenance": "Your next maintenance is planned for <b>{{date}}</b>. You can add it to your calendar or change the date.",
+   "noAction": "I cannot act on your installation: I only answer your questions. For an intervention, ask for a technician or tap “Talk to a human”.",
+   "fallback": "I do not have the answer to this question. Tap “Talk to a human”: someone from the team will reply."
+  }
+ },
+ "maint": {
+  "sub": "{{name}} · P2",
+  "title": "Maintenance",
+  "next": "Next maintenance",
+  "annual": "Annual maintenance",
+  "preventive": "Preventive maintenance",
+  "repair": "Repair",
+  "annualDesc": "Annual maintenance: panel cleaning, inverter and cable checks. Duration about {{duration}}.",
+  "addAgenda": "Add to my calendar",
+  "changeDate": "Change the date",
+  "history": "History",
+  "report": "Report",
+  "notes": {
+   "cleaned": "panels cleaned, everything is normal",
+   "inverter": "Inverter restarted after a power cut",
+   "complete": "Full check · no anomaly"
+  },
+  "agendaToast": "Appointment downloaded: open the file to add it to your calendar.",
+  "dateToast": "New date saved: {{date}}. Your operator has been informed.",
+  "dateHelp": "Choose a date from tomorrow onwards. Your operator will be notified.",
+  "newDate": "New date",
+  "dateFuture": "Choose a date from tomorrow onwards",
+  "reportOf": "Report: {{title}} of {{date}}",
+  "reportTitle": "Report · {{title}}",
+  "download": "Download",
+  "reportToast": "Report downloaded.",
+  "reports": {
+   "preventive": {
+    "summary": "Preventive maintenance carried out on your installation. The panels were cleaned and everything works normally.",
+    "items": [
+     "Panel cleaning",
+     "Visual check of the inverter",
+     "Check of visible cables",
+     "Production reading: normal"
+    ]
+   },
+   "repair": {
+    "summary": "Repair after a power cut: the inverter had switched off and was restarted.",
+    "items": [
+     "Inverter restart",
+     "Indicator light check: green",
+     "Production back to normal"
+    ]
+   },
+   "annual": {
+    "summary": "Full check of the installation: no anomaly found.",
+    "items": [
+     "Panel cleaning",
+     "Inverter and cable check",
+     "Protection test",
+     "Production reading: normal"
+    ]
+   }
+  }
+ },
+ "requests": {
+  "head": "{{name}} · P2",
+  "title": "My requests",
+  "new": "+ New request",
+  "emptyTitle": "No requests",
+  "emptyText": "Create a request to reach your operator.",
+  "today": "today",
+  "previous": "Previous requests",
+  "guide": "See the guide again",
+  "techRequested": "A technician has been requested.",
+  "status": {
+   "new": "New",
+   "inprogress": "In progress",
+   "resolved": "Resolved",
+   "closed": "Closed"
+  },
+  "steps": {
+   "new": "New",
+   "guide": "Guide sent",
+   "assigned": "Assigned",
+   "inprogress": "In progress",
+   "resolved": "Resolved",
+   "closed": "Closed"
+  },
+  "notes": {
+   "alertReceived": "alert received",
+   "guideSteps": "4 simple steps",
+   "techAssigned": "technician: {{tech}}",
+   "remoteAnalysis": "remote analysis",
+   "createdByYou": "request created by you",
+   "answered": "answer sent",
+   "closed": "request closed",
+   "resolvedByYou": "solved by you"
+  },
+  "sub": {
+   "answeredBy": "answer from {{org}}",
+   "resolvedByYou": "solved by you"
+  },
+  "seed": {
+   "production": "Production lower than usual",
+   "bill": "Question about the estimated bill",
+   "inverter": "Inverter off after a power cut"
+  },
+  "humanTitle": "Conversation with a person",
+  "stepDone": "done",
+  "stepCurrent": "current step",
+  "stepTodo": "upcoming",
+  "created": "Request {{id}} created. You will be notified at each step.",
+  "newTitle": "New request",
+  "newHelp": "For {{name}}. Describe your problem: a person will reply.",
+  "category": "Subject",
+  "description": "Your message",
+  "descriptionPh": "Explain what you are seeing…",
+  "send": "Send the request",
+  "categories": {
+   "production": "Production lower than usual",
+   "inverter": "Inverter: indicator light or error message",
+   "bill": "Question about the estimated bill",
+   "other": "Other question"
+  }
+ },
+ "account": {
+  "language": "Language",
+  "info": "My information",
+  "password": "Password",
+  "sessions": "My sessions",
+  "download": "Download my data",
+  "logout": "Sign out",
+  "installations_one": "{{count}} installation",
+  "installations_other": "{{count}} installations",
+  "ai": "The AI assistant",
+  "aiUse": "Use the AI assistant",
+  "aiUseSub": "Answers to your questions and guides when an alert occurs",
+  "aiNote": "The assistant reads your installation's measurements and your requests. It cannot see other customers. If you turn it off, your requests are handled by people only.",
+  "aiMore": "Learn more about AI and my data",
+  "aiMoreTitle": "AI and my data",
+  "aiFacts": {
+   "1": "It reads your installation's measurements (production, consumption) and your requests.",
+   "2": "It never sees other customers' data.",
+   "3": "It only answers: it does not command or change anything on your installation.",
+   "4": "Every answer is marked “Generated by AI” and must be checked."
+  },
+  "aiOnToast": "AI assistant turned on.",
+  "aiOffToast": "AI assistant turned off: your requests are handled by people.",
+  "notifications": "Notifications",
+  "notifAlerts": "Alerts about my installation",
+  "notifBill": "Estimated bill available",
+  "notifMonthly": "Monthly summary by e-mail",
+  "nav": "My account",
+  "exportHelp": "You receive a file with the data you choose below. You can request it at any time.",
+  "exportWhat": "Data to include",
+  "exportParts": {
+   "measures": "My energy measurements",
+   "requests": "My requests",
+   "profile": "My account information"
+  },
+  "exportBtn": "Download",
+  "exportDone": "Your data has been downloaded.",
+  "exportAudit": "Each download is recorded in the audit log."
+ },
+ "sessions": {
+  "places": {
+   "kelibia": "Kélibia",
+   "nabeul": "Nabeul",
+   "tunis": "Tunis"
+  }
+ },
+ "names": {
+  "rania": "Rania",
+  "dar-kelibia": "Dar Kélibia",
+  "atelier-kelibia": "Atelier Kélibia"
+ }
+}

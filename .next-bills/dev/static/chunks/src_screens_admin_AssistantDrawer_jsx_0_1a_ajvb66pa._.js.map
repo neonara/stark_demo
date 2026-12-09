@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///home/nour/Desktop/stark/src/screens/admin/AssistantDrawer.jsx"],"sourcesContent":["'use client';\n// Placeholder — replaced by the Admin family (Assistant STARK drawer).\nexport default function AssistantDrawer() { return null; }\n"],"names":["AssistantDrawer"],"mappings":";;;;AAAA;AAEe,SAASA;IAAoB,OAAO;AAAM;KAAjCA"}}]
+}

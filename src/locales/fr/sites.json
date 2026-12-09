@@ -1,0 +1,377 @@
+{
+  "status": {
+    "ok": "En service",
+    "fault": "En défaut",
+    "offline": "Hors ligne",
+    "commissioning": "En mise en service",
+    "disabled": "Désactivé"
+  },
+  "quality": {
+    "complete": "Complètes",
+    "estimated": "Estimées",
+    "missing": "Données manquantes"
+  },
+  "phase": {
+    "single": "Monophasé",
+    "three": "Triphasé"
+  },
+  "view": {
+    "label": "Affichage",
+    "list": "Liste",
+    "map": "Carte"
+  },
+  "filters": {
+    "all": "Tous",
+    "status": "Statut",
+    "client": "Client",
+    "phase": "Raccordement",
+    "exploitant": "Exploitant"
+  },
+  "list": {
+    "title": "Sites",
+    "add": "+ Ajouter un site",
+    "create": "+ Créer un site",
+    "searchLabel": "Rechercher un site",
+    "searchPlaceholder": "Rechercher un site, un client, une ville…",
+    "excelHint": "Tableau mis en forme, une feuille par site",
+    "emptyTitle": "Aucun site pour l’instant",
+    "emptyHint": "Les sites de votre périmètre apparaîtront ici dès qu’ils seront créés.",
+    "emptyInstaller": "Créez votre premier site pour suivre ses équipements et sa mise en service.",
+    "error": "Impossible de charger les sites. Vos données ne sont pas perdues : réessayez dans un instant.",
+    "cols": {
+      "site": "Site",
+      "client": "Client",
+      "power": "Puissance",
+      "phase": "Raccordement",
+      "status": "Statut",
+      "prod": "Production aujourd'hui",
+      "last": "Dernière mesure",
+      "quality": "Données"
+    }
+  },
+  "csv": {
+    "city": "Ville",
+    "kwc": "Puissance (kWc)",
+    "prod": "Production aujourd’hui (kWh)"
+  },
+  "menu": {
+    "open": "Ouvrir la fiche du site",
+    "energy": "Voir l’énergie",
+    "tickets": "Tickets du site",
+    "sources": "Vérifier les sources",
+    "edit": "Modifier le site",
+    "editInfo": "Modifier les informations",
+    "assignExploitant": "Affecter un exploitant",
+    "assignTechnician": "Affecter un technicien",
+    "requestIntervention": "Demander une intervention",
+    "disable": "Désactiver le site",
+    "reactivate": "Réactiver le site",
+    "reactivated": "{{name}} est réactivé."
+  },
+  "edit": {
+    "title": "Modifier le site",
+    "name": "Nom du site",
+    "city": "Ville",
+    "kwc": "Puissance installée (kWc)",
+    "phase": "Raccordement",
+    "client": "Client lié",
+    "note": "Les équipements et compteurs se modifient depuis la fiche du site. Chaque modification est inscrite au journal d’audit.",
+    "saved": "Le site « {{name}} » est mis à jour."
+  },
+  "create": {
+    "title": "Ajouter un site",
+    "sub": "Nouveau site de votre organisation",
+    "note": "Le site est créé « En mise en service » : l’installateur ajoute ensuite ses équipements. La création est inscrite au journal d’audit.",
+    "submit": "Ajouter le site",
+    "done": "Le site « {{name}} » est ajouté."
+  },
+  "assign": {
+    "title": {
+      "exploitant": "Affecter un exploitant",
+      "technician": "Affecter un technicien",
+      "request": "Demander une intervention"
+    },
+    "opt": {
+      "exploitant": "Exploitant · {{count}} sites suivis",
+      "exploitante": "Exploitante · {{count}} sites suivis",
+      "current": " · exploitant actuel",
+      "currentF": " · exploitante actuelle",
+      "technician_one": "Technicien · {{count}} intervention cette semaine",
+      "technician_other": "Technicien · {{count}} interventions cette semaine",
+      "assigned": " · affecté actuellement",
+      "subcontractor": "Sous-traitant · contrat jusqu’au {{date}}"
+    },
+    "notify": {
+      "exploitant": "Prévenir l’exploitant par e-mail",
+      "technician": "Prévenir le technicien par notification",
+      "request": "Prévenir l’exploitant par e-mail"
+    },
+    "hint": {
+      "exploitant": "Les tickets ouverts du site passent au nouvel exploitant.",
+      "technician": "Le technicien reçoit les nouvelles alarmes de ce site.",
+      "request": "Les tickets ouverts du site passent au nouvel exploitant."
+    },
+    "submit": "Affecter",
+    "doneExploitant": "{{name}} est l’exploitant de {{site}}.",
+    "doneTechnician": "{{name}} est affecté à {{site}}.",
+    "doneRequest": "Demande d’intervention envoyée à {{name}} pour {{site}}."
+  },
+  "disable": {
+    "title": "Désactiver le site ?",
+    "warning": "Le site ne remontera plus d’alarmes et ne comptera plus dans vos bilans. Ses données restent consultables et le site peut être réactivé.",
+    "reason": "Motif",
+    "reasons": {
+      "ended": "Contrat terminé",
+      "dismantled": "Installation démontée",
+      "other": "Autre"
+    },
+    "submit": "Désactiver le site",
+    "done": "{{name}} est désactivé."
+  },
+  "map": {
+    "aria": "Carte illustrative des sites dans le Cap Bon",
+    "caption": "Carte illustrative · fournisseur de carte à choisir",
+    "zoomIn": "Zoomer",
+    "zoomOut": "Dézoomer",
+    "tunis": "Tunis →",
+    "gulfTunis": "Golfe de Tunis",
+    "gulfHammamet": "Golfe de Hammamet",
+    "capBon": "Cap Bon",
+    "park": "Parc",
+    "sea": {
+      "hammamet": "Golfe de Hammamet",
+      "tunis": "Golfe de Tunis"
+    },
+    "power": "Puissance",
+    "prodToday": "Production aujourd’hui",
+    "open": "Ouvrir la fiche",
+    "energy": "Voir l’énergie",
+    "listLabel": "Liste des sites sur la carte"
+  },
+  "data": {
+    "street": {
+      "villa": "Route touristique, Hammamet",
+      "korba": "Rue de la Corniche, Korba",
+      "residence": "Avenue Habib Bourguiba, Nabeul",
+      "ferme": "Route de Grombalia, Grombalia",
+      "dar": "Rue de la Plage, Kélibia",
+      "atelier": "Zone artisanale, Menzel Temime",
+      "kiosque": "Place du Marché, Soliman"
+    },
+    "access": {
+      "villa": "Portail côté route, clé chez le client",
+      "korba": "Portail à digicode, accès par l’arrière",
+      "residence": "Gardien à l’entrée, toit par l’escalier B",
+      "ferme": "Chemin de terre, appeler le fermier avant",
+      "dar": "Clé chez le gardien voisin",
+      "atelier": "Atelier ouvert de 8 h à 17 h",
+      "kiosque": "Accès libre pendant les heures d’ouverture"
+    }
+  },
+  "file": {
+    "client": "Client",
+    "exploitant": "Exploitant",
+    "since": "depuis {{since}}",
+    "edit": "Modifier",
+    "checkAll": "Vérifier les sources",
+    "check": "Vérifier",
+    "close": "Fermer",
+    "backToList": "Retour à la liste des sites",
+    "notFoundTitle": "Site introuvable",
+    "notFoundHint": "Ce site n’existe pas.",
+    "outOfScopeTitle": "Site hors de votre périmètre",
+    "outOfScopeHint": "Ce site n’est pas rattaché à votre compte. Rien n’est affiché pour protéger les données des autres organisations.",
+    "tabs": {
+      "label": "Sections de la fiche site",
+      "overview": "Aperçu",
+      "equipment": "Équipements",
+      "sources": "Sources de mesure",
+      "docs": "Photos et documents",
+      "mes": "Historique MES"
+    },
+    "today": "Aujourd'hui · Production et consommation",
+    "gapSince": "⚠ Données manquantes depuis {{time}}",
+    "noMeasure": "Aucune mesure pour l’instant",
+    "noMeasureTitle": "Aucune mesure reçue",
+    "noMeasureHint": "Les courbes apparaîtront dès la première mesure validée à la mise en service. Une mesure absente n’est jamais comptée comme zéro.",
+    "missing": "Données manquantes",
+    "chartAria": "Courbe du jour : production et consommation",
+    "chartAriaGap": "Courbe du jour : production et consommation jusqu’à {{time}}, puis données manquantes",
+    "prod": "Production",
+    "cons": "Consommation",
+    "auto": "Autoconsommation",
+    "inj": "Injection",
+    "steg": "Complément STEG",
+    "totalsOk": "Totaux du jour, de 00:00 à {{time}}.",
+    "totalsGap_one": "Totaux calculés sans la période manquante (depuis {{time}}, {{count}} point de mesure absent) : une mesure manquante n’est jamais comptée comme zéro.",
+    "totalsGap_other": "Totaux calculés sans la période manquante (depuis {{time}}, {{count}} points de mesure absents) : une mesure manquante n’est jamais comptée comme zéro.",
+    "totalsNone": "Aucune mesure : les totaux ne sont pas disponibles (—), ils ne sont pas comptés comme zéro.",
+    "info": "Informations",
+    "linkedClient": "Client lié",
+    "clientAccess": "accès client actif",
+    "commissioning": "Mise en service",
+    "validatedBy": "validée par {{name}}",
+    "scheduled": "prévue le {{date}}",
+    "installer": "Installateur",
+    "coords": "Coordonnées",
+    "nextMaintenance": "Prochaine maintenance",
+    "location": "Localisation",
+    "gov": "Gouvernorat de {{name}}",
+    "street": "Route",
+    "copy": "Copier",
+    "copied": "Coordonnées copiées : {{coords}}",
+    "orientation": "Orientation des panneaux",
+    "orientValue": "{{dir}} · inclinaison {{tilt}}°",
+    "dirs": {
+      "south": "Sud",
+      "southEast": "Sud-Est"
+    },
+    "access": "Accès technicien",
+    "distance": "Distance de l’exploitant",
+    "distanceValue": "{{km}} km · environ {{min}} min",
+    "route": "Itinéraire",
+    "routeToast": "Itinéraire vers {{name}} préparé : environ {{min}} min depuis votre position.",
+    "allSites": "Voir tous mes sites",
+    "map": {
+      "type": "Type de carte",
+      "plan": "Plan",
+      "satellite": "Satellite",
+      "full": "Plein écran",
+      "exitFull": "Quitter le plein écran",
+      "ariaPlan": "Carte : {{name}}, vue plan",
+      "ariaSat": "Vue satellite : toiture de {{name}} avec ses panneaux"
+    },
+    "sources": "Sources de mesure",
+    "noSources": "Aucune source de mesure",
+    "noSourcesHint": "Les sources apparaissent quand l’installateur ajoute les équipements du site.",
+    "cols": {
+      "equipment": "Équipement",
+      "serial": "N° de série",
+      "measure": "Mesure",
+      "last": "Dernière mesure",
+      "completeness": "Complétude 24 h",
+      "state": "État",
+      "actions": "Actions",
+      "role": "Rôle",
+      "installed": "Installé le"
+    },
+    "what": {
+      "production": "Production",
+      "consumption": "Consommation",
+      "consumptionPhase": "Consommation · Phase {{n}}"
+    },
+    "src": {
+      "offline": "Hors ligne",
+      "late": "En retard",
+      "ok": "En ligne",
+      "fault": "En défaut",
+      "pending": "En attente"
+    },
+    "equipment": "Équipements",
+    "equipmentSub": "Onduleur et compteurs reliés au site.",
+    "noEquipment": "Aucun équipement",
+    "noEquipmentHint": "Les équipements sont ajoutés par l’installateur à la création du site.",
+    "role": {
+      "inverter": "Onduleur",
+      "meter": "Compteur d’énergie",
+      "meterPhase": "Compteur d’énergie · Phase {{n}}"
+    },
+    "docs": "Photos et documents",
+    "docsSub_one": "{{count}} fichier joint au site",
+    "docsSub_other": "{{count}} fichiers joints au site",
+    "noDocs": "Aucun document",
+    "noDocsHint": "Les photos et documents du site apparaîtront ici.",
+    "openDoc": "Ouvrir",
+    "download": "Télécharger",
+    "downloadToast": "Téléchargement de « {{name}} » préparé par le serveur.",
+    "type": {
+      "photo": "Photo",
+      "doc": "Document"
+    },
+    "doc": {
+      "photoRoof": "Photo · toiture, vue d’ensemble",
+      "photoPanels": "Photo · panneaux",
+      "photoInverter": "Photo · onduleur",
+      "photoMeters": "Photo · compteurs",
+      "photoAccess": "Photo · accès au site",
+      "docDiagram": "Schéma électrique",
+      "docDatasheet": "Fiches techniques des équipements",
+      "docCommissioning": "Procès-verbal de mise en service",
+      "docClientForm": "Fiche client signée"
+    },
+    "mes": "Historique de la mise en service",
+    "mesSub": "Du plus récent au plus ancien.",
+    "noMes": "Aucune étape de mise en service",
+    "noMesHint": "L’historique se remplit dès la demande de mise en service.",
+    "mesKind": {
+      "requested": "Mise en service demandée",
+      "checked": "Contrôle sur site réalisé",
+      "validated": "Mise en service validée",
+      "scheduled": "Mise en service planifiée"
+    },
+    "by": "par {{name}}"
+  },
+  "check": {
+    "eyebrow": "Vérification",
+    "subAll": "Toutes les sources ({{count}}) · {{kwc}} kWc · {{phase}}",
+    "at": "Vérifié à {{time}}",
+    "none": "Aucun problème détecté",
+    "points_one": "{{count}} point à traiter",
+    "points_other": "{{count}} points à traiter",
+    "readOnlyNote": "La vérification lit les mesures reçues. Elle ne modifie aucune donnée et n’agit pas sur l’équipement.",
+    "rerun": "Relancer",
+    "createTicket": "Créer un ticket",
+    "labels": {
+      "rx": "Réception des mesures",
+      "ts": "Horodatage",
+      "counter": "Compteur d’énergie",
+      "plausible": "Valeurs plausibles",
+      "cp": "Complétude sur 7 jours",
+      "phases": "Phases",
+      "inverter": "État de l’onduleur"
+    },
+    "rx": {
+      "off": "Aucune mesure depuis le {{since}}. Vérifiez la passerelle et la connexion internet.",
+      "late": "Dernière mesure à {{since}} : retard de plus de 30 min.",
+      "ok": "Dernière mesure reçue il y a 4 min.",
+      "none": "Aucune mesure reçue pour l’instant : la source attend sa mise en service."
+    },
+    "ts": "Heure de l’équipement alignée sur la plateforme (écart inférieur à 1 s).",
+    "counter": "Index toujours croissant, aucune remise à zéro.",
+    "plausible": "Puissance mesurée entre 0 et {{max}}, cohérente avec l’installation.",
+    "cp": {
+      "count_one": "{{count}} trou de mesure : {{list}}.",
+      "count_other": "{{count}} trous de mesure : {{list}}.",
+      "source": "Complétude 24 h : {{pct}}.",
+      "missing": "Ces périodes ne sont pas comptées comme zéro.",
+      "estimated": "Elles restent signalées « Estimées ».",
+      "ok": "100 % des mesures attendues sont présentes.",
+      "none": "Aucune mesure validée pour l’instant : la complétude n’est pas calculée."
+    },
+    "gap": {
+      "since": "depuis {{time}} aujourd’hui",
+      "phase": "la phase {{n}} le {{date}}",
+      "day": "le {{date}}"
+    },
+    "gapJoin": "{{a}}, et {{b}}",
+    "phases": "Les 3 phases sont présentes.",
+    "inverterFault": "Défaut d’isolement signalé depuis 12:33. Un ticket critique est ouvert."
+  },
+  "tech": {
+    "title": "Mes sites",
+    "kicker": "{{org}} · {{count}} sites",
+    "mapAria": "Carte de mes sites dans le Cap Bon",
+    "you": "Vous",
+    "searchLabel": "Rechercher un site",
+    "searchPlaceholder": "Rechercher un site ou une ville",
+    "km": "à {{km}} km",
+    "intervention": "Intervention {{time}}",
+    "mes": "MES {{date}}",
+    "statusLine": "{{status}} · dernière mesure {{time}}",
+    "route": "Itinéraire",
+    "file": "Fiche du site",
+    "routeToast": "Itinéraire vers {{name}} ouvert dans votre application de cartes.",
+    "emptyTitle": "Aucun site affecté",
+    "emptyHint": "Vous n’avez aucun site affecté dans « {{org}} ». Changez d’organisation depuis l’onglet Plus."
+  }
+}

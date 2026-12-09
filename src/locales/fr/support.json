@@ -1,0 +1,263 @@
+{
+  "title": "Support",
+  "sub": "Une question sur la plateforme ? L’équipe STARK vous répond. Le support reste disponible en lecture seule.",
+  "ticketsNote": "Un problème sur une installation (panne, alarme, production en baisse) ? Il se traite par un ticket, pas par le support.",
+  "ticketsLink": "Aller aux tickets",
+  "human": {
+    "text": "Discussion en direct avec un conseiller STARK. Du lundi au samedi, 08:00 – 18:00.",
+    "available": "2 conseillers disponibles · attente estimée 5 min",
+    "start": "Démarrer la discussion"
+  },
+  "write": {
+    "title": "Écrire une demande",
+    "text": "Réponse écrite sous 1 jour ouvré. Suivez-la dans « Mes demandes ».",
+    "new": "+ Nouvelle demande"
+  },
+  "ai": {
+    "title": "Assistant IA",
+    "text": "Réponse immédiate sur vos données. Il ne remplace pas un conseiller.",
+    "ask": "Poser une question",
+    "sub": "Il répond et propose des liens. Il n’agit à votre place sur rien.",
+    "close": "Fermer",
+    "send": "Envoyer",
+    "suggest": {
+      "missing": "Pourquoi « Données manquantes » ?",
+      "trial": "Que se passe-t-il à la fin de l’essai ?",
+      "action": "Peux-tu agir à ma place ?"
+    },
+    "answer": {
+      "missing": "Quand un compteur n’envoie plus de mesures, la période n’est jamais comptée comme zéro. Elle apparaît hachurée et les totaux indiquent qu’ils sont incomplets.",
+      "trial": "À la fin des 15 jours d’essai, le compte passe en lecture seule : vous consultez et exportez vos données, mais rien ne peut être modifié. Seul STARK change ce statut ; écrivez au support.",
+      "action": "Non. Je réponds et je propose des liens, mais je ne crée, ne modifie et ne ferme rien.",
+      "invite": "Une invitation part par e-mail. Si elle n’arrive pas, vérifiez l’adresse et les courriers indésirables, puis écrivez au support.",
+      "fallback": "Je n’ai pas assez d’éléments pour répondre avec certitude. Pour un problème sur une installation, ouvrez un ticket ; sinon, parlez à un humain."
+    },
+    "ticketsLink": "Aller aux tickets",
+    "noAction": "L’assistant ne fait aucune action technique à votre place."
+  },
+  "chat": {
+    "title": "Parler à un humain",
+    "sub": "Discussion en direct avec un conseiller STARK",
+    "end": "Terminer la discussion",
+    "connecting": "Connexion à un conseiller…",
+    "joined": "Sana K. a rejoint la discussion",
+    "hello": "Bonjour, je suis conseillère STARK. Comment puis-je vous aider ?",
+    "reply": "Merci pour votre message, je regarde cela tout de suite.",
+    "adviser": "Sana K. · Support STARK",
+    "write": "Écrire un message…",
+    "send": "Envoyer"
+  },
+  "list": {
+    "title": "Mes demandes",
+    "count_enterprise_one": "{{count}} demande · toute votre entreprise",
+    "count_enterprise_other": "{{count}} demandes · toute votre entreprise",
+    "count_team_one": "{{count}} demande · vos demandes et celles de votre équipe",
+    "count_team_other": "{{count}} demandes · vos demandes et celles de votre équipe",
+    "count_mine_one": "{{count}} demande · vos demandes",
+    "count_mine_other": "{{count}} demandes · vos demandes",
+    "empty": "Aucune demande pour le moment",
+    "emptyHint": "Écrivez une demande ou parlez à un humain.",
+    "col": {
+      "request": "Demande",
+      "status": "Statut",
+      "last": "Dernière activité"
+    }
+  },
+  "category": {
+    "account": "Compte et accès",
+    "data": "Données et mesures",
+    "reports": "Rapports et exports",
+    "bills": "Factures estimées",
+    "other": "Autre question"
+  },
+  "status": {
+    "waitStark": "En attente STARK",
+    "answered": "Réponse reçue",
+    "inProgress": "En cours",
+    "resolved": "Résolu"
+  },
+  "when": {
+    "today": "Aujourd’hui, {{time}}",
+    "yesterday": "Hier, {{time}}"
+  },
+  "thread": {
+    "opened": "{{id}} · ouverte le {{date}} à {{time}}",
+    "adviser": "{{name}} · Support STARK",
+    "attachment": "Pièce jointe : {{name}}",
+    "replyLabel": "Répondre",
+    "replyPh": "Répondre au support…",
+    "send": "Envoyer",
+    "sent": "Message envoyé au support."
+  },
+  "form": {
+    "title": "Nouvelle demande",
+    "category": "Catégorie",
+    "site": "Site concerné",
+    "optional": "(facultatif)",
+    "noSite": "Aucun site en particulier",
+    "subject": "Objet",
+    "subjectPh": "Ex. : un utilisateur ne reçoit pas son e-mail",
+    "description": "Description",
+    "descriptionPh": "Décrivez ce qui se passe et depuis quand.",
+    "attach": "+ Ajouter une capture d’écran",
+    "removeFile": "Retirer la capture",
+    "submit": "Envoyer la demande",
+    "copy": "Copie envoyée à {{email}}",
+    "sent": "Demande {{id}} envoyée à l’équipe STARK."
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "missing": {
+      "q": "Pourquoi certaines valeurs affichent « Données manquantes » ?",
+      "a": "Quand un compteur n’envoie plus de mesures, la période n’est jamais comptée comme zéro. Elle apparaît hachurée et les totaux indiquent qu’ils sont incomplets."
+    },
+    "trial": {
+      "q": "Que se passe-t-il à la fin des 15 jours d’essai ?",
+      "a": "Le compte passe en lecture seule : vous consultez et exportez vos données, mais vous ne pouvez plus rien modifier. Seul STARK peut changer ce statut ; écrivez au support."
+    },
+    "ai": {
+      "q": "L’assistant IA peut-il agir à ma place ?",
+      "a": "Non. Il répond et propose des liens, mais ne crée, ne modifie et ne ferme rien. Ses réponses sont à vérifier."
+    },
+    "meter": {
+      "q": "Comment rattacher un compteur à un nouveau site ?",
+      "a": "Dans Mise en service, étape « Compteur », choisissez le compteur proposé. Les premières mesures arrivent sous 15 minutes."
+    }
+  },
+  "seed": {
+    "r0185": {
+      "subject": "Prolonger l’essai gratuit de 15 jours",
+      "m1": "Notre essai se termine demain. Nous avons besoin de quelques jours de plus pour terminer la mise en service.",
+      "m2": "Bien reçu. Votre demande est transmise au responsable STARK qui peut prolonger l’essai. Réponse sous 24 h."
+    },
+    "r0179": {
+      "subject": "Un utilisateur ne reçoit pas son e-mail d’invitation",
+      "m1": "Un technicien invité hier ne reçoit pas son e-mail d’invitation. Pouvez-vous vérifier l’adresse ?",
+      "m2": "Nous avons renvoyé l’invitation. Pensez à vérifier les courriers indésirables."
+    },
+    "r0158": {
+      "subject": "Écart entre facture estimée et facture STEG",
+      "m1": "La facture estimée d’octobre est supérieure de 4 % à la facture STEG reçue.",
+      "m2": "L’écart vient d’un REPORT non validé. Il est corrigé et la facture estimée est recalculée."
+    },
+    "r0188": {
+      "subject": "Un technicien ne voit pas ses tâches",
+      "m1": "Rami (technicien) ne voit aucune tâche depuis ce matin alors que je lui en ai affecté deux.",
+      "m2": "Son accès était limité à un seul site. C’est corrigé côté STARK : il voit maintenant ses 2 tâches. Pouvez-vous confirmer ?"
+    },
+    "r0181": {
+      "subject": "Export CSV incomplet pour Maison Korba",
+      "m1": "L’export CSV de Maison Korba s’arrête au 03/12. Il manque les 3 derniers jours.",
+      "m2": "Nous regardons l’export. Les jours manquants restent vides, jamais à zéro. Retour demain."
+    },
+    "r0163": {
+      "subject": "Code défaut inconnu sur un onduleur",
+      "m1": "L’onduleur de Ferme Grombalia affiche un code défaut que je ne trouve pas dans le référentiel.",
+      "m2": "Le code est ajouté au référentiel avec sa description. Il apparaît dans les tickets."
+    },
+    "r0190": {
+      "subject": "Le compteur du site Kélibia n’apparaît pas",
+      "m1": "J’ai terminé la mise en service à Kélibia mais aucune mesure n’arrive depuis 2 jours.",
+      "m2": "Le compteur est bien déclaré. Nous vérifions sa liaison avec la source de données et revenons vers vous aujourd’hui."
+    },
+    "r0176": {
+      "subject": "Inviter un client final par e-mail",
+      "m1": "Comment inviter un client final qui n’a pas encore d’adresse e-mail ?",
+      "m2": "Le client doit avoir une adresse e-mail pour recevoir son accès. Vous pouvez la renseigner dans Mes clients."
+    }
+  },
+  "l2": {
+    "title": "Support niveau 2",
+    "sub": "Les demandes que les organisations font remonter à STARK.",
+    "kpi": {
+      "open": "Ouvertes",
+      "openSub_one": "dont {{count}} haute",
+      "openSub_other": "dont {{count}} hautes",
+      "waiting": "En attente de l’organisation",
+      "waitingSub": "relance après 48 h",
+      "first": "Première réponse",
+      "firstSub": "délai moyen",
+      "resolved": "Résolues 30 jours"
+    },
+    "filterLabel": "Filtrer par statut",
+    "filter": {
+      "all": "Toutes",
+      "new": "Nouvelles",
+      "inProgress": "En cours",
+      "waiting": "En attente",
+      "resolved": "Résolues"
+    },
+    "empty": "Aucune demande dans cette vue",
+    "col": {
+      "id": "N°",
+      "subject": "Sujet",
+      "org": "Organisation",
+      "requester": "Demandeur",
+      "category": "Catégorie",
+      "priority": "Priorité",
+      "status": "Statut",
+      "assignee": "Assigné",
+      "age": "Âge"
+    },
+    "requester": {
+      "admin": "Admin client",
+      "exploitant": "Exploitant",
+      "installateur": "Installateur"
+    },
+    "category": {
+      "data": "Données",
+      "account": "Compte",
+      "bills": "Facture estimée",
+      "ai": "IA"
+    },
+    "priority": {
+      "high": "Haute",
+      "normal": "Normale",
+      "low": "Basse"
+    },
+    "status": {
+      "new": "Nouvelle",
+      "inProgress": "En cours",
+      "waiting": "En attente",
+      "escalated": "Escaladée",
+      "resolved": "Résolue"
+    },
+    "ageNow": "< 1 h",
+    "ageH": "{{count}} h",
+    "ageD": "{{count}} j",
+    "member": "Membre",
+    "internalNote": "Note interne",
+    "attachment": "Pièce jointe : {{name}}",
+    "reply": "Répondre",
+    "replyRequired": "Écrivez un message avant d’envoyer.",
+    "internal": "Note interne (invisible pour l’organisation)",
+    "changeStatus": "Changer le statut",
+    "send": "Répondre",
+    "addNote": "Ajouter la note",
+    "context": "Contexte",
+    "noteSaved": "Note interne enregistrée.",
+    "replySent": "Réponse envoyée à {{org}}.",
+    "statusChanged": "{{id}} : statut « {{status}} »."
+  },
+  "l2seed": {
+    "l0142": {
+      "subject": "Écart production Growatt vs compteur",
+      "m1": "Sur Villa Hammamet, la production lue sur l’onduleur dépasse de 8 % celle du compteur depuis lundi. Capture jointe.",
+      "m2": "Vérifier le rapport du transformateur de courant sur PZ-0192.",
+      "m3": "Merci. Nous analysons les mesures de la semaine et revenons vers vous demain."
+    },
+    "l0141": {
+      "subject": "Client ne reçoit pas l’invitation",
+      "m1": "Notre client n’a reçu aucun e-mail d’invitation depuis deux heures."
+    },
+    "l0139": {
+      "subject": "Facture estimée trop haute",
+      "m1": "La facture estimée de novembre nous paraît trop haute par rapport au mois dernier.",
+      "m2": "Pouvez-vous nous indiquer la date de la dernière facture STEG réelle ?"
+    },
+    "l0137": {
+      "subject": "Assistant répond en anglais",
+      "m1": "L’assistant répond en anglais alors que la langue de l’organisation est le français."
+    }
+  }
+}

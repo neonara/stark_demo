@@ -1,0 +1,277 @@
+{
+  "phase": {
+    "tri": "Triphasé",
+    "mono": "Monophasé"
+  },
+  "dash": {
+    "hello": "Bonjour {{name}},",
+    "sub_one": "{{clients}} clients · {{sites}} sites · {{count}} mise en service en cours",
+    "sub_other": "{{clients}} clients · {{sites}} sites · {{count}} mises en service en cours",
+    "newClient": "+ Nouveau client",
+    "kpi": {
+      "clients": "Mes clients",
+      "clientsSub_one": "{{count}} accès client non activé",
+      "clientsSub_other": "{{count}} accès client non activés",
+      "sites": "Mes sites",
+      "sitesSub": "{{ok}} en service · {{mes}} en MES",
+      "mes": "MES en cours",
+      "mesSub": "en attente de l’exploitant",
+      "tickets": "Tickets ouverts",
+      "ticketsSub": "sur mes sites"
+    },
+    "mes": {
+      "title": "Mise en service en cours",
+      "link": "Voir la MES",
+      "client": "Client : {{client}} · {{phase}}",
+      "status": "En attente de validation",
+      "waiting": "en attente",
+      "none": "Aucune mise en service en attente de validation.",
+      "step": {
+        "created": "Site créé",
+        "equipment": "Équipements ajoutés",
+        "installed": "Installation posée",
+        "sent": "Checklist MES envoyée",
+        "validation": "Validation exploitant",
+        "inService": "En service"
+      }
+    },
+    "quick": {
+      "title": "Actions rapides",
+      "access": "+ Créer un accès client",
+      "site": "+ Créer un site et ses équipements",
+      "plan": "Planifier une mise en service"
+    },
+    "sites": {
+      "title": "Mes sites",
+      "link": "Tous mes sites",
+      "today": "produits aujourd'hui",
+      "status": {
+        "inService": "En service",
+        "fault": "En défaut",
+        "offline": "Hors ligne",
+        "mes": "En MES"
+      }
+    }
+  },
+  "clients": {
+    "title": "Mes clients",
+    "sub": "Chaque client reçoit un accès pour suivre son installation. Il ne voit que ses propres sites.",
+    "create": "+ Créer un accès client",
+    "searchLabel": "Rechercher un client",
+    "searchPh": "Rechercher un client, une ville…",
+    "col": {
+      "client": "Client",
+      "phone": "Téléphone",
+      "sites": "Sites",
+      "access": "Accès",
+      "ai": "Assistant IA",
+      "created": "Créé le",
+      "actions": "Actions",
+      "mail": "Adresse e-mail"
+    },
+    "access": {
+      "active": "Actif",
+      "invited": "Invitation envoyée"
+    },
+    "ai": {
+      "uses": "Utilise l’IA",
+      "refused": "A refusé l’IA",
+      "none": "Pas encore choisi"
+    },
+    "view": "Voir",
+    "resend": "Renvoyer",
+    "resent": "Invitation renvoyée à {{email}}.",
+    "noSite": "Aucun site pour le moment"
+  },
+  "create": {
+    "title": "Créer un accès client",
+    "type": "Type de client",
+    "type_person": "Particulier",
+    "type_pro": "Professionnel",
+    "first": "Prénom",
+    "last": "Nom",
+    "mail": "Adresse e-mail",
+    "mailInvalid": "Adresse e-mail invalide.",
+    "tel": "Téléphone",
+    "city": "Ville",
+    "createSite": "Créer son site juste après (vous pourrez aussi le faire plus tard)",
+    "note": "Le client recevra une invitation par e-mail. Il pourra choisir d'utiliser ou non l'assistant IA depuis son compte.",
+    "submit": "Créer et inviter",
+    "done": "Accès créé pour {{name}} : invitation envoyée à {{email}}."
+  },
+  "site": {
+    "title": "Créer un site",
+    "back": "Retour",
+    "prev": "Retour",
+    "next": "Continuer",
+    "create": "Créer le site",
+    "created": "Site créé : {{name}} (en mise en service).",
+    "steps": {
+      "client": "Client et adresse",
+      "install": "Installation",
+      "equipment": "Équipements",
+      "sources": "Sources de mesure",
+      "recap": "Récapitulatif"
+    },
+    "complete": "✓ Complet",
+    "incomplete": "Incomplet",
+    "s1": {
+      "title": "Client et adresse",
+      "sub": "Choisissez le client et indiquez où se trouve l’installation.",
+      "client": "Client",
+      "clientHint": "Le client n’existe pas encore ?",
+      "newClient": "Créer un accès client",
+      "pick": "Choisir un client",
+      "name": "Nom du site",
+      "address": "Adresse",
+      "city": "Ville"
+    },
+    "s2": {
+      "title": "Installation",
+      "sub": "Puissance et raccordement du site.",
+      "kwc": "Puissance installée (kWc)",
+      "phase": "Raccordement",
+      "exploitant": "Exploitant",
+      "exploitantHint": "Défini par votre organisation."
+    },
+    "s3": {
+      "title": "Équipements du site",
+      "subTri": "Site triphasé : un onduleur et un compteur de consommation par phase sont nécessaires.",
+      "subMono": "Site monophasé : un onduleur et un compteur de consommation sont nécessaires.",
+      "inverter": "Onduleur · production",
+      "brand": "Marque",
+      "model": "Modèle",
+      "serial": "N° de série",
+      "power": "Puissance (kW)",
+      "meter": "Compteur consommation · Phase {{phase}}",
+      "phase": "Phase",
+      "phaseN": "Phase {{n}}",
+      "add": "+ Ajouter un équipement",
+      "remove": "Retirer cet équipement",
+      "type": "Type"
+    },
+    "extra": {
+      "inverter": "Onduleur supplémentaire",
+      "meterProd": "Compteur production",
+      "meterCons": "Compteur consommation",
+      "gateway": "Passerelle"
+    },
+    "meterSerialRequired": "Saisissez le numéro de série du compteur.",
+    "s4": {
+      "title": "Sources de mesure",
+      "sub": "Chaque équipement devient une source de mesure à raccorder.",
+      "gateway": "N° de série de la passerelle",
+      "gatewayHint": "Indiqué sur l’étiquette de la passerelle.",
+      "toLink": "À raccorder"
+    },
+    "srcInverter": "Onduleur {{model}}",
+    "srcMeter": "Compteur phase {{phase}} · {{serial}}",
+    "s5": {
+      "title": "Vérifiez avant de créer",
+      "sub": "Le site apparaît ensuite dans votre périmètre.",
+      "inverter": "Onduleur"
+    },
+    "recap": {
+      "title": "Récapitulatif",
+      "client": "Client",
+      "site": "Site",
+      "address": "Adresse",
+      "power": "Puissance",
+      "phase": "Raccordement",
+      "exploitant": "Exploitant",
+      "status": "Le site sera créé avec le statut « En mise en service ». Les mesures apparaîtront après le raccordement des sources.",
+      "note": "Le site sera créé avec le statut « En mise en service ». Les mesures apparaîtront après le raccordement des sources."
+    }
+  },
+  "mes": {
+    "title": "Mise en service",
+    "sub": "Faites avancer chaque mise en service. L'exploitant valide l'étape finale.",
+    "plan": "+ Planifier une MES"
+  },
+  "col": {
+    "planned": "Planifiée",
+    "inProgress": "En cours",
+    "toValidate": "À valider par l’exploitant",
+    "toFix": "À corriger",
+    "empty": "Aucune mise en service ici."
+  },
+  "card": {
+    "when": {
+      "planned": "Prévue le {{date}}",
+      "inProgress": "Commencée le {{date}}",
+      "toValidate": "Envoyée le {{date}}",
+      "toFix": "Retournée le {{date}}"
+    },
+    "progress": "Avancement : {{done}} sur {{total}}",
+    "action": {
+      "start": "Démarrer la MES",
+      "continue": "Continuer la checklist",
+      "view": "Voir la checklist",
+      "fix": "Corriger et renvoyer"
+    },
+    "started": "Mise en service démarrée : {{site}}.",
+    "korbousNote": "Photo du tableau AC manquante"
+  },
+  "check": {
+    "title": "Checklist · {{site}}",
+    "sub": "{{done}} / {{total}} · {{state}}",
+    "section": {
+      "equipment": "Équipements",
+      "link": "Raccordement et mesures",
+      "proof": "Photos et procès-verbal",
+      "client": "Client"
+    },
+    "item": {
+      "inverterDeclared": "Onduleur déclaré",
+      "inverterSerial": "N° de série de l’onduleur relevé",
+      "panelsDeclared": "Panneaux déclarés",
+      "meterL1": "Compteur phase 1 installé",
+      "meterL2": "Compteur phase 2 installé",
+      "meterL3": "Compteur phase 3 installé",
+      "gatewayInstalled": "Passerelle installée",
+      "sourcesLinked": "Sources reliées à la plateforme",
+      "firstMeasure": "Première mesure reçue",
+      "phasesPresent": "Les 3 phases présentes",
+      "measures24h": "Mesures reçues sur 24 h",
+      "photosPanels": "Photos des panneaux",
+      "photoInverter": "Photo de l’onduleur",
+      "photoAcBoard": "Photo du tableau AC",
+      "photoDcBoard": "Photo du tableau DC",
+      "pvSigned": "Procès-verbal signé par le client",
+      "clientLinked": "Client lié au site",
+      "clientBriefed": "Client informé du fonctionnement"
+    },
+    "done": "Fait",
+    "todo": "À faire",
+    "missing": "Manquant : à corriger",
+    "returned": "Retournée par l’exploitant",
+    "waiting": "Checklist envoyée : l’exploitant la vérifie.",
+    "remaining_one": "Encore {{count}} étape avant l’envoi.",
+    "remaining_other": "Encore {{count}} étapes avant l’envoi.",
+    "close": "Fermer",
+    "send": "Envoyer à l’exploitant",
+    "resend": "Renvoyer à l’exploitant",
+    "sent": "Checklist envoyée à l’exploitant : {{site}}."
+  },
+  "plan": {
+    "title": "Planifier une mise en service",
+    "sub": "L’exploitant de {{org}} est prévenu et valide ensuite la MES.",
+    "site": "Site",
+    "ext": "{{site}} · extension +{{kwc}} kWc",
+    "extShort": "extension",
+    "date": "Date",
+    "slot": "Créneau",
+    "fullDay": "Journée entière",
+    "team": "Équipe sur place",
+    "teamHelp": "Anis Bouzid + 1 aide",
+    "teamAlone": "Anis Bouzid seul",
+    "notify": "Client prévenu",
+    "notifyYes": "Oui, par SMS et e-mail",
+    "notifyNo": "Non",
+    "remarks": "Remarques pour l’exploitant",
+    "remarksPh": "Accès, matériel à prévoir…",
+    "hint": "Le jour J, suivez les étapes dans « Mise en service » : équipements, compteur relié, photos et procès-verbal signé.",
+    "submit": "Planifier",
+    "done": "Mise en service planifiée : {{site}} le {{date}}."
+  }
+}

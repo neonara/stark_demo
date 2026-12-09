@@ -1,0 +1,377 @@
+{
+  "status": {
+    "ok": "In service",
+    "fault": "Faulty",
+    "offline": "Offline",
+    "commissioning": "Being commissioned",
+    "disabled": "Deactivated"
+  },
+  "quality": {
+    "complete": "Complete",
+    "estimated": "Estimated",
+    "missing": "Missing data"
+  },
+  "phase": {
+    "single": "Single-phase",
+    "three": "Three-phase"
+  },
+  "view": {
+    "label": "View",
+    "list": "List",
+    "map": "Map"
+  },
+  "filters": {
+    "all": "All",
+    "status": "Status",
+    "client": "Client",
+    "phase": "Connection",
+    "exploitant": "Operator"
+  },
+  "list": {
+    "title": "Sites",
+    "add": "+ Add a site",
+    "create": "+ Create a site",
+    "searchLabel": "Search a site",
+    "searchPlaceholder": "Search a site, a client, a city…",
+    "excelHint": "Formatted table, one sheet per site",
+    "emptyTitle": "No sites yet",
+    "emptyHint": "The sites in your scope will appear here as soon as they are created.",
+    "emptyInstaller": "Create your first site to follow its equipment and commissioning.",
+    "error": "Sites could not be loaded. Your data is safe: try again in a moment.",
+    "cols": {
+      "site": "Site",
+      "client": "Client",
+      "power": "Power",
+      "phase": "Connection",
+      "status": "Status",
+      "prod": "Production today",
+      "last": "Last measurement",
+      "quality": "Data"
+    }
+  },
+  "csv": {
+    "city": "City",
+    "kwc": "Power (kWp)",
+    "prod": "Production today (kWh)"
+  },
+  "menu": {
+    "open": "Open the site file",
+    "energy": "View energy",
+    "tickets": "Site tickets",
+    "sources": "Check sources",
+    "edit": "Edit the site",
+    "editInfo": "Edit information",
+    "assignExploitant": "Assign an operator",
+    "assignTechnician": "Assign a technician",
+    "requestIntervention": "Request an intervention",
+    "disable": "Deactivate the site",
+    "reactivate": "Reactivate the site",
+    "reactivated": "{{name}} is reactivated."
+  },
+  "edit": {
+    "title": "Edit the site",
+    "name": "Site name",
+    "city": "City",
+    "kwc": "Installed power (kWp)",
+    "phase": "Connection",
+    "client": "Linked client",
+    "note": "Equipment and meters are edited from the site file. Every change is recorded in the audit log.",
+    "saved": "The site “{{name}}” is updated."
+  },
+  "create": {
+    "title": "Add a site",
+    "sub": "New site of your organisation",
+    "note": "The site is created as “Being commissioned”: the installer then adds its equipment. The creation is recorded in the audit log.",
+    "submit": "Add the site",
+    "done": "The site “{{name}}” is added."
+  },
+  "assign": {
+    "title": {
+      "exploitant": "Assign an operator",
+      "technician": "Assign a technician",
+      "request": "Request an intervention"
+    },
+    "opt": {
+      "exploitant": "Operator · {{count}} sites followed",
+      "exploitante": "Operator · {{count}} sites followed",
+      "current": " · current operator",
+      "currentF": " · current operator",
+      "technician_one": "Technician · {{count}} intervention this week",
+      "technician_other": "Technician · {{count}} interventions this week",
+      "assigned": " · currently assigned",
+      "subcontractor": "Subcontractor · contract until {{date}}"
+    },
+    "notify": {
+      "exploitant": "Notify the operator by e-mail",
+      "technician": "Notify the technician by notification",
+      "request": "Notify the operator by e-mail"
+    },
+    "hint": {
+      "exploitant": "The site’s open tickets move to the new operator.",
+      "technician": "The technician receives the new alarms of this site.",
+      "request": "The site’s open tickets move to the new operator."
+    },
+    "submit": "Assign",
+    "doneExploitant": "{{name}} is now the operator of {{site}}.",
+    "doneTechnician": "{{name}} is assigned to {{site}}.",
+    "doneRequest": "Intervention request sent to {{name}} for {{site}}."
+  },
+  "disable": {
+    "title": "Deactivate the site?",
+    "warning": "The site will no longer raise alarms and will no longer count in your reports. Its data remains available and the site can be reactivated.",
+    "reason": "Reason",
+    "reasons": {
+      "ended": "Contract ended",
+      "dismantled": "Installation dismantled",
+      "other": "Other"
+    },
+    "submit": "Deactivate the site",
+    "done": "{{name}} is deactivated."
+  },
+  "map": {
+    "aria": "Illustrative map of the sites in Cap Bon",
+    "caption": "Illustrative map · map provider to be chosen",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "tunis": "Tunis →",
+    "gulfTunis": "Gulf of Tunis",
+    "gulfHammamet": "Gulf of Hammamet",
+    "capBon": "Cap Bon",
+    "park": "Park",
+    "sea": {
+      "hammamet": "Gulf of Hammamet",
+      "tunis": "Gulf of Tunis"
+    },
+    "power": "Power",
+    "prodToday": "Production today",
+    "open": "Open the file",
+    "energy": "View energy",
+    "listLabel": "List of sites on the map"
+  },
+  "data": {
+    "street": {
+      "villa": "Tourist road, Hammamet",
+      "korba": "Corniche street, Korba",
+      "residence": "Habib Bourguiba avenue, Nabeul",
+      "ferme": "Grombalia road, Grombalia",
+      "dar": "Beach street, Kélibia",
+      "atelier": "Craft zone, Menzel Temime",
+      "kiosque": "Market square, Soliman"
+    },
+    "access": {
+      "villa": "Gate on the road side, key with the client",
+      "korba": "Keypad gate, access from the back",
+      "residence": "Guard at the entrance, roof via staircase B",
+      "ferme": "Dirt track, call the farmer first",
+      "dar": "Key with the neighbouring caretaker",
+      "atelier": "Workshop open 8 am to 5 pm",
+      "kiosque": "Free access during opening hours"
+    }
+  },
+  "file": {
+    "client": "Client",
+    "exploitant": "Operator",
+    "since": "for {{since}}",
+    "edit": "Edit",
+    "checkAll": "Check sources",
+    "check": "Check",
+    "close": "Close",
+    "backToList": "Back to the sites list",
+    "notFoundTitle": "Site not found",
+    "notFoundHint": "This site does not exist.",
+    "outOfScopeTitle": "Site outside your scope",
+    "outOfScopeHint": "This site is not attached to your account. Nothing is shown, to protect other organisations’ data.",
+    "tabs": {
+      "label": "Site file sections",
+      "overview": "Overview",
+      "equipment": "Equipment",
+      "sources": "Measurement sources",
+      "docs": "Photos and documents",
+      "mes": "Commissioning history"
+    },
+    "today": "Today · Production and consumption",
+    "gapSince": "⚠ Missing data since {{time}}",
+    "noMeasure": "No measurement yet",
+    "noMeasureTitle": "No measurement received",
+    "noMeasureHint": "Curves will appear with the first measurement validated at commissioning. A missing measurement is never counted as zero.",
+    "missing": "Missing data",
+    "chartAria": "Today’s curve: production and consumption",
+    "chartAriaGap": "Today’s curve: production and consumption until {{time}}, then missing data",
+    "prod": "Production",
+    "cons": "Consumption",
+    "auto": "Self-consumption",
+    "inj": "Injection",
+    "steg": "STEG supplement",
+    "totalsOk": "Totals of the day, from 00:00 to {{time}}.",
+    "totalsGap_one": "Totals computed without the missing period (since {{time}}, {{count}} measurement point absent): a missing measurement is never counted as zero.",
+    "totalsGap_other": "Totals computed without the missing period (since {{time}}, {{count}} measurement points absent): a missing measurement is never counted as zero.",
+    "totalsNone": "No measurement: totals are not available (—), they are not counted as zero.",
+    "info": "Information",
+    "linkedClient": "Linked client",
+    "clientAccess": "client access active",
+    "commissioning": "Commissioning",
+    "validatedBy": "validated by {{name}}",
+    "scheduled": "scheduled on {{date}}",
+    "installer": "Installer",
+    "coords": "Coordinates",
+    "nextMaintenance": "Next maintenance",
+    "location": "Location",
+    "gov": "Governorate of {{name}}",
+    "street": "Road",
+    "copy": "Copy",
+    "copied": "Coordinates copied: {{coords}}",
+    "orientation": "Panel orientation",
+    "orientValue": "{{dir}} · tilt {{tilt}}°",
+    "dirs": {
+      "south": "South",
+      "southEast": "South-East"
+    },
+    "access": "Technician access",
+    "distance": "Distance from the operator",
+    "distanceValue": "{{km}} km · about {{min}} min",
+    "route": "Directions",
+    "routeToast": "Directions to {{name}} ready: about {{min}} min from your position.",
+    "allSites": "See all my sites",
+    "map": {
+      "type": "Map type",
+      "plan": "Map",
+      "satellite": "Satellite",
+      "full": "Full screen",
+      "exitFull": "Exit full screen",
+      "ariaPlan": "Map: {{name}}, street view",
+      "ariaSat": "Satellite view: roof of {{name}} with its panels"
+    },
+    "sources": "Measurement sources",
+    "noSources": "No measurement source",
+    "noSourcesHint": "Sources appear when the installer adds the site’s equipment.",
+    "cols": {
+      "equipment": "Equipment",
+      "serial": "Serial no.",
+      "measure": "Measurement",
+      "last": "Last measurement",
+      "completeness": "24 h completeness",
+      "state": "State",
+      "actions": "Actions",
+      "role": "Role",
+      "installed": "Installed on"
+    },
+    "what": {
+      "production": "Production",
+      "consumption": "Consumption",
+      "consumptionPhase": "Consumption · Phase {{n}}"
+    },
+    "src": {
+      "offline": "Offline",
+      "late": "Late",
+      "ok": "Online",
+      "fault": "Faulty",
+      "pending": "Pending"
+    },
+    "equipment": "Equipment",
+    "equipmentSub": "Inverter and meters linked to the site.",
+    "noEquipment": "No equipment",
+    "noEquipmentHint": "Equipment is added by the installer when the site is created.",
+    "role": {
+      "inverter": "Inverter",
+      "meter": "Energy meter",
+      "meterPhase": "Energy meter · Phase {{n}}"
+    },
+    "docs": "Photos and documents",
+    "docsSub_one": "{{count}} file attached to the site",
+    "docsSub_other": "{{count}} files attached to the site",
+    "noDocs": "No document",
+    "noDocsHint": "The site’s photos and documents will appear here.",
+    "openDoc": "Open",
+    "download": "Download",
+    "downloadToast": "Download of “{{name}}” prepared by the server.",
+    "type": {
+      "photo": "Photo",
+      "doc": "Document"
+    },
+    "doc": {
+      "photoRoof": "Photo · roof, overview",
+      "photoPanels": "Photo · panels",
+      "photoInverter": "Photo · inverter",
+      "photoMeters": "Photo · meters",
+      "photoAccess": "Photo · site access",
+      "docDiagram": "Electrical diagram",
+      "docDatasheet": "Equipment datasheets",
+      "docCommissioning": "Commissioning report",
+      "docClientForm": "Signed client form"
+    },
+    "mes": "Commissioning history",
+    "mesSub": "Most recent first.",
+    "noMes": "No commissioning step",
+    "noMesHint": "The history fills in as soon as commissioning is requested.",
+    "mesKind": {
+      "requested": "Commissioning requested",
+      "checked": "On-site check done",
+      "validated": "Commissioning validated",
+      "scheduled": "Commissioning scheduled"
+    },
+    "by": "by {{name}}"
+  },
+  "check": {
+    "eyebrow": "Check",
+    "subAll": "All sources ({{count}}) · {{kwc}} kWp · {{phase}}",
+    "at": "Checked at {{time}}",
+    "none": "No problem detected",
+    "points_one": "{{count}} point to handle",
+    "points_other": "{{count}} points to handle",
+    "readOnlyNote": "The check reads the measurements received. It changes no data and takes no action on the equipment.",
+    "rerun": "Run again",
+    "createTicket": "Create a ticket",
+    "labels": {
+      "rx": "Measurement reception",
+      "ts": "Timestamping",
+      "counter": "Energy meter",
+      "plausible": "Plausible values",
+      "cp": "7-day completeness",
+      "phases": "Phases",
+      "inverter": "Inverter state"
+    },
+    "rx": {
+      "off": "No measurement since {{since}}. Check the gateway and the internet connection.",
+      "late": "Last measurement at {{since}}: more than 30 min late.",
+      "ok": "Last measurement received 4 min ago.",
+      "none": "No measurement received yet: the source is waiting for commissioning."
+    },
+    "ts": "Equipment clock aligned with the platform (difference under 1 s).",
+    "counter": "Index always increasing, no reset to zero.",
+    "plausible": "Power measured between 0 and {{max}}, consistent with the installation.",
+    "cp": {
+      "count_one": "{{count}} measurement gap: {{list}}.",
+      "count_other": "{{count}} measurement gaps: {{list}}.",
+      "source": "24 h completeness: {{pct}}.",
+      "missing": "These periods are not counted as zero.",
+      "estimated": "They remain flagged “Estimated”.",
+      "ok": "100% of the expected measurements are present.",
+      "none": "No validated measurement yet: completeness is not computed."
+    },
+    "gap": {
+      "since": "since {{time}} today",
+      "phase": "phase {{n}} on {{date}}",
+      "day": "on {{date}}"
+    },
+    "gapJoin": "{{a}}, and {{b}}",
+    "phases": "The 3 phases are present.",
+    "inverterFault": "Insulation fault reported since 12:33. A critical ticket is open."
+  },
+  "tech": {
+    "title": "My sites",
+    "kicker": "{{org}} · {{count}} sites",
+    "mapAria": "Map of my sites in Cap Bon",
+    "you": "You",
+    "searchLabel": "Search a site",
+    "searchPlaceholder": "Search a site or a city",
+    "km": "{{km}} km away",
+    "intervention": "Intervention {{time}}",
+    "mes": "MES {{date}}",
+    "statusLine": "{{status}} · last measurement {{time}}",
+    "route": "Directions",
+    "file": "Site file",
+    "routeToast": "Directions to {{name}} opened in your maps app.",
+    "emptyTitle": "No site assigned",
+    "emptyHint": "You have no site assigned in “{{org}}”. Change organisation from the More tab."
+  }
+}
