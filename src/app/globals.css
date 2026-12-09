@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────── Fonts (self-hosted: precached by the service worker) ───────── */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/inter-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Arabic'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/noto-sans-arabic.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+@font-face { font-family: 'Noto Sans Arabic'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/noto-sans-arabic-symbols.woff2') format('woff2'); unicode-range: U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2B00-2BFF; }
+@font-face { font-family: 'Noto Sans Arabic'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/noto-sans-arabic-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --ink: #18233b;
+  --glass-bg: rgba(255, 255, 255, .56);
+  --glass-border: rgba(255, 255, 255, .72);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, 'Noto Sans Arabic', system-ui, sans-serif;
+  color: #18233b;
+  font-size: 14px;
+  /* desktop + technicien page background (design: body{background:…}) */
+  background:
+    radial-gradient(40% 35% at 8% 0%, rgba(63, 101, 174, .35), transparent 70%),
+    radial-gradient(35% 30% at 92% 6%, rgba(246, 195, 68, .38), transparent 70%),
+    radial-gradient(40% 35% at 85% 70%, rgba(127, 100, 197, .25), transparent 70%),
+    radial-gradient(35% 30% at 20% 85%, rgba(22, 135, 96, .18), transparent 70%),
+    linear-gradient(160deg, #e9effb, #f3f0fb 50%, #edf6f2);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+html[dir='rtl'] body { font-family: 'Noto Sans Arabic', Inter, system-ui, sans-serif; }
+a { color: #3f65ae; }
+a:hover { color: #315493; }
+:focus-visible { outline: 3px solid #3f65ae; outline-offset: 2px; border-radius: 6px; }
+.app-dark :focus-visible { outline-color: #f6c344; }
+button { font: inherit; }
+
+/* Client app: dark glass over a night-sky hero */
+body.theme-client {
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(127, 100, 197, .35), transparent 60%),
+    linear-gradient(180deg, rgba(13, 24, 50, .15) 0px, rgba(13, 24, 50, .75) 260px, #0d1832 420px, #122347 100%),
+    url('/img/solar-hero.jpg') 60% 0% / auto 440px no-repeat,
+    #0d1832;
+  background-attachment: scroll;
+}
+body.theme-client a { color: #f6c344; }
+
+@layer components {
+  /* ───────── glass surfaces (copied from the design) ───────── */
+  .glass {
+    background: rgba(255, 255, 255, .56);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, .72);
+    border-radius: 20px;
+    box-shadow: 0 10px 32px rgba(22, 42, 82, .06);
+  }
+  .glass-dark {
+    background: rgba(255, 255, 255, .10);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 24px;
+    color: #fff;
+  }
+  .glass-bar {
+    background: rgba(255, 255, 255, .5);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border-bottom: 1px solid rgba(255, 255, 255, .6);
+  }
+  .glass-nav {
+    background: linear-gradient(180deg, rgba(13, 24, 50, .9), rgba(21, 38, 74, .8));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-inline-end: 1px solid rgba(255, 255, 255, .12);
+    color: #fff;
+  }
+  .glass-dock {            /* Technicien bottom tabs (light) */
+    background: rgba(255, 255, 255, .78);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border-top: 1px solid rgba(255, 255, 255, .8);
+  }
+  .glass-dock-dark {       /* Client bottom tabs (dark) */
+    background: rgba(13, 24, 50, .55);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 26px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+  }
+  .menu-panel {            /* dropdown menus, export menu, row menus */
+    background: rgba(255, 255, 255, .97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid #e3e8f1;
+    border-radius: 14px;
+    box-shadow: 0 18px 44px rgba(22, 42, 82, .18);
+    padding: 6px;
+  }
+  .menu-item {
+    display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 12px; border-radius: 10px;
+    font-size: 13px; font-weight: 600; color: #18233b; text-decoration: none; white-space: nowrap;
+    width: 100%; border: 0; background: transparent; cursor: pointer; text-align: start;
+  }
+  .menu-item:hover, .menu-item[data-headlessui-state~='active'] { background: #edf3ff; color: #18233b; }
+  .menu-item[disabled], .menu-item[aria-disabled='true'] { opacity: .45; cursor: not-allowed; }
+  .menu-item.is-danger { color: #c3454e; }
+  .menu-sep { height: 1px; background: #e3e8f1; margin: 4px 6px; }
+
+  /* ───────── controls ───────── */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px;
+    border-radius: 14px; font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer; white-space: nowrap;
+    border: 1px solid transparent; transition: background-color .15s, opacity .15s;
+  }
+  .btn-primary { background: #3f65ae; color: #fff; }
+  .btn-primary:hover { background: #315493; color: #fff; }
+  .btn-secondary { background: #fff; color: #18233b; border-color: #e3e8f1; font-weight: 700; font-size: 13px; }
+  .btn-secondary:hover { background: #f6f8fc; color: #18233b; }
+  .btn-danger { background: #c3454e; color: #fff; }
+  .btn-danger:hover { background: #a93841; color: #fff; }
+  .btn-ghost { background: transparent; color: #3f65ae; }
+  .btn:disabled, .btn[aria-disabled='true'] { opacity: .5; cursor: not-allowed; }
+  .btn-sm { height: 36px; padding: 0 12px; border-radius: 12px; font-size: 13px; }
+  .field {
+    width: 100%; height: 44px; border: 1px solid #e3e8f1; border-radius: 14px; padding: 0 16px; font: inherit;
+    background: #fff; color: #18233b; box-sizing: border-box;
+  }
+  textarea.field { height: auto; padding: 12px 16px; }
+  .field[aria-invalid='true'] { border-color: #c3454e; background: #fff8f8; }
+  .field:disabled { background: #f3f5f9; color: #5f6d88; cursor: not-allowed; }
+
+  /* ───────── tables (design applies td/th rules globally) ───────── */
+  .tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .tbl td, .tbl th { padding: 12px 14px; text-align: start; border-bottom: 1px solid rgba(24, 35, 59, .08); white-space: nowrap; }
+  .tbl th { font-size: 12px; font-weight: 600; color: #5b6880; background: rgba(255, 255, 255, .4); }
+  .tbl tbody tr:hover { background: rgba(237, 243, 255, .5); }
+  .tbl .num { text-align: end; font-variant-numeric: tabular-nums; }
+
+  .sr-only-abs { position: absolute; left: -9999px; }
+  .side-photo {
+    background: linear-gradient(180deg, rgba(17, 31, 62, .88) 0%, rgba(21, 38, 74, .2) 45%, rgba(21, 38, 74, .85) 100%), url('/img/solar-side.jpg') center / cover;
+  }
+  .tech-head {
+    background: linear-gradient(180deg, rgba(13, 24, 50, .5), rgba(13, 24, 50, .93)), url('/img/solar-hero.jpg') center 30% / cover;
+  }
+}
+
+/* RTL: mirror directional glyphs (chevrons, arrows) – add class="rtl-flip" */
+html[dir='rtl'] .rtl-flip { transform: scaleX(-1); }
+bdi { unicode-bidi: isolate; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
