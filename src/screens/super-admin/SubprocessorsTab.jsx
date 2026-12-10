@@ -1,9 +1,10 @@
 'use client';
+import { SaField } from './shared';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/components/I18nProvider';
-import { Badge, Button, Card, Field, Modal, Toggle, cx, notify } from '@/components/ui';
+import {Badge, Button, Card, Modal, Toggle, cx, notify } from '@/components/ui';
 import { fmtDate } from '@/lib/format';
 import { useSlice } from '@/mocks/store';
 import { TODAY } from '@/mocks/sa';
@@ -21,9 +22,9 @@ function WithdrawModal({ sub, onClose }) {
     <Modal open onClose={onClose} title={t('ai.subs.withdrawTitle', { name: sub.name })} description={t('ai.subs.withdrawDesc')}
       footer={<><Button variant="secondary" onClick={onClose}>{t('modal.cancel')}</Button><Button type="submit" form={id} variant="danger" write>{t('ai.subs.withdrawSubmit')}</Button></>}>
       <form id={id} noValidate className="mt-2" onSubmit={handleSubmit(({ reason }) => { withdrawSub(sub.id, reason); notify.success(t('ai.subs.withdrawn', { name: sub.name })); onClose(); })}>
-        <Field label={t('modal.reason')} required error={errors.reason?.message}>
+        <SaField label={t('modal.reason')} required error={errors.reason?.message}>
           <textarea rows={3} className="field" {...register('reason', { validate: (v) => v.trim().length >= 10 || t('modal.reasonMin') })} />
-        </Field>
+        </SaField>
       </form>
     </Modal>
   );
@@ -60,21 +61,21 @@ function SubForm({ sub, isNew, onSaved }) {
   const title = isNew ? t('ai.subs.newTitle') : `${isToken(sub.name) ? t('ai.subs.aiProvider') : sub.name} · ${t(`ai.subs.status.${sub.status}`).toLowerCase()}`;
 
   return (
-    <Card as="section" className="flex-[1_1_380px] min-w-0" aria-labelledby="sub-h">
+    <Card as="section" className="max-w-[760px] w-full min-w-0" aria-labelledby="sub-h">
       <form noValidate onSubmit={handleSubmit(submit)} className="flex flex-col gap-3.5">
         <h2 id="sub-h" className="m-0 text-[17px] font-bold">{title}</h2>
         <fieldset disabled={locked} className="border-0 p-0 m-0 flex flex-col gap-3.5 min-w-0">
-          <Field label={t('ai.subs.f.name')} required error={errors.name?.message}><input className="field" {...register('name', { ...req, validate: noToken })} /></Field>
-          <Field label={t('ai.subs.f.service')} required error={errors.service?.message}><input className="field" {...register('service', req)} /></Field>
-          <Field label={t('ai.subs.f.country')} required error={errors.country?.message}><input className="field" {...register('country', { ...req, validate: noToken })} /></Field>
+          <SaField label={t('ai.subs.f.name')} required error={errors.name?.message}><input className="field" {...register('name', { ...req, validate: noToken })} /></SaField>
+          <SaField label={t('ai.subs.f.service')} required error={errors.service?.message}><input className="field" {...register('service', req)} /></SaField>
+          <SaField label={t('ai.subs.f.country')} required error={errors.country?.message}><input className="field" {...register('country', { ...req, validate: noToken })} /></SaField>
           <div className="flex justify-between items-center gap-3 text-[13px]"><span>{t('ai.subs.f.transfer')}</span>
             <Controller name="transfer" control={control} render={({ field }) => <Toggle checked={!!field.value} onChange={(v) => { field.onChange(v); setTimeout(() => trigger('safeguards'), 0); }} label={t('ai.subs.f.transfer')} write />} />
           </div>
-          <Field label={t('ai.subs.f.safeguards')} required={transfer} error={errors.safeguards?.message}>
+          <SaField label={t('ai.subs.f.safeguards')} required={transfer} error={errors.safeguards?.message}>
             <textarea rows={3} className="field" {...register('safeguards', { validate: (v) => !watch('transfer') || v.trim().length > 0 || t('ai.subs.safeguardsError') })} />
-          </Field>
-          <Field label={t('ai.subs.f.authority')}><input className="field" {...register('authorityRef')} /></Field>
-          <Field label={t('ai.subs.f.reviewDue')} required error={errors.reviewDue?.message}><input type="date" className="field" {...register('reviewDue', req)} /></Field>
+          </SaField>
+          <SaField label={t('ai.subs.f.authority')}><input className="field" {...register('authorityRef')} /></SaField>
+          <SaField label={t('ai.subs.f.reviewDue')} required error={errors.reviewDue?.message}><input type="date" className="field" {...register('reviewDue', req)} /></SaField>
           <input ref={fileRef} type="file" accept="application/pdf,.pdf" className="hidden" tabIndex={-1} aria-label={t('ai.subs.attach')} onChange={onFile} />
           <button type="button" onClick={() => fileRef.current?.click()} className={cx('rounded-field border-2 border-dashed border-[#c9d3e6] bg-transparent text-[13px] font-semibold text-brand-dark min-h-[64px] cursor-pointer hover:bg-brand-soft', locked && 'opacity-50 cursor-not-allowed')}>
             {agreement ? t('ai.subs.attached', { file: agreement.file }) : t('ai.subs.attach')}
@@ -98,8 +99,8 @@ export default function SubprocessorsTab({ selected, setSelected }) {
   const isNew = selected === 'new';
   const d = (x) => (x ? fmtDate(x, 'DD/MM/YYYY', lng) : '—');
   return (
-    <div className="flex flex-wrap gap-5 items-start">
-      <div className="flex-[2_1_560px] min-w-0 flex flex-col gap-2">
+    <div className="flex flex-col gap-5">
+      <div className="min-w-0 flex flex-col gap-2">
         <Card padded={false} className="!p-2">
           <div className="overflow-x-auto">
             <table className="tbl">

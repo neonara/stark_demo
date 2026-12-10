@@ -121,7 +121,7 @@ export default function SourcesPage() {
 
   return (
     <>
-      <SaHeader size="md" title={t('sources.title')} tag="P1" sub={t('sources.sub')} actions={<ExportMenu filename="sources-de-mesure" entity="Sources de mesure" getCsv={csv} />} />
+      <SaHeader size="md" title={t('sources.title')} tag="P1" sub={t('sources.sub')} actions={<ExportMenu excelHint={t('common.excelHint')} filename="sources-de-mesure" entity="Sources de mesure" getCsv={csv} />} />
 
       <div className="grid gap-3.5 grid-cols-[repeat(auto-fit,minmax(210px,1fr))]">
         {tiles.map((k) => (
@@ -176,7 +176,7 @@ export default function SourcesPage() {
                     <td><bdi>{pct(s.completeness)}</bdi></td>
                     <td><StatePill state={s.state} label={stateLabel(s.state)} /></td>
                     <td><bdi>{s.last}</bdi></td>
-                    <td><button type="button" onClick={() => verify(s, null)} aria-label={`${t('sources.verify.button')} ${s.name}`} className="inline-flex items-center h-8 px-3.5 rounded-field border border-brand bg-white text-[13px] font-semibold text-brand-dark cursor-pointer hover:bg-brand-soft">{t('sources.verify.button')}</button></td>
+                    <td><button type="button" onClick={() => verify(s, null)} className="inline-flex items-center h-8 px-3.5 rounded-field border border-brand bg-white text-[13px] font-semibold text-brand-dark cursor-pointer hover:bg-brand-soft">{t('sources.verify.button')}</button></td>
                   </tr>
                   {s.id === target.siteId ? s.equipments.map((e) => (
                     <tr key={e.id} className={cx(e.id === target.eqId && 'bg-[rgba(237,243,255,.7)]')}>
@@ -185,7 +185,7 @@ export default function SourcesPage() {
                       <td><bdi>{pct(e.completeness)}</bdi></td>
                       <td><StatePill state={e.state} label={stateLabel(e.state)} /></td>
                       <td><bdi>{e.last}{kw(e.kw)}</bdi></td>
-                      <td><button type="button" onClick={() => verify(s, e)} aria-label={`${t('sources.verify.button')} ${e.serial}`} className="inline-flex items-center h-8 px-3.5 rounded-field border border-brand bg-white text-[13px] font-semibold text-brand-dark cursor-pointer hover:bg-brand-soft">{t('sources.verify.button')}</button></td>
+                      <td><button type="button" onClick={() => verify(s, e)} className="inline-flex items-center h-8 px-3.5 rounded-field border border-brand bg-white text-[13px] font-semibold text-brand-dark cursor-pointer hover:bg-brand-soft">{t('sources.verify.button')}</button></td>
                     </tr>
                   )) : null}
                 </Fragment>

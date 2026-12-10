@@ -5,11 +5,11 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/components/I18nProvider';
-import { Button, Card, Field, notify, cx } from '@/components/ui';
+import {Button, Card, notify, cx } from '@/components/ui';
 import { fmtDate } from '@/lib/format';
 import { useQueryParam } from '@/lib/query';
 import { GOVERNORATES, TODAY, addDays, createOrg } from '@/mocks/sa';
-import { BASE, OrgStatus, SaHeader } from './shared';
+import { BASE, OrgStatus, SaHeader, SaField } from './shared';
 
 const EXAMPLE = {
   name: 'Tozeur Sun SARL', type: 'B2B', taxId: '1532478B', gov: 'Tozeur', city: 'Tozeur', contactName: 'Hédi Laabidi', contactEmail: 'h.laabidi@exemple.tn', phone: '+216 76 000 000',
@@ -75,51 +75,51 @@ export default function CreateOrganisationPage() {
       <div className="flex flex-wrap gap-5 items-start">
         <div className="flex-[2_1_560px] min-w-0 flex flex-col gap-4">
           <Section n={1} title={t('create.company')}>
-            <Field label={t('create.name')} required error={errors.name?.message} className={half}>
+            <SaField label={t('create.name')} required error={errors.name?.message} className={half}>
               <input className="field" autoComplete="organization" {...register('name', req)} />
-            </Field>
+            </SaField>
             <fieldset className="border-0 m-0 p-0 flex-[1_1_100%]">
               <legend className="text-[13px] font-semibold mb-2">{t('create.type')} <span className="text-danger" aria-hidden="true">*</span></legend>
               <div className="flex flex-wrap gap-2.5">{typeCard('B2B', v.type === 'B2B')}{typeCard('B2C', v.type === 'B2C')}</div>
             </fieldset>
-            <Field label={t('create.taxId')} error={errors.taxId?.message} className={half}>
+            <SaField label={t('create.taxId')} error={errors.taxId?.message} className={half}>
               <input className="field" inputMode="text" {...register('taxId', { pattern: { value: /^\d{7}\/[A-Z]\/[A-Z]\/\d{3}$/, message: t('create.taxIdFormat') } })} />
-            </Field>
-            <Field label={t('create.gov')} required error={errors.gov?.message} className={half}>
+            </SaField>
+            <SaField select label={t('create.gov')} required error={errors.gov?.message} className={half}>
               <select className="field" {...register('gov', req)}>
                 <option value="">{t('create.choose')}</option>
                 {GOVERNORATES.map((g) => <option key={g} value={g}>{g}</option>)}
               </select>
-            </Field>
-            <Field label={t('create.city')} className={half}><input className="field" {...register('city')} /></Field>
+            </SaField>
+            <SaField label={t('create.city')} className={half}><input className="field" {...register('city')} /></SaField>
           </Section>
 
           <Section n={2} title={t('create.contact')}>
-            <Field label={t('create.contactName')} required error={errors.contactName?.message} className={half}><input className="field" autoComplete="name" {...register('contactName', req)} /></Field>
-            <Field label={t('create.email')} required error={errors.contactEmail?.message} className={half}>
+            <SaField label={t('create.contactName')} required error={errors.contactName?.message} className={half}><input className="field" autoComplete="name" {...register('contactName', req)} /></SaField>
+            <SaField label={t('create.email')} required error={errors.contactEmail?.message} className={half}>
               <input type="email" dir="ltr" className="field text-start" autoComplete="email" {...register('contactEmail', { ...req, pattern: { value: EMAIL, message: tc('form.email') } })} />
-            </Field>
-            <Field label={t('create.phone')} required error={errors.phone?.message} className="flex-[1_1_100%] min-w-0">
+            </SaField>
+            <SaField label={t('create.phone')} required error={errors.phone?.message} className="flex-[1_1_100%] min-w-0">
               <input type="tel" dir="ltr" className="field text-start" autoComplete="tel" {...register('phone', { ...req, pattern: { value: /^\+?[\d\s]{8,}$/, message: tc('form.phone') } })} />
-            </Field>
+            </SaField>
           </Section>
 
           <Section n={3} title={t('create.admin')}>
-            <Field label={t('create.first')} required error={errors.adminFirst?.message} className={half}><input className="field" {...register('adminFirst', { ...req, ...editAdmin })} /></Field>
-            <Field label={t('create.last')} required error={errors.adminLast?.message} className={half}><input className="field" {...register('adminLast', { ...req, ...editAdmin })} /></Field>
-            <Field label={t('create.email')} required hint={t('create.inviteHint')} error={errors.adminEmail?.message} className="flex-[1_1_100%] min-w-0">
+            <SaField label={t('create.first')} required error={errors.adminFirst?.message} className={half}><input className="field" {...register('adminFirst', { ...req, ...editAdmin })} /></SaField>
+            <SaField label={t('create.last')} required error={errors.adminLast?.message} className={half}><input className="field" {...register('adminLast', { ...req, ...editAdmin })} /></SaField>
+            <SaField label={t('create.email')} required hint={t('create.inviteHint')} error={errors.adminEmail?.message} className="flex-[1_1_100%] min-w-0">
               <input type="email" dir="ltr" className="field text-start" {...register('adminEmail', { ...req, pattern: { value: EMAIL, message: tc('form.email') }, ...editAdmin })} />
-            </Field>
+            </SaField>
             <label className="flex gap-2.5 items-center text-[13px] min-h-[36px] flex-[1_1_100%]"><input type="checkbox" className="w-[18px] h-[18px]" {...register('same')} />{t('create.same')}</label>
           </Section>
 
           <Section n={4} title={t('create.trial')}>
-            <Field label={t('create.days')} required error={errors.trialDays?.message} hint={t('create.daysHint', { date: end ? fmtDate(end, 'DD/MM/YYYY', lng) : '—' })} className="flex-[1_1_100%] min-w-0">
+            <SaField label={t('create.days')} required error={errors.trialDays?.message} hint={t('create.daysHint', { date: end ? fmtDate(end, 'DD/MM/YYYY', lng) : '—' })} className="flex-[1_1_100%] min-w-0">
               <input type="number" min={1} max={60} className="field" {...register('trialDays', { ...req, validate: (x) => (Number.isInteger(Number(x)) && Number(x) >= 1 && Number(x) <= 60) || t('create.daysRange') })} />
-            </Field>
-            <Field label={t('create.note')} hint={t('create.noteHint')} className="flex-[1_1_100%] min-w-0">
+            </SaField>
+            <SaField label={t('create.note')} hint={t('create.noteHint')} className="flex-[1_1_100%] min-w-0">
               <textarea rows={3} className="field" {...register('note')} />
-            </Field>
+            </SaField>
           </Section>
         </div>
 

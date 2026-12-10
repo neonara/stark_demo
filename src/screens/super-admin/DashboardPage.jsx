@@ -8,7 +8,6 @@ import { fmtNum } from '@/lib/format';
 import { useSlice } from '@/mocks/store';
 import { DASH_ACTIVITY, DASH_COLLECT, PERIODS, orgInitials, seriesFor, trialLeft } from '@/mocks/sa';
 import { Avatar, BASE, Dot, OrgStatus, SaHeader, STATUS_DOT, nowLabel, triggerBtn, useTrialLabel } from './shared';
-import { useOrgFlow } from './OrgFlow';
 import PlatformChart from './PlatformChart';
 
 const ICON = {
@@ -58,7 +57,6 @@ export default function DashboardPage() {
   const { lng } = useLanguage();
   const [orgs] = useSlice('saOrgs');
   const [logs] = useSlice('orgStatusLog');
-  const flow = useOrgFlow();
   const trialLabel = useTrialLabel();
   const [days, setDays] = useState(30);
   const [period, setPeriod] = useState('jour');
@@ -90,7 +88,7 @@ export default function DashboardPage() {
       <SaHeader size="lg" title={t('dash.title')} sub={t('dash.sub', { date: nowLabel(lng, true) })}
         actions={(
           <>
-            <DropMenu label={t('dash.period')} items={periodItems} trigger={<>{t('dash.lastDays', { count: days })} ▾</>} triggerClassName="h-11 px-4 border border-line rounded-field bg-white font-medium cursor-pointer hover:bg-[#f6f8fc]" />
+            <DropMenu label={`${t('dash.lastDays', { count: days })} ▾`} items={periodItems} trigger={<>{t('dash.lastDays', { count: days })} ▾</>} triggerClassName="h-11 px-4 border border-line rounded-field bg-white font-medium cursor-pointer hover:bg-[#f6f8fc]" />
             <Button href={`${BASE}/organisations/nouvelle`} className="px-[18px]">{t('dash.create')}</Button>
           </>
         )} />
@@ -176,8 +174,7 @@ export default function DashboardPage() {
                     <td>{o.sites}</td>
                     <td>{o.users}</td>
                     <td>
-                      <DropMenu label={t('orgs.actionsFor', { name: o.name })} items={flow.items(o)} trigger={<>{t('dash.manage')} ▾</>}
-                        triggerClassName="inline-flex h-8 items-center px-3 rounded-chip bg-brand-soft font-semibold text-[13px] cursor-pointer" />
+                      <Link href={`${BASE}/organisations/${o.id}`} className="inline-flex h-8 items-center px-3 rounded-chip bg-brand-soft font-semibold text-[13px] text-brand-dark no-underline hover:underline">{t('dash.manage')} ▾</Link>
                     </td>
                   </tr>
                 ))}
@@ -212,7 +209,6 @@ export default function DashboardPage() {
           <Link href={`${BASE}/organisations?statut=trial`} className="self-start h-[42px] px-[18px] rounded-field bg-sun text-navy-2 font-bold no-underline flex items-center hover:text-navy-2">{t('dash.seeTrials')}</Link>
         </section>
       </div>
-      {flow.modal}
     </>
   );
 }

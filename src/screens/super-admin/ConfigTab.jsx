@@ -1,9 +1,10 @@
 'use client';
+import { SaField } from './shared';
 import { useId, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/components/I18nProvider';
-import { Button, Card, Field, Icon, Modal, Toggle, notify } from '@/components/ui';
+import {Button, Card, Icon, Modal, Toggle, notify } from '@/components/ui';
 import { fmtNum } from '@/lib/format';
 import { useSlice } from '@/mocks/store';
 import { AI_FEATURES, patchAi, setAiFeature, setAiOrg } from '@/mocks/saAi';
@@ -23,9 +24,9 @@ function KillModal({ onClose }) {
     <Modal open onClose={onClose} title={t('ai.cfg.offTitle')} description={t('ai.cfg.offDesc')}
       footer={<><Button variant="secondary" onClick={onClose}>{t('modal.cancel')}</Button><Button type="submit" form={id} variant="danger" write>{t('ai.cfg.offSubmit')}</Button></>}>
       <form id={id} noValidate onSubmit={handleSubmit(go)} className="mt-2">
-        <Field label={t('modal.reason')} required error={errors.reason?.message}>
+        <SaField label={t('modal.reason')} required error={errors.reason?.message}>
           <textarea rows={3} className="field" {...register('reason', { validate: (v) => v.trim().length >= 10 || t('modal.reasonMin') })} />
-        </Field>
+        </SaField>
       </form>
     </Modal>
   );
@@ -42,11 +43,11 @@ export default function ConfigTab() {
   const on = ai.platform;
 
   const setting = (key, label, options) => (
-    <Field label={label} className="flex-[1_1_240px] min-w-0">
+    <SaField select label={label} className="flex-[1_1_240px] min-w-0">
       <select className="field font-semibold" value={ai[key]} onChange={(e) => { patchAi({ [key]: e.target.value }, 'Réglage IA modifié', key, e.target.value); notify.success(t('ai.cfg.settingSaved')); }}>
         {options.map((o) => <option key={o} value={o}>{t(`ai.cfg.opt.${key}.${o}`)}</option>)}
       </select>
-    </Field>
+    </SaField>
   );
 
   return (

@@ -1,9 +1,10 @@
 'use client';
+import { SaField } from './shared';
 import { useMemo, useState } from 'react';
 import { Controller, useFieldArray, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/components/I18nProvider';
-import { Badge, Button, Card, EmptyState, Field, FilterSelect, Notice, SearchInput, Toggle, cx, notify } from '@/components/ui';
+import {Badge, Button, Card, EmptyState, FilterSelect, Notice, SearchInput, Toggle, cx, notify } from '@/components/ui';
 import { fmtDate } from '@/lib/format';
 import { useSlice } from '@/mocks/store';
 import { SEVERITIES, saveCode } from '@/mocks/saRef';
@@ -32,18 +33,18 @@ function Editor({ code, isNew }) {
   const dup = (v) => !codes.some((c) => c.id !== code.id && c.code === v.trim() && c.brand.toLowerCase() === watch('brand').trim().toLowerCase()) || t('ref.codes.duplicate');
 
   return (
-    <Card as="section" className="flex-[2_1_360px] min-w-0" aria-labelledby="code-h">
+    <Card as="section" className="w-full max-w-[760px] min-w-0 scroll-mt-24" id="code-editor" aria-labelledby="code-h">
       <form noValidate onSubmit={handleSubmit(submit)} className="flex flex-col gap-3.5">
         <h2 id="code-h" className="m-0 text-[17px] font-bold">{isNew ? t('ref.codes.newTitle') : t('ref.codes.editTitle', { code: code.code })}</h2>
-        <Field label={t('ref.codes.f.code')} required error={errors.code?.message}><input className="field" {...register('code', { ...req, validate: dup })} /></Field>
-        <Field label={t('ref.codes.f.brand')} required error={errors.brand?.message}><input className="field" {...register('brand', req)} /></Field>
-        <Field label={t('ref.codes.f.technical')} required error={errors.technical?.message}><input className="field" {...register('technical', req)} /></Field>
-        <Field label={t('ref.codes.f.client')} required error={errors.client?.message}><input className="field" {...register('client', req)} /></Field>
-        <Field label={t('ref.codes.f.severity')} required>
+        <SaField label={t('ref.codes.f.code')} required error={errors.code?.message}><input className="field" {...register('code', { ...req, validate: dup })} /></SaField>
+        <SaField label={t('ref.codes.f.brand')} required error={errors.brand?.message}><input className="field" {...register('brand', req)} /></SaField>
+        <SaField label={t('ref.codes.f.technical')} required error={errors.technical?.message}><input className="field" {...register('technical', req)} /></SaField>
+        <SaField label={t('ref.codes.f.client')} required error={errors.client?.message}><input className="field" {...register('client', req)} /></SaField>
+        <SaField select label={t('ref.codes.f.severity')} required>
           <select className="field font-semibold" {...register('severity', { onChange: (e) => { if (e.target.value === 'critical') setValue('clientClose', false); } })}>
             {SEVERITIES.map((s) => <option key={s} value={s}>{t(`ref.sev.${s}`)}</option>)}
           </select>
-        </Field>
+        </SaField>
         <div className="flex justify-between items-center gap-3 text-[13px]"><span id="lbl-auto">{t('ref.codes.f.autoTicket')}</span>
           <Controller name="autoTicket" control={control} render={({ field }) => <Toggle checked={!!field.value} onChange={field.onChange} label={t('ref.codes.f.autoTicket')} write />} />
         </div>
@@ -103,8 +104,8 @@ export default function CodesTab({ selected, setSelected }) {
         <FilterSelect label={t('ref.codes.severity')} value={sev} onChange={setSev} options={[{ value: 'all', label: t('orgs.all') }, ...SEVERITIES.map((s) => ({ value: s, label: t(`ref.sev.${s}`) }))]} />
         <FilterSelect label={t('ref.codes.clientGuide')} value={guide} onChange={setGuide} options={[{ value: 'all', label: t('orgs.all') }, { value: 'with', label: t('ref.codes.withGuide') }, { value: 'without', label: t('ref.codes.withoutGuide') }]} />
       </div>
-      <div className="flex flex-wrap gap-5 items-start">
-        <Card padded={false} className="flex-[3_1_560px] min-w-0 !p-2 overflow-hidden">
+      <div className="flex flex-col gap-5">
+        <Card padded={false} className="min-w-0 !p-2 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="tbl">
               <caption className="sr-only-abs">{t('ref.tabCodes')}</caption>
@@ -115,11 +116,11 @@ export default function CodesTab({ selected, setSelected }) {
                 {rows.map((c) => {
                   const on = c.id === selected;
                   return (
-                    <tr key={c.id} onClick={() => setSelected(c.id)} className={cx('cursor-pointer', on && 'bg-[rgba(237,243,255,.7)]')}>
+                    <tr key={c.id} onClick={() => { setSelected(c.id); document.getElementById('code-editor')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }} className={cx('cursor-pointer', on && 'bg-[rgba(237,243,255,.7)]')}>
                       <td><button type="button" onClick={() => setSelected(c.id)} aria-pressed={on} aria-label={t('ref.codes.select', { code: c.code })} className={cx('bg-transparent border-0 p-0 cursor-pointer text-[13px] text-ink min-h-[24px]', on && 'font-bold')}>{c.code}</button></td>
-                      <td>{c.brand} · {c.models === 'all' ? t('ref.codes.allModels') : c.models.join(', ')}</td>
-                      <td>{c.technical}</td>
-                      <td>{c.client}</td>
+                      <td><span className="inline-block max-w-[120px] whitespace-normal">{c.brand} · {c.models === 'all' ? t('ref.codes.allModels') : c.models.join(', ')}</span></td>
+                      <td><span className="inline-block max-w-[150px] whitespace-normal">{c.technical}</span></td>
+                      <td><span className="inline-block max-w-[150px] whitespace-normal">{c.client}</span></td>
                       <td><Badge tone={SEV_TONE[c.severity]} dot>{t(`ref.sev.${c.severity}`)}</Badge></td>
                       <td>{c.autoTicket ? '✓' : '—'}</td>
                       <td>{c.guide.length ? t('ref.codes.steps', { count: c.guide.length }) : '—'}</td>

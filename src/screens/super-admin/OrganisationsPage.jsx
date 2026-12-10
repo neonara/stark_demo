@@ -1,9 +1,9 @@
 'use client';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/components/I18nProvider';
-import { Button, DataTable, ExportMenu, FilterSelect, SearchInput } from '@/components/ui';
+import { Button, DataTable, RowMenu, ExportMenu, FilterSelect, SearchInput } from '@/components/ui';
 import { fmtDate, fmtNum } from '@/lib/format';
 import { useQueryParam } from '@/lib/query';
 import { useSlice } from '@/mocks/store';
@@ -20,7 +20,9 @@ export default function OrganisationsPage() {
   const flow = useOrgFlow();
   const trialLabel = useTrialLabel();
   const [statut, setStatut] = useQueryParam('statut', 'all');
+  const [qParam] = useQueryParam('q'); // header search lands here (?q=…)
   const [q, setQ] = useState('');
+  useEffect(() => { if (qParam) setQ(qParam); }, [qParam]);
   const [type, setType] = useState('all');
   const [gov, setGov] = useState('all');
   const [end, setEnd] = useState('all');
@@ -45,7 +47,7 @@ export default function OrganisationsPage() {
 
   const columns = useMemo(() => [
     { id: 'name', accessorFn: (o) => o.name, header: t('orgs.cols.org'), cell: ({ row: { original: o } }) => (
-      <span><Link href={`${BASE}/organisations/${o.id}`} className="font-semibold text-ink no-underline hover:underline">{o.name}</Link> <TypeTag type={o.type} /></span>
+      <span className="inline-block max-w-[200px] whitespace-normal"><Link href={`${BASE}/organisations/${o.id}`} className="font-semibold text-ink no-underline hover:underline">{o.name}</Link> <TypeTag type={o.type} /></span>
     ) },
     { id: 'status', accessorFn: (o) => o.status, header: t('orgs.cols.status'), cell: ({ row: { original: o } }) => <OrgStatus status={o.status} /> },
     { id: 'trial', accessorFn: sortKey, header: t('orgs.cols.trial'), cell: ({ row: { original: o } }) => {
@@ -59,8 +61,8 @@ export default function OrganisationsPage() {
     { id: 'users', accessorFn: (o) => o.users, header: t('orgs.cols.users') },
     { id: 'prod', accessorFn: (o) => o.prod30, header: t('orgs.cols.prod30'), meta: { num: true }, cell: ({ getValue }) => (getValue() == null ? '—' : <bdi>{fmtNum(getValue(), 1, lng)} kWh</bdi>) },
     { id: 'created', accessorFn: (o) => o.createdAt, header: t('orgs.cols.created'), cell: ({ getValue }) => fmtDate(getValue(), 'DD/MM/YYYY', lng) },
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  ], [t, lng, trialLabel]);
+    { id: 'actions', header: t('orgs.cols.actions'), enableSorting: false, cell: ({ row: { original: o } }) => <div className="text-end"><RowMenu name={o.name} items={flow.items(o)} /></div> },
+  ], [t, lng, trialLabel, flow]);
 
   const csv = () => ({
     columns: [
@@ -76,7 +78,7 @@ export default function OrganisationsPage() {
       <SaHeader size="sm" title={t('orgs.title')}
         actions={(
           <>
-            <ExportMenu filename="organisations" entity="Organisations" getCsv={csv} />
+            <ExportMenu excelHint={t('common.excelHint')} filename="organisations" entity="Organisations" getCsv={csv} />
             <Button href={`${BASE}/organisations/nouvelle`} className="px-5">{t('dash.create')}</Button>
           </>
         )} />
@@ -91,7 +93,7 @@ export default function OrganisationsPage() {
           options={[{ value: 'all', label: t('orgs.all') }, { value: '5', label: t('orgs.within', { count: 5 }) }, { value: '15', label: t('orgs.within', { count: 15 }) }, { value: 'expired', label: t('orgs.expired') }]} />
       </div>
       <DataTable key={pageSize} columns={columns} data={rows} pageSize={pageSize} initialSort={{ id: 'trial', desc: false }} getRowId={(o) => o.id}
-        rowName={(o) => o.name} rowActions={(o) => flow.items(o)} caption={t('orgs.title')}
+        caption={t('orgs.title')}
         footerExtra={<PageSize value={pageSize} onChange={setPageSize} options={[8, 25, 50]} />} />
       {flow.modal}
     </>

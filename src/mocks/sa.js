@@ -53,6 +53,7 @@ const initials = (name) => name.split(/\s+/).filter((w) => w.length > 1 || /[A-Z
 export const orgInitials = (name) => initials(name);
 
 const CAP_BON = {
+  adminEmail: 's.ferchichi@capbon-energie.tn',
   taxId: '1532478/B/M/000', address: 'Rue Habib Bourguiba, Nabeul', city: 'Nabeul', phone: '+216 72 000 000', techs: 3, clients: 5, adminPending: false, commissioning: 1,
   history: [
     { id: 'h1', key: 'create', days: 15, ts: '2026-11-23T10:12:00+01:00', by: 'Yassine B. (STARK)' },
@@ -85,7 +86,7 @@ export const ORG_SEED = T.map(([id, name, type, status, createdAt, end, adminNam
   return isCore ? { ...base, ...CAP_BON } : base;
 });
 // a few orgs have the AI enabled (see saAi.js: per-org table)
-for (const o of ORG_SEED) if (['cap-bon-energie', 'djerba-sun-install', 'sfax-energie-solaire'].includes(o.id)) o.ai = 'on';
+for (const o of ORG_SEED) if (['djerba-sun-install', 'sfax-energie-solaire'].includes(o.id)) o.ai = 'on';
 
 // sites of the platform (dashboard « 214 sites surveillés ») – sum of org.sites
 defineSlice('saOrgs', ORG_SEED);

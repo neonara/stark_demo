@@ -6,11 +6,11 @@ import { useEffect, useId, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/components/I18nProvider';
-import { Button, Modal, Field, notify } from '@/components/ui';
+import {Button, Modal, notify } from '@/components/ui';
 import { fmtDate } from '@/lib/format';
 import { useSlice } from '@/mocks/store';
 import { TODAY, addDays, changeOrgStatus, resendInvitation } from '@/mocks/sa';
-import { BASE } from './shared';
+import { BASE, SaField } from './shared';
 
 // action → target status
 export const ACTION_TO = { extend: 'trial', activate: 'active', readOnly: 'read-only', suspend: 'suspended', reactivate: 'active' };
@@ -48,16 +48,16 @@ export function OrgStatusModal({ org, action, onClose, defaults }) {
       <form id={formId} noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4 mt-2">
         {extend ? (
           <>
-            <Field label={t('modal.days')} required error={errors.days?.message} className="max-w-[180px]">
+            <SaField label={t('modal.days')} required error={errors.days?.message} className="max-w-[180px]">
               <input type="number" min={1} max={60} className="field" {...register('days', { required: t('modal.daysRange'), validate: (v) => (Number.isInteger(Number(v)) && Number(v) >= 1 && Number(v) <= 60) || t('modal.daysRange') })} />
-            </Field>
+            </SaField>
             {days >= 1 ? <div className="rounded-field bg-brand-soft text-brand-dark text-[13px] px-3.5 py-2.5" role="status">{t('modal.newEnd', { date: newEnd })}</div> : null}
           </>
         ) : null}
-        <Field label={t('modal.reason')} required error={errors.reason?.message}>
+        <SaField label={t('modal.reason')} required error={errors.reason?.message} hint={t('modal.reasonMin')}>
           <textarea rows={3} className="field" placeholder={t('modal.reasonPlaceholder')}
             {...register('reason', { validate: (v) => String(v || '').trim().length >= 10 || t('modal.reasonMin') })} />
-        </Field>
+        </SaField>
         <label className="flex gap-2.5 items-center text-[13px] min-h-[36px]">
           <input type="checkbox" className="w-[18px] h-[18px]" {...register('inform')} /> {t('modal.inform')}
         </label>

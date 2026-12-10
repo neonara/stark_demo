@@ -1,9 +1,10 @@
 'use client';
+import { SaField } from './shared';
 import { useEffect, useMemo, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/components/I18nProvider';
-import { Badge, Button, Card, Field, Notice, cx, notify } from '@/components/ui';
+import {Badge, Button, Card, Notice, cx, notify } from '@/components/ui';
 import { fmtDT, fmtDate, fmtKwh } from '@/lib/format';
 import { estimateBill, r3 } from '@/lib/bill';
 import { useSlice } from '@/mocks/store';
@@ -81,12 +82,12 @@ function GridForm({ grid, setGridId }) {
             </table>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Field label={t('ref.tariffs.f.fixed')} required error={errors.fixed?.message} className="flex-[1_1_180px]"><input className="field" disabled={dis} {...register('fixed', numRule)} /></Field>
-            <Field label={t('ref.tariffs.f.contributions')} required error={errors.contributions?.message} className="flex-[1_1_180px]"><input className="field" disabled={dis} {...register('contributions', numRule)} /></Field>
-            <Field label={t('ref.tariffs.f.vat')} required error={errors.vat?.message} className="flex-[1_1_180px]"><input className="field" disabled={dis} {...register('vat', numRule)} /></Field>
-            <Field label={t('ref.tariffs.f.injection')} required error={errors.injection?.message} className="flex-[1_1_180px]">
+            <SaField label={t('ref.tariffs.f.fixed')} required error={errors.fixed?.message} className="flex-[1_1_180px]"><input className="field" disabled={dis} {...register('fixed', numRule)} /></SaField>
+            <SaField label={t('ref.tariffs.f.contributions')} required error={errors.contributions?.message} className="flex-[1_1_180px]"><input className="field" disabled={dis} {...register('contributions', numRule)} /></SaField>
+            <SaField label={t('ref.tariffs.f.vat')} required error={errors.vat?.message} className="flex-[1_1_180px]"><input className="field" disabled={dis} {...register('vat', numRule)} /></SaField>
+            <SaField label={t('ref.tariffs.f.injection')} required error={errors.injection?.message} className="flex-[1_1_180px]">
               <input className="field" disabled={dis} {...register('injection', { validate: (v) => (String(v).trim() && !isToken(v)) || t('ref.tariffs.replaceToken') })} />
-            </Field>
+            </SaField>
           </div>
           <div className="flex flex-wrap justify-end gap-2.5">
             <Button variant="secondary" write onClick={duplicate}>{t('ref.tariffs.duplicate')}</Button>
@@ -99,9 +100,9 @@ function GridForm({ grid, setGridId }) {
         <h2 id="sim-h" className="m-0 text-[18px] font-bold">{t('ref.tariffs.simulate')}</h2>
         <div className="flex flex-wrap gap-3">
           {[['cons', 'consumption'], ['imp', 'import'], ['inj', 'injection']].map(([k, l]) => (
-            <Field key={k} label={t(`ref.tariffs.sim.${l}`)} required error={num(sim[k]) === null ? t('ref.tariffs.numberExpected') : undefined} className="flex-[1_1_180px]">
+            <SaField key={k} label={t(`ref.tariffs.sim.${l}`)} required error={num(sim[k]) === null ? t('ref.tariffs.numberExpected') : undefined} className="flex-[1_1_180px]">
               <input inputMode="decimal" className="field" value={sim[k]} onChange={(e) => setSim({ ...sim, [k]: e.target.value })} />
-            </Field>
+            </SaField>
           ))}
         </div>
         <div role="status" className="rounded-field bg-white/60 px-4 py-3 text-[13px] text-ink-2 flex flex-col gap-2">

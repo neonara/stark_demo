@@ -4,14 +4,14 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/components/I18nProvider';
-import { Badge, Button, Card, DataTable, EmptyState, Field, Modal, Tabs, TextareaField, notify } from '@/components/ui';
+import {Badge, Button, Card, DataTable, EmptyState, Modal, Tabs, TextareaField, notify } from '@/components/ui';
 import { fmtDate, fmtNum } from '@/lib/format';
 import { useQueryParam } from '@/lib/query';
 import { useSlice } from '@/mocks/store';
 import { addOrgNote, trialLeft, updateOrgInfo } from '@/mocks/sa';
 import { SOURCE_SITES } from '@/mocks/saSources';
 import { coreSitesOf, siteStatusOf, usersOf } from '@/mocks/saOrgDetail';
-import { BASE, OrgStatus, TypeTag } from './shared';
+import { BASE, OrgStatus, TypeTag, SaField } from './shared';
 import { useOrgFlow } from './OrgFlow';
 
 const TONE_DOT = { brand: '#3f65ae', sun: '#f6c344', warn: '#d78a24', ok: '#168760', danger: '#c3454e' };
@@ -30,14 +30,14 @@ function InfoModal({ org, onClose }) {
     <Modal open onClose={onClose} title={t('fiche.editInfo', { name: org.name })}
       footer={<><Button variant="secondary" onClick={onClose}>{t('modal.cancel')}</Button><Button type="submit" form="org-info-form" write>{tc('actions.save')}</Button></>}>
       <form id="org-info-form" noValidate onSubmit={handleSubmit(save)} className="flex flex-col gap-3.5 mt-1">
-        <Field label={t('fiche.taxId')} error={errors.taxId?.message}>
+        <SaField label={t('fiche.taxId')} error={errors.taxId?.message}>
           <input className="field" {...register('taxId', { pattern: { value: /^\d{7}\/[A-Z]\/[A-Z]\/\d{3}$/, message: t('create.taxIdFormat') } })} />
-        </Field>
-        <Field label={t('fiche.address')}><input className="field" {...register('address')} /></Field>
-        <Field label={t('fiche.contactName')} required error={errors.contactName?.message}><input className="field" {...register('contactName', { required: tc('form.required') })} /></Field>
-        <Field label={t('create.phone')} required error={errors.phone?.message}>
+        </SaField>
+        <SaField label={t('fiche.address')}><input className="field" {...register('address')} /></SaField>
+        <SaField label={t('fiche.contactName')} required error={errors.contactName?.message}><input className="field" {...register('contactName', { required: tc('form.required') })} /></SaField>
+        <SaField label={t('create.phone')} required error={errors.phone?.message}>
           <input type="tel" dir="ltr" className="field text-start" {...register('phone', { required: tc('form.required'), pattern: { value: /^\+?[\d\s]{8,}$/, message: tc('form.phone') } })} />
-        </Field>
+        </SaField>
       </form>
     </Modal>
   );

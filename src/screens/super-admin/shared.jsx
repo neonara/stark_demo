@@ -2,7 +2,8 @@
 // Small building blocks shared by the Super Admin screens (header, pill tabs, status pills, helpers).
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/components/I18nProvider';
-import { cx } from '@/components/ui';
+import { cloneElement, isValidElement, useId } from 'react';
+import { DropMenu, cx } from '@/components/ui';
 import { fmtDate } from '@/lib/format';
 import { NOW } from '@/lib/clock';
 import { trialLeft } from '@/mocks/sa';
@@ -34,7 +35,7 @@ export function PillTabs({ value, onChange, tabs, label }) {
         return (
           <button key={tb.value} type="button" role="tab" aria-selected={on} onClick={() => onChange(tb.value)}
             className={cx('h-10 px-4 rounded-pill text-[13px] cursor-pointer', on ? 'bg-brand-soft text-brand border-2 border-brand font-semibold' : 'bg-white text-ink border border-line font-medium hover:bg-[#f6f8fc]')}>
-            {tb.label}{tb.count != null ? <span className="ms-1.5 text-[12px] opacity-75">{tb.count}</span> : null}
+            {tb.label}{tb.count != null ? ' ' : null}{tb.count != null ? <span className="ms-1.5 text-[12px] opacity-75">{tb.count}</span> : null}
           </button>
         );
       })}
@@ -91,12 +92,42 @@ export const triggerBtn = 'h-11 px-3.5 rounded-field border border-line bg-white
 /** « · 25 par page ▾ » — footer control next to the « 1–25 sur 28 » counter */
 export function PageSize({ value, onChange, options = [10, 25, 50] }) {
   const { t } = useTranslation('sa');
+  const text = `${t('common.perPage', { count: value })} ▾`;
   return (
-    <label className="inline-flex items-center gap-1.5">
+    <span className="inline-flex items-center gap-1.5">
       <span aria-hidden="true">·</span>
-      <select aria-label={t('common.perPage', { count: value })} value={value} onChange={(e) => onChange(Number(e.target.value))} className="bg-transparent border-0 text-[13px] text-muted cursor-pointer font-medium">
-        {options.map((n) => <option key={n} value={n}>{t('common.perPage', { count: n })}</option>)}
-      </select>
+      <DropMenu label={text} trigger={text} anchor="top end" triggerClassName="bg-transparent border-0 p-0 text-[13px] text-muted cursor-pointer font-medium"
+        items={options.map((n) => ({ label: t('common.perPage', { count: n }), onClick: () => onChange(n) }))} />
+    </span>
+  );
+}
+
+/**
+ * Labelled field. The <label> carries the label text, the required mark and the hint/error so that its
+ * accessible name matches the design (« Matricule fiscal Format attendu… »). Selects keep their label
+ * apart (their option list must not leak into the name). Inline-block boxes keep innerText on one line.
+ */
+export function SaField({ label, hint, error, required, children, className = '', select = false }) {
+  const id = useId();
+  const note = error || hint;
+  const aria = { id, 'aria-invalid': error ? true : undefined, 'aria-describedby': note ? `${id}-note` : undefined, 'aria-required': required || undefined };
+  const control = typeof children === 'function' ? children(aria) : isValidElement(children) ? cloneElement(children, aria) : children;
+  const noteEl = note ? <span id={`${id}-note`} role={error ? 'alert' : undefined} className={cx('inline-block w-full mt-1.5 text-[12px]', error ? 'font-semibold text-danger' : 'font-normal text-muted')}>{note}</span> : null;
+  const text = <span className="inline-block w-full mb-1.5">{label}{required ? <span className="text-danger" aria-hidden="true"> *</span> : null}</span>;
+  if (select) {
+    return (
+      <div className={cx('flex flex-col gap-1.5 min-w-0', className)}>
+        <label htmlFor={id} className="text-[13px] font-semibold text-ink">{label}{required ? <span className="text-danger" aria-hidden="true"> *</span> : null}</label>
+        {control}
+        {note ? <span id={`${id}-note`} role={error ? 'alert' : undefined} className={cx('text-[12px]', error ? 'font-semibold text-danger' : 'font-normal text-muted')}>{note}</span> : null}
+      </div>
+    );
+  }
+  return (
+    <label htmlFor={id} className={cx('block text-[13px] font-semibold text-ink min-w-0', className)}>
+      {text}
+      <span className="inline-block w-full align-top">{control}</span>
+      {noteEl}
     </label>
   );
 }
