@@ -115,6 +115,21 @@ export function createRequest({ installationId, category, title, titleKey, descr
   return id;
 }
 
+/** « Signaler un problème » : the client reports a problem himself → an alert-type request « Nouvelle » (the AI takes no technical action) */
+export function createAlertReport({ installationId, type, description, photo }) {
+  let id;
+  update('client', (s) => {
+    id = nextTicketId(s);
+    const req = {
+      id, installationId, category: type, titleKey: `report.types.${type}`, description, photo: photo || null, kind: 'alert', severity: 'minor',
+      openedOn: NOW_ISO.slice(0, 10), status: 'new', current: 0, hasGuide: false, createdHere: true, techRequested: false,
+      steps: { new: { key: 'new', time: fmtTime(NOW), noteKey: 'requests.notes.createdByYou' } },
+    };
+    return { ...s, activeId: installationId, requests: [req, ...s.requests] };
+  });
+  return id;
+}
+
 /** the assistant only ANSWERS (never executes anything): keyword → pre-written answer key */
 const RULES = [
   { re: /(redémarr|redemarr|éteins|eteins|coupe|désactiv|desactiv|modifi|reset|restart|reboot|switch off|turn off|أعد تشغيل|أطفئ|اطفئ|غيّر|عدّل)/i, key: 'assistant.answers.noAction' },

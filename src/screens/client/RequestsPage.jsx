@@ -8,6 +8,7 @@ import { cx } from '@/components/ui/cx';
 import { NOW_ISO } from '@/lib/clock';
 import { REQUEST_STEPS, createRequest } from '@/mocks/client';
 import { dmy } from '../_shared/phoneFormat';
+import { ReportProblemModal } from './ReportProblem';
 import { AssistantFab, DarkButton, DarkField, HOME, PageHead, Pill, txt, useClient } from './ui';
 
 const glass = 'bg-white/10 border border-white/[.18] backdrop-blur-[18px]';
@@ -48,6 +49,7 @@ export default function RequestsPage() {
   const { t: tc } = useTranslation('common');
   const { c, active } = useClient();
   const [creating, setCreating] = useState(false);
+  const [reporting, setReporting] = useState(false);
   const [detail, setDetail] = useState(null);
   const { register, handleSubmit, reset, formState: { errors } } = useForm({ defaultValues: { category: 'production', description: '' } });
   const mine = c.requests.filter((r) => r.installationId === active.id);
@@ -67,6 +69,8 @@ export default function RequestsPage() {
       <PageHead sub={t('requests.head', { name: active.name })} title={t('requests.title')} />
       <DarkButton variant="sun" write onClick={() => setCreating(true)} className="!min-h-[50px] !rounded-[16px] !text-[15px]">{t('requests.new')}</DarkButton>
 
+      <DarkButton variant="glass" write onClick={() => setReporting(true)} className="!min-h-[50px] !rounded-[16px] !text-[15px]">{t('report.button')}</DarkButton>
+
       {mine.length === 0 ? <EmptyState tone="dark" icon="ticket" title={t('requests.emptyTitle')}>{t('requests.emptyText')}</EmptyState> : null}
 
       {open.map((r) => (
@@ -76,6 +80,10 @@ export default function RequestsPage() {
             <Pill tone="sun">{t(`requests.status.${r.status}`)}</Pill>
           </div>
           <h2 className="m-0 text-[18px] font-extrabold">{txt(t, r.titleKey, r.title)}</h2>
+          {r.photo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={r.photo} alt={t('report.attached')} className="w-full max-h-[180px] object-cover rounded-[14px] border border-white/20" />
+          ) : null}
           <Timeline req={r} />
           {r.techRequested ? <div role="status" className="text-[12px] font-semibold text-[#9fe3c4]">{t('requests.techRequested')}</div> : null}
           {r.hasGuide ? <Link href={`${HOME}/alerte`} className="font-bold text-[14px] inline-flex items-center gap-1">{t('requests.guide')} <span aria-hidden="true" className="rtl-flip">›</span></Link> : null}
@@ -94,6 +102,7 @@ export default function RequestsPage() {
       ))}
 
       <AssistantFab />
+      <ReportProblemModal open={reporting} onClose={() => setReporting(false)} />
 
       <Modal open={creating} onClose={() => setCreating(false)} tone="dark" size="sm" title={t('requests.newTitle')}
         footer={<>

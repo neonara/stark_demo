@@ -5,6 +5,5 @@ import dynamic from 'next/dynamic';
 export const screens = {
   'installateur:': dynamic(() => import('./DashboardPage')),
   'installateur:clients': dynamic(() => import('./ClientsPage')),
-  'installateur:sites/nouveau': dynamic(() => import('./NewSitePage')),
   'installateur:mise-en-service': dynamic(() => import('./CommissioningPage')),
 };

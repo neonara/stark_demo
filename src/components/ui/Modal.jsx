@@ -15,7 +15,7 @@ export default function Modal({ open, onClose, title, subtitle, description, foo
     <Dialog open={open} onClose={onClose} initialFocus={initialFocus} className="relative z-[70]">
       <DialogBackdrop className="fixed inset-0 bg-[rgba(13,24,50,.45)] backdrop-blur-[2px]" />
       <div className="fixed inset-0 flex items-end sm:items-center justify-center p-3 sm:p-6 overflow-y-auto">
-        <DialogPanel className={cx('w-full bg-white rounded-[22px] shadow-pop border border-line max-h-[92vh] flex flex-col', tone === 'dark' && 'app-dark bg-navy-3 text-white border-white/20', w)}>
+        <DialogPanel className={cx('w-full rounded-[22px] shadow-pop border max-h-[92vh] flex flex-col', tone === 'dark' ? 'app-dark bg-navy-3 text-white border-white/20' : 'bg-white border-line', w)}>
           <div className="flex items-start justify-between gap-4 px-6 pt-5 pb-3">
             <div className="min-w-0">
               <DialogTitle as="h2" className="m-0 text-[20px] leading-7 font-bold">{title}</DialogTitle>

@@ -7,12 +7,12 @@ import { cx } from '@/components/ui/cx';
 import { useRoleCtx } from '@/lib/session';
 import { useSlice } from '@/mocks/store';
 import { EXPLOITANTS, TECHNICIANS } from '@/mocks/sites-data';
-import { assignExploitant, assignTechnician, createSite, deactivateSite, requestIntervention, updateSite } from '@/mocks/sites';
+import { assignExploitant, assignTechnician, deactivateSite, requestIntervention, updateSite } from '@/mocks/sites';
 import { PHASES, phaseKey } from './siteModel';
 
 const num = (v) => Number(String(v).replace(',', '.'));
 
-/** shared fields of « Modifier le site » / « Ajouter un site » */
+/** fields of « Modifier le site » */
 function SiteForm({ id, defaults, onSubmit }) {
   const { t } = useTranslation('sites');
   const { t: tc } = useTranslation('common');
@@ -48,27 +48,6 @@ export function EditSiteModal({ site, onClose }) {
       <div className="flex flex-col gap-3">
         <SiteForm id="site-edit" defaults={{ name: site.name, city: site.city, kwc: String(site.kwc).replace('.', ','), phase: site.phase, client: site.client }} onSubmit={submit} />
         <p className="m-0 text-[12px] text-muted">{t('edit.note')}</p>
-      </div>
-    </Modal>
-  );
-}
-
-/** « + Ajouter un site » (admin) */
-export function CreateSiteModal({ onClose }) {
-  const { t } = useTranslation('sites');
-  const { t: tc } = useTranslation('common');
-  const ctx = useRoleCtx();
-  const submit = (v) => {
-    const s = createSite(ctx, { ...v, kwc: num(v.kwc) });
-    notify.success(t('create.done', { name: s.name }));
-    onClose();
-  };
-  return (
-    <Modal open onClose={onClose} size="lg" title={t('create.title')} subtitle={t('create.sub')}
-      footer={<><Button variant="secondary" onClick={onClose}>{tc('actions.cancel')}</Button><Button write type="submit" form="site-create">{t('create.submit')}</Button></>}>
-      <div className="flex flex-col gap-3">
-        <SiteForm id="site-create" defaults={{ name: '', city: '', kwc: '', phase: 'Triphasé', client: '' }} onSubmit={submit} />
-        <p className="m-0 text-[12px] text-muted">{t('create.note')}</p>
       </div>
     </Modal>
   );

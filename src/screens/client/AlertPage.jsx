@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AiAnswer, Notice, notify } from '@/components/ui';
 import { cx } from '@/components/ui/cx';
@@ -7,6 +8,7 @@ import { fmtTime } from '@/lib/format';
 import { requestTechnician, resolveRequest } from '@/mocks/client';
 import { fmtDayDate } from '../_shared/phoneFormat';
 import { DarkButton, HOME, useClient } from './ui';
+import { ReportProblemModal } from './ReportProblem';
 
 const STEPS = [1, 2, 3, 4];
 
@@ -17,6 +19,7 @@ export default function AlertPage() {
   const { alert } = c;
   const req = c.requests.find((r) => r.id === alert.id);
   const critical = alert.severity === 'critical';
+  const [reporting, setReporting] = useState(false);
   const resolved = req && (req.status === 'resolved' || req.status === 'closed');
 
   const solved = () => { resolveRequest(alert.id); notify.success(t('alert.solvedToast', { id: alert.id })); };
@@ -66,9 +69,11 @@ export default function AlertPage() {
             {req?.techRequested ? t('alert.techAsked') : t('alert.needTech')}
           </DarkButton>
         ) : <DarkButton variant="outline" tall href={`${HOME}/demandes`}>{t('alert.seeRequests')}</DarkButton>}
+        <DarkButton variant="glass" tall write onClick={() => setReporting(true)}>{t('report.button')}</DarkButton>
         <p className="m-0 text-[12px] leading-[18px] text-white/65 text-center">{t('alert.footnote')}</p>
         {req?.techRequested && !resolved ? <Notice tone="info" className="!bg-white/10 !text-white">{t('alert.techToast')}</Notice> : null}
       </div>
+      <ReportProblemModal open={reporting} onClose={() => setReporting(false)} />
     </>
   );
 }

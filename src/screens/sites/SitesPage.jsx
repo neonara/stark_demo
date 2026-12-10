@@ -1,6 +1,7 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 import { Button, DataTable, EmptyState, ExportMenu, FilterSelect, Notice, PageHeader, SearchInput, Segmented, Skeleton, StatusBadge, notify } from '@/components/ui';
 import { useLanguage } from '@/components/I18nProvider';
@@ -10,7 +11,7 @@ import { fmtNum } from '@/lib/format';
 import { QUALITY_COLOR, EXPLOITANTS } from '@/mocks/sites-data';
 import { reactivateSite } from '@/mocks/sites';
 import { useSlice } from '@/mocks/store';
-import { AssignModal, CreateSiteModal, DisableModal, EditSiteModal } from './SiteModals';
+import { AssignModal, DisableModal, EditSiteModal } from './SiteModals';
 import SitesMap from './SitesMap';
 import { filterRows, phaseKey, prodOf, roleHref, rowsOf, siteHref } from './siteModel';
 
@@ -23,12 +24,15 @@ export default function SitesPage({ role }) {
   const { t: tc } = useTranslation('common');
   const { lng } = useLanguage();
   const ctx = useRoleCtx();
+  const router = useRouter();
   const [vue, setVue] = useQueryParam('vue', 'liste');
   const [etat] = useQueryParam('etat');
   const [q, setQ] = useState('');
   const [f, setF] = useState({ status: 'all', client: 'all', phase: 'all', exploitant: 'all' });
   const [mq] = useQueryParam('modal'); // ?modal=modifier|affecter|desactiver|creer opens that dialog on first load (Maison Korba, as in the design)
-  const [modal, setModal] = useState(() => (({ modifier: 'edit', affecter: 'assign', desactiver: 'off' })[mq] ? { kind: ({ modifier: 'edit', affecter: 'assign', desactiver: 'off' })[mq], id: 'maison-korba' } : mq === 'creer' ? { kind: 'create' } : null)); // { kind, id }
+  const [modal, setModal] = useState(() => (({ modifier: 'edit', affecter: 'assign', desactiver: 'off' })[mq] ? { kind: ({ modifier: 'edit', affecter: 'assign', desactiver: 'off' })[mq], id: 'maison-korba' } : null)); // { kind, id }
+  // « + Ajouter un site » is the shared « Créer un site » form (sites/nouveau); the old ?modal=creer deep link leads there
+  useEffect(() => { if (mq === 'creer') router.replace(roleHref(role, 'sites/nouveau')); }, [mq, role, router]);
   const [all] = useSlice('sites');
   const perimeter = ctx.perimeter;
   const rows = useMemo(() => rowsOf(perimeter), [perimeter]);
@@ -87,9 +91,8 @@ export default function SitesPage({ role }) {
     rows: shown,
   });
 
-  const add = role === 'admin'
-    ? <Button write onClick={() => setModal({ kind: 'create' })}>{t('list.add')}</Button>
-    : role === 'installateur' ? <Button href={roleHref('installateur', 'sites/nouveau')}>{t('list.create')}</Button> : null;
+  // admin · exploitant · installateur: the SAME « Créer un site » form
+  const add = <Button write href={roleHref(role, 'sites/nouveau')}>{t(role === 'installateur' ? 'list.create' : 'list.add')}</Button>;
 
   let body;
   if (etat === 'chargement') body = <div className="glass p-6"><Skeleton lines={6} label={tc('states.loading')} /></div>;
@@ -121,7 +124,6 @@ export default function SitesPage({ role }) {
       {modal?.kind === 'edit' && target ? <EditSiteModal key={modal.id} site={target} onClose={() => setModal(null)} /> : null}
       {modal?.kind === 'assign' && target ? <AssignModal key={modal.id} site={target} role={role} onClose={() => setModal(null)} /> : null}
       {modal?.kind === 'off' && target ? <DisableModal key={modal.id} site={target} onClose={() => setModal(null)} /> : null}
-      {modal?.kind === 'create' ? <CreateSiteModal onClose={() => setModal(null)} /> : null}
     </>
   );
 }

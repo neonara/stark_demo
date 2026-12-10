@@ -2,15 +2,16 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useFieldArray, useForm } from 'react-hook-form';
+import { Controller, useFieldArray, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Button, Card, Field, Icon, Notice, notify, cx } from '@/components/ui';
 import { Title } from '../_shared/opsui';
+import ClientPicker, { NewClientPopup, useClientDirectory } from './ClientPicker';
 import { useRoleCtx } from '@/lib/session';
 import { hrefFor } from '@/config/roles';
-import { useSlice } from '@/mocks/store';
 import { useQueryParam } from '@/lib/query';
 import { createSite } from '@/mocks/installateur';
+import { linkClientToSite } from '@/mocks/clients';
 import '@/mocks/installateur';
 
 const BRANDS = ['Growatt', 'Huawei', 'SMA', 'Fronius', 'Victron'];
@@ -68,20 +69,26 @@ function EquipCard({ icon, mark, title, complete, invalid, children, onRemove, r
   );
 }
 
-/** installateur:sites/nouveau — « Créer un site » in 5 steps; the equipment step is the design's screen (?etape=3 shows it prefilled) */
-export default function NewSitePage() {
+/**
+ * « Créer un site » in 5 steps — ONE form for admin · exploitant · installateur (`sites/nouveau`, prop `role`).
+ * The equipment step is the design's screen (?etape=3 shows it prefilled). The Client field is a search box over the user's own clients.
+ */
+export default function NewSitePage({ role = 'installateur' }) {
   const { t } = useTranslation('installateur');
   const { t: tc } = useTranslation('common');
   const ctx = useRoleCtx();
   const router = useRouter();
-  const [realClients] = useSlice('instClients');
+  const realClients = useClientDirectory();
+  const [newClient, setNewClient] = useState(false);
   const [etape] = useQueryParam('etape');
   const [clientQ] = useQueryParam('client');
   const [step, setStep] = useState(1);
   // the design's example client is not one of the five real ones: it is offered only in the ?etape=3 demo
-  const clients = useMemo(() => (etape === '3' ? [{ id: 'demo-khelifi', name: 'Mounir Khelifi' }, ...realClients] : realClients), [etape, realClients]);
+  const clients = useMemo(() => (etape === '3' ? [{ id: 'demo-khelifi', name: 'Mounir Khelifi', email: '' }, ...realClients] : realClients), [etape, realClients]);
   const form = useForm({ defaultValues: blank(), shouldFocusError: true });
   const { register, control, watch, trigger, getValues, setValue, handleSubmit, reset, setFocus, formState: { errors } } = form;
+  const backHref = hrefFor(role, role === 'installateur' ? '' : 'sites');
+  const exploitantName = role === 'exploitant' ? ctx.user.name : 'Med Trabelsi';
   const extras = useFieldArray({ control, name: 'extras' });
   const v = watch();
   const tri = v.phase === 'tri';
@@ -115,14 +122,15 @@ export default function NewSitePage() {
     return ok;
   };
   const next = async () => { if (await stepOk(step)) { setStep((s) => Math.min(5, s + 1)); window.scrollTo?.({ top: 0 }); } };
-  const back = () => { if (step === 1) router.push(hrefFor('installateur', '')); else setStep((s) => s - 1); };
+  const back = () => { if (step === 1) router.push(backHref); else setStep((s) => s - 1); };
 
   const submit = handleSubmit((vals) => {
     const site = createSite({
       ...vals, clientName: client?.name || '', meters: (vals.phase === 'tri' ? vals.meters : vals.meters.slice(0, 1)).map((m, i) => ({ ...m, phase: `L${i + 1}` })),
     }, { actor: ctx.user.name, role: ctx.role, userId: ctx.user.id, orgId: ctx.org?.id });
+    linkClientToSite(vals.clientId, client?.name || '', site.id, { orgId: ctx.org?.id, userId: ctx.user.id });
     notify.success(t('site.created', { name: site.name }));
-    router.push(hrefFor('installateur', 'sites'));
+    router.push(hrefFor(role, 'sites'));
   });
 
   const labels = STEPS.map((k) => t(`site.steps.${k}`));
@@ -138,7 +146,7 @@ export default function NewSitePage() {
   return (
     <>
       <div className="flex flex-col gap-2">
-        <Link href={hrefFor('installateur', '')} className="text-[13px] font-semibold text-brand-dark no-underline"><span aria-hidden="true" className="rtl-flip inline-block">‹</span> {t('site.back')}</Link>
+        <Link href={backHref} className="text-[13px] font-semibold text-brand-dark no-underline"><span aria-hidden="true" className="rtl-flip inline-block">‹</span> {t('site.back')}</Link>
         <Title size="lg" title={t('site.title')} />
       </div>
       <StepBar step={step} labels={labels} />
@@ -148,11 +156,11 @@ export default function NewSitePage() {
           {step === 1 ? (
             <>
               <div><h2 className="m-0 text-[20px] font-bold">{t('site.s1.title')}</h2><p className="mt-1 mb-0 text-[13px] text-muted">{t('site.s1.sub')}</p></div>
-              <Field label={t('site.s1.client')} required error={errors.clientId?.message} hint={<>{t('site.s1.clientHint')} <Link href={hrefFor('installateur', 'clients') + '?etat=creer-acces-vide'} className="font-semibold underline text-brand-dark">{t('site.s1.newClient')}</Link></>}>
-                <select className="field" {...register('clientId', req)}>
-                  <option value="">{t('site.s1.pick')}</option>
-                  {clients.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-                </select>
+              <Field label={t('site.s1.client')} required error={errors.clientId?.message} hint={<>{t('site.s1.clientHint')}{' '}<button type="button" onClick={() => setNewClient(true)} className="font-semibold underline text-brand-dark bg-transparent border-0 p-0 cursor-pointer min-h-[24px]">{t('site.s1.newClient')}</button></>}>
+                {(aria) => (
+                  <Controller name="clientId" control={control} rules={req}
+                    render={({ field }) => <ClientPicker aria={aria} clients={clients} value={field.value} onChange={field.onChange} onCreateRequest={() => setNewClient(true)} suspended={newClient} />} />
+                )}
               </Field>
               <Field label={t('site.s1.name')} required error={errors.siteName?.message}><input className="field" autoComplete="off" {...register('siteName', req)} /></Field>
               <Field label={t('site.s1.address')} required error={errors.address?.message}><input className="field" autoComplete="off" {...register('address', req)} /></Field>
@@ -167,7 +175,7 @@ export default function NewSitePage() {
               <Field label={t('site.s2.phase')} required>
                 <select className="field" {...register('phase')}><option value="tri">{t('phase.tri')}</option><option value="mono">{t('phase.mono')}</option></select>
               </Field>
-              <Field label={t('site.s2.exploitant')} hint={t('site.s2.exploitantHint')}><input className="field" readOnly value="Med Trabelsi" /></Field>
+              <Field label={t('site.s2.exploitant')} hint={t('site.s2.exploitantHint')}><input className="field" readOnly value={exploitantName} /></Field>
             </>
           ) : null}
 
@@ -251,13 +259,14 @@ export default function NewSitePage() {
         <Card as="aside" aria-label={t('site.recap.title')} className="flex-[1_1_300px] flex flex-col gap-3">
           <h2 className="m-0 text-[18px] font-bold">{t('site.recap.title')}</h2>
           <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[14px]">
-            {[['client', client?.name], ['site', v.siteName], ['address', [v.address, v.city].filter(Boolean).join(', ')], ['power', v.kwc ? `${v.kwc} kWc` : ''], ['phase', phaseLabel], ['exploitant', 'Med Trabelsi']].map(([k, val]) => (
+            {[['client', client?.name], ['site', v.siteName], ['address', [v.address, v.city].filter(Boolean).join(', ')], ['power', v.kwc ? `${v.kwc} kWc` : ''], ['phase', phaseLabel], ['exploitant', exploitantName]].map(([k, val]) => (
               <Fragment key={k}><dt className="text-muted text-[13px]">{t(`site.recap.${k}`)}</dt><dd className="m-0 font-semibold"><bdi>{val || '—'}</bdi></dd></Fragment>
             ))}
           </dl>
           <div className="text-[12px] leading-[18px] rounded-field px-3.5 py-3 bg-sun-soft text-sun-ink">{t('site.recap.status')}</div>
         </Card>
       </form>
+      {newClient ? <NewClientPopup clients={clients} onClose={() => setNewClient(false)} onDone={(id) => { setValue('clientId', id, { shouldValidate: true, shouldDirty: true }); setNewClient(false); }} /> : null}
     </>
   );
 }

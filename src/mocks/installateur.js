@@ -102,13 +102,16 @@ defineSlice('siteEquipment', {}); // siteId → { inverter, meters[], gateway }
 
 export const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-/** adds the new site to the shared `sites` slice with installerId = the installateur, so it lives in his perimeter */
+/**
+ * Shared by admin · exploitant · installateur (same form). Adds the new site to the `sites` slice:
+ *   installateur → installerId = him (the site lives in his perimeter) · exploitant → exploitantId = him (his perimeter) · admin → default exploitant.
+ */
 export function createSite(v, { actor, role, userId, orgId }) {
   const id = (() => { const base = slug(v.siteName) || 'nouveau-site'; const ids = (read('sites') || []).map((s) => s.id); let n = base; let i = 2; while (ids.includes(n)) n = `${base}-${i++}`; return n; })();
   const site = {
     id, name: v.siteName, city: v.city, client: v.clientName, kwc: Number(v.kwc), phase: v.phase === 'tri' ? 'Triphasé' : 'Monophasé', status: 'commissioning',
-    prod: null, last: '—', quality: 'missing', orgId: orgId || 'cap-bon-energie', exploitantId: 'u-med', installerId: userId || 'u-anis', technicienIds: [],
-    address: v.address, createdAt: NOW_ISO,
+    prod: null, last: '—', quality: 'missing', orgId: orgId || 'cap-bon-energie', exploitantId: role === 'exploitant' ? userId : 'u-med', installerId: role === 'installateur' ? userId || 'u-anis' : null, technicienIds: [],
+    address: v.address, createdAt: NOW_ISO, clientId: v.clientId || null,
   };
   update('sites', (list) => [...list, site]);
   update('siteEquipment', (m) => ({ ...m, [id]: { inverter: v.inverter, meters: v.meters, gateway: v.gateway } }));
