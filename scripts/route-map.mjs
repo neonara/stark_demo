@@ -16,13 +16,13 @@ export const ROUTE_MAP = {
 
   // ───────────── Super Admin ─────────────
   'Super Admin — Tableau de bord plateforme': { role: 'super-admin', route: sa },
-  'Super Admin — Énergie (Bilan)': { role: 'super-admin', route: `${sa}/energie`, shared: 'energy' },
+  'Super Admin — Énergie (Bilan)': { role: 'super-admin', route: `${sa}/energie`, shared: 'energy', removed: 'rgpd' },
   'Super Admin — Organisations': { role: 'super-admin', route: `${sa}/organisations` },
   'Super Admin — Créer une organisation': { role: 'super-admin', route: `${sa}/organisations/nouvelle` },
   'Super Admin — Fiche organisation + motif': { role: 'super-admin', route: `${sa}/organisations/cap-bon-energie` },
-  'Super Admin — Sources de mesure': { role: 'super-admin', route: `${sa}/sources` },
-  'Super Admin — Factures estimées': { role: 'super-admin', route: `${sa}/factures`, shared: 'estimated-bills' },
-  'Super Admin — Référentiels codes défauts (P2)': { role: 'super-admin', route: `${sa}/referentiels`, query: 'onglet=codes-defauts', state: 'onglet codes défauts' },
+  'Super Admin — Sources de mesure': { role: 'super-admin', route: `${sa}/sources`, removed: 'rgpd' },
+  'Super Admin — Factures estimées': { role: 'super-admin', route: `${sa}/factures`, shared: 'estimated-bills', removed: 'rgpd' },
+  'Super Admin — Référentiels codes défauts (P2)': { role: 'super-admin', route: `${sa}/referentiels`, query: 'onglet=codes-defauts', state: 'onglet codes défauts', removed: 'rgpd' },
   'Super Admin — Référentiels tarifs STEG (P2)': { role: 'super-admin', route: `${sa}/referentiels`, query: 'onglet=tarifs-steg', state: 'onglet tarifs STEG' },
   'Super Admin — Support niveau 2 (P2)': { role: 'super-admin', route: `${sa}/support`, shared: 'support' },
   'Super Admin — Configuration IA (W7)': { role: 'super-admin', route: `${sa}/ia`, query: 'onglet=configuration', state: 'onglet configuration IA' },
@@ -108,9 +108,21 @@ export const ROUTE_MAP = {
   'Client — Mon compte et mes données (W7)': { role: 'client', route: `${cl}/compte` },
 };
 
-/** URL of a screen (route + optional query). */
+// Screens of the design removed on purpose (RGPD: STARK staff never sees a company's data) — see docs/DECISIONS.md.
+export const REMOVED = Object.keys(ROUTE_MAP).filter((k) => ROUTE_MAP[k].removed);
+// Pages added after the design export (revised specification): they have no design counterpart.
+export const ADDED = {
+  'Ajout — Codes alarme (Admin client)': { role: 'admin', route: '/v2/admin/codes-alarme' },
+  'Ajout — Codes alarme (Exploitant, lecture seule)': { role: 'exploitant', route: '/v2/exploitant/codes-alarme' },
+  'Ajout — Créer un site (Admin client)': { role: 'admin', route: '/v2/admin/sites/nouveau' },
+  'Ajout — Créer un site (Exploitant)': { role: 'exploitant', route: '/v2/exploitant/sites/nouveau' },
+  'Ajout — Codes alarme (Installateur)': { role: 'installateur', route: '/v2/installateur/codes-alarme' },
+};
+Object.assign(ROUTE_MAP, ADDED);
+
+/** URL of a screen (route + optional query). `null` for a screen removed by the RGPD decision. */
 export const urlOf = (stem) => {
   const m = ROUTE_MAP[stem];
-  if (!m) return null;
+  if (!m || m.removed) return null;
   return m.query ? `${m.route}?${m.query}` : m.route;
 };

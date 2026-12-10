@@ -32,6 +32,12 @@ const NOT_FOUND = ['/v2/zzz', '/v2/admin/zzz', '/v2/admin/sites/not-a-site', '/v
 
 const browser = await chromium.launch();
 const problems = [];
+// RGPD: company pages requested by the Super Admin must say « Accès refusé » (HTTP 200 page, no data)
+const DENIED = ['energie', 'sources', 'explorateur', 'mode-expert', 'sites', 'utilisateurs', 'tickets', 'factures', 'planning', 'codes-alarme'];
+for (const seg of DENIED) {
+  const html = await (await fetch(`${BASE}/v2/super-admin/${seg}`)).text();
+  if (!/Accès refusé/.test(html)) problems.push(`/v2/super-admin/${seg} does not show « Accès refusé »`);
+}
 const rows = [];
 async function check(url, lang) {
   const ctx = await browser.newContext({ viewport: /\/v2\/(client|technicien)|\/login/.test(url) ? { width: 390, height: 844 } : { width: 1440, height: 900 }, locale: lang === 'ar' ? 'ar-TN' : lang === 'en' ? 'en-GB' : 'fr-FR', timezoneId: 'Africa/Tunis', serviceWorkers: 'block' });

@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { urlOf } from './route-map.mjs';
+import { urlOf, REMOVED } from './route-map.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
@@ -20,7 +20,7 @@ const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z
 const viewportOf = (s) => { const w = s.canvas && s.canvas[0] ? s.canvas[0] : 1440; return w <= 440 ? { width: 390, height: 844 } : w <= 900 ? { width: w, height: 900 } : { width: 1440, height: 900 }; };
 
 const browser = await chromium.launch();
-const screens = inv.screens.map((s, i) => ({ s, i })).filter(({ s }) => !only || only.some((o) => s.stem.toLowerCase().includes(o)));
+const screens = inv.screens.map((s, i) => ({ s, i })).filter(({ s }) => !REMOVED.includes(s.stem)).filter(({ s }) => !only || only.some((o) => s.stem.toLowerCase().includes(o)));
 let done = 0;
 async function one({ s, i }) {
   const vp = viewportOf(s);

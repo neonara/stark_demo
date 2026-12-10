@@ -20,7 +20,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { collectInPage, markSeenInPage, diffSeenInPage } from './lib/extract.mjs';
-import { urlOf } from './route-map.mjs';
+import { urlOf, REMOVED } from './route-map.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
@@ -238,7 +238,7 @@ async function checkScreen(browser, s) {
 // ---------------------------------------------------------------------------
 const browser = await chromium.launch();
 const onlyList = args.only ? String(args.only).toLowerCase().split('|') : null;
-const screens = inv.screens.filter((s) => !onlyList || onlyList.some((o) => s.stem.toLowerCase().includes(o)));
+const screens = inv.screens.filter((s) => !REMOVED.includes(s.stem)).filter((s) => !onlyList || onlyList.some((o) => s.stem.toLowerCase().includes(o)));
 console.log(`parity: ${screens.length} screens against ${BASE}${WORKS ? '' : ' (no click checks)'}`);
 const results = await pool(screens, CONC, async (s, i) => {
   try { const r = await checkScreen(browser, s); process.stdout.write(`  [${i + 1}/${screens.length}] ${s.stem}\n`); return r; }
@@ -259,11 +259,19 @@ for (const [i, r] of results.entries()) {
   delete r.bag;
 }
 
+// ---- RGPD: controls of the design that expose a company's data are removed on purpose for the Super Admin (docs/DECISIONS.md §2)
+const RGPD_RX = /^(?:Énergie|Sources de mesure|Factures estimées|Activer le mode expert|Utilisateurs \(\d+\)|Sites \(\d+\)|Voir l.énergie de cette organisation.*|Organisation ▾)$/i;
+for (const r of results) {
+  if (r.role !== 'super-admin') continue;
+  r.removed = r.rows.filter((x) => !x.inApp && RGPD_RX.test(String(x.label).trim()));
+  r.rows = r.rows.filter((x) => !r.removed.includes(x));
+}
+
 // ---- report
 const bad = (v) => typeof v === 'string' && /^(MISSING|BROKEN)/.test(v);
 let totEl = 0, totIn = 0, totWork = 0, totWorkable = 0, totBad = 0;
 const esc = (s) => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ');
-let md = `# STARK — Parité design ⇄ application\n\nGénéré par \`scripts/parity.mjs\` contre ${BASE} — ${screens.length} écrans/états.\n\nColonnes : **Dans le design** (élément visible et nommé dans le rendu du design) · **Dans l’app** · **Fonctionne** (clic/saisie exécutés dans l’app ; l’effet du design — menu, modale, tiroir, toast, changement d’état — doit se reproduire ; liens résolus ; aucune erreur console).\n\n`;
+let md = `# STARK — Parité design ⇄ application\n\nGénéré par \`scripts/parity.mjs\` contre ${BASE} — ${screens.length} écrans/états.\n\n**Écrans du design retirés volontairement (décision RGPD, voir DECISIONS.md) : ${REMOVED.length}** — ${REMOVED.map((r) => r.replace(/^Super Admin — /, '')).join(' · ')}. Ils ne comptent ni comme présents ni comme manquants ; leur URL affiche « Accès refusé ».\n\nColonnes : **Dans le design** (élément visible et nommé dans le rendu du design) · **Dans l’app** · **Fonctionne** (clic/saisie exécutés dans l’app ; l’effet du design — menu, modale, tiroir, toast, changement d’état — doit se reproduire ; liens résolus ; aucune erreur console).\n\n`;
 let sum = '## Synthèse\n\n| Écran / état | Route testée | Éléments | Dans l’app | Fonctionnent | Tableaux | Graphiques | Chaînes absentes | Statut |\n|---|---|---|---|---|---|---|---|---|\n';
 let detail = '';
 for (const r of results) {
@@ -280,6 +288,7 @@ for (const r of results) {
   sum += `| ${esc(r.stem)} | \`${r.url || '—'}\` | ${els} | ${inApp}/${els} | ${worked}/${workable} | ${r.tables.length - tblBad}/${r.tables.length} | ${r.charts.length - chBad}/${r.charts.length} | ${strMiss}/${r.strings.total} | ${fail || strMiss ? '❌' : '✅'} |\n`;
   detail += `\n## ${r.stem}\n\nRoute : \`${r.url}\`${r.state ? ` — état : ${r.state}` : ''}${(r.notes || []).length ? `\n\n> ${r.notes.join(' · ')}` : ''}${r.errors && r.errors.length ? `\n\n> Erreurs console : ${r.errors.map(esc).join(' · ')}` : ''}\n\n| Élément | Dans le design | Dans l’app | Fonctionne |\n|---|---|---|---|\n`;
   for (const x of r.rows) detail += `| ${esc(x.kind)} · ${esc(x.label)}${x.loc ? ` <sub>${esc(x.loc)}</sub>` : ''} | ✓ | ${x.inApp ? '✓' : '**MISSING**'} | ${x.works === 'MISSING' ? '—' : esc(x.works === 'n/a' ? '— (non interactif)' : x.works)} |\n`;
+  if (r.removed?.length) detail += `\n**Retirés volontairement (RGPD, le Super Admin ne voit pas les données d’une entreprise) :** ${r.removed.map((x) => esc(x.label)).join(' · ')}\n`;
   if (r.unlabeled) detail += `\n_${r.unlabeled} éléments décoratifs sans libellé non comparés._\n`;
   if (r.tables.length) {
     detail += `\n| Tableau | Colonnes design | Colonnes absentes | Tri absent | Lignes design / app |\n|---|---|---|---|---|\n`;
@@ -291,7 +300,8 @@ for (const r of results) {
   }
   if (r.strings.missing.length) detail += `\n**Chaînes du design introuvables dans l’app (${r.strings.missing.length}/${r.strings.total}) :**\n\n${r.strings.missing.slice(0, 60).map((x) => `- ${esc(x).slice(0, 160)}`).join('\n')}\n`;
 }
-md += `**Total :** ${totIn}/${totEl} éléments présents · ${totWork}/${totWorkable} contrôles fonctionnels · ${totBad} MISSING/BROKEN (éléments, tableaux, graphiques).\n\n` + sum + detail;
+const nRemoved = results.reduce((n, r) => n + (r.removed?.length || 0), 0);
+md += `**Contrôles retirés volontairement (RGPD) :** ${nRemoved} — non comptés ci-dessous.\n\n**Total :** ${totIn}/${totEl} éléments présents · ${totWork}/${totWorkable} contrôles fonctionnels · ${totBad} MISSING/BROKEN (éléments, tableaux, graphiques).\n\n` + sum + detail;
 fs.writeFileSync(path.join(ROOT, `docs/${OUTNAME}.md`), md);
 fs.writeFileSync(path.join(ROOT, `docs/${OUTNAME === 'PARITY' ? 'parity' : OUTNAME}.json`), JSON.stringify({ base: BASE, totals: { elements: totEl, present: totIn, workable: totWorkable, working: totWork, bad: totBad }, results }, null, 1));
 const missing = results.reduce((n, r) => n + r.rows.filter((x) => x.works === 'MISSING').length, 0);
