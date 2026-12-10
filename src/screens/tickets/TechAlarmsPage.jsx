@@ -36,8 +36,8 @@ export default function TechAlarmsPage() {
   const count = (s) => list.filter((tk) => tk.severity === s).length;
   const shown = filter === 'all' ? list : list.filter((tk) => tk.severity === filter);
   const siteName = (id) => sites.find((s) => s.id === id)?.name ?? '';
-  const stateLabel = (tk) => (tk.assignee === me && (tk.status === 'new' || tk.status === 'assigned') ? t('techStatus.mine')
-    : tk.status === 'new' && !tk.assignee ? t('techStatus.unassigned') : t(`techStatus.${tk.status}`));
+  // a new / assigned ticket of one of his sites is « affectée à vous » (sites assigned to the technician)
+  const stateLabel = (tk) => (tk.status === 'new' || tk.status === 'assigned' ? t('techStatus.mine') : t(`techStatus.${tk.status}`));
   const current = tickets.find((tk) => tk.id === openId);
   const job = current ? jobs.find((j) => j.ticketId === current.id) : null;
 
@@ -61,8 +61,8 @@ export default function TechAlarmsPage() {
         {shown.length ? shown.map((tk) => {
           const st = SEV_STYLE[tk.severity];
           return (
-            <button key={tk.id} type="button" onClick={() => setOpenId(tk.id)} aria-label={`${L(t, tk.title)} — ${siteName(tk.siteId)}`}
-              className="glass !rounded-[18px] p-3.5 flex gap-3 items-start text-start text-ink w-full min-h-touch cursor-pointer">
+            <a key={tk.id} href="#" onClick={(e) => { e.preventDefault(); setOpenId(tk.id); }}
+              className="glass !rounded-[18px] p-3.5 flex gap-3 items-start text-start !text-ink no-underline w-full min-h-touch cursor-pointer">
               <span aria-hidden="true" className="w-10 h-10 rounded-full flex-none flex items-center justify-center font-extrabold" style={{ background: st.bg, color: st.fg }}>!</span>
               <span className="flex-1 min-w-0 flex flex-col gap-[3px]">
                 <span className="flex justify-between gap-2">
@@ -73,7 +73,7 @@ export default function TechAlarmsPage() {
                 <span className="text-[12px] text-ink-2">{[siteName(tk.siteId), L(t, tk.info)].filter(Boolean).join(' · ')}</span>
                 <span className="text-[11px] text-muted">{tk.ref} · {stateLabel(tk)}</span>
               </span>
-            </button>
+            </a>
           );
         }) : <EmptyState icon="ticket" title={t('tech.empty')}>{t('tech.emptyHint')}</EmptyState>}
       </div>

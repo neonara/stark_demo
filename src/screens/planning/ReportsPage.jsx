@@ -8,7 +8,7 @@ import { useRoleCtx } from '@/lib/session';
 import { NOW_ISO } from '@/lib/clock';
 import { downloadCsv } from '@/lib/csv';
 import { fmtDate, fmtNum } from '@/lib/format';
-import { update, useSlice } from '@/mocks/store';
+import { read, update, useSlice } from '@/mocks/store';
 import { logAudit } from '@/mocks/audit';
 import { L, dd, useLng } from './common';
 
@@ -65,7 +65,7 @@ export default function ReportsPage() {
     { id: 'sites', header: t('col.sites'), accessorFn: (r) => sitesLabel(r.sites) },
     { id: 'created', header: t('col.created'), accessorFn: (r) => r.createdAt, cell: ({ row }) => fmtDate(row.original.createdAt, 'DD/MM HH:mm', lng) },
     { id: 'dl', header: '', enableSorting: false, cell: ({ row: { original: r } }) => (
-      <button type="button" onClick={() => download(r)} aria-label={`${t('download')} — ${typeName(r)}`} className="font-bold text-[13px] text-brand underline min-h-[24px]">{t('download')}</button>) },
+      <button type="button" onClick={() => download(r)} className="font-bold text-[13px] text-brand underline min-h-[24px]">{t('download')}</button>) },
     // eslint-disable-next-line react-hooks/exhaustive-deps
   ], [t, lng, sites, perimeter]);
 
@@ -77,6 +77,7 @@ export default function ReportsPage() {
     { id: 'state', header: t('col.state'), accessorFn: (r) => (r.active ? 1 : 0), cell: ({ row }) => <Badge tone={row.original.active ? 'ok' : 'muted'} dot className="font-bold">{row.original.active ? t('state.active') : t('state.paused')}</Badge> },
     // eslint-disable-next-line react-hooks/exhaustive-deps
   ], [t, people]);
+  const autoName = (r) => L(t, r.name);
   const autoActions = (r) => [
     { label: r.active ? t('auto.pause') : t('auto.resume'), write: true, onClick: () => { update('reportsAuto', (l) => l.map((x) => (x.id === r.id ? { ...x, active: !x.active } : x))); notify.success(r.active ? t('auto.paused') : t('auto.resumed')); } },
     { label: t('auto.remove'), write: true, danger: true, onClick: () => { update('reportsAuto', (l) => l.filter((x) => x.id !== r.id)); notify.success(t('auto.removed')); } },
@@ -94,7 +95,7 @@ export default function ReportsPage() {
           </Card>
           <Card as="section" aria-label={t('reports.auto')} className="!p-[14px]">
             <h2 className="m-0 mb-2 px-1 text-[17px] font-bold">{t('reports.auto')}</h2>
-            <DataTable className={FLAT} columns={autoCols} data={auto} caption={t('reports.auto')} getRowId={(r) => r.id} rowActions={autoActions} rowName={(r) => L(t, r.name)}
+            <DataTable className={FLAT} columns={autoCols} data={auto} caption={t('reports.auto')} getRowId={(r) => r.id} rowActions={autoActions} rowName={autoName}
               empty={<EmptyState icon="report" title={t('reports.noAuto')}>{t('reports.noAutoHint')}</EmptyState>} />
           </Card>
         </div>
@@ -114,11 +115,11 @@ function CreateReport({ perimeter, monthLabel, onCreated }) {
   const submit = (v) => {
     if (v.type === 'measures' && v.format === 'pdf') { setError('format', { type: 'validate', message: t('create.errors.measuresFormat') }); return; }
     const fmt = { pdf: 'PDF', xlsx: 'XLSX', csv: 'CSV' }[v.format];
-    const rep = { id: `rp-${Date.now()}`, name: `@type.${v.type}`, format: fmt, pages: fmt === 'PDF' ? 8 : null, period: { month: v.month }, sites: v.scope === 'all' ? { count: perimeter.length } : { siteId: v.scope }, createdAt: NOW_ISO, type: v.type };
+    const rep = { id: `rp-${read('reportsGenerated').length + 1}-${v.type}-${v.month}`, name: `@type.${v.type}`, format: fmt, pages: fmt === 'PDF' ? 8 : null, period: { month: v.month }, sites: v.scope === 'all' ? { count: perimeter.length } : { siteId: v.scope }, createdAt: NOW_ISO, type: v.type };
     update('reportsGenerated', (l) => [rep, ...l]);
     notify.success(t('create.done', { name: t(`type.${v.type}`) }));
     if (v.auto) {
-      update('reportsAuto', (l) => [...l, { id: `au-${Date.now()}`, name: `@type.${v.type}`, freq: 'monthly1', recipients: [ctx.user?.id], active: true }]);
+      update('reportsAuto', (l) => [...l, { id: `au-${read('reportsAuto').length + 1}-${v.type}`, name: `@type.${v.type}`, freq: 'monthly1', recipients: [ctx.user?.id], active: true }]);
       notify.success(t('create.autoOn'));
     }
     onCreated(rep);
@@ -128,18 +129,18 @@ function CreateReport({ perimeter, monthLabel, onCreated }) {
     <Card as="section" aria-label={t('create.title')} className="!p-[22px]">
       <h2 className="m-0 mb-3 text-[17px] font-bold">{t('create.title')}</h2>
       <form noValidate onSubmit={handleSubmit(submit)} className="flex flex-col gap-3.5">
-        <Field label={t('create.type')} required error={errors.type?.message}>
+        <Field label={t('create.type')} error={errors.type?.message}>
           <select className="field" {...register('type', { required: t('create.errors.type'), onChange: () => clearErrors('format') })}>
             {TYPES.map((k) => <option key={k} value={k}>{t(`type.${k}`)}</option>)}
           </select>
         </Field>
-        <Field label={t('create.sites')} required error={errors.scope?.message}>
+        <Field label={t('create.sites')} error={errors.scope?.message}>
           <select className="field" {...register('scope', { required: t('create.errors.sites') })}>
             <option value="all">{t('create.allSites', { count: perimeter.length })}</option>
             {perimeter.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
         </Field>
-        <Field label={t('create.period')} required error={errors.month?.message}>
+        <Field label={t('create.period')} error={errors.month?.message}>
           <select className="field" {...register('month', { required: t('create.errors.period') })}>
             {MONTHS.map((m) => <option key={m} value={m}>{monthLabel(m)}</option>)}
           </select>

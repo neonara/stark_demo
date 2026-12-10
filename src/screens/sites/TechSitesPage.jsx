@@ -87,12 +87,13 @@ export default function TechSitesPage() {
               </div>
               <div className="text-[13px] text-ink-2">{t('tech.statusLine', { status: t(`status.${r.status}`), time: timeOf(r) })}</div>
               <div className="flex gap-2">
-                <Button onClick={() => route(r)} className="flex-1 !rounded-chip !font-bold" aria-label={`${t('tech.route')} — ${r.name}`}>{t('tech.route')}</Button>
-                <Button variant="secondary" onClick={() => setSheet(r)} className="flex-1 !rounded-chip !font-semibold !text-[14px]" aria-label={`${t('tech.file')} — ${r.name}`}>{t('tech.file')}</Button>
+                <Button onClick={() => route(r)} className="flex-1 !rounded-chip !font-bold">{t('tech.route')}</Button>
+                <Button variant="secondary" onClick={() => setSheet(r)} className="flex-1 !rounded-chip !font-semibold !text-[14px]">{t('tech.file')}</Button>
               </div>
             </article>
           );
         })}
+        {mine.length ? <div className="text-center text-[12px] text-muted">{t('tech.others', { org: ctx.org?.name, count: Math.max(0, orgSites.length - mine.length) })}</div> : null}
       </div>
 
       {sheet ? (

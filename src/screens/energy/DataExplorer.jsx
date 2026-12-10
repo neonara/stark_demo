@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { Badge, Button, Card, DataTable, DropMenu, EmptyState, ExportMenu, Icon, Modal, Notice, PageHeader, Segmented, Skeleton, TextField, cx, notify } from '@/components/ui';
+import { Badge, Button, Card, DataTable, DropMenu, EmptyState, ExportMenu, Modal, Notice, PageHeader, Segmented, Skeleton, TextField, cx, notify } from '@/components/ui';
 import { useLanguage } from '@/components/I18nProvider';
 import { useRoleCtx } from '@/lib/session';
 import { useQueryParam } from '@/lib/query';
@@ -78,6 +78,8 @@ function useExplorer(role) {
   return { t, ctx, role, sites, site, siteId, setSiteId, equipment, setEquipment, measureIds, toggleMeasure, phases, togglePhase, tri, kind, setKind, offset, setOffset, custom, setCustom, step, setStep, fn, setFn, compare, setCompare, refresh, setRefresh, view, setView, query, setQuery, data, stats, curveLabel, mine, loadView, saveView, copyLink, csv, period };
 }
 
+const limitHint = (ex) => (ex.stats.units >= MAX_UNITS ? ex.t('explorer.limitUnits') : ex.t('explorer.limitCurves'));
+const sinceOf = (lng) => (lng === 'fr' ? '11 h 35' : '11:35');
 const fmtVal = (v, unit, lng) => (v === null || v === undefined ? '—' : `${fmtNum(v, unit === 'cos φ' ? 3 : 2, lng)} ${unit}`);
 
 function Swatch({ i, curve, wide = true }) {
@@ -165,8 +167,7 @@ function Desktop({ ex }) {
             <h3 id="ex-s2" className="m-0 flex items-center gap-2 text-[14px] font-bold"><Step n={2} />{t('explorer.measures')}</h3>
             <div className="text-[11px] text-muted" aria-live="polite">{t('explorer.limits', { curves: ex.stats.curves, maxCurves: MAX_CURVES, units: ex.stats.units, maxUnits: MAX_UNITS })}</div>
             <label className="relative block"><span className="sr-only">{t('explorer.searchMeasure')}</span>
-              <Icon name="search" size={16} className="absolute start-3 top-3.5 text-muted" />
-              <input type="search" value={ex.query} onChange={(e) => ex.setQuery(e.target.value)} placeholder={t('explorer.searchMeasure')} className="field ps-9 !text-[13px]" />
+              <input type="search" value={ex.query} onChange={(e) => ex.setQuery(e.target.value)} placeholder={t('explorer.searchMeasure')} className="field !text-[13px]" />
             </label>
             {groups.map((g) => {
               const list = g.measures.filter((m) => !q || t(`explorer.measure.${m.id}`).toLowerCase().includes(q));
@@ -178,7 +179,7 @@ function Desktop({ ex }) {
                     const on = ex.measureIds.includes(m.id);
                     const blocked = !on && !canAdd(m.id, ex.measureIds, ex.tri ? ex.phases : ['total'], ex.siteId);
                     return (
-                      <label key={m.id} className={cx('flex items-center gap-3 min-h-[42px] text-[14px]', blocked ? 'text-muted cursor-not-allowed' : 'cursor-pointer')} title={blocked ? t('explorer.limitReached') : undefined}>
+                      <label key={m.id} className={cx('flex items-center gap-3 min-h-[42px] text-[14px]', blocked ? 'text-muted cursor-not-allowed' : 'cursor-pointer')} title={blocked ? limitHint(ex) : undefined}>
                         <input type="checkbox" className="w-[18px] h-[18px] accent-[#3f65ae]" checked={on} disabled={blocked} onChange={() => ex.toggleMeasure(m.id)} />
                         <span className="flex-1">{t(`explorer.measure.${m.id}`)}</span>
                         <span className="text-[11px] font-bold text-muted"><bdi>{m.unit}</bdi></span>
@@ -271,7 +272,7 @@ function Desktop({ ex }) {
                 <div className="mt-3">
                   {ex.view === 'chart' ? (
                     <ExplorerChart key={`${zoomKey}-${data.rows.length}-${data.curves.map((c) => c.key).join()}-${ex.compare}`} data={data.rows} curves={data.curves.map((c) => ({ ...c, label: ex.curveLabel(c) }))} missingFromIndex={data.missingFromIndex} compare={ex.compare} height={330} lng={lng}
-                      ariaLabel={t('explorer.chartAria', { site: site?.name || '', range: rangeText })} onZoomChange={setZoomed} />
+                      ariaLabel={data.missingFromIndex !== null ? t('explorer.chartAriaMissing', { span: t(`explorer.span.${ex.kind}`), time: sinceOf(lng) }) : t('explorer.chartAriaOk', { span: t(`explorer.span.${ex.kind}`) })} onZoomChange={setZoomed} />
                   ) : <ResultTable ex={ex} lng={lng} />}
                 </div>
               </Card>
@@ -327,7 +328,7 @@ function Phone({ ex }) {
             </div>
             <Card padded={false} className="p-2.5">
               {ex.view === 'chart'
-                ? <ExplorerChart key={`${data.rows.length}-${curves.map((c) => c.key).join()}`} data={data.rows} curves={curves.map((c) => ({ ...c, label: ex.curveLabel(c) }))} missingFromIndex={data.missingFromIndex} compare={false} height={260} lng={lng} compact ariaLabel={t('explorer.chartAria', { site: site?.name || '', range: `${data.from} → ${data.to}` })} />
+                ? <ExplorerChart key={`${data.rows.length}-${curves.map((c) => c.key).join()}`} data={data.rows} curves={curves.map((c) => ({ ...c, label: ex.curveLabel(c) }))} missingFromIndex={data.missingFromIndex} compare={false} height={260} lng={lng} compact ariaLabel={data.missingFromIndex !== null ? t('explorer.chartAriaShort', { span: t(`explorer.span.${ex.kind}`), time: sinceOf(lng) }) : t('explorer.chartAriaOk', { span: t(`explorer.span.${ex.kind}`) })} />
                 : <ResultTable ex={ex} lng={lng} />}
             </Card>
             <div className="flex flex-wrap gap-2.5">
@@ -362,7 +363,7 @@ function Phone({ ex }) {
                   const on = ex.measureIds.includes(m.id);
                   const blocked = !on && !canAdd(m.id, ex.measureIds, ['total'], ex.siteId);
                   return (
-                    <label key={m.id} className={cx('flex items-center gap-3 min-h-[48px] text-[15px]', blocked && 'text-muted')}>
+                    <label key={m.id} title={blocked ? limitHint(ex) : undefined} className={cx('flex items-center gap-3 min-h-[48px] text-[15px]', blocked && 'text-muted')}>
                       <input type="checkbox" className="w-[22px] h-[22px] accent-[#3f65ae]" checked={on} disabled={blocked} onChange={() => ex.toggleMeasure(m.id)} />
                       <span className="flex-1">{measureLabel(m)}</span><span className="text-[12px] font-bold text-th"><bdi>{m.unit}</bdi></span>
                     </label>

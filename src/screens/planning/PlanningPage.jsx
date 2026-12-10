@@ -1,5 +1,5 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Badge, Button, Card, DataTable, EmptyState, Field, Modal, PageHeader, notify } from '@/components/ui';
@@ -50,7 +50,8 @@ export default function PlanningPage({ role }) {
     { id: 'motif', header: t('col.reason'), accessorFn: (r) => r.motifText },
     { id: 'before', header: t('col.before'), accessorFn: (r) => r.before, cell: ({ row }) => ddmm(row.original.before) },
   ], [t, role]);
-  const rowActions = role === 'exploitant' ? (r) => [{ label: t('plan.action'), write: true, onClick: () => setPlanFor({ request: r, date: selected }) }] : undefined;
+  const rowActions = useCallback((r) => [{ label: t('plan.action'), write: true, onClick: () => setPlanFor({ request: r, date: null }) }], [t]);
+  const rowName = useCallback((r) => r.siteName, []);
 
   const drop = (e, date) => {
     e.preventDefault();
@@ -107,13 +108,13 @@ export default function PlanningPage({ role }) {
           <h2 className="m-0 text-[17px] font-bold">{t('toPlan')}</h2>
           <span className="text-[13px] text-muted">{t('requests', { count: reqs.length })}</span>
         </div>
-        <DataTable className="!bg-transparent !border-0 !shadow-none !rounded-none [backdrop-filter:none]" columns={columns} data={reqs} caption={t('toPlan')} rowActions={rowActions} rowName={(r) => r.siteName} getRowId={(r) => r.id}
+        <DataTable className="!bg-transparent !border-0 !shadow-none !rounded-none [backdrop-filter:none]" columns={columns} data={reqs} caption={t('toPlan')} rowActions={role === 'exploitant' ? rowActions : undefined} rowName={rowName} getRowId={(r) => r.id}
           empty={<EmptyState icon="cal" title={t('noRequests')}>{t('noRequestsHint')}</EmptyState>} />
       </Card>
 
       <EventDetail event={detail} onClose={() => setDetail(null)} siteName={detail ? siteName(detail) : ''} role={role} />
       <MesModal open={mesOpen} onClose={() => setMesOpen(false)} />
-      <PlanRequestModal ctx={planFor} onClose={() => setPlanFor(null)} onPlanned={(d) => { setSelected(d); }} />
+      <PlanRequestModal ctx={planFor} defaultDate={selected} onClose={() => setPlanFor(null)} onPlanned={(d) => { setSelected(d); }} />
     </>
   );
 }
@@ -210,11 +211,11 @@ function MesModal({ open, onClose }) {
 }
 
 /** exploitant — drop / « Planifier… » a request: choose date, time and technician */
-function PlanRequestModal({ ctx: pf, onClose, onPlanned }) {
+function PlanRequestModal({ ctx: pf, defaultDate, onClose, onPlanned }) {
   const { t } = useTranslation('planning');
   const { t: tc } = useTranslation('common');
   const actx = useRoleCtx();
-  const { register, handleSubmit, formState: { errors } } = useForm({ values: pf ? { date: pf.date, time: '09:00', tech: ASSIGNABLE[0].id } : undefined });
+  const { register, handleSubmit, formState: { errors } } = useForm({ values: pf ? { date: pf.date || defaultDate, time: '09:00', tech: ASSIGNABLE[0].id } : undefined });
   if (!pf) return <Modal open={false} onClose={onClose} title="" />;
   const r = pf.request;
   const submit = (v) => {

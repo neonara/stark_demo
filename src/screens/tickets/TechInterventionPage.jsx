@@ -133,9 +133,9 @@ export default function TechInterventionPage({ params }) {
             <div key={p.id} className="flex justify-between items-center bg-white/45 rounded-field p-3">
               <span className="text-[14px]">{L(t, p.label)}</span>
               <span className="flex items-center gap-2.5">
-                <Button write variant="secondary" disabled={closed} onClick={() => setQty(p.id, -1)} aria-label={t('job.less', { part: L(t, p.label) })} className="!w-11 !h-11 !p-0 !rounded-chip">−</Button>
+                <Button write variant="secondary" disabled={closed} onClick={() => setQty(p.id, -1)} aria-label={t('job.less')} className="!w-11 !h-11 !p-0 !rounded-chip">−</Button>
                 <strong><bdi>{p.qty}</bdi></strong>
-                <Button write variant="secondary" disabled={closed} onClick={() => setQty(p.id, 1)} aria-label={t('job.more', { part: L(t, p.label) })} className="!w-11 !h-11 !p-0 !rounded-chip">+</Button>
+                <Button write variant="secondary" disabled={closed} onClick={() => setQty(p.id, 1)} aria-label={t('job.more')} className="!w-11 !h-11 !p-0 !rounded-chip">+</Button>
               </span>
             </div>
           ))}

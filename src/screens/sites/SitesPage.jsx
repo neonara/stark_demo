@@ -27,7 +27,8 @@ export default function SitesPage({ role }) {
   const [etat] = useQueryParam('etat');
   const [q, setQ] = useState('');
   const [f, setF] = useState({ status: 'all', client: 'all', phase: 'all', exploitant: 'all' });
-  const [modal, setModal] = useState(null); // { kind, id }
+  const [mq] = useQueryParam('modal'); // ?modal=modifier|affecter|desactiver|creer opens that dialog on first load (Maison Korba, as in the design)
+  const [modal, setModal] = useState(() => (({ modifier: 'edit', affecter: 'assign', desactiver: 'off' })[mq] ? { kind: ({ modifier: 'edit', affecter: 'assign', desactiver: 'off' })[mq], id: 'maison-korba' } : mq === 'creer' ? { kind: 'create' } : null)); // { kind, id }
   const [all] = useSlice('sites');
   const perimeter = ctx.perimeter;
   const rows = useMemo(() => rowsOf(perimeter), [perimeter]);
@@ -97,7 +98,7 @@ export default function SitesPage({ role }) {
   } else if (etat === 'vide' || !rows.length) {
     body = <div className="glass"><EmptyState icon="panel" title={t('list.emptyTitle')} action={add}>{t(role === 'installateur' ? 'list.emptyInstaller' : 'list.emptyHint')}</EmptyState></div>;
   } else if (isMap) body = shown.length ? <SitesMap rows={shown} role={role} /> : <div className="glass"><EmptyState icon="search" title={tc('table.empty')}>{tc('table.emptyHint')}</EmptyState></div>;
-  else body = <DataTable columns={columns} data={shown} getRowId={(r) => r.id} pageSize={10} rowActions={rowActions} rowName={(r) => r.name} caption={t('list.title')} />;
+  else body = <DataTable columns={columns} data={shown} getRowId={(r) => r.id} pageSize={10} rowActions={rowActions} rowName={(r) => r.name} actionsHeader={t('list.actionsCol')} caption={t('list.title')} />;
 
   return (
     <>

@@ -20,24 +20,24 @@ export const rate = (a, b) => (a === null || b === null || !b ? null : (a / b) *
 export const rangeLabel = (period, withYear = false) => `${withYear ? ddmmyyyy(period.from) : ddmm(period.from)}|${withYear ? ddmmyyyy(period.to) : ddmm(period.to)}`;
 
 /** i18n key + params describing a period */
-export function periodText(t, period, withYear = false) {
-  const [from, to] = rangeLabel(period, withYear).split('|');
-  if (period.kind === 'week') return t('period.weekOf', { from, to });
-  if (period.kind === 'month') return t(`period.month${period.from.slice(5, 7)}`, { year: period.from.slice(0, 4) }) + (period.to === TODAY && period.from.slice(0, 7) === TODAY.slice(0, 7) ? ` ${t('period.ongoing')}` : '');
+export function periodText(tr, period, withYear = false) {
+  const [from, to] = [ddmm(period.from), withYear ? ddmmyyyy(period.to) : ddmm(period.to)];
+  if (period.kind === 'week') return tr('period.weekOf', { from, to });
+  if (period.kind === 'month') return tr(`period.month${period.from.slice(5, 7)}`, { year: period.from.slice(0, 4) }) + (period.to === TODAY && period.from.slice(0, 7) === TODAY.slice(0, 7) ? ` ${tr('period.ongoing')}` : '');
   if (period.kind === 'year') return period.from.slice(0, 4);
   if (period.kind === 'day') return ddmmyyyy(period.from);
-  return t('period.range', { from, to });
+  return tr('period.range', { from, to });
 }
 
 /** the design week (default period) */
 export const DEFAULT_WEEK = { kind: 'week', from: DESIGN_WEEK_START, to: LAST_FULL_DAY };
 
 /** « Le 03/12, Villa Hammamet n'a envoyé aucune mesure de phase 3 » sentences of the incomplete days */
-export function incompleteNotes(t, rows, siteIds) {
+export function incompleteNotes(tr, rows, siteIds) {
   const out = [];
   rows.filter((r) => r.incomplete || r.missing).forEach((r) => {
     if (!r.date || r.date.length !== 10) return;
-    incompleteSitesOn(siteIds, r.date).forEach((x) => out.push(t('chart.siteMissingPhase', { date: ddmm(r.date), site: siteName(x.siteId), phase: x.phases.join(', ') })));
+    incompleteSitesOn(siteIds, r.date).forEach((x) => out.push(tr('chart.siteMissingPhase', { date: ddmm(r.date), site: siteName(x.siteId), phase: x.phases.join(', ') })));
   });
   return out;
 }

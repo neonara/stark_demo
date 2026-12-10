@@ -81,7 +81,7 @@ function OfficeTickets({ role }) {
     { id: 'assignee', header: t('col.assignee'), accessorFn: (r) => r.assigneeName ?? '', cell: ({ row: { original: r } }) => (
       r.assigneeName ? <>{r.assigneeName}{r.status === 'planned' && r.plannedFor ? ` · ${fmtDM(r.plannedFor, lng)}` : ''}</> : '—') },
     { id: 'open', header: '', enableSorting: false, cell: ({ row: { original: r } }) => (
-      <button type="button" onClick={() => setOpenId(r.id)} aria-label={`${t('openLink')} ${r.ref}`} className="font-bold text-[13px] text-brand underline-offset-2 hover:underline min-h-[24px]">{t('openLink')}</button>) },
+      <button type="button" onClick={() => setOpenId(r.id)} className="font-bold text-[13px] text-brand underline-offset-2 hover:underline min-h-[24px]">{t('openLink')}</button>) },
   ], [t, lng, age, role]);
 
   const tabs = [
@@ -140,7 +140,8 @@ function ExploitantTickets() {
   const ctx = useRoleCtx();
   const tickets = useScopedTickets();
   const rows = useRows(tickets);
-  const [tab, setTab] = useState('toAssign');
+  // no card selected = every open ticket (the design list shows them all); a card filters, a second click clears
+  const [tab, setTab] = useState(null);
   const [selId, setSelId] = useState('tk-1042');
   const [creating, setCreating] = useState(false);
 
@@ -152,7 +153,7 @@ function ExploitantTickets() {
     resolved: rows.filter((r) => r.status === 'closed' && minutesSince(r.closedAt) <= 7 * 1440),
   };
   const tabs = ['toAssign', 'assigned', 'inProgress', 'waiting', 'resolved'].map((k) => ({ value: k, label: t(`tabEx.${k}`), count: groups[k].length }));
-  const data = groups[tab];
+  const data = tab ? groups[tab] : [...groups.toAssign, ...groups.assigned, ...groups.inProgress, ...groups.waiting];
   const sel = rows.find((r) => r.id === selId) || data[0] || null;
 
   const columns = useMemo(() => [
@@ -165,13 +166,13 @@ function ExploitantTickets() {
     { id: 'tech', header: t('col.technician'), accessorFn: (r) => r.assigneeName ?? '', cell: ({ row: { original: r } }) => (
       r.assigneeName ? r.assigneeName : r.status === 'closed' ? '—' : <span className="text-danger font-semibold">{t('toAssignLabel')}</span>) },
     { id: 'select', header: '', enableSorting: false, cell: ({ row: { original: r } }) => (
-      <button type="button" onClick={() => setSelId(r.id)} aria-pressed={sel?.id === r.id} aria-label={`${t('openLink')} ${r.ref}`} className="font-bold text-[13px] text-brand hover:underline min-h-[24px]">{t('openLink')}</button>) },
+      <button type="button" onClick={() => setSelId(r.id)} aria-pressed={sel?.id === r.id} className="font-bold text-[13px] text-brand hover:underline min-h-[24px]">{t('openLink')}</button>) },
   ], [t, age, sel?.id]);
 
   return (
     <>
       <PageHeader title={t('title')} tag="P2" sub={t('sub.exploitant')} actions={<Button write onClick={() => setCreating(true)}>{t('openBtn')}</Button>} />
-      <ChipTabs tabs={tabs} value={tab} onChange={(v) => { setTab(v); const first = groups[v][0]; if (first) setSelId(first.id); }} label={t('tabsLabel')} countInline={false} />
+      <ChipTabs tabs={tabs} value={tab} onChange={(v) => { const next = v === tab ? null : v; setTab(next); const first = next ? groups[next][0] : null; if (first) setSelId(first.id); }} label={t('tabsLabel')} countInline={false} />
       <div className="flex flex-wrap gap-5 items-start">
         <div className="flex-[3_1_560px] min-w-0">
           <DataTable columns={columns} data={data} caption={t('title')} getRowId={(r) => r.id} initialSort={{ id: 'severity', desc: false }} onRowClick={(r) => setSelId(r.id)}
@@ -181,7 +182,7 @@ function ExploitantTickets() {
           {sel ? <TicketPanel key={sel.id} ticket={sel} role="exploitant" /> : <EmptyState icon="ticket" title={t('detail.none')} />}
         </aside>
       </div>
-      <CreateTicketModal open={creating} onClose={() => setCreating(false)} sites={ctx.perimeter} role="exploitant" onCreated={(tk) => { setTab('toAssign'); setSelId(tk.id); }} />
+      <CreateTicketModal open={creating} onClose={() => setCreating(false)} sites={ctx.perimeter} role="exploitant" onCreated={(tk) => { setTab(null); setSelId(tk.id); }} />
     </>
   );
 }

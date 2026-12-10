@@ -9,7 +9,7 @@ import { PlanArt, SatArt } from './mapArt';
 const PIN = { x: 53.8, y: 50 }; // the site is drawn at this point of the illustrative map
 
 /** Localisation map of the fiche site: « Plan » / « Satellite », zoom, full screen. Illustrative drawing — no tiles, no provider. */
-export default function FicheMap({ site, street, sea }) {
+export default function FicheMap({ site, street, sea, seaM = null }) {
   const { t } = useTranslation('sites');
   const [kind, setKind] = useState('plan');
   const [zoom, setZoom] = useState(1);
@@ -20,7 +20,7 @@ export default function FicheMap({ site, street, sea }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [full]);
-  const ariaMap = kind === 'plan' ? t('file.map.ariaPlan', { name: site.name }) : t('file.map.ariaSat', { name: site.name });
+  const ariaMap = kind === 'plan' ? (seaM ? t('file.map.ariaPlanSea', { name: site.name, street: street.toLocaleLowerCase(), dist: seaM }) : t('file.map.ariaPlan', { name: site.name })) : t('file.map.ariaSat', { name: site.name });
   const tab = (k) => cx('h-8 min-w-[44px] px-3.5 rounded-[10px] border-0 text-[13px] font-bold cursor-pointer', kind === k ? 'bg-brand text-white' : 'bg-transparent text-ink');
 
   return (
@@ -46,8 +46,8 @@ export default function FicheMap({ site, street, sea }) {
           <button type="button" aria-pressed={kind === 'sat'} onClick={() => setKind('sat')} className={tab('sat')}>{t('file.map.satellite')}</button>
         </div>
         <div className="absolute end-3 bottom-3 flex flex-col rounded-chip overflow-hidden shadow-[0_4px_14px_rgba(13,24,50,.18)]">
-          <button type="button" aria-label={t('map.zoomIn')} disabled={zoom >= 3} onClick={() => setZoom((z) => Math.min(3, z + 0.5))} className="w-9 h-9 min-w-[36px] border-0 border-b border-line bg-white text-ink text-[18px] font-bold cursor-pointer disabled:opacity-40">+</button>
-          <button type="button" aria-label={t('map.zoomOut')} disabled={zoom <= 1} onClick={() => setZoom((z) => Math.max(1, z - 0.5))} className="w-9 h-9 min-w-[36px] border-0 bg-white text-ink text-[18px] font-bold cursor-pointer disabled:opacity-40">−</button>
+          <button type="button" aria-label={t('map.zoomIn')} aria-disabled={zoom >= 3} onClick={() => setZoom((z) => Math.min(3, z + 0.5))} className="w-9 h-9 min-w-[36px] border-0 border-b border-line bg-white text-ink text-[18px] font-bold cursor-pointer aria-disabled:opacity-40">+</button>
+          <button type="button" aria-label={t('map.zoomOut')} aria-disabled={zoom <= 1} onClick={() => setZoom((z) => Math.max(1, z - 0.5))} className="w-9 h-9 min-w-[36px] border-0 bg-white text-ink text-[18px] font-bold cursor-pointer aria-disabled:opacity-40">−</button>
         </div>
         <button type="button" aria-label={full ? t('file.map.exitFull') : t('file.map.full')} aria-pressed={full} onClick={() => setFull((f) => !f)}
           className="absolute end-3 top-3 w-9 h-9 min-w-[36px] rounded-chip border-0 bg-white flex items-center justify-center cursor-pointer shadow-[0_4px_14px_rgba(13,24,50,.18)]">

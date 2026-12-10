@@ -46,11 +46,8 @@ export default function EstimatedBills({ role }) {
 
   const columns = useMemo(() => {
     const cols = [
-      { id: 'client', accessorKey: 'client', header: t('table.client'), enableSorting: false, cell: ({ row: { original: r } }) => (
-        <button type="button" onClick={(e) => { e.stopPropagation(); setSelId(r.id); }} aria-label={t('table.open', { client: r.client, period: periodLabel(r, lng) })}
-          className="font-bold text-ink text-start bg-transparent border-0 p-0 cursor-pointer min-h-[24px]">{r.client}</button>
-      ) },
-      { id: 'site', accessorKey: 'site', header: t('table.site'), enableSorting: false, cell: ({ row: { original: r } }) => <div className="whitespace-normal min-w-[120px]">{r.site}<div className="text-[12px] text-muted">{r.city}</div></div> },
+      { id: 'client', accessorKey: 'client', header: t('table.client'), enableSorting: false, cell: ({ row: { original: r } }) => <span className="font-bold text-ink">{r.client}</span> },
+      { id: 'site', accessorKey: 'site', header: t('table.site'), enableSorting: false, cell: ({ row: { original: r } }) => <><span>{r.site}</span><div className="text-[12px] text-muted">{r.city}</div></> },
     ];
     if (platform) cols.push({ id: 'org', accessorKey: 'org', header: t('table.org'), enableSorting: false, cell: ({ row: { original: r } }) => <div className="whitespace-normal min-w-[100px]">{r.org}</div> });
     cols.push(
@@ -67,7 +64,7 @@ export default function EstimatedBills({ role }) {
       { id: 'at', accessorKey: 'at', header: t('table.at'), enableSorting: false, cell: ({ row: { original: r } }) => <bdi className="text-ink-2">{fmtDayTime(r.at, lng)}</bdi> },
     );
     return cols;
-  }, [t, lng, platform, setSelId]);
+  }, [t, lng, platform]);
 
   return (
     <>
@@ -86,6 +83,7 @@ export default function EstimatedBills({ role }) {
       <DataTable
         columns={columns} data={shown} pageSize={20} getRowId={(r) => r.id} caption={t('table.caption')}
         initialSort={{ id: 'period', desc: true }} onRowClick={(r) => setSelId(r.id)}
+        rowLabel={(r) => t('table.open', { client: r.client, period: periodLabel(r, lng) })}
         empty={<EmptyState icon="search" title={t('table.emptyTitle')}>{t('table.emptyHint')}</EmptyState>}
       />
       <p className="m-0 text-[12px] text-muted">{t('footnote')}</p>

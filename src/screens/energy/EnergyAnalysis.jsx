@@ -34,7 +34,7 @@ export default function EnergyAnalysis({ role }) {
 
   const period = PERIOD_OPTIONS.find((p) => periodId(p) === periodSel) || PERIOD_OPTIONS[0];
   const allIds = useMemo(() => sites.map((s) => s.id), [sites]);
-  const siteIds = siteSel === 'all' ? allIds : [siteSel].filter((id) => allIds.includes(id));
+  const siteIds = useMemo(() => (siteSel === 'all' ? allIds : [siteSel].filter((id) => allIds.includes(id))), [siteSel, allIds]);
   const rows = useMemo(() => seriesFor({ siteIds, period, step, phase }), [siteIds, period, step, phase]);
   const { totals, flaggedDays } = useMemo(() => totalsOf(rows), [rows]);
   const noData = rows.every((r) => r.noData || r.missing);
@@ -52,7 +52,6 @@ export default function EnergyAnalysis({ role }) {
   const roleBase = ROLES[role].base;
   const unitKwh = 'kWh';
   const metricLabel = (m) => t(`series.${m}`);
-  const periodTexts = periodText(t, period);
   const kpis = [
     { key: 'production', sub: flaggedDays ? t('kpi.incomplete', { count: flaggedDays }) : t('kpi.complete') },
     { key: 'consumption', sub: t('kpi.sites', { count: siteIds.length }) },
@@ -131,7 +130,7 @@ export default function EnergyAnalysis({ role }) {
             <BalanceChart rows={rows} mode={action} height={380} ariaLabel={aria} lng={lng} />
           )}
           <p className="m-0 mt-2 text-[12px] leading-[18px] text-muted">
-            {t('chart.legendNote')}{notes.length ? ` ${notes.join(' ')}` : ''}{notes.length ? ` ${t('chart.dayIncomplete')}` : ''}
+            {t('chart.legendNote')}{notes.length ? ` ${notes.join(' ')}` : ''}
           </p>
         </Card>
 
@@ -149,7 +148,6 @@ export default function EnergyAnalysis({ role }) {
   return (
     <>
       <PageHeader title={t('analysis.title')} sub={lead} />
-      {ctx.readOnly && role === 'installateur' ? null : null}
       {body()}
     </>
   );

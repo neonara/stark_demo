@@ -28,7 +28,7 @@ export default function VerifyDrawer({ site, role, target, run, onRerun, onClose
           <button type="button" onClick={onClose} aria-label={tc('actions.close')} className="w-10 h-10 min-w-touch rounded-chip border border-line bg-white text-[18px] cursor-pointer"><Icon name="close" size={18} /></button>
         </div>
       )}>
-      <div className="flex flex-col gap-3.5 px-[22px] pt-3 pb-[18px]">
+      <div role="region" aria-label={t('check.dialogLabel')} className="flex flex-col gap-3.5 px-[22px] pt-3 pb-[18px]">
         <div role="status" className="flex items-center justify-between gap-2 rounded-field px-3.5 py-3 text-[15px] font-extrabold" style={{ background: bg, color: fg }}>
           {chk.summary}<span className="text-[12px] font-semibold">{t('check.at', { time: chk.time })}</span>
         </div>

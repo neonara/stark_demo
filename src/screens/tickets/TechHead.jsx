@@ -12,7 +12,7 @@ export default function TechHead({ children, className = '' }) {
     <header className={`tech-head text-white px-4 pt-5 pb-[18px] flex flex-col gap-3.5 ${className}`}>
       <div className="flex items-center gap-2.5">
         <LogoMark width={36} height={28} className="flex-none" />
-        <Link href="/v2/technicien/plus?etat=organisation" aria-label={t('tech.orgPicker', { org: ctx.org?.name })}
+        <Link href="/v2/technicien/plus?etat=organisation"
           className="flex-1 flex items-center gap-1.5 !text-white no-underline bg-white/10 rounded-chip px-3 py-2 text-[13px] font-semibold min-h-touch">
           {ctx.org?.name} <span className="opacity-70" aria-hidden="true">▾</span>
         </Link>

@@ -7,6 +7,7 @@
 //   views  : values accepted by ?vue=, tabs: values accepted by ?onglet=
 //   params : () => [{ param: 'value' }, …] to enumerate dynamic segments for static generation
 import { SITES } from '@/mocks/data';
+import { ORG_IDS } from '@/mocks/saOrgIds';
 
 const R = (role, path, family, title, extra = {}) => ({ role, path, family, title, ...extra });
 const siteIds = () => SITES.map((s) => ({ siteId: s.id }));
@@ -17,7 +18,7 @@ export const ROUTE_TABLE = [
   R('super-admin', 'energie', 'energy', 'nav.super-admin.energy'),
   R('super-admin', 'organisations', 'super-admin', 'nav.super-admin.organisations'),
   R('super-admin', 'organisations/nouvelle', 'super-admin', 'titles.newOrganisation'),
-  R('super-admin', 'organisations/:orgId', 'super-admin', 'titles.organisation', { params: () => [{ orgId: 'cap-bon-energie' }, { orgId: 'djerba-sun-install' }, { orgId: 'sahel-solaire-services' }] }),
+  R('super-admin', 'organisations/:orgId', 'super-admin', 'titles.organisation', { params: () => ORG_IDS.map((orgId) => ({ orgId })) }),
   R('super-admin', 'sources', 'super-admin', 'nav.super-admin.sources'),
   R('super-admin', 'factures', 'bills', 'nav.super-admin.bills'),
   R('super-admin', 'referentiels', 'super-admin', 'nav.super-admin.referentials', { tabs: ['codes-defauts', 'tarifs-steg'] }),

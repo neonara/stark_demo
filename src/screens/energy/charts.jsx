@@ -72,6 +72,11 @@ export function BalanceChart({ rows, mode, hidden = new Set(), height = 340, ari
   const cells = (key, fill) => data.map((r, i) => <Cell key={`${key}${i}`} fill={fill} fillOpacity={r.incomplete ? 0.4 : 1} />);
   return (
     <div role="img" aria-label={ariaLabel} dir="ltr" style={{ width: '100%', height, minWidth: 0 }}>
+      <ul className="sr-only" aria-hidden="true">
+        {rows.map((r) => <li key={r.key}>{r.missing ? `${r.label} · ${t('chart.missingShort')}` : mode === 'bilan'
+          ? `${r.label} · ${['production', 'consumption', 'selfConsumption', 'injection', 'stegSupplement'].map((k) => `${t(`series.${k}`)} ${fmtNum(r[k], 1, lng)} ${unit}`).join(' · ')}`
+          : `${r.label} · ${t(`series.${mode}`)} ${fmtNum(mode === 'quality' ? r.quality : r[mode], mode === 'quality' ? 0 : 1, lng)} ${unit}`}</li>)}
+      </ul>
       <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 800, height }}>
         <ComposedChart data={data} margin={{ top: 26, right: 8, bottom: 0, left: 0 }} barGap={3} barCategoryGap={dense ? '12%' : '24%'}>
           <HatchDefs id={hatchId} />

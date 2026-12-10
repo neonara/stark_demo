@@ -42,7 +42,7 @@ function AssignForm({ tk }) {
   };
   return (
     <form noValidate onSubmit={handleSubmit(onAssign)} className="flex flex-col gap-3.5">
-      <Field label={t('assign.to')} required error={errors.tech?.message}>
+      <Field label={`${t('assign.to')} `} required error={errors.tech?.message}>
         <select className="field !h-12" {...register('tech', { required: t('assign.error') })}>
           <option value="">{t('assign.placeholder')}</option>
           {ASSIGNABLE.map((a) => (

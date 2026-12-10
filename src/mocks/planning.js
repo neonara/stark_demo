@@ -30,7 +30,7 @@ export const MES_TARGETS = [
 export const AGENDA_SEED = [
   { id: 'ag-1', techId: 'u-karim', date: '2026-12-07', time: '14:30', durMin: 90, type: 'critical', title: '@fx.repairIso', siteId: 'maison-korba', jobId: 'int-2041' },
   { id: 'ag-2', techId: 'u-karim', date: '2026-12-07', time: '16:30', durMin: 60, type: 'major', title: '@fx.offlineGateway', siteId: 'villa-hammamet', jobId: null },
-  { id: 'ag-3', techId: 'u-karim', date: '2026-12-08', time: '09:00', durMin: 120, type: 'maintenance', title: '@fx.phase3', siteId: 'villa-hammamet', jobId: null },
+  { id: 'ag-3', techId: 'u-karim', date: '2026-12-08', time: '09:00', durMin: 120, type: 'maintenance', title: '@fx.phase3Full', siteId: 'villa-hammamet', jobId: null },
   { id: 'ag-4', techId: 'u-karim', date: '2026-12-09', time: '08:30', durMin: 210, type: 'mes', title: '@fx.endMesWith', who: 'Anis Bouzid', siteId: 'kiosque-soliman', jobId: null },
   { id: 'ag-5', techId: 'u-karim', date: '2026-12-10', time: '14:00', durMin: 60, type: 'maintenance', title: '@fx.cleaningPanels', siteId: 'dar-kelibia', jobId: null },
 ];

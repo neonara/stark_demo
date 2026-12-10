@@ -41,13 +41,13 @@ export default function AssistantChat({ messages, suggestions = [], onSend, pend
         </div>
       ) : null}
       <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex gap-2">
-        <label className="flex-1 min-w-0">
+        <label className="flex-1 min-w-0 flex gap-2">
           <span className="sr-only">{labels?.question || t('question')}</span>
           <input value={text} onChange={(e) => setText(e.target.value)} placeholder={labels?.placeholder || t('placeholder')} autoComplete="off"
-            className="w-full h-12 rounded-2xl border-0 bg-white/95 px-4 text-[15px] text-ink placeholder:text-[#5f6d88]" />
+            className="flex-1 min-w-0 h-12 rounded-2xl border-0 bg-white/95 px-4 text-[15px] text-ink placeholder:text-[#5f6d88]" />
+          <button type="submit" aria-label={labels?.send || t('send')} disabled={pending}
+            className="w-12 h-12 rounded-2xl bg-sun text-navy-2 text-[18px] font-extrabold flex-none disabled:opacity-60"><span className="rtl-flip inline-block" aria-hidden="true">➤</span></button>
         </label>
-        <button type="submit" aria-label={labels?.send || t('send')} disabled={pending || !text.trim()}
-          className="w-12 h-12 rounded-2xl bg-sun text-navy-2 text-[18px] font-extrabold flex-none disabled:opacity-60"><span className="rtl-flip inline-block" aria-hidden="true">➤</span></button>
       </form>
     </div>
   );

@@ -2,7 +2,6 @@
 // Small building blocks shared by the energy screens (roles, Super Admin, client, explorer).
 import { useTranslation } from 'react-i18next';
 import { cx } from '@/components/ui';
-import { fmtNum } from '@/lib/format';
 import { COLORS } from './charts';
 
 /** numbered step bubble: navy (desktop) or yellow (client phone, dark glass) */
@@ -71,7 +70,8 @@ export function KpiTile({ color, label, value, unit, sub, extra, className = '' 
 }
 
 /** « 1 459 » · « 206,1 » · « — » when the total does not exist (never 0) */
-export const num = (v, digits, lng) => (v === null || v === undefined ? '—' : fmtNum(v, digits, lng));
+const LOC = { fr: 'fr-FR', en: 'en-GB', ar: 'ar-TN-u-nu-latn' };
+export const num = (v, digits, lng) => (v === null || v === undefined ? '—' : new Intl.NumberFormat(LOC[lng] || 'fr-FR', { minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: true }).format(v));
 
 /** is the statement « the period has data » true? (some bar is drawn) */
 export const hasAnyData = (rows, key) => rows.some((r) => r[key] !== null && r[key] !== undefined);

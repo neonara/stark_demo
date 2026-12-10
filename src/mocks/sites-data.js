@@ -30,7 +30,7 @@ const dev = (name, sn, role, phase, installed) => ({ name, sn, role, phase, inst
 export const EXT = {
   'villa-hammamet': {
     quality: 'missing', since: '3 h 12', coords: [36.4002, 10.6167], gov: 'Nabeul', street: 'villa', access: 'villa', orient: ['south', 30], km: 12, min: 20,
-    commissioning: { date: '14/10/2026', by: 'Med Trabelsi' }, nextMaintenance: '14/04/2027', clientAccess: true, sea: 'hammamet',
+    commissioning: { date: '14/10/2026', by: 'Med Trabelsi' }, nextMaintenance: '14/04/2027', clientAccess: true, sea: 'hammamet', seaM: 300,
     today: { cut: '11:35', totals: { prod: 19.8, auto: 6.9, inj: 12.9, steg: 4.3 } },
     devices: [dev('Growatt MOD 10KTL3-X', 'GRT3A21045', 'inverter', null, '14/10/2026'), dev('PZEM-004T', 'PZ-0192', 'meter', 1, '14/10/2026'), dev('PZEM-004T', 'PZ-0193', 'meter', 2, '14/10/2026'), dev('PZEM-004T', 'PZ-0194', 'meter', 3, '14/10/2026')],
     srcState: [['offline', 48, '07/12/2026 11:35'], ['offline', 48, '07/12/2026 11:35'], ['offline', 48, '07/12/2026 11:35'], ['late', 45, '07/12/2026 10:58']],

@@ -50,8 +50,8 @@ export default function SitesMap({ rows, role }) {
             );
           })}
           <div className="absolute end-3 bottom-3 flex flex-col rounded-chip overflow-hidden shadow-[0_4px_14px_rgba(13,24,50,.18)]">
-            <button type="button" aria-label={t('map.zoomIn')} disabled={zoom >= ZMAX} onClick={() => setZoom((z) => Math.min(ZMAX, z + 0.5))} className="w-9 h-9 min-w-[36px] border-0 bg-white text-[18px] font-bold cursor-pointer border-b border-line disabled:opacity-40">+</button>
-            <button type="button" aria-label={t('map.zoomOut')} disabled={zoom <= ZMIN} onClick={() => setZoom((z) => Math.max(ZMIN, z - 0.5))} className="w-9 h-9 min-w-[36px] border-0 bg-white text-[18px] font-bold cursor-pointer disabled:opacity-40">−</button>
+            <button type="button" aria-label={t('map.zoomIn')} aria-disabled={zoom >= ZMAX} onClick={() => setZoom((z) => Math.min(ZMAX, z + 0.5))} className="w-9 h-9 min-w-[36px] border-0 bg-white text-[18px] font-bold cursor-pointer border-b border-line aria-disabled:opacity-40">+</button>
+            <button type="button" aria-label={t('map.zoomOut')} aria-disabled={zoom <= ZMIN} onClick={() => setZoom((z) => Math.max(ZMIN, z - 0.5))} className="w-9 h-9 min-w-[36px] border-0 bg-white text-[18px] font-bold cursor-pointer aria-disabled:opacity-40">−</button>
           </div>
           <div className="absolute start-3 top-3 flex flex-wrap gap-2.5 bg-white/[.92] rounded-chip px-3 py-2 text-[12px] shadow-[0_4px_14px_rgba(13,24,50,.12)]">
             {legend.map((l) => (

@@ -71,9 +71,9 @@ export default function SiteFile({ role, params }) {
       <Tabs label={t('file.tabs.label')} value={active} onChange={(v) => setTab(v === 'apercu' ? '' : v)}
         tabs={[
           { value: 'apercu', label: t('file.tabs.overview') },
-          { value: 'equipements', label: t('file.tabs.equipment'), count: `(${ext.devices.length})` },
-          { value: 'sources', label: t('file.tabs.sources'), count: `(${ext.devices.length})` },
-          { value: 'documents', label: t('file.tabs.docs'), count: `(${ext.docs.length})` },
+          { value: 'equipements', label: `${t('file.tabs.equipment')} (${ext.devices.length})` },
+          { value: 'sources', label: `${t('file.tabs.sources')} (${ext.devices.length})` },
+          { value: 'documents', label: `${t('file.tabs.docs')} (${ext.docs.length})` },
           { value: 'mes', label: t('file.tabs.mes') },
         ]}>
         <div className="flex flex-col gap-5">
@@ -127,7 +127,7 @@ function Overview({ site, role, street, lng, onCheck }) {
           {noData ? (
             <EmptyState icon="data" title={t('file.noMeasureTitle')}>{t('file.noMeasureHint')}</EmptyState>
           ) : (
-            <TimeChart data={data} xKey="x" unit="kW" height={220} ariaLabel={band ? t('file.chartAriaGap', { time: ext.today.cut }) : t('file.chartAria')} bands={band ? [{ ...band, label: t('file.missing') }] : []}
+            <TimeChart data={data} xKey="x" unit="kW" height={220} ariaLabel={band ? t('file.chartAriaGap', { time: lng === 'fr' ? ext.today.cut.replace(':', ' h ') : ext.today.cut }) : t('file.chartAria')} bands={band ? [{ ...band, label: t('file.missing') }] : []}
               series={[
                 { key: 'production', name: t('file.prod'), color: SERIES.production.color, type: 'area' },
                 { key: 'consumption', name: t('file.cons'), color: SERIES.consommation.color, type: 'line' },
@@ -147,7 +147,7 @@ function Overview({ site, role, street, lng, onCheck }) {
           <h2 className="m-0 mb-3 text-[16px] font-semibold">{t('file.info')}</h2>
           <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 text-[13px]">
             <dt className="text-muted">{t('file.linkedClient')}</dt>
-            <dd className="m-0">{role === 'installateur' ? <Link href={roleHref('installateur', 'clients')} className="font-semibold">{site.client}</Link> : <strong>{site.client}</strong>}{ext.clientAccess ? <> · {t('file.clientAccess')}</> : null}</dd>
+            <dd className="m-0">{role === 'installateur' || role === 'admin' ? <Link href={roleHref(role, role === 'admin' ? 'utilisateurs' : 'clients')} className="font-semibold">{site.client}</Link> : <strong>{site.client}</strong>}{ext.clientAccess ? <> · {t('file.clientAccess')}</> : null}</dd>
             <dt className="text-muted">{t('file.commissioning')}</dt>
             <dd className="m-0">{ext.commissioning ? <bdi>{ext.commissioning.date} · {t('file.validatedBy', { name: ext.commissioning.by })}</bdi> : <bdi>{t('file.scheduled', { date: ext.mes.find((m) => m[0] === 'scheduled')?.[1] || '—' })}</bdi>}</dd>
             <dt className="text-muted">{t('file.installer')}</dt>
@@ -161,7 +161,7 @@ function Overview({ site, role, street, lng, onCheck }) {
       </div>
 
       <Card className="flex flex-wrap gap-5 !p-5" aria-labelledby="loc-title">
-        <FicheMap site={site} street={ext.street ? t(`data.street.${ext.street}`).split(',')[0] : t('file.street')} sea={t(`map.sea.${ext.sea}`)} />
+        <FicheMap site={site} street={ext.street ? t(`data.street.${ext.street}`).split(',')[0] : t('file.street')} sea={t(`map.sea.${ext.sea}`)} seaM={ext.seaM ?? null} />
         <div className="flex flex-col gap-3.5 flex-[1_1_260px] min-w-0">
           <h2 id="loc-title" className="m-0 text-[16px] font-semibold">{t('file.location')}</h2>
           <div className="text-[14px]">{street}<br />{gov}</div>

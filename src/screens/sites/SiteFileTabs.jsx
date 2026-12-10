@@ -34,7 +34,7 @@ export function SourcesTable({ site, onCheck, withExport = false }) {
       )) },
     { id: 'state', header: t('file.cols.state'), accessorFn: (r) => t(`file.src.${r.state}`), cell: ({ row: { original: r } }) => stateBadge(t, r.state) },
     { id: 'check', header: () => <span className="sr-only-abs">{t('file.cols.actions')}</span>, enableSorting: false,
-      cell: ({ row: { original: r } }) => <button type="button" onClick={() => onCheck(r.i)} aria-label={`${t('file.check')} — ${r.name} ${r.sn}`} className="h-8 px-3 rounded-chip border border-brand bg-white text-brand font-semibold cursor-pointer hover:bg-brand-soft">{t('file.check')}</button> },
+      cell: ({ row: { original: r } }) => <button type="button" onClick={() => onCheck(r.i)} className="h-8 px-3 rounded-chip border border-brand bg-white text-brand font-semibold cursor-pointer hover:bg-brand-soft">{t('file.check')}</button> },
   ], [t, onCheck]);
   const getCsv = () => ({
     columns: [

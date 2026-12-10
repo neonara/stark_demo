@@ -33,13 +33,13 @@ function AssistantFab({ label }) {
 }
 
 /** write control as a link/button of the phone app: locked (tooltip « Compte en lecture seule ») in a read-only account */
-function WriteLink({ href, className, lockedClassName, children, label }) {
+function WriteLink({ href, className, lockedClassName, children, lockedChildren }) {
   const ctx = useRoleCtx();
   const { t } = useTranslation();
   if (ctx?.readOnly) {
     return (
       <span className="relative inline-flex group">
-        <span role="button" aria-disabled="true" title={t('readOnly')} tabIndex={0} aria-label={`${label} — ${t('readOnly')}`} className={lockedClassName}><Lock size={14} />{children}</span>
+        <span role="button" aria-disabled="true" title={t('readOnly')} tabIndex={0} className={lockedClassName}><Lock size={14} />{lockedChildren ?? children}</span>
         <span role="tooltip" className="hidden group-hover:block group-focus-within:block absolute top-12 end-0 w-[190px] bg-white text-ink text-[12px] font-bold px-2.5 py-2 rounded-[10px] shadow-[0_8px_20px_rgba(0,0,0,.3)] z-10">{t('readOnly')}</span>
       </span>
     );
@@ -119,7 +119,7 @@ function FirstTime({ t, lng }) {
             <span>REPORT ……… <strong className="bg-sun text-navy-2 px-1 py-px rounded">64 kWh</strong></span>
           </div>
         </div>
-        <WriteLink href={REPORT_URL} label={t('client.first.addFirst')} className="h-12 rounded-field bg-sun !text-navy-2 font-extrabold no-underline flex items-center justify-center"
+        <WriteLink href={REPORT_URL} className="h-12 rounded-field bg-sun !text-navy-2 font-extrabold no-underline flex items-center justify-center"
           lockedClassName="h-12 rounded-field bg-white/[.18] text-white/55 font-extrabold flex items-center justify-center gap-1.5 cursor-not-allowed w-full">{t('client.first.addFirst')}</WriteLink>
         <div className="text-[12px] text-white/[.78] text-center">{t('client.first.later')}</div>
       </section>
@@ -149,6 +149,7 @@ function RealForm({ t, row, who, lng }) {
     setFileErr(''); setFile(f.name);
   };
   const submit = ({ amount }) => {
+    if (readOnly) return;
     if (!row.complete) { notify.error(t('client.real.cannotCompare')); return; }
     if (saveRealInvoice(row.id, parseNum(amount), file, who)) notify.success(t('client.real.saved'));
   };
@@ -159,7 +160,7 @@ function RealForm({ t, row, who, lng }) {
         {t('client.real.amount')}
         <span className={`flex items-center h-[46px] rounded-field bg-white/95 text-ink px-3 justify-between ${errors.amount ? 'ring-2 ring-danger' : ''}`}>
           <input inputMode="decimal" aria-label={t('client.real.amount')} aria-invalid={errors.amount ? true : undefined} aria-describedby={errors.amount ? 'real-err' : undefined}
-            className="border-0 outline-none w-[70%] bg-transparent" {...guard}
+            className="border-0 outline-none w-[70%] bg-transparent" {...(readOnly ? { readOnly: true, 'aria-readonly': true, title: guard.title } : {})}
             {...register('amount', { required: t('form.required'), validate: (v) => { const n = parseNum(v); return Number.isNaN(n) ? t('form.number') : n > 0 ? true : t('form.positive'); } })} />
           <span className="text-muted">DT</span>
         </span>
@@ -273,7 +274,7 @@ function ReportCards({ t, groups, etat, lng }) {
                     {r.reason ? <div className={sub}>{r.reason} · {fmtDay(r.at.slice(0, 10), lng)}</div> : null}
                     {!r.invoiceNo && !exp && !r.reason ? <div className={sub}>{t('client.rv.enteredOn', { date: fmtDay(r.at.slice(0, 10), lng) })}</div> : null}
                     {gi === 0 && !hasPending && !exp ? (
-                      <WriteLink href={`${REPORT_URL}?corriger=${r.id}`} label={t('client.rv.correct')} className="text-[12px] font-bold inline-flex items-center min-h-[44px]"
+                      <WriteLink href={`${REPORT_URL}?corriger=${r.id}`} className="text-[12px] font-bold inline-flex items-center min-h-[44px]"
                         lockedClassName="text-[12px] font-bold text-white/45 inline-flex gap-1 items-center min-h-[44px] cursor-not-allowed">{t('client.rv.correct')}</WriteLink>
                     ) : null}
                   </div>
@@ -355,9 +356,9 @@ function Loaded({ lng, etat }) {
       </section>
 
       <nav aria-label={t('client.periodNav')} className={`${glass} !p-1.5 flex items-center justify-between`}>
-        <button type="button" onClick={() => setIdx(Math.max(0, i - 1))} disabled={i === 0} aria-label={t('client.prev')} className={`${navBtn} disabled:opacity-35`}><span aria-hidden="true" className="rtl-flip">‹</span></button>
+        <button type="button" onClick={() => { if (i > 0) setIdx(i - 1); }} aria-label={t('client.prev')} className={`${navBtn} ${i === 0 ? 'opacity-35 !cursor-default' : ''}`}><span aria-hidden="true" className="rtl-flip">‹</span></button>
         <div className="text-center" aria-live="polite"><div className="text-[12px] text-white/75">{t('client.periodNav')}</div><div className="font-extrabold"><bdi>{periodLabel(row, lng)}</bdi></div></div>
-        <button type="button" onClick={() => setIdx(Math.min(rows.length - 1, i + 1))} disabled={i === rows.length - 1} aria-label={t('client.next')} className={`${navBtn} disabled:opacity-35`}><span aria-hidden="true" className="rtl-flip">›</span></button>
+        <button type="button" onClick={() => { if (i < rows.length - 1) setIdx(i + 1); }} aria-label={t('client.next')} className={`${navBtn} ${i === rows.length - 1 ? 'opacity-35 !cursor-default' : ''}`}><span aria-hidden="true" className="rtl-flip">›</span></button>
       </nav>
 
       <div className="grid grid-cols-2 gap-2.5">
@@ -398,8 +399,8 @@ function Loaded({ lng, etat }) {
       <section aria-labelledby="rep-t" className="flex flex-col gap-2.5">
         <div className="flex justify-between items-center gap-2">
           <h2 id="rep-t" className="m-0 text-[19px] font-extrabold">{t('client.myReport')}</h2>
-          <WriteLink href={REPORT_URL} label={t('client.add')} className="h-[44px] px-3.5 rounded-field bg-sun !text-navy-2 font-extrabold no-underline inline-flex items-center"
-            lockedClassName="h-[44px] px-3.5 rounded-field bg-white/[.18] text-white/55 font-extrabold inline-flex items-center gap-1.5 cursor-not-allowed">{t('client.add')}</WriteLink>
+          <WriteLink href={REPORT_URL} className="h-[44px] px-3.5 rounded-field bg-sun !text-navy-2 font-extrabold no-underline inline-flex items-center"
+            lockedClassName="h-[44px] px-3.5 rounded-field bg-white/[.18] text-white/55 font-extrabold inline-flex items-center gap-1.5 cursor-not-allowed" lockedChildren={t('client.addLocked')}>{t('client.add')}</WriteLink>
         </div>
         <p className="m-0 text-[13px] leading-[19px] text-white/[.78]">{t('client.reportHelp')}</p>
         <ReportCards t={t} groups={groups} etat={etat} lng={lng} />

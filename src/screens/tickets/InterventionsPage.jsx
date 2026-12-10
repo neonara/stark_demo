@@ -1,5 +1,5 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Badge, Button, Card, DataTable, EmptyState, Field, Modal, PageHeader, notify } from '@/components/ui';
@@ -48,7 +48,7 @@ export default function InterventionsPage({ role }) {
     { value: 'done', label: t('intTab.done'), count: groups.done.length },
   ];
   const data = groups[tab];
-  const lastReport = groups.done.slice().sort((a, b) => (a.date < b.date ? 1 : -1))[0] || null;
+  const lastReport = groups.done.slice().sort((a, b) => (a.date === b.date ? (a.ref < b.ref ? 1 : -1) : a.date < b.date ? 1 : -1))[0] || null;
   const sel = rows.find((r) => r.id === selId) || lastReport;
 
   const columns = useMemo(() => [
@@ -60,10 +60,11 @@ export default function InterventionsPage({ role }) {
     { id: 'status', header: t('col.status'), accessorFn: (r) => r.status, cell: ({ row }) => <IntStatus status={row.original.status} /> },
   ], [t, lng]);
 
-  const rowActions = role === 'exploitant' ? (r) => [
+  const rowActions = useCallback((r) => [
     { label: r.status === 'planned' ? t('plan.replan') : t('plan.plan'), write: true, disabled: r.status === 'done' || r.status === 'enroute', onClick: () => setPlanning(r) },
     { label: t('plan.seeReport'), onClick: () => setSelId(r.id) },
-  ] : undefined;
+  ], [t]);
+  const rowName = useCallback((r) => r.ref, []);
 
   const downloadPdf = (r) => {
     logAudit({ actor: ctx.user?.name, role: ctx.role, action: 'export PDF', target: r.ref });
@@ -78,7 +79,7 @@ export default function InterventionsPage({ role }) {
         <div className="flex-[3_1_560px] min-w-0">
           <Card padded={false} className="p-3">
             <DataTable key={tab} className={FLAT_TABLE} columns={columns} data={data} caption={t('intTitle')} getRowId={(r) => r.id} initialSort={{ id: 'date', desc: tab === 'done' }}
-              onRowClick={(r) => setSelId(r.id)} rowActions={rowActions} rowName={(r) => r.ref}
+              onRowClick={(r) => setSelId(r.id)} rowActions={role === 'exploitant' ? rowActions : undefined} rowName={rowName}
               empty={<EmptyState icon="wrench" title={t('intEmpty')}>{t('intEmptyHint')}</EmptyState>} />
           </Card>
         </div>
