@@ -103,7 +103,11 @@
     "removeFile": "Retirer la capture",
     "submit": "Envoyer la demande",
     "copy": "Copie envoyée à {{email}}",
-    "sent": "Demande {{id}} envoyée à l’équipe STARK."
+    "sent": "Demande {{id}} envoyée à l’équipe STARK.",
+    "escalate": "Transmettre à STARK (support niveau 2)",
+    "escalateHint": "STARK ne reçoit que les demandes que vous choisissez de transmettre. Il n’a pas accès aux données de votre entreprise.",
+    "toAdminHint": "Votre demande est suivie par votre Admin client. Lui seul peut la transmettre à STARK.",
+    "sentEscalated": "Demande {{id}} transmise à STARK."
   },
   "faq": {
     "title": "Questions fréquentes",
@@ -168,7 +172,7 @@
   },
   "l2": {
     "title": "Support niveau 2",
-    "sub": "Les demandes que les organisations font remonter à STARK.",
+    "sub": "Les demandes que les Admin client choisissent de transmettre à STARK.",
     "kpi": {
       "open": "Ouvertes",
       "openSub_one": "dont {{count}} haute",
@@ -242,9 +246,9 @@
   },
   "l2seed": {
     "l0142": {
-      "subject": "Écart production Growatt vs compteur",
-      "m1": "Sur Villa Hammamet, la production lue sur l’onduleur dépasse de 8 % celle du compteur depuis lundi. Capture jointe.",
-      "m2": "Vérifier le rapport du transformateur de courant sur PZ-0192.",
+      "subject": "Écart de production persistant",
+      "m1": "Un écart de production persiste depuis lundi entre l’onduleur et le compteur. Capture d’écran jointe : nous ne partageons que ce document.",
+      "m2": "Demander à l’Admin client les éléments utiles. STARK n’a pas accès aux données de l’entreprise.",
       "m3": "Merci. Nous analysons les mesures de la semaine et revenons vers vous demain."
     },
     "l0141": {

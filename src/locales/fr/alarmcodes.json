@@ -1,0 +1,30 @@
+{
+  "title": "Codes alarme",
+  "sub": "Les codes d’alarme des onduleurs de votre organisation : à chaque code correspond une gravité.",
+  "readonlyNote": "Vous consultez ces codes en lecture seule : ils sont gérés par l’Admin client et l’installateur.",
+  "counters": "Compteurs des codes",
+  "kpi": { "total": "Codes enregistrés", "totalSub": "dans votre organisation", "brandSub": "codes" },
+  "searchLabel": "Rechercher un code alarme",
+  "searchPh": "Rechercher un code, un type, une description…",
+  "filtered": "{{count}} code affiché sur {{total}}.",
+  "f": { "brand": "Marque", "type": "Type d’alarme", "code": "Code constructeur", "severity": "Gravité", "description": "Description" },
+  "sev": { "critical": "Critique", "major": "Majeure", "minor": "Mineure", "info": "Information" },
+  "col": { "brand": "Marque", "type": "Type d’alarme", "code": "Code constructeur", "severity": "Gravité", "description": "Description", "createdAt": "Ajouté le" },
+  "act": { "add": "+ Ajouter un code", "edit": "Modifier", "delete": "Supprimer", "actions": "Actions" },
+  "form": {
+    "addTitle": "Ajouter un code alarme",
+    "editTitle": "Modifier le code alarme",
+    "subtitle": "Le code est enregistré pour votre organisation.",
+    "add": "Ajouter",
+    "duplicate": "Ce code existe déjà pour cette marque."
+  },
+  "confirm": { "title": "Supprimer ce code alarme ?", "body": "Le code {{code}} de la marque {{brand}} sera supprimé de votre organisation. Cette action est inscrite au journal d’audit." },
+  "toast": { "added": "Code {{code}} ({{brand}}) ajouté.", "saved": "Code {{code}} ({{brand}}) modifié.", "deleted": "Code {{code}} ({{brand}}) supprimé." },
+  "empty": {
+    "title": "Aucun code alarme",
+    "manage": "Ajoutez les codes d’alarme de vos onduleurs pour les retrouver dans les tickets.",
+    "readonly": "L’Admin client ou l’installateur n’a encore enregistré aucun code.",
+    "noResult": "Aucun code pour ces filtres",
+    "noResultHint": "Modifiez ou réinitialisez les filtres pour revoir toute la liste."
+  }
+}

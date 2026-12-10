@@ -1,633 +1,460 @@
 {
- "common": {
-  "excelHint": "Tableau mis en forme, une feuille par site",
-  "perPage": "{{count}} par page",
-  "prev": "Page précédente",
-  "next": "Page suivante",
-  "page": "Page {{n}}"
- },
- "dayCount_one": "{{count}} jour",
- "dayCount_other": "{{count}} jours",
- "dayUnit_one": "jour",
- "dayUnit_other": "jours",
- "status": {
-  "trial": "Essai",
-  "active": "Actif",
-  "read-only": "Lecture seule",
-  "suspended": "Suspendu"
- },
- "series": {
-  "production": "Production",
-  "consumption": "Consommation",
-  "selfConsumption": "Autoconsommation"
- },
- "dash": {
-  "title": "Tableau de bord Super Admin",
-  "sub": "Vue globale de la plateforme STARK · {{date}}",
-  "period": "Période",
-  "lastDays_one": "{{count}} dernier jour",
-  "lastDays_other": "{{count}} derniers jours",
-  "create": "+ Créer une organisation",
-  "kpi": {
-   "active": "Organisations actives",
-   "activeSub": "sur {{total}} créées",
-   "sites": "Sites surveillés",
-   "sitesSub": "{{online}} en ligne · {{offline}} hors ligne",
-   "production_one": "Production {{count}} jour",
-   "production_other": "Production {{count}} jours",
-   "productionSub": "toutes organisations",
-   "trials": "Essais ≤ 5 jours",
-   "trialsTomorrow_one": "dont {{count}} demain",
-   "trialsTomorrow_other": "dont {{count}} demain",
-   "trialsSub": "à activer ou prolonger"
+  "common": {
+    "excelHint": "Tableau mis en forme, une feuille par site",
+    "perPage": "{{count}} par page",
+    "prev": "Page précédente",
+    "next": "Page suivante",
+    "page": "Page {{n}}"
   },
-  "chart": {
-   "title": "Production et consommation globales",
-   "period": "Période du graphique",
-   "jour": "Jour",
-   "semaine": "Semaine",
-   "mois": "Mois",
-   "annee": "Année",
-   "aria": {
-    "day": "Courbe du jour par quart d’heure jusqu’à 14 h 45 : production jusqu’à environ 540 kWh, consommation entre 160 et 230 kWh",
-    "week": "Production, consommation et autoconsommation par jour sur la semaine ; le jour en cours n’est pas compté",
-    "month": "Production, consommation et autoconsommation par jour sur 30 jours ; le jour en cours n’est pas compté",
-    "year": "Production, consommation et autoconsommation par mois sur 2026 ; décembre est en cours"
-   },
-   "caption": {
-    "day": "kWh par quart d'heure · toutes organisations · maintenant 14:47",
-    "week": "kWh par jour · toutes organisations · le 07/12 (jour en cours) n’est pas compté",
-    "month": "kWh par jour · toutes organisations · le 07/12 (jour en cours) n’est pas compté",
-    "year": "kWh par mois · toutes organisations · décembre en cours, non compté"
-   },
-   "analyse": "Analyser dans Énergie ›"
-  },
-  "byStatus": "Organisations par statut",
-  "donutAria": "{{total}} organisations : {{trial}} en essai, {{active}} actives, {{ro}} en lecture seule, {{susp}} suspendues",
-  "orgsWord": "organisations",
-  "activity": "Activité récente",
-  "seeAll": "Voir tout →",
-  "act": {
-   "orgCreated": "Nouvelle organisation",
-   "orgCreatedDetail": "{{who}} · essai {{count}} jours",
-   "trialExtended": "Essai prolongé",
-   "trialExtendedDetail": "{{who}} · +{{count}} jours",
-   "userInvited": "Utilisateur invité",
-   "siteOffline": "Site hors ligne",
-   "orgActivated": "Organisation activée",
-   "statusChanged": "Statut modifié"
-  },
-  "hoursAgo": "il y a {{n}} h",
-  "hoursMinAgo": "il y a {{h}} h {{m}}",
-  "yesterdayAt": "hier, {{at}}",
-  "justNow": "à l’instant",
-  "orgs": "Organisations",
-  "allOrgs": "Voir toutes les organisations →",
-  "actions": "Actions",
-  "manage": "Gérer",
-  "expired": "expiré",
-  "collect": {
-   "title": "État de la collecte",
-   "growatt": "API onduleurs Growatt",
-   "operational": "Opérationnelle",
-   "pzem": "Compteurs PZEM",
-   "connected": "{{n}} / {{total}} connectés",
-   "calc": "Calculs énergie",
-   "operationalPl": "Opérationnels",
-   "last": "Dernière collecte",
-   "offlineTitle": "sites hors ligne",
-   "offlineSub_one": "dont {{count}} depuis plus de 24 h ›",
-   "offlineSub_other": "dont {{count}} depuis plus de 24 h ›"
-  },
-  "followTitle": "Essais à suivre",
-  "followText_one": "{{count}} organisation termine son essai dans les 5 prochains jours, dont {{name}} demain.",
-  "followText_other": "{{count}} organisations terminent leur essai dans les 5 prochains jours, dont {{name}} demain.",
-  "followTextNoTomorrow_one": "{{count}} organisation termine son essai dans les 5 prochains jours.",
-  "followTextNoTomorrow_other": "{{count}} organisations terminent leur essai dans les 5 prochains jours.",
-  "seeTrials": "Voir les essais →"
- },
- "orgs": {
-  "title": "Organisations",
-  "tabAll": "Toutes",
-  "filterStatus": "Filtrer par statut",
-  "search": "Rechercher",
-  "searchPh": "Rechercher une organisation, un e-mail…",
-  "type": "Type",
-  "all": "Tous",
-  "gov": "Gouvernorat",
-  "allGov": "Tous",
-  "trialEnd": "Fin d'essai",
-  "within_one": "Dans {{count}} jour",
-  "within_other": "Dans {{count}} jours",
-  "expired": "Expiré",
-  "cols": {
-   "org": "Organisation",
-   "status": "Statut",
-   "trial": "Essai",
-   "admin": "Admin principal",
-   "sites": "Sites",
-   "users": "Utilisateurs",
-   "prod30": "Production 30 j",
-   "created": "Créée le",
-   "type": "Type",
-   "actions": "Actions"
-  },
-  "csvEmail": "E-mail admin",
-  "invitePending": "Invitation en attente",
-  "daysLeft_one": "{{count}} j restant",
-  "daysLeft_other": "{{count}} j restants",
-  "expiredOn": "Expiré le {{date}}",
-  "actionsFor": "Actions pour {{name}}"
- },
- "orgMenu": {
-  "open": "Ouvrir la fiche",
-  "extend": "Prolonger l’essai",
-  "activate": "Activer l’organisation",
-  "resend": "Renvoyer l’invitation",
-  "resent": "Invitation renvoyée à {{email}}.",
-  "accessLog": "Voir le journal d’accès",
-  "readOnly": "Passer en lecture seule",
-  "suspend": "Suspendre l’organisation",
-  "reactivate": "Réactiver l’organisation"
- },
- "modal": {
-  "cancel": "Annuler",
-  "days": "Nombre de jours",
-  "daysRange": "Entre 1 et 60 jours.",
-  "newEnd": "Nouvelle fin d'essai : {{date}}",
-  "reason": "Motif",
-  "reasonPlaceholder": "Expliquez la raison de ce changement de statut",
-  "reasonMin": "Le motif est obligatoire (10 caractères minimum).",
-  "inform": "Informer l'administrateur par e-mail",
-  "extend": {
-   "title": "Prolonger l'essai de {{name}}",
-   "desc": "L'organisation reste en essai, avec toutes ses fonctions. L'administrateur sera informé de la nouvelle date.",
-   "submit": "Prolonger l'essai"
-  },
-  "activate": {
-   "title": "Activer {{name}}",
-   "desc": "L’essai gratuit prend fin : l’organisation passe en statut Actif avec toutes ses fonctions. Aucun paiement en ligne.",
-   "submit": "Activer"
-  },
-  "readOnly": {
-   "title": "Passer {{name}} en lecture seule",
-   "desc": "Les utilisateurs peuvent consulter leurs données mais ne peuvent plus rien modifier. Les contrôles d’écriture restent visibles et désactivés.",
-   "submit": "Passer en lecture seule"
-  },
-  "suspend": {
-   "title": "Suspendre {{name}}",
-   "desc": "Les utilisateurs de l’organisation ne peuvent plus se connecter. Les données sont conservées.",
-   "submit": "Suspendre"
-  },
-  "reactivate": {
-   "title": "Réactiver {{name}}",
-   "desc": "L’organisation retrouve l’accès à la plateforme avec le statut Actif.",
-   "submit": "Réactiver"
-  },
-  "done": {
-   "extend": "Essai de {{name}} prolongé jusqu’au {{date}}.",
-   "activate": "{{name}} est maintenant active.",
-   "readOnly": "{{name}} est passée en lecture seule.",
-   "suspend": "{{name}} est suspendue.",
-   "reactivate": "{{name}} est réactivée."
-  }
- },
- "create": {
-  "title": "Créer une organisation",
-  "sub": "Créez l’espace d’une entreprise cliente et invitez son premier administrateur. L’essai gratuit démarre tout de suite.",
-  "company": "Entreprise",
-  "name": "Raison sociale",
-  "type": "Type",
-  "typeB2B": "Entreprise qui installe ou exploite pour ses clients",
-  "typeB2C": "Entreprise qui gère directement des particuliers",
-  "taxId": "Matricule fiscal",
-  "taxIdFormat": "Format attendu : 1234567/A/M/000.",
-  "gov": "Gouvernorat",
-  "choose": "Choisir…",
-  "city": "Ville",
-  "contact": "Contact principal",
-  "contactName": "Nom du contact",
-  "email": "E-mail",
-  "phone": "Téléphone",
-  "admin": "Premier administrateur",
-  "first": "Prénom",
-  "last": "Nom",
-  "inviteHint": "Il recevra une invitation pour activer son compte.",
-  "same": "Identique au contact principal",
-  "trial": "Essai",
-  "days": "Durée de l’essai (jours)",
-  "daysHint": "Entre 1 et 60 jours · fin le {{date}}",
-  "daysRange": "Saisissez un nombre entier entre 1 et 60.",
-  "note": "Note interne",
-  "noteHint": "Visible uniquement par l’équipe STARK",
-  "recap": "Récapitulatif",
-  "recapCompany": "Entreprise",
-  "recapTrial": "Essai",
-  "recapDays_one": "{{count}} jour, du {{from}} au {{to}}",
-  "recapDays_other": "{{count}} jours, du {{from}} au {{to}}",
-  "recapInvite": "Invitation",
-  "recapStatus": "Statut",
-  "submit": "Créer et envoyer l’invitation",
-  "noPayment": "Aucun paiement en ligne : l’activation se fait ensuite par STARK depuis la fiche organisation.",
-  "done": "{{name}} créée. Invitation envoyée à {{email}}."
- },
- "fiche": {
-  "notFound": "Organisation introuvable",
-  "backToList": "Retour aux organisations",
-  "meta": "Créée le {{date}} · {{city}} · admin {{admin}}",
-  "elapsedAria": "{{done}} jours écoulés sur {{total}}",
-  "daysLeft_one": "{{count}} jour restant",
-  "daysLeft_other": "{{count}} jours restants",
-  "outOf": "sur {{total}} · fin le {{date}}",
-  "state": {
-   "active": "Organisation active",
-   "read-only": "Lecture seule",
-   "suspended": "Accès suspendu"
-  },
-  "stateSub": {
-   "active": "Toutes les fonctions sont disponibles",
-   "read-only": "Consultation uniquement",
-   "suspended": "Les utilisateurs ne peuvent plus se connecter"
-  },
-  "extend": "Prolonger l'essai",
-  "activate": "Activer",
-  "suspend": "Suspendre",
-  "info": "Informations",
-  "modify": "Modifier",
-  "editInfo": "Modifier les informations de {{name}}",
-  "infoSaved": "Informations enregistrées.",
-  "taxId": "Matricule fiscal",
-  "address": "Adresse",
-  "contact": "Contact principal",
-  "contactName": "Nom du contact",
-  "adminMain": "Admin principal",
-  "invited": "invitation en attente",
-  "activated": "activé",
-  "usage": "Usage",
-  "sites": "Sites",
-  "sitesSub": "{{ok}} en service · {{off}} hors ligne",
-  "users": "Utilisateurs",
-  "usersSub": "{{techs}} techniciens · {{clients}} clients",
-  "aiUsage": "Usage IA · W7",
-  "aiOn": "Activé",
-  "aiOff": "Non activé",
-  "seeEnergy": "Voir l'énergie de cette organisation ›",
-  "lastChanges": "Derniers changements de statut",
-  "tabsLabel": "Sections de la fiche",
-  "tabs": {
-   "overview": "Aperçu",
-   "users": "Utilisateurs ({{count}})",
-   "sites": "Sites ({{count}})",
-   "history": "Historique des statuts",
-   "notes": "Notes internes"
-  },
-  "cols": {
-   "name": "Nom",
-   "email": "E-mail",
-   "role": "Rôle",
-   "state": "État",
-   "last": "Dernière connexion",
-   "site": "Site",
-   "city": "Ville",
-   "phase": "Phase"
-  },
-  "userState": {
-   "active": "Actif",
-   "disabled": "Désactivé",
-   "invited": "Invitation en attente"
-  },
-  "phase": {
-   "tri": "Triphasé",
-   "mono": "Monophasé"
-  },
-  "siteStatus": {
-   "ok": "En service",
-   "fault": "En défaut",
-   "offline": "Hors ligne",
-   "commissioning": "Mise en service"
-  },
-  "hist": {
-   "create": "Création · Essai {{days}} jours",
-   "reminder": "Rappel J-{{n}} envoyé",
-   "extend": "Essai prolongé · +{{days}} jours",
-   "trial": "Essai relancé · {{days}} jours",
-   "active": "Organisation activée",
-   "read-only": "Passée en lecture seule",
-   "suspended": "Organisation suspendue",
-   "reactivate": "Organisation réactivée"
-  },
-  "system": "Système",
-  "reasonLabel": "Motif :",
-  "newNote": "Nouvelle note",
-  "addNote": "Ajouter la note",
-  "noNotes": "Aucune note interne",
-  "noteAdded": "Note ajoutée.",
-  "noteRequired": "Saisissez la note."
- },
- "sources": {
-  "title": "Sources de mesure",
-  "sub": "Vérifiez que chaque site est relié aux bons compteurs et qu’ils envoient bien leurs mesures.",
-  "kpi": {
-   "connected": "Sources connectées",
-   "late": "En retard (> 30 min)",
-   "lateSub": "dont {{n}} à {{place}}",
-   "offline": "Hors ligne (> 24 h)",
-   "offlineSub": "{{n}} depuis plus de 3 jours",
-   "incomplete": "Sites incomplets",
-   "incompleteSub": "source manquante"
-  },
-  "searchPh": "Rechercher un site, un n° de série…",
-  "org": "Organisation",
-  "allFem": "Toutes",
-  "all": "Tous",
-  "type": "Type de source",
-  "types": {
-   "inverter": "Onduleur Growatt (API)",
-   "pzem": "Compteur PZEM-004T"
-  },
-  "measure": "Mesure",
-  "measures": {
-   "production": "Production",
-   "consumption": "Consommation"
-  },
-  "stateFilter": "État",
-  "state": {
-   "connected": "Connectée",
-   "late": "En retard",
-   "offline": "Hors ligne",
-   "unattached": "Non rattachée"
-  },
-  "verify": {
-   "title": "Vérification · {{name}}",
-   "running": "Vérification en cours…",
-   "connection": "Connexion…",
-   "reading": "Lecture…",
-   "button": "Vérifier",
-   "msg": {
-    "offline": "Source injoignable depuis {{since}}. Causes possibles : coupure internet sur site, passerelle éteinte.",
-    "late": "Mesures en retard de {{since}}. Causes possibles : réseau instable, passerelle lente.",
-    "unattached": "Aucune source rattachée à cette mesure. Rattachez un compteur depuis la mise en service.",
-    "ok": "Source joignable, dernière mesure à {{at}}."
-   },
-   "toast": {
-    "offline": "{{name}} : source injoignable.",
-    "late": "{{name}} : mesures en retard.",
-    "unattached": "{{name}} : source non rattachée.",
-    "ok": "{{name}} : source joignable."
-   }
-  },
-  "openSite": "Ouvrir le site",
-  "openExplorer": "∿ Ouvrir dans l’explorateur",
-  "expert": "expert",
-  "cols": {
-   "site": "Site / équipement",
-   "coverage": "Couverture",
-   "completeness": "Complétude 24 h",
-   "state": "État",
-   "last": "Dernière mesure"
-  },
-  "cov": {
-   "conso": "Conso"
-  },
-  "phase": {
-   "tri": "triphasé",
-   "mono": "monophasé"
-  },
-  "phaseN": "Phase {{n}}",
-  "rows": "{{from}}–{{to}} sites sur {{total}}",
-  "empty": "Aucun site pour ce filtre",
-  "resetFilters": "Réinitialiser les filtres"
- },
- "ref": {
-  "title": "Référentiels",
-  "tabCodes": "Codes défauts onduleurs",
-  "tabTariffs": "Tarifs STEG",
-  "sev": {
-   "critical": "Critique",
-   "major": "Majeure",
-   "minor": "Mineure",
-   "info": "Info"
-  },
-  "codes": {
-   "sub": "Les codes défauts fixent la gravité des alarmes, la création automatique des tickets et le guide simple envoyé au client.",
-   "import": "Importer un CSV",
-   "importError": "Fichier illisible : colonnes attendues code ; marque ; libellé technique ; libellé client ; sévérité.",
-   "imported_one": "{{count}} code importé.",
-   "imported_other": "{{count}} codes importés.",
-   "add": "+ Ajouter un code",
-   "searchPh": "Rechercher un code ou un libellé…",
-   "brand": "Marque",
-   "severity": "Sévérité",
-   "clientGuide": "Guide client",
-   "withGuide": "Avec guide",
-   "withoutGuide": "Sans guide",
-   "cols": {
-    "code": "Code",
-    "brand": "Marque / modèles",
-    "technical": "Libellé technique",
-    "client": "Libellé client",
-    "severity": "Sévérité",
-    "auto": "Ticket auto",
-    "guide": "Guide",
-    "close": "Fermeture client",
-    "modified": "Modifié le"
-   },
-   "select": "Modifier le code {{code}}",
-   "allModels": "tous",
-   "steps_one": "{{count}} étape",
-   "steps_other": "{{count}} étapes",
-   "critParen": "(critique)",
-   "empty": "Aucun code pour ce filtre",
-   "newTitle": "Nouveau code",
-   "editTitle": "Modifier le code {{code}}",
-   "f": {
-    "code": "Code",
-    "brand": "Marque",
-    "technical": "Libellé technique",
-    "client": "Libellé client (mots simples)",
-    "severity": "Sévérité",
-    "autoTicket": "Ticket automatique",
-    "clientClose": "Autoriser « Problème résolu » par le client"
-   },
-   "criticalNote": "Interdit pour les défauts critiques : un technicien intervient toujours.",
-   "guide": "Guide client (3 à 5 étapes)",
-   "step": "Étape {{n}}",
-   "removeStep": "Supprimer l’étape {{n}}",
-   "addStep": "+ Ajouter une étape",
-   "guideRule": "Le guide client compte de 3 à 5 étapes (obligatoire pour un défaut critique).",
-   "saved": "Code {{code}} enregistré.",
-   "duplicate": "Ce code existe déjà pour cette marque."
-  },
-  "tariffs": {
-   "sub": "La grille tarifaire datée sert à calculer les factures STEG estimées.",
-   "new": "+ Nouvelle grille tarifaire",
-   "created": "Nouvelle grille créée.",
-   "names": {
-    "btResidential": "Basse tension · résidentiel",
-    "btProfessional": "Basse tension · professionnel"
-   },
-   "status": {
-    "upcoming": "À venir",
-    "active": "En vigueur",
-    "archived": "Archivée"
-   },
-   "effect": "Effet le {{date}}",
-   "gridTitle": "{{name}} · effet le {{date}}",
-   "example": "Valeurs d’exemple à remplacer par le barème officiel STEG. Une grille en vigueur ou archivée ne se modifie pas : elle se duplique.",
-   "cols": {
-    "tranche": "Tranche",
-    "from": "De (kWh)",
-    "to": "À (kWh)",
-    "price": "Prix (millimes / kWh)"
-   },
-   "priceOf": "Prix de la tranche {{n}}",
-   "f": {
-    "fixed": "Redevance fixe (DT / période)",
-    "contributions": "Contributions (DT)",
-    "vat": "TVA (%)",
-    "injection": "Valorisation de l’injection"
-   },
-   "duplicate": "Dupliquer en nouvelle grille",
-   "duplicated": "Grille dupliquée : modifiez la copie.",
-   "save": "Enregistrer la grille",
-   "saved": "Grille enregistrée.",
-   "readOnlyGrid": "Une grille en vigueur ou archivée ne se modifie pas : dupliquez-la.",
-   "numberExpected": "Saisissez un nombre.",
-   "replaceToken": "Remplacez la valeur d’exemple.",
-   "simulate": "Simuler une facture",
-   "sim": {
-    "consumption": "Consommation (kWh)",
-    "import": "Achat à la STEG (kWh)",
-    "injection": "Injection (kWh)",
-    "credit": "Achat {{imp}} − crédit d’injection {{inj}} = à facturer {{net}} · REPORT à transférer {{report}} · autoconsommation {{self}}.",
-    "tranche": "Tranche {{n}}",
-    "vat": "TVA",
-    "total": "Total estimé",
-    "note": "Résultat avec les prix saisis : détail par tranche, redevances, TVA et total estimé. Le calcul est le même que celui des factures estimées des clients."
-   }
-  }
- },
- "ai": {
-  "title": "IA et conformité",
-  "sub": "Les fonctions d’IA disponibles, leurs garde-fous et les organisations qui y ont accès.",
-  "subSub": "Le registre des tiers qui traitent les données de la plateforme.",
-  "tabConfig": "Configuration IA",
-  "tabSubs": "Sous-traitants",
-  "cfg": {
-   "features": "Fonctionnalités",
-   "f": {
-    "platform": "IA activée sur la plateforme",
-    "platformSub": "Interrupteur général. Le couper demande un motif.",
-    "chat": "Assistant client (chat)",
-    "chatSub": "Questions des clients sur leur installation · P2",
-    "alertGuide": "Guide d’alerte en étapes simples",
-    "alertGuideSub": "3 à 5 étapes envoyées avec une alerte",
-    "billExplain": "Explication des factures estimées",
-    "billExplainSub": "Phrase simple sous la facture estimée",
-    "reportSummary": "Résumé de rapport",
-    "reportSummarySub": "Synthèse en tête des rapports mensuels"
-   },
-   "guard": "Garde-fous",
-   "guardSub": "exigés par la conformité · non modifiables",
-   "g": {
-    "badge": "Badge « Généré par IA » et phrase « À vérifier avant toute décision » sur chaque contenu IA.",
-    "human": "Bouton « Parler à un humain » toujours visible dans le chat.",
-    "refuse": "Le client peut refuser l’IA depuis son compte.",
-    "noAction": "L’IA n’exécute aucune action technique.",
-    "noClose": "L’IA ne peut pas fermer un ticket critique."
-   },
-   "settings": "Réglages",
-   "retention": "Conservation des conversations",
-   "humanTo": "« Parler à un humain » envoie vers",
-   "language": "Langue des réponses",
-   "opt": {
-    "retention": {
-     "30": "30 jours",
-     "90": "90 jours",
-     "180": "180 jours",
-     "365": "365 jours"
-    },
-    "humanTo": {
-     "org-then-n2": "Support de l’organisation, puis STARK N2",
-     "n2": "STARK N2 directement"
-    },
-    "language": {
-     "user": "Langue choisie par l’utilisateur",
-     "fr": "Français",
-     "ar": "Arabe",
-     "en": "Anglais"
-    }
-   },
-   "settingSaved": "Réglage enregistré.",
-   "byOrg": "Par organisation",
-   "cols": {
-    "org": "Organisation",
-    "allowed": "IA autorisée",
-    "active": "Fonctions actives",
-    "refused": "Clients ayant refusé",
-    "limit": "Limite mensuelle"
-   },
-   "allowedFor": "IA autorisée pour {{name}}",
-   "messages": "{{n}} messages",
-   "usage": "Usage · décembre",
-   "usageSub": "{{n}} messages en novembre · {{rate}} % passés à un humain",
-   "usageAria": "Messages par jour du 1er au 7 décembre",
-   "usageDay": "{{d}} décembre : {{n}} messages",
-   "offTitle": "Couper l’IA sur la plateforme",
-   "offDesc": "Plus aucune fonction d’IA ne sera disponible pour aucune organisation. Un motif est obligatoire.",
-   "offSubmit": "Couper l’IA",
-   "offDone": "IA désactivée sur la plateforme.",
-   "onDone": "IA activée sur la plateforme."
-  },
-  "subs": {
-   "add": "+ Ajouter un sous-traitant",
-   "cols": {
-    "name": "Nom",
-    "service": "Service",
-    "data": "Données traitées",
-    "country": "Pays",
-    "transfer": "Transfert",
-    "agreement": "Accord",
-    "status": "Statut",
-    "review": "Dernière revue"
-   },
-   "data": {
-    "identity": "Identité",
-    "energy": "Mesures énergie",
-    "conversations": "Conversations IA"
-   },
-   "yes": "Oui",
-   "no": "Non",
-   "toProvide": "— à fournir",
-   "status": {
+  "dayCount_one": "{{count}} jour",
+  "dayCount_other": "{{count}} jours",
+  "dayUnit_one": "jour",
+  "dayUnit_other": "jours",
+  "status": {
+    "trial": "Essai",
     "active": "Actif",
-    "review": "En revue",
-    "withdrawn": "Retiré"
-   },
-   "note": "Noms et valeurs entre crochets à compléter. « Retirer » demande un motif ; la ligne reste dans l’historique.",
-   "newTitle": "Nouveau sous-traitant · en revue",
-   "aiProvider": "Fournisseur IA",
-   "f": {
-    "name": "Nom",
-    "service": "Service rendu",
-    "country": "Pays d’hébergement",
-    "transfer": "Transfert hors Tunisie",
-    "safeguards": "Garanties prévues",
-    "authority": "Référence auprès de l’autorité de protection des données",
-    "reviewDue": "Date de revue"
-   },
-   "safeguardsError": "Précisez les garanties du transfert.",
-   "replaceToken": "Remplacez la valeur entre crochets.",
-   "attach": "+ Joindre l’accord de traitement (PDF)",
-   "attached": "Accord joint : {{file}}",
-   "pdfOnly": "Seuls les fichiers PDF sont acceptés.",
-   "withdraw": "Retirer…",
-   "withdrawTitle": "Retirer {{name}}",
-   "withdrawDesc": "Le sous-traitant ne traite plus les données de la plateforme. La ligne reste dans l’historique. Un motif est obligatoire.",
-   "withdrawSubmit": "Retirer",
-   "withdrawn": "{{name}} retiré du registre.",
-   "saved": "{{name}} enregistré : il reste en revue.",
-   "savedActive": "{{name}} enregistré : actif."
+    "read-only": "Lecture seule",
+    "suspended": "Suspendu"
+  },
+  "series": {
+    "production": "Production",
+    "consumption": "Consommation",
+    "selfConsumption": "Autoconsommation"
+  },
+  "dash": {
+    "title": "Tableau de bord Super Admin",
+    "sub": "Vue globale de la plateforme STARK · {{date}}",
+    "period": "Période",
+    "lastDays_one": "{{count}} dernier jour",
+    "lastDays_other": "{{count}} derniers jours",
+    "create": "+ Créer une organisation",
+    "kpi": {
+      "active": "Organisations actives",
+      "activeSub": "sur {{total}} créées",
+      "sites": "Sites surveillés",
+      "sitesSub": "réparties sur {{count}} organisations",
+      "production_one": "Production {{count}} jour",
+      "production_other": "Production {{count}} jours",
+      "trials": "Essais ≤ 5 jours",
+      "trialsTomorrow_one": "dont {{count}} demain",
+      "trialsTomorrow_other": "dont {{count}} demain",
+      "trialsSub": "à activer ou prolonger",
+      "aiCalls": "Appels IA · {{count}} j",
+      "aiCallsSub": "{{users}} utilisateurs sur la plateforme"
+    },
+    "byStatus": "Organisations par statut",
+    "donutAria": "{{total}} organisations : {{trial}} en essai, {{active}} actives, {{ro}} en lecture seule, {{susp}} suspendues",
+    "orgsWord": "organisations",
+    "activity": "Activité récente",
+    "seeAll": "Voir tout →",
+    "act": {
+      "orgCreated": "Nouvelle organisation",
+      "orgCreatedDetail": "{{who}} · essai {{count}} jours",
+      "trialExtended": "Essai prolongé",
+      "trialExtendedDetail": "{{who}} · +{{count}} jours",
+      "userInvited": "Utilisateur invité",
+      "siteOffline": "Site hors ligne",
+      "orgActivated": "Organisation activée",
+      "statusChanged": "Statut modifié"
+    },
+    "hoursAgo": "il y a {{n}} h",
+    "hoursMinAgo": "il y a {{h}} h {{m}}",
+    "yesterdayAt": "hier, {{at}}",
+    "justNow": "à l’instant",
+    "orgs": "Organisations",
+    "allOrgs": "Voir toutes les organisations →",
+    "actions": "Actions",
+    "manage": "Gérer",
+    "expired": "expiré",
+    "collect": {
+      "title": "État de la collecte",
+      "growatt": "API onduleurs Growatt",
+      "operational": "Opérationnelle",
+      "pzem": "Compteurs PZEM",
+      "connected": "{{n}} / {{total}} connectés",
+      "calc": "Calculs énergie",
+      "operationalPl": "Opérationnels",
+      "last": "Dernière collecte",
+      "offlineSub_one": "dont {{count}} depuis plus de 24 h ›",
+      "offlineSub_other": "dont {{count}} depuis plus de 24 h ›"
+    },
+    "followTitle": "Essais à suivre",
+    "followText_one": "{{count}} organisation termine son essai dans les 5 prochains jours, dont {{name}} demain.",
+    "followText_other": "{{count}} organisations terminent leur essai dans les 5 prochains jours, dont {{name}} demain.",
+    "followTextNoTomorrow_one": "{{count}} organisation termine son essai dans les 5 prochains jours.",
+    "followTextNoTomorrow_other": "{{count}} organisations terminent leur essai dans les 5 prochains jours.",
+    "seeTrials": "Voir les essais →",
+    "rgpdNote": "STARK ne voit que les fiches des organisations et des compteurs globaux : jamais leurs données."
+  },
+  "orgs": {
+    "title": "Organisations",
+    "tabAll": "Toutes",
+    "filterStatus": "Filtrer par statut",
+    "search": "Rechercher",
+    "searchPh": "Rechercher une organisation, un e-mail…",
+    "type": "Type",
+    "all": "Tous",
+    "gov": "Gouvernorat",
+    "allGov": "Tous",
+    "trialEnd": "Fin d'essai",
+    "within_one": "Dans {{count}} jour",
+    "within_other": "Dans {{count}} jours",
+    "expired": "Expiré",
+    "cols": {
+      "org": "Organisation",
+      "status": "Statut",
+      "trial": "Essai",
+      "admin": "Admin principal",
+      "sites": "Sites",
+      "users": "Utilisateurs",
+      "created": "Créée le",
+      "type": "Type",
+      "actions": "Actions",
+      "aiCalls": "Appels IA · 30 j"
+    },
+    "csvEmail": "E-mail admin",
+    "invitePending": "Invitation en attente",
+    "daysLeft_one": "{{count}} j restant",
+    "daysLeft_other": "{{count}} j restants",
+    "expiredOn": "Expiré le {{date}}",
+    "actionsFor": "Actions pour {{name}}"
+  },
+  "orgMenu": {
+    "open": "Ouvrir la fiche",
+    "extend": "Prolonger l’essai",
+    "activate": "Activer l’organisation",
+    "resend": "Renvoyer l’invitation",
+    "resent": "Invitation renvoyée à {{email}}.",
+    "accessLog": "Voir le journal d’accès",
+    "readOnly": "Passer en lecture seule",
+    "suspend": "Suspendre l’organisation",
+    "reactivate": "Réactiver l’organisation"
+  },
+  "modal": {
+    "cancel": "Annuler",
+    "days": "Nombre de jours",
+    "daysRange": "Entre 1 et 60 jours.",
+    "newEnd": "Nouvelle fin d'essai : {{date}}",
+    "reason": "Motif",
+    "reasonPlaceholder": "Expliquez la raison de ce changement de statut",
+    "reasonMin": "Le motif est obligatoire (10 caractères minimum).",
+    "inform": "Informer l'administrateur par e-mail",
+    "extend": {
+      "title": "Prolonger l'essai de {{name}}",
+      "desc": "L'organisation reste en essai, avec toutes ses fonctions. L'administrateur sera informé de la nouvelle date.",
+      "submit": "Prolonger l'essai"
+    },
+    "activate": {
+      "title": "Activer {{name}}",
+      "desc": "L’essai gratuit prend fin : l’organisation passe en statut Actif avec toutes ses fonctions. Aucun paiement en ligne.",
+      "submit": "Activer"
+    },
+    "readOnly": {
+      "title": "Passer {{name}} en lecture seule",
+      "desc": "Les utilisateurs peuvent consulter leurs données mais ne peuvent plus rien modifier. Les contrôles d’écriture restent visibles et désactivés.",
+      "submit": "Passer en lecture seule"
+    },
+    "suspend": {
+      "title": "Suspendre {{name}}",
+      "desc": "Les utilisateurs de l’organisation ne peuvent plus se connecter. Les données sont conservées.",
+      "submit": "Suspendre"
+    },
+    "reactivate": {
+      "title": "Réactiver {{name}}",
+      "desc": "L’organisation retrouve l’accès à la plateforme avec le statut Actif.",
+      "submit": "Réactiver"
+    },
+    "done": {
+      "extend": "Essai de {{name}} prolongé jusqu’au {{date}}.",
+      "activate": "{{name}} est maintenant active.",
+      "readOnly": "{{name}} est passée en lecture seule.",
+      "suspend": "{{name}} est suspendue.",
+      "reactivate": "{{name}} est réactivée."
+    }
+  },
+  "create": {
+    "title": "Créer une organisation",
+    "sub": "Créez l’espace d’une entreprise cliente et invitez son premier administrateur. L’essai gratuit démarre tout de suite.",
+    "company": "Entreprise",
+    "name": "Raison sociale",
+    "type": "Type",
+    "typeB2B": "Entreprise qui installe ou exploite pour ses clients",
+    "typeB2C": "Entreprise qui gère directement des particuliers",
+    "taxId": "Matricule fiscal",
+    "taxIdFormat": "Format attendu : 1234567/A/M/000.",
+    "gov": "Gouvernorat",
+    "choose": "Choisir…",
+    "city": "Ville",
+    "contact": "Contact principal",
+    "contactName": "Nom du contact",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "admin": "Premier administrateur",
+    "first": "Prénom",
+    "last": "Nom",
+    "inviteHint": "Il recevra une invitation pour activer son compte.",
+    "same": "Identique au contact principal",
+    "trial": "Essai",
+    "days": "Durée de l’essai (jours)",
+    "daysHint": "Entre 1 et 60 jours · fin le {{date}}",
+    "daysRange": "Saisissez un nombre entier entre 1 et 60.",
+    "note": "Note interne",
+    "noteHint": "Visible uniquement par l’équipe STARK",
+    "recap": "Récapitulatif",
+    "recapCompany": "Entreprise",
+    "recapTrial": "Essai",
+    "recapDays_one": "{{count}} jour, du {{from}} au {{to}}",
+    "recapDays_other": "{{count}} jours, du {{from}} au {{to}}",
+    "recapInvite": "Invitation",
+    "recapStatus": "Statut",
+    "submit": "Créer et envoyer l’invitation",
+    "noPayment": "Aucun paiement en ligne : l’activation se fait ensuite par STARK depuis la fiche organisation.",
+    "done": "{{name}} créée. Invitation envoyée à {{email}}."
+  },
+  "fiche": {
+    "notFound": "Organisation introuvable",
+    "backToList": "Retour aux organisations",
+    "meta": "Créée le {{date}} · {{city}} · admin {{admin}}",
+    "elapsedAria": "{{done}} jours écoulés sur {{total}}",
+    "daysLeft_one": "{{count}} jour restant",
+    "daysLeft_other": "{{count}} jours restants",
+    "outOf": "sur {{total}} · fin le {{date}}",
+    "state": {
+      "active": "Organisation active",
+      "read-only": "Lecture seule",
+      "suspended": "Accès suspendu"
+    },
+    "stateSub": {
+      "active": "Toutes les fonctions sont disponibles",
+      "read-only": "Consultation uniquement",
+      "suspended": "Les utilisateurs ne peuvent plus se connecter"
+    },
+    "extend": "Prolonger l'essai",
+    "activate": "Activer",
+    "suspend": "Suspendre",
+    "info": "Informations",
+    "modify": "Modifier",
+    "editInfo": "Modifier les informations de {{name}}",
+    "infoSaved": "Informations enregistrées.",
+    "taxId": "Matricule fiscal",
+    "address": "Adresse",
+    "contact": "Contact principal",
+    "contactName": "Nom du contact",
+    "adminMain": "Admin principal",
+    "invited": "invitation en attente",
+    "activated": "activé",
+    "usage": "Usage",
+    "sites": "Sites",
+    "users": "Utilisateurs",
+    "aiUsage": "Usage IA · W7",
+    "aiOn": "Activé",
+    "aiOff": "Non activé",
+    "lastChanges": "Derniers changements de statut",
+    "tabsLabel": "Sections de la fiche",
+    "tabs": {
+      "overview": "Aperçu",
+      "history": "Historique des statuts",
+      "notes": "Notes internes"
+    },
+    "hist": {
+      "create": "Création · Essai {{days}} jours",
+      "reminder": "Rappel J-{{n}} envoyé",
+      "extend": "Essai prolongé · +{{days}} jours",
+      "trial": "Essai relancé · {{days}} jours",
+      "active": "Organisation activée",
+      "read-only": "Passée en lecture seule",
+      "suspended": "Organisation suspendue",
+      "reactivate": "Organisation réactivée"
+    },
+    "system": "Système",
+    "reasonLabel": "Motif :",
+    "newNote": "Nouvelle note",
+    "addNote": "Ajouter la note",
+    "noNotes": "Aucune note interne",
+    "noteAdded": "Note ajoutée.",
+    "noteRequired": "Saisissez la note.",
+    "aiCalls": "Appels IA · 30 jours",
+    "rgpdNote": "Les données de cette entreprise (utilisateurs, clients, sites, énergie, tickets, factures, historique de connexion) ne sont pas accessibles à STARK."
+  },
+  "ref": {
+    "title": "Référentiels",
+    "tabTariffs": "Tarifs STEG",
+    "sev": {
+      "critical": "Critique",
+      "major": "Majeure",
+      "minor": "Mineure",
+      "info": "Info"
+    },
+    "tariffs": {
+      "sub": "Grilles tarifaires de la STEG utilisées pour les factures estimées. Les codes alarme appartiennent à chaque organisation.",
+      "new": "+ Nouvelle grille tarifaire",
+      "created": "Nouvelle grille créée.",
+      "names": {
+        "btResidential": "Basse tension · résidentiel",
+        "btProfessional": "Basse tension · professionnel"
+      },
+      "status": {
+        "upcoming": "À venir",
+        "active": "En vigueur",
+        "archived": "Archivée"
+      },
+      "effect": "Effet le {{date}}",
+      "gridTitle": "{{name}} · effet le {{date}}",
+      "example": "Valeurs d’exemple à remplacer par le barème officiel STEG. Une grille en vigueur ou archivée ne se modifie pas : elle se duplique.",
+      "cols": {
+        "tranche": "Tranche",
+        "from": "De (kWh)",
+        "to": "À (kWh)",
+        "price": "Prix (millimes / kWh)"
+      },
+      "priceOf": "Prix de la tranche {{n}}",
+      "f": {
+        "fixed": "Redevance fixe (DT / période)",
+        "contributions": "Contributions (DT)",
+        "vat": "TVA (%)",
+        "injection": "Valorisation de l’injection"
+      },
+      "duplicate": "Dupliquer en nouvelle grille",
+      "duplicated": "Grille dupliquée : modifiez la copie.",
+      "save": "Enregistrer la grille",
+      "saved": "Grille enregistrée.",
+      "readOnlyGrid": "Une grille en vigueur ou archivée ne se modifie pas : dupliquez-la.",
+      "numberExpected": "Saisissez un nombre.",
+      "replaceToken": "Remplacez la valeur d’exemple.",
+      "simulate": "Simuler une facture",
+      "sim": {
+        "consumption": "Consommation (kWh)",
+        "import": "Achat à la STEG (kWh)",
+        "injection": "Injection (kWh)",
+        "credit": "Achat {{imp}} − crédit d’injection {{inj}} = à facturer {{net}} · REPORT à transférer {{report}} · autoconsommation {{self}}.",
+        "tranche": "Tranche {{n}}",
+        "vat": "TVA",
+        "total": "Total estimé",
+        "note": "Résultat avec les prix saisis : détail par tranche, redevances, TVA et total estimé. Le calcul est le même que celui des factures estimées des clients."
+      }
+    }
+  },
+  "ai": {
+    "title": "IA et conformité",
+    "sub": "Les fonctions d’IA disponibles, leurs garde-fous et les organisations qui y ont accès.",
+    "subSub": "Le registre des tiers qui traitent les données de la plateforme.",
+    "tabConfig": "Configuration IA",
+    "tabSubs": "Sous-traitants",
+    "cfg": {
+      "features": "Fonctionnalités",
+      "f": {
+        "platform": "IA activée sur la plateforme",
+        "platformSub": "Interrupteur général. Le couper demande un motif.",
+        "chat": "Assistant client (chat)",
+        "chatSub": "Questions des clients sur leur installation · P2",
+        "alertGuide": "Guide d’alerte en étapes simples",
+        "alertGuideSub": "3 à 5 étapes envoyées avec une alerte",
+        "billExplain": "Explication des factures estimées",
+        "billExplainSub": "Phrase simple sous la facture estimée",
+        "reportSummary": "Résumé de rapport",
+        "reportSummarySub": "Synthèse en tête des rapports mensuels"
+      },
+      "guard": "Garde-fous",
+      "guardSub": "exigés par la conformité · non modifiables",
+      "g": {
+        "badge": "Badge « Généré par IA » et phrase « À vérifier avant toute décision » sur chaque contenu IA.",
+        "human": "Bouton « Parler à un humain » toujours visible dans le chat.",
+        "refuse": "Le client peut refuser l’IA depuis son compte.",
+        "noAction": "L’IA n’exécute aucune action technique.",
+        "noClose": "L’IA ne peut pas fermer un ticket critique."
+      },
+      "settings": "Réglages",
+      "retention": "Conservation des conversations",
+      "humanTo": "« Parler à un humain » envoie vers",
+      "language": "Langue des réponses",
+      "opt": {
+        "retention": {
+          "30": "30 jours",
+          "90": "90 jours",
+          "180": "180 jours",
+          "365": "365 jours"
+        },
+        "humanTo": {
+          "org-then-n2": "Support de l’organisation, puis STARK N2",
+          "n2": "STARK N2 directement"
+        },
+        "language": {
+          "user": "Langue choisie par l’utilisateur",
+          "fr": "Français",
+          "ar": "Arabe",
+          "en": "Anglais"
+        }
+      },
+      "settingSaved": "Réglage enregistré.",
+      "byOrg": "Par organisation",
+      "cols": {
+        "org": "Organisation",
+        "allowed": "IA autorisée",
+        "active": "Fonctions actives",
+        "refused": "Clients ayant refusé",
+        "limit": "Limite mensuelle"
+      },
+      "allowedFor": "IA autorisée pour {{name}}",
+      "messages": "{{n}} messages",
+      "usage": "Usage · décembre",
+      "usageSub": "{{n}} messages en novembre · {{rate}} % passés à un humain",
+      "usageAria": "Messages par jour du 1er au 7 décembre",
+      "usageDay": "{{d}} décembre : {{n}} messages",
+      "offTitle": "Couper l’IA sur la plateforme",
+      "offDesc": "Plus aucune fonction d’IA ne sera disponible pour aucune organisation. Un motif est obligatoire.",
+      "offSubmit": "Couper l’IA",
+      "offDone": "IA désactivée sur la plateforme.",
+      "onDone": "IA activée sur la plateforme."
+    },
+    "subs": {
+      "add": "+ Ajouter un sous-traitant",
+      "cols": {
+        "name": "Nom",
+        "service": "Service",
+        "data": "Données traitées",
+        "country": "Pays",
+        "transfer": "Transfert",
+        "agreement": "Accord",
+        "status": "Statut",
+        "review": "Dernière revue"
+      },
+      "data": {
+        "identity": "Identité",
+        "energy": "Mesures énergie",
+        "conversations": "Conversations IA"
+      },
+      "yes": "Oui",
+      "no": "Non",
+      "toProvide": "— à fournir",
+      "status": {
+        "active": "Actif",
+        "review": "En revue",
+        "withdrawn": "Retiré"
+      },
+      "note": "Noms et valeurs entre crochets à compléter. « Retirer » demande un motif ; la ligne reste dans l’historique.",
+      "newTitle": "Nouveau sous-traitant · en revue",
+      "aiProvider": "Fournisseur IA",
+      "f": {
+        "name": "Nom",
+        "service": "Service rendu",
+        "country": "Pays d’hébergement",
+        "transfer": "Transfert hors Tunisie",
+        "safeguards": "Garanties prévues",
+        "authority": "Référence auprès de l’autorité de protection des données",
+        "reviewDue": "Date de revue"
+      },
+      "safeguardsError": "Précisez les garanties du transfert.",
+      "replaceToken": "Remplacez la valeur entre crochets.",
+      "attach": "+ Joindre l’accord de traitement (PDF)",
+      "attached": "Accord joint : {{file}}",
+      "pdfOnly": "Seuls les fichiers PDF sont acceptés.",
+      "withdraw": "Retirer…",
+      "withdrawTitle": "Retirer {{name}}",
+      "withdrawDesc": "Le sous-traitant ne traite plus les données de la plateforme. La ligne reste dans l’historique. Un motif est obligatoire.",
+      "withdrawSubmit": "Retirer",
+      "withdrawn": "{{name}} retiré du registre.",
+      "saved": "{{name}} enregistré : il reste en revue.",
+      "savedActive": "{{name}} enregistré : actif."
+    }
   }
- }
 }

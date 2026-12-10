@@ -379,5 +379,26 @@
     "others_zero": "{{org}} sites you work on · no other site",
     "others_one": "{{org}} sites you work on · {{count}} other site",
     "others_other": "{{org}} sites you work on · {{count}} other sites"
+  },
+  "picker": {
+    "placeholder": "Search a client (name or e-mail)",
+    "empty": "No client matches this search.",
+    "create": "+ Create a new client",
+    "hintOwn": "You only see your own clients.",
+    "selected": "Client selected: {{name}}",
+    "popup": {
+      "title": "New client",
+      "sub": "The client receives an e-mail invitation to access their app.",
+      "name": "Client name",
+      "email": "E-mail",
+      "tel": "Phone (optional)",
+      "submit": "Create and select",
+      "created": "Client “{{name}}” created. Invitation sent to {{email}}.",
+      "dupTitle": "A client with this e-mail already exists.",
+      "dupText": "{{name}} · {{email}}",
+      "dupSelect": "Select this client",
+      "dupOther": "This e-mail address is already used by another account. Use a different address.",
+      "selectedExisting": "Existing client selected: {{name}}"
+    }
   }
 }

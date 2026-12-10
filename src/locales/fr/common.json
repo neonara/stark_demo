@@ -15,10 +15,7 @@
   "nav": {
     "super-admin": {
       "dashboard": "Tableau de bord",
-      "energy": "Énergie",
       "organisations": "Organisations",
-      "sources": "Sources de mesure",
-      "bills": "Factures estimées",
       "referentials": "Référentiels",
       "support": "Support niveau 2",
       "ai": "IA et sous-traitants",
@@ -40,7 +37,8 @@
       "access": "Historique d’accès",
       "audit": "Journal d’audit",
       "organisation": "Mon organisation",
-      "explorer": "Explorateur de données"
+      "explorer": "Explorateur de données",
+      "alarmCodes": "Codes alarme"
     },
     "exploitant": {
       "dashboard": "Tableau de bord",
@@ -55,7 +53,8 @@
       "dataControl": "Contrôle des données",
       "reports": "Rapports",
       "access": "Historique d’accès",
-      "support": "Support"
+      "support": "Support",
+      "alarmCodes": "Codes alarme"
     },
     "installateur": {
       "dashboard": "Tableau de bord",
@@ -66,7 +65,8 @@
       "planning": "Planning",
       "energy": "Énergie",
       "reports": "Rapports",
-      "support": "Support"
+      "support": "Support",
+      "alarmCodes": "Codes alarme"
     },
     "technicien": {
       "today": "Aujourd’hui",
@@ -242,7 +242,9 @@
     "addReport": "Ajouter un REPORT",
     "maintenances": "Maintenances",
     "alert": "Alerte",
-    "assistant": "Assistant"
+    "assistant": "Assistant",
+    "alarmCodes": "Codes alarme",
+    "accessDenied": "Accès refusé"
   },
   "notif": {
     "critical": {
@@ -290,5 +292,10 @@
       "text": "Facture STEG estimée de novembre–décembre.",
       "when": "Aujourd’hui, 06:00"
     }
+  },
+  "denied": {
+    "title": "Accès refusé",
+    "text": "STARK n’a pas accès aux données des entreprises (utilisateurs, clients, sites, équipements, énergie, tickets, factures, historique de connexion). Vous ne pouvez consulter que la fiche des organisations.",
+    "back": "Retour aux organisations"
   }
 }

@@ -1,0 +1,30 @@
+{
+  "title": "Alarm codes",
+  "sub": "The inverter alarm codes of your organisation: each code has a severity.",
+  "readonlyNote": "You are viewing these codes in read-only mode: they are managed by the client Admin and the installer.",
+  "counters": "Code counters",
+  "kpi": { "total": "Registered codes", "totalSub": "in your organisation", "brandSub": "codes" },
+  "searchLabel": "Search an alarm code",
+  "searchPh": "Search a code, a type, a description…",
+  "filtered": "{{count}} code shown out of {{total}}.",
+  "f": { "brand": "Brand", "type": "Alarm type", "code": "Manufacturer code", "severity": "Severity", "description": "Description" },
+  "sev": { "critical": "Critical", "major": "Major", "minor": "Minor", "info": "Information" },
+  "col": { "brand": "Brand", "type": "Alarm type", "code": "Manufacturer code", "severity": "Severity", "description": "Description", "createdAt": "Added on" },
+  "act": { "add": "+ Add a code", "edit": "Edit", "delete": "Delete", "actions": "Actions" },
+  "form": {
+    "addTitle": "Add an alarm code",
+    "editTitle": "Edit the alarm code",
+    "subtitle": "The code is saved for your organisation.",
+    "add": "Add",
+    "duplicate": "This code already exists for this brand."
+  },
+  "confirm": { "title": "Delete this alarm code?", "body": "Code {{code}} of the {{brand}} brand will be removed from your organisation. This action is recorded in the audit log." },
+  "toast": { "added": "Code {{code}} ({{brand}}) added.", "saved": "Code {{code}} ({{brand}}) updated.", "deleted": "Code {{code}} ({{brand}}) deleted." },
+  "empty": {
+    "title": "No alarm codes",
+    "manage": "Add the alarm codes of your inverters to find them in tickets.",
+    "readonly": "The client Admin or the installer has not registered any code yet.",
+    "noResult": "No code for these filters",
+    "noResultHint": "Change or reset the filters to see the whole list again."
+  }
+}

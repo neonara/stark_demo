@@ -103,7 +103,11 @@
     "removeFile": "Remove the screenshot",
     "submit": "Send the request",
     "copy": "Copy sent to {{email}}",
-    "sent": "Request {{id}} sent to the STARK team."
+    "sent": "Request {{id}} sent to the STARK team.",
+    "escalate": "Send to STARK (level 2 support)",
+    "escalateHint": "STARK only receives the requests you choose to send. It has no access to your company’s data.",
+    "toAdminHint": "Your request is followed by your Admin client. Only they can pass it on to STARK.",
+    "sentEscalated": "Request {{id}} sent to STARK."
   },
   "faq": {
     "title": "Frequently asked questions",
@@ -168,7 +172,7 @@
   },
   "l2": {
     "title": "Level 2 support",
-    "sub": "The requests that organisations escalate to STARK.",
+    "sub": "Requests that Admin clients choose to pass on to STARK.",
     "kpi": {
       "open": "Open",
       "openSub_one": "of which {{count}} high",
@@ -242,9 +246,9 @@
   },
   "l2seed": {
     "l0142": {
-      "subject": "Growatt production vs meter gap",
-      "m1": "On Villa Hammamet, the production read on the inverter exceeds the meter’s by 8 % since Monday. Screenshot attached.",
-      "m2": "Check the current transformer ratio on PZ-0192.",
+      "subject": "Persistent production gap",
+      "m1": "A production gap has persisted since Monday between the inverter and the meter. Screenshot attached: this is the only document we share.",
+      "m2": "Ask the Admin client for the useful elements. STARK has no access to the company’s data.",
       "m3": "Thank you. We are analysing the week’s measurements and will come back to you tomorrow."
     },
     "l0141": {

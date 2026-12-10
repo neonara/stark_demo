@@ -15,10 +15,7 @@
   "nav": {
     "super-admin": {
       "dashboard": "Dashboard",
-      "energy": "Energy",
       "organisations": "Organisations",
-      "sources": "Measurement sources",
-      "bills": "Estimated bills",
       "referentials": "Reference data",
       "support": "Level 2 support",
       "ai": "AI and subcontractors",
@@ -40,7 +37,8 @@
       "access": "Access history",
       "audit": "Audit log",
       "organisation": "My organisation",
-      "explorer": "Data explorer"
+      "explorer": "Data explorer",
+      "alarmCodes": "Alarm codes"
     },
     "exploitant": {
       "dashboard": "Dashboard",
@@ -55,7 +53,8 @@
       "dataControl": "Data control",
       "reports": "Reports",
       "access": "Access history",
-      "support": "Support"
+      "support": "Support",
+      "alarmCodes": "Alarm codes"
     },
     "installateur": {
       "dashboard": "Dashboard",
@@ -66,7 +65,8 @@
       "planning": "Schedule",
       "energy": "Energy",
       "reports": "Reports",
-      "support": "Support"
+      "support": "Support",
+      "alarmCodes": "Alarm codes"
     },
     "technicien": {
       "today": "Today",
@@ -242,7 +242,9 @@
     "addReport": "Add a CARRY-OVER",
     "maintenances": "Maintenance",
     "alert": "Alert",
-    "assistant": "Assistant"
+    "assistant": "Assistant",
+    "alarmCodes": "Alarm codes",
+    "accessDenied": "Access denied"
   },
   "notif": {
     "critical": {
@@ -290,5 +292,10 @@
       "text": "Estimated STEG bill for November–December.",
       "when": "Today, 06:00"
     }
+  },
+  "denied": {
+    "title": "Access denied",
+    "text": "STARK has no access to companies’ data (users, clients, sites, equipment, energy, tickets, invoices, login history). You can only view organisation records.",
+    "back": "Back to organisations"
   }
 }

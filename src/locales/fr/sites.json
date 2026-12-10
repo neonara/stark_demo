@@ -379,5 +379,26 @@
     "others_zero": "Sites de {{org}} sur lesquels vous intervenez · aucun autre site",
     "others_one": "Sites de {{org}} sur lesquels vous intervenez · {{count}} autre site",
     "others_other": "Sites de {{org}} sur lesquels vous intervenez · {{count}} autres sites"
+  },
+  "picker": {
+    "placeholder": "Rechercher un client (nom ou e-mail)",
+    "empty": "Aucun client ne correspond à cette recherche.",
+    "create": "+ Créer un nouveau client",
+    "hintOwn": "Vous ne voyez que vos propres clients.",
+    "selected": "Client sélectionné : {{name}}",
+    "popup": {
+      "title": "Nouveau client",
+      "sub": "Le client reçoit une invitation par e-mail pour accéder à son application.",
+      "name": "Nom du client",
+      "email": "E-mail",
+      "tel": "Téléphone (facultatif)",
+      "submit": "Créer et sélectionner",
+      "created": "Client « {{name}} » créé. Invitation envoyée à {{email}}.",
+      "dupTitle": "Un client avec cet e-mail existe déjà.",
+      "dupText": "{{name}} · {{email}}",
+      "dupSelect": "Sélectionner ce client",
+      "dupOther": "Cette adresse e-mail est déjà utilisée par un autre compte. Utilisez une autre adresse.",
+      "selectedExisting": "Client existant sélectionné : {{name}}"
+    }
   }
 }
