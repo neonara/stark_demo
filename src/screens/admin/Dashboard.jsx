@@ -1,6 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { Icon } from '@/components/ui';
 import { useTranslation } from 'react-i18next';
 import { Area, AreaChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Card } from '@/components/ui';
@@ -13,7 +14,6 @@ import { DAILY_RANGE_MAX, DAILY_RANGE_MIN, DASH, daySeries, monthSeries, rangeSe
 
 const PERIODS = ['day', 'week', 'month', 'year', 'custom'];
 const SITE_TONE = { ok: '#168760', fault: '#c3454e', offline: '#71809b', commissioning: '#d78a24' };
-const hero = 'linear-gradient(90deg,rgba(236,241,252,.96) 0%,rgba(236,241,252,.8) 32%,rgba(236,241,252,0) 62%), url(/img/solar-hero.jpg) right center/cover';
 
 function Spark({ values, color }) {
   const pts = values.map((y, i) => `${(i * 100 / (values.length - 1)).toFixed(1)},${y}`).join(' ');
@@ -52,7 +52,7 @@ export default function Dashboard() {
 
   return (
     <>
-      <section className="-mx-8 -mt-6 px-8 pt-9 pb-24" style={{ background: hero }}>
+      <section className="hero-dash -mx-8 -mt-6 px-8 pt-9 pb-24">
         <h1 className="m-0 text-[38px] leading-[46px] font-extrabold tracking-[-.01em]">{t('dash.greeting', { name: first })}</h1>
         <p className="mt-1.5 mb-0 text-[18px]">{t('dash.sub', { count: ctx?.perimeter?.length || DASH.sitesCount })}</p>
         <span className="block w-16 h-[3px] rounded-sm bg-sun mt-[18px]" aria-hidden="true" />
@@ -171,6 +171,10 @@ export default function Dashboard() {
           </div>
         </section>
       </div>
+      <Link href="/v2/admin?assistant=ouvert" aria-label={t('dash.floatAssistantAria')}
+        className="fixed bottom-6 end-6 z-30 h-[60px] px-5 rounded-pill bg-brand text-white font-extrabold no-underline inline-flex items-center gap-2 shadow-brand">
+        <Icon name="sparkSm" size={18} />{t('dash.floatAssistant')}
+      </Link>
     </>
   );
 }

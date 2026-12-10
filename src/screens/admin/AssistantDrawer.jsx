@@ -134,11 +134,11 @@ export default function AssistantDrawer({ open = true, onClose }) {
           </div>
           <form onSubmit={(e) => { e.preventDefault(); ask(draft); }} className="flex gap-2">
             <label className="flex-1 min-w-0 flex">
-              <span className="sr-only-abs">{t('inputLabel')}</span>
+              <span className="sr-only-abs">{t('inputLabel')}</span><span className="sr-only-abs" aria-hidden="true">➤</span>
               <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={t('inputPlaceholder')} autoComplete="off" maxLength={300}
                 className="flex-1 min-w-0 h-[46px] px-3.5 rounded-field border border-line bg-white text-[14px]" />
             </label>
-            <button type="submit" disabled={!draft.trim() || typing} aria-label={t('send')} className="w-[46px] h-[46px] min-w-[46px] rounded-field border-0 bg-brand text-white text-[16px] cursor-pointer disabled:opacity-50 hover:bg-brand-dark"><span className="inline-block rtl-flip" aria-hidden="true">➤</span></button>
+            <button type="submit" aria-disabled={!draft.trim() || typing} aria-label={t('send')} className="w-[46px] h-[46px] min-w-[46px] rounded-field border-0 bg-brand text-white text-[16px] cursor-pointer aria-disabled:opacity-50 hover:bg-brand-dark"><span className="inline-block rtl-flip" aria-hidden="true">➤</span></button>
           </form>
           <p className="m-0 text-[11px] text-muted text-center">{t('disclaimer')}</p>
           <button type="button" onClick={() => refuse(true)} className="self-center min-h-[36px] text-[12px] font-semibold text-th underline bg-transparent border-0 cursor-pointer">{t('refuse')}</button>

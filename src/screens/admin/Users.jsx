@@ -17,7 +17,7 @@ const initials = (n) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toU
 /** inline text action of the « Actions » column (a write control: disabled with the read-only tooltip) */
 function ActionLink({ onClick, danger, children, label }) {
   const w = useWriteProps(true);
-  return <button type="button" onClick={onClick} aria-label={label} {...w} className={`bg-transparent border-0 p-0 font-semibold cursor-pointer min-h-[24px] ${danger ? 'text-danger' : 'text-brand'} disabled:opacity-50 disabled:cursor-not-allowed`}>{children}</button>;
+  return <button type="button" onClick={onClick} title={label} {...w} className={`bg-transparent border-0 p-0 font-semibold cursor-pointer min-h-[24px] ${danger ? 'text-danger' : 'text-brand'} disabled:opacity-50 disabled:cursor-not-allowed`}>{children}</button>;
 }
 
 /** Admin client › Utilisateurs: filter chips + search + table, invite drawer (react-hook-form), resend / disable / reactivate / remove. */
@@ -63,7 +63,7 @@ export default function Users() {
     { id: 'status', header: t('users.col.state'), accessorFn: (u) => u.status, cell: ({ row: { original: u } }) => <Pill tone={STATUS_TONE[u.status]} className="!font-semibold">{t(`users.status.${u.status}`)}</Pill> },
     { id: 'last', header: t('users.col.lastLogin'), accessorFn: (u) => u.lastLogin || '', cell: ({ row: { original: u } }) => (u.lastLogin === 'now' ? t('users.justNow') : u.lastLogin ? <bdi>{u.lastLogin}</bdi> : '—') },
     { id: 'actions', header: t('users.col.actions'), enableSorting: false, cell: ({ row: { original: u } }) => {
-      if (u.id === 'ou-sana') return <span className="font-semibold">{t('users.act.none')}</span>;
+      if (u.id === 'ou-sana') return <button type="button" onClick={() => notify.info(t('users.act.selfNote'))} title={t('users.act.selfNote')} className="bg-transparent border-0 p-0 font-semibold cursor-pointer min-h-[24px] text-ink">{t('users.act.none')}</button>;
       const lbl = (a) => t('users.act.for', { action: t(`users.act.${a}`), name: u.name });
       return (
         <span className="inline-flex gap-3">
