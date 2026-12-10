@@ -32,7 +32,7 @@ export default function EstimatedBills({ role }) {
   const [bills] = useSlice('bills');
   const [filter, setFilter] = useState('all');
   const [selId, setSelId] = useQueryParam('estimation');
-  const platform = role === 'super-admin';
+  const platform = false; // RGPD: the Super Admin has no access to invoices (route removed); kept false so nothing platform-wide is aggregated
 
   const rows = useMemo(() => {
     const ids = new Set((ctx?.perimeter || []).map((s) => s.id));

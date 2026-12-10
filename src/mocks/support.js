@@ -31,10 +31,10 @@ defineSlice('supportRequests', [
 
 // priority: high | normal | low · status: new | inProgress | waiting | escalated | resolved · category: data | account | bills | ai
 defineSlice('supportL2', [
-  { id: 'SUP-0142', k: 'l0142', org: 'Cap Bon Énergie', requester: 'exploitant', category: 'data', priority: 'high', status: 'inProgress', assignee: 'Yassine B.', ageH: 2,
-    context: { org: 'Cap Bon Énergie', site: 'Villa Hammamet', inverter: 'Growatt MOD 10KTL3-X', meter: 'PZEM-004T PZ-0192' },
+  { id: 'SUP-0142', k: 'l0142', org: 'Cap Bon Énergie', requester: 'admin', category: 'data', priority: 'high', status: 'inProgress', assignee: 'Yassine B.', ageH: 2,
+    context: { org: 'Cap Bon Énergie' },
     messages: [
-      { k: 'm1', from: 'org', who: 'Med Trabelsi', role: 'exploitant', at: '07/12 18:02', attachment: 'capture-hammamet.png' },
+      { k: 'm1', from: 'org', who: 'Sana Ferchichi', role: 'admin', at: '07/12 18:02', attachment: 'capture-ecran.png' },
       { k: 'm2', from: 'note', who: 'Yassine B.', at: '18:40' },
       { k: 'm3', from: 'stark', who: 'Yassine B.', at: '19:05' },
     ] },
@@ -52,19 +52,21 @@ export const nextRequestId = () => `SUP-2026-${String(Math.max(0, ...read('suppo
 const nextL2Id = () => `SUP-${String(Math.max(0, ...read('supportL2').map((r) => num(r.id))) + 1).padStart(4, '0')}`;
 
 /** a member writes a new request: it is listed in « Mes demandes » AND escalated to STARK (level 2) */
-export function createRequest({ role, org, user, category, siteName, subject, description, attachment }) {
+export function createRequest({ role, org, user, category, siteName, subject, description, attachment, escalate = false }) {
   const id = nextRequestId();
   const l2 = nextL2Id();
-  const base = { id, scope: role, subject, category, status: 'waitStark', openedAt: NOW_ISO, lastAt: NOW_ISO, site: siteName || '', l2,
+  // RGPD: STARK (level 2) only receives what an Admin client chooses to escalate
+  const toL2 = role === 'admin' && !!escalate;
+  const base = { id, scope: role, subject, category, status: toL2 ? 'waitStark' : 'inProgress', openedAt: NOW_ISO, lastAt: NOW_ISO, site: siteName || '', l2: toL2 ? l2 : undefined,
     messages: [{ from: 'me', text: description, attachment: attachment || '' }] };
   update('supportRequests', (list) => [base, ...list]);
-  update('supportL2', (list) => [{
+  if (toL2) update('supportL2', (list) => [{
     id: l2, subject, org: org?.name || '—', requester: role, category: category === 'reports' || category === 'other' ? 'data' : category, priority: 'normal', status: 'new', assignee: null, ageH: 0, ref: id,
-    context: { org: org?.name || '—', site: siteName || '' },
+    context: { org: org?.name || '—' },
     messages: [{ from: 'org', who: user?.name || '—', role, at: '07/12 14:47', text: description, attachment: attachment || '' }],
   }, ...list]);
-  update('supportL2Stats', (s) => ({ ...s, open: s.open + 1 }));
-  logAudit({ actor: user?.name, role, action: 'Demande support créée', target: id, detail: subject });
+  if (toL2) update('supportL2Stats', (s) => ({ ...s, open: s.open + 1 }));
+  logAudit({ actor: user?.name, role, action: toL2 ? 'Demande support transmise à STARK' : 'Demande support créée', target: id, detail: subject });
   return base;
 }
 

@@ -59,7 +59,7 @@ export default function OrganisationsPage() {
     ) },
     { id: 'sites', accessorFn: (o) => o.sites, header: t('orgs.cols.sites') },
     { id: 'users', accessorFn: (o) => o.users, header: t('orgs.cols.users') },
-    { id: 'prod', accessorFn: (o) => o.prod30, header: t('orgs.cols.prod30'), meta: { num: true }, cell: ({ getValue }) => (getValue() == null ? '—' : <bdi>{fmtNum(getValue(), 1, lng)} kWh</bdi>) },
+    { id: 'ai', accessorFn: (o) => o.aiCalls, header: t('orgs.cols.aiCalls'), meta: { num: true }, cell: ({ getValue }) => <bdi>{fmtNum(getValue(), 0, lng)}</bdi> },
     { id: 'created', accessorFn: (o) => o.createdAt, header: t('orgs.cols.created'), cell: ({ getValue }) => fmtDate(getValue(), 'DD/MM/YYYY', lng) },
     { id: 'actions', header: t('orgs.cols.actions'), enableSorting: false, cell: ({ row: { original: o } }) => <div className="text-end"><RowMenu name={o.name} items={flow.items(o)} /></div> },
   ], [t, lng, trialLabel, flow]);
@@ -68,7 +68,7 @@ export default function OrganisationsPage() {
     columns: [
       { label: t('orgs.cols.org'), key: 'name' }, { label: t('orgs.cols.type'), key: 'type' }, { label: t('orgs.cols.status'), value: (o) => t(`status.${o.status}`) },
       { label: t('orgs.cols.admin'), key: 'adminName' }, { label: t('orgs.csvEmail'), key: 'adminEmail' }, { label: t('orgs.cols.sites'), key: 'sites' }, { label: t('orgs.cols.users'), key: 'users' },
-      { label: t('orgs.cols.prod30'), value: (o) => (o.prod30 == null ? '' : String(o.prod30).replace('.', ',')) }, { label: t('orgs.cols.created'), value: (o) => fmtDate(o.createdAt, 'DD/MM/YYYY', lng) },
+      { label: t('orgs.cols.aiCalls'), key: 'aiCalls' }, { label: t('orgs.cols.created'), value: (o) => fmtDate(o.createdAt, 'DD/MM/YYYY', lng) },
     ],
     rows,
   });

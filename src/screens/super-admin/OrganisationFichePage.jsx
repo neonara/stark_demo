@@ -1,23 +1,18 @@
 'use client';
-import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/components/I18nProvider';
-import {Badge, Button, Card, DataTable, EmptyState, Modal, Tabs, TextareaField, notify } from '@/components/ui';
+import { Button, Card, EmptyState, Icon, Modal, Tabs, TextareaField, notify } from '@/components/ui';
 import { fmtDate, fmtNum } from '@/lib/format';
 import { useQueryParam } from '@/lib/query';
 import { useSlice } from '@/mocks/store';
 import { addOrgNote, trialLeft, updateOrgInfo } from '@/mocks/sa';
-import { SOURCE_SITES } from '@/mocks/saSources';
-import { coreSitesOf, siteStatusOf, usersOf } from '@/mocks/saOrgDetail';
 import { BASE, OrgStatus, TypeTag, SaField } from './shared';
 import { useOrgFlow } from './OrgFlow';
 
 const TONE_DOT = { brand: '#3f65ae', sun: '#f6c344', warn: '#d78a24', ok: '#168760', danger: '#c3454e' };
 const KIND_TONE = { create: 'brand', reminder: 'sun', extend: 'brand', trial: 'brand', active: 'ok', 'read-only': 'warn', suspended: 'danger' };
-const USER_TONE = { active: 'ok', disabled: 'muted', invited: 'yellow' };
-const SITE_TONE = { ok: 'ok', fault: 'danger', offline: 'muted', commissioning: 'yellow' };
 
 function InfoModal({ org, onClose }) {
   const { t } = useTranslation('sa');
@@ -73,7 +68,6 @@ function NotesTab({ org }) {
 
 export default function OrganisationFichePage({ params }) {
   const { t } = useTranslation('sa');
-  const { t: tc } = useTranslation();
   const { lng } = useLanguage();
   const [orgs] = useSlice('saOrgs');
   const [logs] = useSlice('orgStatusLog');
@@ -89,14 +83,6 @@ export default function OrganisationFichePage({ params }) {
     if (etat === 'motif' && org && org.status === 'trial' && !openedRef.current) { openedRef.current = true; flow.open(org, 'extend', { days: 4, reason: 'Attente' }); }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [etat, org?.id]);
-
-  const users = useMemo(() => (org ? usersOf(org) : []), [org]);
-  const sites = useMemo(() => {
-    if (!org) return [];
-    const core = coreSitesOf(org.id);
-    if (core.length) return core;
-    return SOURCE_SITES.filter((s) => s.orgId === org.id).map((s) => ({ id: s.id, name: s.name, city: org.gov, phase: s.phase, status: siteStatusOf(s.state) }));
-  }, [org]);
 
   if (!org) {
     return (
@@ -167,12 +153,12 @@ export default function OrganisationFichePage({ params }) {
       <Card className="flex-[1_1_300px] !p-6 flex flex-col gap-4">
         <h2 className="m-0 text-[16px] font-semibold">{t('fiche.usage')}</h2>
         <div className="grid grid-cols-2 gap-3">
-          <div className="bg-white/45 rounded-field p-3.5"><div className="text-[12px] text-muted">{t('fiche.sites')}</div><div className="text-[22px] font-semibold">{org.sites}</div><div className="text-[11px] text-muted">{t('fiche.sitesSub', { ok: org.sites - org.offline - (org.commissioning || 0), off: org.offline })}</div></div>
-          <div className="bg-white/45 rounded-field p-3.5"><div className="text-[12px] text-muted">{t('fiche.users')}</div><div className="text-[22px] font-semibold">{org.users}</div><div className="text-[11px] text-muted">{t('fiche.usersSub', { techs: org.techs, clients: org.clients })}</div></div>
-          <div className="bg-white/45 rounded-field p-3.5"><div className="text-[12px] text-muted">{t('orgs.cols.prod30')}</div><div className="text-[22px] font-semibold">{org.prod30 == null ? '—' : <bdi>{fmtNum(org.prod30, 1, lng)} <span className="text-[12px]">kWh</span></bdi>}</div></div>
+          <div className="bg-white/45 rounded-field p-3.5"><div className="text-[12px] text-muted">{t('fiche.sites')}</div><div className="text-[22px] font-semibold">{org.sites}</div></div>
+          <div className="bg-white/45 rounded-field p-3.5"><div className="text-[12px] text-muted">{t('fiche.users')}</div><div className="text-[22px] font-semibold">{org.users}</div></div>
+          <div className="bg-white/45 rounded-field p-3.5"><div className="text-[12px] text-muted">{t('fiche.aiCalls')}</div><div className="text-[22px] font-semibold"><bdi>{fmtNum(org.aiCalls || 0, 0, lng)}</bdi></div></div>
           <div className="bg-white/45 rounded-field p-3.5"><div className="text-[12px] text-muted">{t('fiche.aiUsage')}</div><div className="text-[16px] font-semibold pt-1">{org.ai === 'on' ? t('fiche.aiOn') : t('fiche.aiOff')}</div></div>
         </div>
-        <Link href={`${BASE}/energie?org=${org.id}`} className="text-[13px] font-semibold no-underline">{t('fiche.seeEnergy')}</Link>
+        <p role="note" className="m-0 flex gap-2.5 items-start bg-brand-soft text-brand-dark rounded-field px-3.5 py-3 text-[13px] leading-[18px]"><Icon name="shield" size={18} className="flex-none mt-px" />{t('fiche.rgpdNote')}</p>
       </Card>
       <Card className="flex-[1_1_300px] !p-6">
         <h2 className="m-0 mb-4 text-[16px] font-semibold">{t('fiche.lastChanges')}</h2>
@@ -188,24 +174,8 @@ export default function OrganisationFichePage({ params }) {
     </div>
   );
 
-  const userCols = [
-    { id: 'name', accessorFn: (u) => u.name, header: t('fiche.cols.name'), cell: ({ row: { original: u } }) => <span className="font-semibold">{u.name}</span> },
-    { id: 'email', accessorFn: (u) => u.email, header: t('fiche.cols.email'), cell: ({ getValue }) => <bdi>{getValue()}</bdi> },
-    { id: 'role', accessorFn: (u) => tc(`roles.${u.role}`), header: t('fiche.cols.role') },
-    { id: 'state', accessorFn: (u) => u.state, header: t('fiche.cols.state'), cell: ({ row: { original: u } }) => <Badge tone={USER_TONE[u.state]} dot>{t(`fiche.userState.${u.state}`)}</Badge> },
-    { id: 'last', accessorFn: (u) => u.last, header: t('fiche.cols.last') },
-  ];
-  const siteCols = [
-    { id: 'name', accessorFn: (s) => s.name, header: t('fiche.cols.site'), cell: ({ row: { original: s } }) => <span className="font-semibold">{s.name}</span> },
-    { id: 'city', accessorFn: (s) => s.city, header: t('fiche.cols.city') },
-    { id: 'phase', accessorFn: (s) => t(`fiche.phase.${s.phase}`), header: t('fiche.cols.phase') },
-    { id: 'status', accessorFn: (s) => s.status, header: t('fiche.cols.state'), cell: ({ row: { original: s } }) => <Badge tone={SITE_TONE[s.status]} dot>{t(`fiche.siteStatus.${s.status}`)}</Badge> },
-  ];
-
   const tabs = [
     { value: 'overview', label: t('fiche.tabs.overview') },
-    { value: 'users', label: t('fiche.tabs.users', { count: org.users }) },
-    { value: 'sites', label: t('fiche.tabs.sites', { count: org.sites }) },
     { value: 'history', label: t('fiche.tabs.history') },
     { value: 'notes', label: t('fiche.tabs.notes') },
   ];
@@ -215,8 +185,6 @@ export default function OrganisationFichePage({ params }) {
       {hero}
       <Tabs value={tab} onChange={setTab} tabs={tabs} label={t('fiche.tabsLabel')}>
         {tab === 'overview' ? overview : null}
-        {tab === 'users' ? <DataTable columns={userCols} data={users} pageSize={10} getRowId={(u) => u.id} caption={t('fiche.tabs.users', { count: org.users })} /> : null}
-        {tab === 'sites' ? <DataTable columns={siteCols} data={sites} pageSize={10} getRowId={(s) => s.id} caption={t('fiche.tabs.sites', { count: org.sites })} /> : null}
         {tab === 'history' ? (
           <Card className="!p-6">
             <h2 className="m-0 mb-4 text-[16px] font-semibold">{t('fiche.tabs.history')}</h2>

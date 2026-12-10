@@ -82,11 +82,14 @@ export const ORG_SEED = T.map(([id, name, type, status, createdAt, end, adminNam
     history: [{ id: 'h1', key: 'create', days: trialDays || 15, ts: `${createdAt}T09:30:00+01:00`, by: 'Yassine B. (STARK)' }],
     notes: [],
     ai: 'off',
+    aiCalls: 0,
   };
   return isCore ? { ...base, ...CAP_BON } : base;
 });
 // a few orgs have the AI enabled (see saAi.js: per-org table)
 for (const o of ORG_SEED) if (['djerba-sun-install', 'sfax-energie-solaire'].includes(o.id)) o.ai = 'on';
+// AI calls over the last 30 days: a platform COUNT (RGPD: the Super Admin never sees what was asked or answered)
+for (const o of ORG_SEED) o.aiCalls = o.ai === 'on' ? 140 + ((o.sites * 37 + o.users * 11) % 860) : 0;
 
 // sites of the platform (dashboard « 214 sites surveillés ») – sum of org.sites
 defineSlice('saOrgs', ORG_SEED);
@@ -160,7 +163,7 @@ export function createOrg(f) {
   const org = {
     id, name: f.name.trim(), type: f.type, status: 'trial', createdAt: TODAY, adminName: `${f.adminFirst} ${f.adminLast}`.trim(),
     adminEmail: f.adminEmail.trim(), adminPending: true, trialEndsAt: addDays(TODAY, days), expiredAt: null, trialDays: days,
-    sites: 0, users: 1, prod30: null, gov: f.gov, city: f.city || f.gov, offline: 0, techs: 0, clients: 0,
+    sites: 0, users: 1, prod30: null, aiCalls: 0, gov: f.gov, city: f.city || f.gov, offline: 0, techs: 0, clients: 0,
     taxId: f.taxId || '', address: f.city || f.gov, phone: f.phone, contactName: f.contactName, contactEmail: f.contactEmail,
     history: [{ id: 'h1', key: 'create', days, ts: NOW_ISO, by: 'Yassine B. (STARK)' }],
     notes: f.note ? [{ id: 'n1', text: f.note.trim(), by: 'Yassine B. (STARK)', ts: NOW_ISO }] : [],
@@ -180,12 +183,10 @@ export const PERIODS = {
   30: { prod: 286412, delta: 4.8 },
   90: { prod: 842960, delta: 6.2 },
 };
-export const DASH_COLLECT = { growatt: 'ok', pzemConnected: 631, pzemTotal: 642, calc: 'ok', last: '14:45', offline: 11, offline24: 2 };
+export const DASH_COLLECT = { growatt: 'ok', pzemConnected: 631, pzemTotal: 642, calc: 'ok', last: '14:45' };
 export const DASH_ACTIVITY = [
   { id: 'a1', kind: 'created', title: 'orgCreated', who: 'Tozeur Sun SARL', extra: { days: 15 }, when: { key: 'hoursAgo', n: 2 } },
   { id: 'a2', kind: 'extended', title: 'trialExtended', who: 'Sahel Solaire Services', extra: { days: 4 }, when: { key: 'hoursAgo', n: 3 } },
-  { id: 'a3', kind: 'invited', title: 'userInvited', who: 'Karim Jebali · Cap Bon Énergie', when: { key: 'hoursAgo', n: 4 } },
-  { id: 'a4', kind: 'offline', title: 'siteOffline', who: 'Villa Hammamet · Cap Bon Énergie', when: { key: 'hoursMinAgo', h: 3, m: 12 } },
   { id: 'a5', kind: 'activated', title: 'orgActivated', who: 'Sfax Énergie Solaire', when: { key: 'yesterday', at: '16:20' } },
 ];
 

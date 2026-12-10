@@ -66,12 +66,12 @@ function MemberSupport({ role }) {
   const subj = (r) => (r.k ? t(`seed.${r.k}.subject`) : r.subject);
   const msgText = (r, m) => (m.k ? t(`seed.${r.k}.${m.k}`) : m.text);
 
-  const { register, handleSubmit, reset, setFocus, formState: { errors } } = useForm({ defaultValues: { category: 'account', site: '', subject: '', description: '' } });
+  const { register, handleSubmit, reset, setFocus, formState: { errors } } = useForm({ defaultValues: { category: 'account', site: '', subject: '', description: '', escalate: false } });
   const cancel = () => { reset(); setFile(null); };
   const onSubmit = (v) => {
     const siteName = sites.find((s) => s.id === v.site)?.name || '';
-    const r = createRequest({ role, org: ctx.org, user: ctx.user, category: v.category, siteName, subject: v.subject.trim(), description: v.description.trim(), attachment: file?.name || '' });
-    notify.success(t('form.sent', { id: r.id }));
+    const r = createRequest({ role, org: ctx.org, user: ctx.user, category: v.category, siteName, subject: v.subject.trim(), description: v.description.trim(), attachment: file?.name || '', escalate: v.escalate });
+    notify.success(t(r.l2 ? 'form.sentEscalated' : 'form.sent', { id: r.id }));
     setSelId(r.id); reset(); setFile(null);
   };
   const onInvalid = (errs) => { const k = ['subject', 'description'].find((x) => errs[x]); if (k) setFocus(k); };
@@ -209,6 +209,10 @@ function MemberSupport({ role }) {
                 <button type="button" onClick={() => fileRef.current?.click()} className="h-10 px-3.5 rounded-chip border border-dashed border-[#b9c4d9] bg-transparent text-[13px] font-semibold text-brand-dark cursor-pointer hover:bg-brand-soft">{t('form.attach')}</button>
                 {file ? <span className="text-[12px] text-ink-2 flex items-center gap-1.5"><bdi>{file.name}</bdi><button type="button" onClick={() => { setFile(null); if (fileRef.current) fileRef.current.value = ''; }} aria-label={t('form.removeFile')} className="min-w-[28px] min-h-[28px] rounded-full hover:bg-slate-soft"><Icon name="close" size={12} /></button></span> : null}
               </div>
+              {role === 'admin' ? (
+                <label className="flex gap-2.5 items-start text-[13px] min-h-[44px] cursor-pointer"><input type="checkbox" className="w-[18px] h-[18px] mt-0.5" {...register('escalate')} />
+                  <span><strong>{t('form.escalate')}</strong><br /><span className="text-muted">{t('form.escalateHint')}</span></span></label>
+              ) : <p className="m-0 text-[12px] text-muted">{t('form.toAdminHint')}</p>}
               <div className="flex justify-end gap-2">
                 <button type="button" onClick={cancel} className="h-11 px-4 rounded-field border border-[#d8dfeb] bg-transparent font-semibold cursor-pointer hover:bg-white/60">{tc('actions.cancel')}</button>
                 <button type="submit" className="h-11 px-[18px] rounded-field bg-brand hover:bg-brand-dark text-white font-bold cursor-pointer">{t('form.submit')}</button>

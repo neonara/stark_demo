@@ -20,25 +20,17 @@ const pick = (r, list) => list[Math.floor(r() * list.length)];
 // dev: [browser|'@app', os] — '@app' is translated (« Application »).
 // result: success | failed | blocked | refused
 
-const SA_DESIGN = [
-  { ts: '2026-12-07T21:12', name: 'Sana Ferchichi', email: 's.ferchichi@capbon-energie.tn', role: 'admin', org: 'Cap Bon Énergie', result: 'success', ip: '197.15.42.10', dev: ['Chrome', 'Windows'], loc: 'Nabeul' },
-  { ts: '2026-12-07T20:58', name: null, email: 'k.ouni@djerbasun.tn', role: 'admin', org: 'Djerba Sun Install', result: 'failed', repeated: true, ip: '41.226.11.7', dev: ['Firefox', 'Linux'], loc: 'Tunis' },
-  { ts: '2026-12-07T20:57', name: null, email: 'k.ouni@djerbasun.tn', role: 'admin', org: 'Djerba Sun Install', result: 'blocked', ip: '41.226.11.7', dev: ['Firefox', 'Linux'], loc: 'Tunis' },
-  { ts: '2026-12-07T18:02', name: 'Med Trabelsi', email: 'm.trabelsi@capbon-energie.tn', role: 'exploitant', org: 'Cap Bon Énergie', result: 'success', ip: '197.15.40.3', dev: ['Chrome', 'Android'], loc: 'Nabeul' },
-  { ts: '2026-12-07T09:02', name: 'Mourad Hamdi', email: 'm.hamdi@gev.tn', role: 'admin', org: 'Gabès Énergie Verte', result: 'refused', ip: '196.203.5.2', dev: ['Safari', 'iOS'], loc: 'Gabès' },
-  { ts: '2026-12-07T08:05', name: 'Karim Jebali', email: 'k.jebali@exemple.tn', role: 'technicien', org: 'Cap Bon Énergie', result: 'success', ip: '41.229.8.14', dev: ['Chrome', 'Android'], loc: 'Korba' },
+// RGPD: the Super Admin only sees the accesses of STARK staff (never the login history of an organisation's users).
+const SA_STAFF = [
+  ['Yassine Belhaj', 'yassine.belhaj@exemple.tn', 'Tunis', '197.15.1.'],
+  ['Amira Khelifi', 'amira.khelifi@exemple.tn', 'Tunis', '197.15.1.'],
+  ['Walid Chaabane', 'walid.chaabane@exemple.tn', 'Sfax', '41.226.30.'],
 ];
-const SA_POOL = [
-  ['Sana Ferchichi', 's.ferchichi@capbon-energie.tn', 'admin', 'Cap Bon Énergie', 'Nabeul', '197.15.42.'],
-  ['Med Trabelsi', 'm.trabelsi@capbon-energie.tn', 'exploitant', 'Cap Bon Énergie', 'Nabeul', '197.15.40.'],
-  ['Anis Bouzid', 'a.bouzid@capbon-energie.tn', 'installateur', 'Cap Bon Énergie', 'Hammamet', '197.14.12.'],
-  ['Karim Jebali', 'k.jebali@exemple.tn', 'technicien', 'Cap Bon Énergie', 'Korba', '41.229.8.'],
-  ['Sami Bouaziz', 's.bouaziz@exemple.tn', 'technicien', 'Cap Bon Énergie', 'Nabeul', '41.229.9.'],
-  ['Kamel Ouni', 'k.ouni@djerbasun.tn', 'admin', 'Djerba Sun Install', 'Tunis', '41.226.11.'],
-  ['Hela Mansour', 'h.mansour@djerbasun.tn', 'exploitant', 'Djerba Sun Install', 'Djerba', '41.62.20.'],
-  ['Ines Gharsalli', 'i.gharsalli@sahel-solaire.tn', 'exploitant', 'Sahel Solaire Services', 'Sousse', '196.203.7.'],
-  ['Walid Tlili', 'w.tlili@sahel-solaire.tn', 'technicien', 'Sahel Solaire Services', 'Monastir', '196.203.8.'],
-  ['Mourad Hamdi', 'm.hamdi@gev.tn', 'admin', 'Gabès Énergie Verte', 'Gabès', '196.203.5.'],
+const SA_DESIGN = [
+  { ts: '2026-12-07T21:12', name: 'Yassine Belhaj', email: 'yassine.belhaj@exemple.tn', role: 'super-admin', result: 'success', ip: '197.15.1.4', dev: ['Chrome', 'Windows'], loc: 'Tunis' },
+  { ts: '2026-12-07T20:58', name: null, email: 'w.chaabane@exemple.tn', role: 'super-admin', result: 'failed', repeated: true, ip: '41.226.30.7', dev: ['Firefox', 'Linux'], loc: 'Sfax' },
+  { ts: '2026-12-07T20:57', name: null, email: 'w.chaabane@exemple.tn', role: 'super-admin', result: 'blocked', ip: '41.226.30.7', dev: ['Firefox', 'Linux'], loc: 'Sfax' },
+  { ts: '2026-12-07T18:02', name: 'Amira Khelifi', email: 'amira.khelifi@exemple.tn', role: 'super-admin', result: 'success', ip: '197.15.1.9', dev: ['Chrome', 'Android'], loc: 'Tunis' },
 ];
 const BROWSERS = [['Chrome', 'Windows'], ['Chrome', 'Android'], ['Firefox', 'Linux'], ['Safari', 'iOS'], ['Safari', 'macOS'], ['Edge', 'Windows']];
 
@@ -46,15 +38,15 @@ function genSaAccess(n) {
   const r = lcg(11); const out = [];
   let ms = toMs('2026-12-06T20:40');
   for (let i = 0; i < n; i++) {
-    ms -= (25 + Math.floor(r() * 330)) * MIN;
-    const [name, email, role, org, loc, ipp] = pick(r, SA_POOL);
+    ms -= (60 + Math.floor(r() * 600)) * MIN;
+    const [name, email, loc, ipp] = pick(r, SA_STAFF);
     const roll = r();
-    const result = roll < 0.8 ? 'success' : roll < 0.92 ? 'failed' : roll < 0.97 ? 'blocked' : 'refused';
-    out.push({ ts: iso(ms), name: result === 'failed' && r() < 0.5 ? null : name, email, role, org, result, repeated: result === 'failed' && r() < 0.3, ip: ipp + (1 + Math.floor(r() * 250)), dev: pick(r, BROWSERS), loc });
+    const result = roll < 0.85 ? 'success' : roll < 0.95 ? 'failed' : 'blocked';
+    out.push({ ts: iso(ms), name: result === 'failed' && r() < 0.5 ? null : name, email, role: 'super-admin', result, repeated: result === 'failed' && r() < 0.3, ip: ipp + (1 + Math.floor(r() * 250)), dev: pick(r, BROWSERS), loc });
   }
   return out;
 }
-export const ACCESS_SA = [...SA_DESIGN, ...genSaAccess(46)].map((x, i) => ({ id: `as-${i + 1}`, ...x }));
+export const ACCESS_SA = [...SA_DESIGN, ...genSaAccess(20)].map((x, i) => ({ id: `as-${i + 1}`, ...x }));
 
 const ADMIN_DESIGN = [
   { ts: '2026-12-08T08:41', name: 'Sana Ferchichi', email: 's.ferchichi@exemple.tn', role: 'admin', dev: ['Chrome', 'Windows'], ip: '196.203.•••.12', result: 'success' },
@@ -92,7 +84,7 @@ export const ACCESS_ADMIN = [...ADMIN_DESIGN, ...genAdminAccess(34)].map((x, i) 
 /** the Exploitant sees his team only (technicians, installers, himself, unknown attempts) — never admins or clients */
 export const ACCESS_EXPLOITANT = ACCESS_ADMIN.filter((x) => !x.clientOnly && x.role !== 'admin');
 
-export const ACCESS_KPIS_SA = { ok: 486, failed: 37, blocked: 2, refused: 5, refusedOrg: 'Gabès Énergie Verte' };
+export const ACCESS_KPIS_SA = { ok: ACCESS_SA.filter((x) => x.result === 'success').length, failed: ACCESS_SA.filter((x) => x.result === 'failed').length, blocked: ACCESS_SA.filter((x) => x.result === 'blocked').length };
 
 /* ───────────────────────── Journal d’audit ───────────────────────── */
 // Super Admin view. action = key under logs:audit.act ; reason = key under logs:audit.reasons (or null)
@@ -121,7 +113,8 @@ function genSaAudit() {
   T.forEach((x, i) => out.push({ ts: x[0], author: x[1], authorKind: x[2], org: x[3], cat: x[4], action: x[5], obj: x[6], reason: x[7], ip: x[2] === 'system' ? null : `197.15.1.${10 + i}`, sentence: x[8], req: x[2] === 'system' ? null : `req-${(0x7a0000 + i * 4097).toString(16)}` }));
   return out;
 }
-export const AUDIT_SA = [...SAD, ...genSaAudit()].map((x, i) => ({ id: `sa-${i + 1}`, ...x }));
+// RGPD: only actions of STARK staff on organisation records (status, trial, contact). Never actions inside an organisation's data.
+export const AUDIT_SA = [...SAD, ...genSaAudit()].map((x, i) => ({ id: `sa-${i + 1}`, ...x })).filter((x) => x.authorKind === 'sa' && x.cat === 'organisation');
 export const AUDIT_SA_DESIGN_COUNT = SAD.length;
 
 // Admin client view. type = key under logs:audit.type ; objKind = logs:audit.obj ; detail = { k:'change', label, from, to } | { k:'text', key, ... }

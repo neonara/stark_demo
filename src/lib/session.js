@@ -29,7 +29,7 @@ export function trialDaysLeft(org) {
 export function sitesInPerimeter(role, sites, people, userId, orgId) {
   const me = people.find((p) => p.id === userId);
   switch (role) {
-    case 'super-admin': return sites;
+    case 'super-admin': return []; // RGPD: no company data in the Super Admin perimeter
     case 'admin': return sites.filter((s) => s.orgId === orgId);
     case 'exploitant': return sites.filter((s) => s.orgId === orgId && s.exploitantId === userId);
     case 'installateur': return sites.filter((s) => s.installerId === userId);

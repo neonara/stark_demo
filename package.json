@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/rgpd-check.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
@@ -14,7 +15,8 @@
     "i18n:check": "node scripts/i18n-check.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "routes": "node scripts/route-check.mjs",
-    "pwa": "node scripts/pwa-check.mjs"
+    "pwa": "node scripts/pwa-check.mjs",
+    "rgpd": "node scripts/rgpd-check.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.10",

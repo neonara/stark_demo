@@ -29,7 +29,8 @@ export default function AccessHistory({ role }) {
   const [result, setResult] = useState(ALL);
 
   const userName = (r) => r.name || (sa ? t('common.unknownLower') : t('common.unknown'));
-  const roleLabel = (r) => (r.role ? tc(`roles.${r.role}`) : null);
+  const roleKey = (x) => (x === 'super-admin' ? 'superAdmin' : x);
+  const roleLabel = (r) => (r.role ? tc(`roles.${roleKey(r.role)}`) : null);
   const device = (r) => r.dev.map((d) => (d === '@app' ? t('access.app') : d)).join(' · ');
 
   const filtered = useMemo(() => rows.filter((r) => inPeriod(r.ts, period, refTs)
@@ -59,14 +60,14 @@ export default function AccessHistory({ role }) {
     const ip = { id: 'ip', header: t('access.col.ip'), accessorFn: (r) => r.ip, cell: ({ row }) => <bdi dir="ltr">{row.original.ip}</bdi> };
     const dev = { id: 'dev', header: t('access.col.device'), accessorFn: (r) => device(r), cell: ({ row }) => device(row.original) };
     const loc = { id: 'loc', header: t('access.col.location'), accessorFn: (r) => r.loc };
-    return sa ? [at, usr, rol, orgC, res, ip, dev, loc] : [at, usr, rol, dev, ip, res];
+    return sa ? [at, usr, rol, res, ip, dev, loc] : [at, usr, rol, dev, ip, res];
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [t, tc, sa]);
 
   const getCsv = () => ({
     columns: [
       { label: t('access.col.at'), value: (r) => fmtLocal(r.ts) }, { label: t('access.col.user'), value: userName }, { label: 'E-mail', value: (r) => r.email },
-      { label: t('access.col.role'), value: (r) => roleLabel(r) }, ...(sa ? [{ label: t('access.col.org'), value: (r) => r.org }] : []),
+      { label: t('access.col.role'), value: (r) => roleLabel(r) },
       { label: t('access.col.result'), value: (r) => t(`access.result.${r.result}`) }, { label: t('access.col.ip'), value: (r) => r.ip },
       { label: t('access.col.device'), value: device }, ...(sa ? [{ label: t('access.col.location'), value: (r) => r.loc }] : []),
     ],
@@ -77,16 +78,14 @@ export default function AccessHistory({ role }) {
   const uniq = (get) => [...new Map(rows.map((r) => [get(r), r])).values()];
   const periodOpts = (sa ? ['h24', 'd7', 'd30', 'd90'] : ['d7', 'd30', 'd90']).map((p) => ({ value: p, label: sa ? t(`common.period.${p}`) : t(`common.last.${p}`) }));
   const periodLabel = periodOpts.find((o) => o.value === period)?.label;
-  const orgOpts = [{ value: ALL, label: t('common.allValue') }, ...[...new Set(rows.map((r) => r.org))].map((o) => ({ value: o, label: o }))];
   const userOpts = [{ value: ALL, label: t('common.allValue') }, ...uniq((r) => r.email).map((r) => ({ value: r.email, label: userName(r) }))];
-  const roleOpts = [{ value: ALL, label: t('common.allValue') }, ...[...new Set(rows.map((r) => r.role).filter(Boolean))].map((r) => ({ value: r, label: tc(`roles.${r}`) }))];
+  const roleOpts = [{ value: ALL, label: t('common.allValue') }, ...[...new Set(rows.map((r) => r.role).filter(Boolean))].map((r) => ({ value: r, label: tc(`roles.${roleKey(r)}`) }))];
   const resultOpts = [{ value: ALL, label: t('common.allValue') }, ...['success', 'failed', 'blocked', 'refused'].filter((x) => rows.some((r) => r.result === x)).map((x) => ({ value: x, label: t(`access.result.${x}`) }))];
 
   const kpis = sa ? [
     { color: '#168760', label: t('access.kpi.ok'), value: ACCESS_KPIS_SA.ok, sub: t('access.kpi.okSub') },
     { color: '#d78a24', label: t('access.kpi.failed'), value: ACCESS_KPIS_SA.failed, sub: t('access.kpi.failedSub') },
     { color: '#c3454e', label: t('access.kpi.blocked'), value: ACCESS_KPIS_SA.blocked, sub: t('access.kpi.blockedSub') },
-    { color: '#71809b', label: t('access.kpi.refused'), value: ACCESS_KPIS_SA.refused, sub: ACCESS_KPIS_SA.refusedOrg },
   ] : [];
 
   return (
@@ -105,7 +104,6 @@ export default function AccessHistory({ role }) {
         <SearchInput value={q} onChange={setQ} label={sa ? t('access.searchSa') : t('access.searchTeam')} placeholder={sa ? t('access.searchSa') : t('access.searchTeam')} className="!h-11 !flex-[1_1_260px]" />
         {sa ? <FilterSelect label={`${t('common.periodLabel')}`} showValue value={period} onChange={setPeriod} options={periodOpts} allValue="__none" />
           : <FilterSelect label={periodLabel} value={period} allValue={period} onChange={setPeriod} options={periodOpts} />}
-        {sa ? <FilterSelect label={t('common.orgLabel')} value={org} onChange={setOrg} options={orgOpts} allValue={ALL} /> : null}
         {sa ? null : <FilterSelect label={t('common.userLabel')} value={user} onChange={setUser} options={userOpts} allValue={ALL} />}
         <FilterSelect label={t('common.roleLabel')} value={roleF} onChange={setRoleF} options={roleOpts} allValue={ALL} />
         <FilterSelect label={t('common.resultLabel')} value={result} onChange={setResult} options={resultOpts} allValue={ALL} />

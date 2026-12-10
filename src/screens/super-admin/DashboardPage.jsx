@@ -3,12 +3,11 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/components/I18nProvider';
-import { Button, Card, DropMenu, Icon, Segmented } from '@/components/ui';
+import { Button, Card, DropMenu, Icon } from '@/components/ui';
 import { fmtNum } from '@/lib/format';
 import { useSlice } from '@/mocks/store';
-import { DASH_ACTIVITY, DASH_COLLECT, PERIODS, orgInitials, seriesFor, trialLeft } from '@/mocks/sa';
+import { DASH_ACTIVITY, DASH_COLLECT, orgInitials, trialLeft } from '@/mocks/sa';
 import { Avatar, BASE, Dot, OrgStatus, SaHeader, STATUS_DOT, nowLabel, triggerBtn, useTrialLabel } from './shared';
-import PlatformChart from './PlatformChart';
 
 const ICON = {
   check: 'M5 12l5 5 9-10',
@@ -59,17 +58,15 @@ export default function DashboardPage() {
   const [logs] = useSlice('orgStatusLog');
   const trialLabel = useTrialLabel();
   const [days, setDays] = useState(30);
-  const [period, setPeriod] = useState('jour');
 
   const count = (s) => orgs.filter((o) => o.status === s).length;
   const counts = { trial: count('trial'), active: count('active'), 'read-only': count('read-only'), suspended: count('suspended') };
   const total = orgs.length;
   const sitesTotal = orgs.reduce((n, o) => n + o.sites, 0);
-  const sitesOffline = orgs.reduce((n, o) => n + (o.offline || 0), 0);
+  const usersTotal = orgs.reduce((n, o) => n + o.users, 0);
+  const aiTotal = orgs.reduce((n, o) => n + (o.aiCalls || 0), 0);
   const soon = orgs.filter((o) => o.status === 'trial' && trialLeft(o) <= 5);
   const tomorrow = soon.filter((o) => trialLeft(o) === 1);
-  const pr = PERIODS[days];
-  const series = seriesFor(period);
 
   // donut: conic-gradient, same colours as the design
   let acc = 0;
@@ -95,31 +92,13 @@ export default function DashboardPage() {
 
       <div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(240px,1fr))]">
         <StatCard icon="org" bg="#edf3ff" fg="#3f65ae" label={t('dash.kpi.active')} value={counts.active} delta="▲ +2" sub={t('dash.kpi.activeSub', { total })} spark={[4, 8, 8, 12, 16, 16, 20, 28]} sparkColor="#3f65ae" />
-        <StatCard icon="panel" bg="#e9f8f2" fg="#168760" label={t('dash.kpi.sites')} value={fmtNum(sitesTotal, 0, lng)} delta="▲ +6 %" sub={t('dash.kpi.sitesSub', { online: sitesTotal - sitesOffline, offline: sitesOffline })} spark={[4, 8, 11, 14, 17, 20, 24, 28]} sparkColor="#168760" />
-        <StatCard icon="zap" bg="#edf3ff" fg="#3f65ae" label={t('dash.kpi.production', { count: days })} value={`${fmtNum(pr.prod, 0, lng)} kWh`} delta={`▲ +${fmtNum(pr.delta, 1, lng)} %`} sub={t('dash.kpi.productionSub')} spark={[6, 10, 7, 14, 11, 18, 16, 20]} sparkColor="#3f65ae" />
+        <StatCard icon="panel" bg="#e9f8f2" fg="#168760" label={t('dash.kpi.sites')} value={fmtNum(sitesTotal, 0, lng)} delta="▲ +6 %" sub={t('dash.kpi.sitesSub', { count: total })} spark={[4, 8, 11, 14, 17, 20, 24, 28]} sparkColor="#168760" />
+        <StatCard icon="spark" bg="#f1edfb" fg="#7f64c5" label={t('dash.kpi.aiCalls', { count: days })} value={fmtNum(Math.round((aiTotal * days) / 30), 0, lng)} delta={null} sub={t('dash.kpi.aiCallsSub', { users: fmtNum(usersTotal, 0, lng) })} spark={[6, 10, 7, 14, 11, 18, 16, 20]} sparkColor="#7f64c5" />
         <StatCard icon="clock" d={ICON.clock} bg="#fff5e6" fg="#d78a24" label={t('dash.kpi.trials')} value={soon.length} delta={tomorrow.length ? t('dash.kpi.trialsTomorrow', { count: tomorrow.length }) : null} deltaColor="#a8661a" sub={t('dash.kpi.trialsSub')} spark={[3, 4, 4, 6, 5, 8, 7, 10]} sparkColor="#d78a24" />
       </div>
 
       <div className="flex flex-wrap gap-5">
-        <Card className="flex-[3_1_560px] min-w-0 flex flex-col gap-3">
-          <div className="flex flex-wrap justify-between gap-3 items-center">
-            <h2 className="m-0 text-[17px] font-bold">{t('dash.chart.title')}</h2>
-            <Segmented label={t('dash.chart.period')} value={period} onChange={setPeriod}
-              options={['jour', 'semaine', 'mois', 'annee'].map((p) => ({ value: p, label: t(`dash.chart.${p}`) }))} />
-          </div>
-          <div className="flex justify-center gap-[18px] text-[12px] text-ink-2 flex-wrap">
-            {[['#3f65ae', 'series.production'], ['#f6c344', 'series.consumption'], ['#168760', 'series.selfConsumption']].map(([c, k]) => (
-              <span key={k} className="flex gap-1.5 items-center"><span className="w-2.5 h-2.5 rounded-full" style={{ background: c }} />{t(k)}</span>
-            ))}
-          </div>
-          <PlatformChart rows={series.rows} kind={series.kind} ariaLabel={t(`dash.chart.aria.${series.kind}`)} />
-          <div className="flex flex-wrap justify-between gap-2 text-[12px] text-muted">
-            <span>{t(`dash.chart.caption.${series.kind}`)}</span>
-            <Link href={`${BASE}/energie`} className="font-semibold">{t('dash.chart.analyse')}</Link>
-          </div>
-        </Card>
-
-        <Card className="flex-[1_1_280px] flex flex-col gap-4">
+        <Card className="flex-[2_1_320px] flex flex-col gap-4">
           <h2 className="m-0 text-[17px] font-bold">{t('dash.byStatus')}</h2>
           <div className="flex flex-wrap items-center gap-5">
             <div role="img" aria-label={t('dash.donutAria', { total, trial: counts.trial, active: counts.active, ro: counts['read-only'], susp: counts.suspended })}
@@ -193,10 +172,7 @@ export default function DashboardPage() {
           ].map(([k, label, val, color]) => (
             <div key={k} className="flex justify-between gap-2.5 text-[13px]"><span>{label}</span><span className="flex items-center gap-1.5 font-semibold" style={{ color }}><Dot color={color} /><bdi>{val}</bdi></span></div>
           ))}
-          <Link href={`${BASE}/sources?filtre=offline`} className="mt-auto flex gap-3 items-center bg-warn-soft text-warn-ink rounded-field px-3.5 py-3 no-underline text-[13px] leading-[18px] hover:text-warn-ink">
-            <span className="font-extrabold text-[22px] text-warn">{sitesOffline}</span>
-            <span><strong>{t('dash.collect.offlineTitle')}</strong><br />{t('dash.collect.offlineSub', { count: DASH_COLLECT.offline24 })}</span>
-          </Link>
+          <p className="mt-auto m-0 flex gap-2.5 items-start bg-brand-soft text-brand-dark rounded-field px-3.5 py-3 text-[13px] leading-[18px]"><Icon name="shield" size={18} className="flex-none mt-px" />{t('dash.rgpdNote')}</p>
         </Card>
 
         <section className="flex-[1_1_280px] rounded-card overflow-hidden shadow-[0_18px_55px_rgba(22,42,82,.11)] text-white flex flex-col justify-end gap-2.5 px-6 py-[22px] min-h-[250px]"

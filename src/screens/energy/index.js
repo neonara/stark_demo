@@ -8,7 +8,6 @@ export const screens = {
   'admin:energie': EnergyAnalysis,
   'exploitant:energie': EnergyAnalysis,
   'installateur:energie': EnergyAnalysis,
-  'super-admin:energie': dynamic(() => import('./SuperAdminEnergy')),
   'client:energie': dynamic(() => import('./ClientEnergy')),
   'admin:explorateur': DataExplorer,
   'technicien:explorateur': DataExplorer,

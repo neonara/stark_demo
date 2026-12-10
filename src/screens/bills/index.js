@@ -9,7 +9,6 @@ import ClientReport from './ClientReport';
 export const screens = {
   'admin:factures': EstimatedBills,
   'exploitant:factures': EstimatedBills,
-  'super-admin:factures': EstimatedBills,
   'client:facture': ClientBill,
   'client:facture/report': ClientReport,
 };

@@ -42,8 +42,8 @@ export default function AuditLog({ role }) {
       org: r.org, cat: r.cat, catLabel: t(`audit.cat.${r.cat}`), action: r.action, actionText: t(`audit.act.${r.action}`), obj: r.obj,
       reason: r.reason, reasonText: r.reason ? t(`audit.reasons.${r.reason}`) : null, ip: r.ip, src: r, tone: SA_CAT_TONE,
     }));
-    const liveRows = live.map((e) => ({
-      id: e.id, ts: e.ts, sortKey: e.sortKey, live: true, author: e.actor, authorSub: roleName(e.role), org: e.role === 'super-admin' ? null : orgName,
+    const liveRows = live.filter((e) => e.role === 'super-admin').map((e) => ({
+      id: e.id, ts: e.ts, sortKey: e.sortKey, live: true, author: e.actor, authorSub: roleName(e.role), org: null,
       cat: e.type === 'export' ? 'export' : e.type === 'invitation' ? 'user' : 'other', catLabel: t(`audit.cat.${e.type === 'export' ? 'export' : e.type === 'invitation' ? 'user' : 'other'}`),
       action: e.type, actionText: e.actionText || t(`audit.type.${e.type}`), obj: e.target, reason: null, reasonText: null, ip: null, detailText: e.detail, src: null,
     }));

@@ -10,8 +10,6 @@ const five = [
 ];
 const sa = [
   { id: 's1', glyph: '◷', tone: 'warn', title: 'notif.trials.title', text: 'notif.trials.text', when: 'notif.trials.when', to: 'organisations', unread: true },
-  { id: 's2', glyph: '!', tone: 'danger', title: 'notif.source.title', text: 'notif.source.text', when: 'notif.source.when', to: 'sources', unread: true },
-  { id: 's3', glyph: 'DT', tone: 'info', title: 'notif.bills.title', text: 'notif.bills.text', when: 'notif.bills.when', to: 'factures', unread: true },
   { id: 's4', glyph: 'S', tone: 'violet', title: 'notif.support2.title', text: 'notif.support2.text', when: 'notif.support2.when', to: 'support', unread: true },
 ];
 const client = [

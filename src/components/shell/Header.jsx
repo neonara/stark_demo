@@ -25,7 +25,7 @@ export default function Header() {
   const ctx = useRoleCtx();
   const pathname = usePathname();
   const m = matchPath(ctx.role, pathname);
-  const title = m ? t(m.entry.title) : '';
+  const title = m ? t(m.entry.title) : ctx.role === 'super-admin' ? t('titles.accessDenied') : '';
   const [assistantParam, setAssistantParam] = useQueryParam('assistant');
   const [assistantLocal, setAssistantLocal] = useState(false);
   const assistantOpen = assistantLocal || assistantParam === 'ouvert';
@@ -62,7 +62,7 @@ export default function Header() {
       ) : null}
       {ctx.readOnly ? <span className="h-10 px-3.5 rounded-pill bg-slate-soft text-th flex items-center text-[13px] font-semibold">{t('header.readOnlyBadge')}</span> : null}
       <span className="flex items-center gap-1.5 font-semibold text-ok text-[13px]"><span className="w-2 h-2 rounded-full bg-ok shadow-[0_0_0_4px_#e9f8f2]" aria-hidden="true" />{t('header.live')}</span>
-      <ExpertToggle />
+      {!isSA ? <ExpertToggle /> : null}
       {ctx.role === 'admin' ? (
         <button type="button" onClick={() => setAssistantLocal(true)} aria-haspopup="dialog" aria-label={t('header.assistant')} className="h-10 min-w-touch px-3 rounded-pill border border-line bg-white/60 flex items-center gap-1.5 text-[13px] font-semibold cursor-pointer">
           <Icon name="sparkSm" size={16} className="text-brand" /><span className="hidden 2xl:inline">{t('header.assistant')}</span>

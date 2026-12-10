@@ -11,8 +11,8 @@ export const ROLES = {
     user: { name: 'Yassine Belhaj', initials: 'YB', email: 'yassine.belhaj@exemple.tn', roleKey: 'roles.superAdmin' },
     scope: 'platform', // header shows « Toutes les organisations ▾ »
     menu: [
-      item('dashboard', '', 'dash'), item('energy', 'energie', 'zap'), item('organisations', 'organisations', 'org'),
-      item('sources', 'sources', 'src'), item('bills', 'factures', 'receipt', 'P2'), item('referentials', 'referentiels', 'book', 'P2'),
+      item('dashboard', '', 'dash'), item('organisations', 'organisations', 'org'),
+      item('referentials', 'referentiels', 'book', 'P2'),
       item('support', 'support', 'help', 'P2'), item('ai', 'ia', 'spark', 'W7'), item('access', 'acces', 'log'), item('audit', 'audit', 'shield'),
     ],
   },
@@ -22,7 +22,7 @@ export const ROLES = {
     menu: [
       item('dashboard', '', 'home'), item('energy', 'energie', 'zap'), item('sites', 'sites', 'panel'), item('users', 'utilisateurs', 'users'),
       item('tickets', 'tickets', 'ticket', 'P2'), item('interventions', 'interventions', 'wrench', 'P2'), item('planning', 'planning', 'cal', 'P2'),
-      item('bills', 'factures', 'receipt', 'P2'), item('reports', 'rapports', 'report', 'P2'), item('support', 'support', 'help', 'P2'),
+      item('bills', 'factures', 'receipt', 'P2'), item('reports', 'rapports', 'report', 'P2'), item('alarmCodes', 'codes-alarme', 'bell'), item('support', 'support', 'help', 'P2'),
       item('ai', 'ia', 'sparkSm', 'W7'), item('access', 'acces', 'log'), item('audit', 'audit', 'shield'), item('organisation', 'organisation', 'org'),
     ],
     expertMenu: [item('explorer', 'explorateur', 'data', 'β')],
@@ -34,7 +34,7 @@ export const ROLES = {
       item('dashboard', '', 'home'), item('energy', 'energie', 'zap'), item('sites', 'sites', 'panel'), item('team', 'equipe', 'users'),
       item('tickets', 'tickets', 'ticket', 'P2'), item('interventions', 'interventions', 'wrench', 'P2'), item('planning', 'planning', 'cal', 'P2'),
       item('mesValidation', 'validation-mes', 'check', 'P2'), item('bills', 'factures', 'receipt', 'P2'), item('dataControl', 'controle-donnees', 'data'),
-      item('reports', 'rapports', 'report', 'P2'), item('access', 'acces', 'log'), item('support', 'support', 'help', 'P2'),
+      item('reports', 'rapports', 'report', 'P2'), item('alarmCodes', 'codes-alarme', 'bell'), item('access', 'acces', 'log'), item('support', 'support', 'help', 'P2'),
     ],
   },
   installateur: {
@@ -43,7 +43,7 @@ export const ROLES = {
     menu: [
       item('dashboard', '', 'home'), item('clients', 'clients', 'users'), item('sites', 'sites', 'panel'), item('commissioning', 'mise-en-service', 'check', 'P2'),
       item('tickets', 'tickets', 'ticket', 'P2'), item('planning', 'planning', 'cal', 'P2'), item('energy', 'energie', 'zap'),
-      item('reports', 'rapports', 'report', 'P2'), item('support', 'support', 'help', 'P2'),
+      item('reports', 'rapports', 'report', 'P2'), item('alarmCodes', 'codes-alarme', 'bell'), item('support', 'support', 'help', 'P2'),
     ],
   },
   technicien: {
