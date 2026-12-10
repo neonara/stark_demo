@@ -1,0 +1,323 @@
+{
+ "base": "http://localhost:3218",
+ "totals": {
+  "elements": 40,
+  "present": 40,
+  "workable": 40,
+  "working": 40,
+  "bad": 0
+ },
+ "results": [
+  {
+   "stem": "Installateur – Support",
+   "role": "installateur",
+   "route": "/v2/installateur/support",
+   "url": "/v2/installateur/support?etat=creer-acces",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mes clients",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mise en service",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 5 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "AB Anis Bouzid Installateur · Cap Bon Énergie ▾",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Aller aux tickets ›",
+     "loc": "main[Support P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Démarrer la discussion",
+     "loc": "main[Support P2] › section[Parler à un humain]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "+ Nouvelle demande",
+     "loc": "main[Support P2] › section[Écrire une demande]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "link",
+     "label": "Poser une question ›",
+     "loc": "main[Support P2] › section[Assistant IA]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "RépondreEnvoyer",
+     "loc": "main[Support P2] › section[Le compteur du site Kélibia n’app",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Envoyer",
+     "loc": "main[Support P2] › section[Le compteur du site Kélibia n’app",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "select",
+     "label": "Catégorie",
+     "loc": "main[Support P2] › section[Nouvelle demande]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Site concerné (facultatif)",
+     "loc": "main[Support P2] › section[Nouvelle demande]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Objet",
+     "loc": "main[Support P2] › section[Nouvelle demande]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "textarea",
+     "label": "Description",
+     "loc": "main[Support P2] › section[Nouvelle demande]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "+ Ajouter une capture d'écran",
+     "loc": "main[Support P2] › section[Nouvelle demande]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Annuler",
+     "loc": "main[Support P2] › section[Nouvelle demande]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Envoyer la demande",
+     "loc": "main[Support P2] › section[Nouvelle demande]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Comment rattacher un compteur à un nouveau site ?",
+     "loc": "main[Support P2] › section[Questions fréquentes]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Pourquoi certaines valeurs affichent « Données manquantes » ?",
+     "loc": "main[Support P2] › section[Questions fréquentes]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Que se passe-t-il à la fin des 15 jours d'essai ?",
+     "loc": "main[Support P2] › section[Questions fréquentes]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Fermer",
+     "loc": "aside(dialog)[Créer un accès client]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "radio",
+     "label": "Particulier",
+     "loc": "aside(dialog)[Créer un accès client] › fieldset[Type de clie",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "radio",
+     "label": "Professionnel",
+     "loc": "aside(dialog)[Créer un accès client] › fieldset[Type de clie",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "input",
+     "label": "Prénom *",
+     "loc": "aside(dialog)[Créer un accès client]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Nom *",
+     "loc": "aside(dialog)[Créer un accès client]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Adresse e-mail *Adresse e-mail invalide.",
+     "loc": "aside(dialog)[Créer un accès client]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Téléphone *",
+     "loc": "aside(dialog)[Créer un accès client]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Ville",
+     "loc": "aside(dialog)[Créer un accès client]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "checkbox",
+     "label": "Créer son site juste après (vous pourrez aussi le faire plus tard)",
+     "loc": "aside(dialog)[Créer un accès client]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Annuler",
+     "loc": "aside(dialog)[Créer un accès client]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Créer et inviter",
+     "loc": "aside(dialog)[Créer un accès client]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Mes demandes",
+     "columns": 3,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 2,
+     "rowsApp": 2
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 99,
+    "missing": [
+     "Résidence Kélibia",
+     "Copie envoyée à a.bouzid@exemple.tn",
+     "Installateur – Support"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  }
+ ]
+}

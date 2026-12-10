@@ -1,0 +1,2196 @@
+{
+ "base": "http://localhost:3211",
+ "totals": {
+  "elements": 269,
+  "present": 266,
+  "workable": 266,
+  "working": 255,
+  "bad": 14
+ },
+ "results": [
+  {
+   "stem": "Super Admin — Configuration IA (W7)",
+   "role": "super-admin",
+   "route": "/v2/super-admin/ia",
+   "url": "/v2/super-admin/ia?onglet=configuration",
+   "state": "onglet configuration IA",
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Organisations",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sources de mesure",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures estimées",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Référentiels",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support niveau 2",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA et sous-traitants",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "YB Yassine Belhaj Super Admin ▾",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Configuration IA",
+     "loc": "main[IA et conformité W7] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sous-traitants",
+     "loc": "main[IA et conformité W7] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Conservation des conversations",
+     "loc": "main[IA et conformité W7] › section[Réglages]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "« Parler à un humain » envoie vers",
+     "loc": "main[IA et conformité W7] › section[Réglages]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Langue des réponses",
+     "loc": "main[IA et conformité W7] › section[Réglages]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Par organisation",
+     "columns": 5,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 4,
+     "rowsApp": 4
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 67,
+    "missing": [
+     "IA et conformité › Configuration IA",
+     "Super Admin – IA et conformité"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Super Admin — Créer une organisation",
+   "role": "super-admin",
+   "route": "/v2/super-admin/organisations/nouvelle",
+   "url": "/v2/super-admin/organisations/nouvelle",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Organisations",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sources de mesure",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures estimées",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Référentiels",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support niveau 2",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA et sous-traitants",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "YB Yassine Belhaj Super Admin ▾",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Raison sociale *",
+     "loc": "main[Créer une organisation P1] › section[1 Entreprise]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "radio",
+     "label": "B2BEntreprise qui installe ou exploite pour ses clients",
+     "loc": "main[Créer une organisation P1] › section[1 Entreprise] › fi",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "radio",
+     "label": "B2CEntreprise qui gère directement des particuliers",
+     "loc": "main[Créer une organisation P1] › section[1 Entreprise] › fi",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "input",
+     "label": "Matricule fiscalFormat attendu : 1234567/A/M/000.",
+     "loc": "main[Créer une organisation P1] › section[1 Entreprise]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Gouvernorat *",
+     "loc": "main[Créer une organisation P1] › section[1 Entreprise]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Ville",
+     "loc": "main[Créer une organisation P1] › section[1 Entreprise]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Nom du contact *",
+     "loc": "main[Créer une organisation P1] › section[2 Contact principa",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "E-mail *",
+     "loc": "main[Créer une organisation P1] › section[2 Contact principa",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Téléphone *",
+     "loc": "main[Créer une organisation P1] › section[2 Contact principa",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Prénom *",
+     "loc": "main[Créer une organisation P1] › section[3 Premier administ",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Nom *",
+     "loc": "main[Créer une organisation P1] › section[3 Premier administ",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "E-mail *Il recevra une invitation pour activer son compte.",
+     "loc": "main[Créer une organisation P1] › section[3 Premier administ",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "checkbox",
+     "label": "Identique au contact principal",
+     "loc": "main[Créer une organisation P1] › section[3 Premier administ",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "input",
+     "label": "Durée de l'essai (jours) *Entre 1 et 60 jours · fin le 22/12/2026",
+     "loc": "main[Créer une organisation P1] › section[4 Essai]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "textarea",
+     "label": "Note interneVisible uniquement par l'équipe STARK",
+     "loc": "main[Créer une organisation P1] › section[4 Essai]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Créer et envoyer l'invitation",
+     "loc": "main[Créer une organisation P1] › section[Récapitulatif]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "link",
+     "label": "Annuler",
+     "loc": "main[Créer une organisation P1] › section[Récapitulatif]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 62,
+    "missing": [
+     "Gestion › Organisations › Créer",
+     "Contact obtenu au salon ENR Tunis.",
+     "Super Admin – Créer une organisation"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Super Admin — Fiche organisation + motif",
+   "role": "super-admin",
+   "route": "/v2/super-admin/organisations/cap-bon-energie",
+   "url": "/v2/super-admin/organisations/cap-bon-energie",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Organisations",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sources de mesure",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures estimées",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Référentiels",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support niveau 2",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA et sous-traitants",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "YB Yassine Belhaj Super Admin ▾",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Organisations",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Prolonger l'essai",
+     "loc": "main[Cap Bon Énergie] › section[Cap Bon Énergie]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Activer",
+     "loc": "main[Cap Bon Énergie] › section[Cap Bon Énergie]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Suspendre",
+     "loc": "main[Cap Bon Énergie] › section[Cap Bon Énergie]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "tab",
+     "label": "Aperçu",
+     "loc": "main[Cap Bon Énergie] › div(tablist)",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "tab",
+     "label": "Utilisateurs (12)",
+     "loc": "main[Cap Bon Énergie] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "tab",
+     "label": "Sites (7)",
+     "loc": "main[Cap Bon Énergie] › div(tablist)",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "tab",
+     "label": "Historique des statuts",
+     "loc": "main[Cap Bon Énergie] › div(tablist)",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "tab",
+     "label": "Notes internes",
+     "loc": "main[Cap Bon Énergie] › div(tablist)",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "link",
+     "label": "Modifier",
+     "loc": "main[Cap Bon Énergie] › section[Informations]",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "link",
+     "label": "Voir l'énergie de cette organisation ›",
+     "loc": "main[Cap Bon Énergie] › section[Usage]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Nombre de jours *",
+     "loc": "div(dialog)[Prolonger l'essai]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "textarea",
+     "label": "Motif * Le motif est obligatoire (10 caractères minimum).",
+     "loc": "div(dialog)[Prolonger l'essai]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "checkbox",
+     "label": "Informer l'administrateur par e-mail",
+     "loc": "div(dialog)[Prolonger l'essai]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "button",
+     "label": "Annuler",
+     "loc": "div(dialog)[Prolonger l'essai]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "button",
+     "label": "Prolonger l'essai",
+     "loc": "div(dialog)[Prolonger l'essai]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 77,
+    "missing": [
+     "› Cap Bon Énergie",
+     "Attente",
+     "Super Admin – Fiche organisation"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Super Admin — Organisations",
+   "role": "super-admin",
+   "route": "/v2/super-admin/organisations",
+   "url": "/v2/super-admin/organisations",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Organisations",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sources de mesure",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures estimées",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Référentiels",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support niveau 2",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA et sous-traitants",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "YB Yassine Belhaj Super Admin ▾",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Exporter ▾",
+     "loc": "main[Organisations]",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "menu-item",
+     "label": "XLSXExcel (.xlsx)Tableau mis en forme, une feuille par site",
+     "loc": "main[Organisations] › div(menu)",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "menu-item",
+     "label": "CSVCSVDonnées brutes, séparateur « ; »",
+     "loc": "main[Organisations] › div(menu)",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "link",
+     "label": "+ Créer une organisation",
+     "loc": "main[Organisations]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "tab",
+     "label": "Toutes 28",
+     "loc": "main[Organisations] › div(tablist)",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "tab",
+     "label": "Essai 6",
+     "loc": "main[Organisations] › div(tablist)",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "tab",
+     "label": "Actif 18",
+     "loc": "main[Organisations] › div(tablist)",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "tab",
+     "label": "Lecture seule 3",
+     "loc": "main[Organisations] › div(tablist)",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "tab",
+     "label": "Suspendu 1",
+     "loc": "main[Organisations] › div(tablist)",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "input",
+     "label": "Rechercher",
+     "loc": "main[Organisations]",
+     "inApp": true,
+     "works": "BROKEN page.evaluate: TypeError: Cannot read properties of undefined (reading '24')"
+    },
+    {
+     "kind": "button",
+     "label": "Type : Tous ▾",
+     "loc": "main[Organisations]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Gouvernorat ▾",
+     "loc": "main[Organisations]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Fin d'essai ▾",
+     "loc": "main[Organisations]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Cap Bon Énergie",
+     "loc": "main[Organisations] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Cap Bon Énergie",
+     "loc": "main[Organisations] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Ouvrir la fiche",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Prolonger l'essai",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Renvoyer l'invitation",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Voir le journal d'accès",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Passer en lecture seule",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Suspendre l'organisation",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "link",
+     "label": "Sahel Solaire Services",
+     "loc": "main[Organisations] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Sahel Solaire Services",
+     "loc": "main[Organisations] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Bizerte Photovolt",
+     "loc": "main[Organisations] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Bizerte Photovolt",
+     "loc": "main[Organisations] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tozeur Sun SARL",
+     "loc": "main[Organisations] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Tozeur Sun SARL",
+     "loc": "main[Organisations] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Kairouan PV Services",
+     "loc": "main[Organisations] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Kairouan PV Services",
+     "loc": "main[Organisations] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Djerba Sun Install",
+     "loc": "main[Organisations] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Djerba Sun Install",
+     "loc": "main[Organisations] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sfax Énergie Solaire",
+     "loc": "main[Organisations] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Sfax Énergie Solaire",
+     "loc": "main[Organisations] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Gabès Énergie Verte",
+     "loc": "main[Organisations] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Gabès Énergie Verte",
+     "loc": "main[Organisations] › section › table",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Tableau 1",
+     "columns": 9,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 8,
+     "rowsApp": 25
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 106,
+    "missing": [
+     "Gestion › Organisations",
+     "XLSX",
+     "Excel (.xlsx)",
+     "Tableau mis en forme, une feuille par site",
+     "CSV",
+     "Données brutes, séparateur « ; »",
+     "L'export suit vos filtres et votre périmètre. Une mesure manquante reste une cellule vide, jamais 0. L'export est inscrit au journal d'audit.",
+     "Essai ↑",
+     "Super Admin – Organisations",
+     "XLSX Excel (.xlsx) Tableau mis en forme, une feuille par site",
+     "CSV CSV Données brutes, séparateur « ; »"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Super Admin — Référentiels codes défauts (P2)",
+   "role": "super-admin",
+   "route": "/v2/super-admin/referentiels",
+   "url": "/v2/super-admin/referentiels?onglet=codes-defauts",
+   "state": "onglet codes défauts",
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Organisations",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sources de mesure",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures estimées",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Référentiels",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support niveau 2",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA et sous-traitants",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "YB Yassine Belhaj Super Admin ▾",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Importer un CSV",
+     "loc": "main[Référentiels P2]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "+ Ajouter un code",
+     "loc": "main[Référentiels P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Codes défauts onduleurs",
+     "loc": "main[Référentiels P2] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tarifs STEG",
+     "loc": "main[Référentiels P2] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Rechercher un code ou un libellé…",
+     "loc": "main[Référentiels P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Marque ▾",
+     "loc": "main[Référentiels P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Sévérité ▾",
+     "loc": "main[Référentiels P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Guide client ▾",
+     "loc": "main[Référentiels P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Code *",
+     "loc": "main[Référentiels P2] › section[Modifier le code 202]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Marque *",
+     "loc": "main[Référentiels P2] › section[Modifier le code 202]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Libellé technique *",
+     "loc": "main[Référentiels P2] › section[Modifier le code 202]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Libellé client (mots simples) *",
+     "loc": "main[Référentiels P2] › section[Modifier le code 202]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Sévérité *",
+     "loc": "main[Référentiels P2] › section[Modifier le code 202]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "+ Ajouter une étape",
+     "loc": "main[Référentiels P2] › section[Modifier le code 202]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Annuler",
+     "loc": "main[Référentiels P2] › section[Modifier le code 202]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Enregistrer",
+     "loc": "main[Référentiels P2] › section[Modifier le code 202]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Tableau 1",
+     "columns": 9,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 5,
+     "rowsApp": 5
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 80,
+    "missing": [
+     "Gestion › Référentiels › Codes défauts",
+     "Ne touchez pas à l'installation et éloignez les enfants.",
+     "Notez si l'écran de l'onduleur affiche un voyant rouge.",
+     "Un technicien va être envoyé : vous serez prévenu.",
+     "Super Admin – Référentiels"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Super Admin — Référentiels tarifs STEG (P2)",
+   "role": "super-admin",
+   "route": "/v2/super-admin/referentiels",
+   "url": "/v2/super-admin/referentiels?onglet=tarifs-steg",
+   "state": "onglet tarifs STEG",
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Organisations",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sources de mesure",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures estimées",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Référentiels",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support niveau 2",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA et sous-traitants",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "YB Yassine Belhaj Super Admin ▾",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "+ Nouvelle grille tarifaire",
+     "loc": "main[Référentiels P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Codes défauts onduleurs",
+     "loc": "main[Référentiels P2] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tarifs STEG",
+     "loc": "main[Référentiels P2] › div(tablist)",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "link",
+     "label": "Basse tension · résidentiel À venir Effet le 01/01/2027",
+     "loc": "main[Référentiels P2]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "link",
+     "label": "Basse tension · résidentiel En vigueur Effet le 01/01/2026",
+     "loc": "main[Référentiels P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Basse tension · professionnel En vigueur Effet le 01/01/2026",
+     "loc": "main[Référentiels P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Basse tension · résidentiel Archivée Effet le 01/01/2025",
+     "loc": "main[Référentiels P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Redevance fixe (DT / période) *",
+     "loc": "main[Référentiels P2] › section[Basse tension · résidentiel ",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Contributions (DT) *",
+     "loc": "main[Référentiels P2] › section[Basse tension · résidentiel ",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "TVA (%) *",
+     "loc": "main[Référentiels P2] › section[Basse tension · résidentiel ",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Valorisation de l'injection *",
+     "loc": "main[Référentiels P2] › section[Basse tension · résidentiel ",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Dupliquer en nouvelle grille",
+     "loc": "main[Référentiels P2] › section[Basse tension · résidentiel ",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Enregistrer la grille",
+     "loc": "main[Référentiels P2] › section[Basse tension · résidentiel ",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Consommation (kWh) *",
+     "loc": "main[Référentiels P2] › section[Simuler une facture]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Achat à la STEG (kWh) *",
+     "loc": "main[Référentiels P2] › section[Simuler une facture]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Injection (kWh) *",
+     "loc": "main[Référentiels P2] › section[Simuler une facture]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Basse tension · résidentiel · effet le 01/01/2027",
+     "columns": 4,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 4,
+     "rowsApp": 4
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 57,
+    "missing": [
+     "Gestion › Référentiels › Tarifs STEG",
+     "Super Admin – Référentiels"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Super Admin — Sources de mesure",
+   "role": "super-admin",
+   "route": "/v2/super-admin/sources",
+   "url": "/v2/super-admin/sources",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Organisations",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sources de mesure",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures estimées",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Référentiels",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support niveau 2",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA et sous-traitants",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "YB Yassine Belhaj Super Admin ▾",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Exporter ▾",
+     "loc": "main[Sources de mesure P1]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "menu-item",
+     "label": "XLSXExcel (.xlsx)Tableau mis en forme, une feuille par site",
+     "loc": "main[Sources de mesure P1] › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "CSVCSVDonnées brutes, séparateur « ; »",
+     "loc": "main[Sources de mesure P1] › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "input",
+     "label": "Rechercher un site, un n° de série…",
+     "loc": "main[Sources de mesure P1]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Organisation : Toutes ▾",
+     "loc": "main[Sources de mesure P1]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Type de source ▾",
+     "loc": "main[Sources de mesure P1]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Mesure ▾",
+     "loc": "main[Sources de mesure P1]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "État ▾",
+     "loc": "main[Sources de mesure P1]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Ouvrir le site",
+     "loc": "main[Sources de mesure P1] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "∿ Ouvrir dans l'explorateur expert",
+     "loc": "main[Sources de mesure P1] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Vérifier",
+     "loc": "main[Sources de mesure P1] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Vérifier",
+     "loc": "main[Sources de mesure P1] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Vérifier",
+     "loc": "main[Sources de mesure P1] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Vérifier",
+     "loc": "main[Sources de mesure P1] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Vérifier",
+     "loc": "main[Sources de mesure P1] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Vérifier",
+     "loc": "main[Sources de mesure P1] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Vérifier",
+     "loc": "main[Sources de mesure P1] › section › table",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Tableau 1",
+     "columns": 5,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 7,
+     "rowsApp": 27
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 82,
+    "missing": [
+     "Gestion › Sources de mesure",
+     "Super Admin – Sources de mesure"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Super Admin — Sous-traitants (W7)",
+   "role": "super-admin",
+   "route": "/v2/super-admin/ia",
+   "url": "/v2/super-admin/ia?onglet=sous-traitants",
+   "state": "onglet sous-traitants",
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Organisations",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sources de mesure",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures estimées",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Référentiels",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support niveau 2",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA et sous-traitants",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "YB Yassine Belhaj Super Admin ▾",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "+ Ajouter un sous-traitant",
+     "loc": "main[IA et conformité W7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Configuration IA",
+     "loc": "main[IA et conformité W7] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sous-traitants",
+     "loc": "main[IA et conformité W7] › div(tablist)",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "input",
+     "label": "Nom *",
+     "loc": "main[IA et conformité W7] › section[Fournisseur IA · en revu",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Service rendu *",
+     "loc": "main[IA et conformité W7] › section[Fournisseur IA · en revu",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Pays d'hébergement *",
+     "loc": "main[IA et conformité W7] › section[Fournisseur IA · en revu",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "textarea",
+     "label": "Garanties prévues *Précisez les garanties du transfert.",
+     "loc": "main[IA et conformité W7] › section[Fournisseur IA · en revu",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Référence auprès de l'autorité de protection des données",
+     "loc": "main[IA et conformité W7] › section[Fournisseur IA · en revu",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Date de revue *",
+     "loc": "main[IA et conformité W7] › section[Fournisseur IA · en revu",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Retirer…",
+     "loc": "main[IA et conformité W7] › section[Fournisseur IA · en revu",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Enregistrer",
+     "loc": "main[IA et conformité W7] › section[Fournisseur IA · en revu",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Tableau 1",
+     "columns": 8,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 4,
+     "rowsApp": 4
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 71,
+    "missing": [
+     "IA et conformité › Sous-traitants",
+     "Super Admin – IA et conformité"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Super Admin — Tableau de bord plateforme",
+   "role": "super-admin",
+   "route": "/v2/super-admin",
+   "url": "/v2/super-admin",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Organisations",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sources de mesure",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures estimées",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Référentiels",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support niveau 2",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA et sous-traitants",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "YB Yassine Belhaj Super Admin ▾",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Rechercher",
+     "loc": "header",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "button",
+     "label": "Toutes les organisations ▾",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 4 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "30 derniers jours ▾",
+     "loc": "main[Tableau de bord Super Admin]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "+ Créer une organisation",
+     "loc": "main[Tableau de bord Super Admin]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Analyser dans Énergie ›",
+     "loc": "main[Tableau de bord Super Admin] › section[Production et co",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Essai 6",
+     "loc": "main[Tableau de bord Super Admin] › section[Organisations pa",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Actif 18",
+     "loc": "main[Tableau de bord Super Admin] › section[Organisations pa",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Lecture seule 3",
+     "loc": "main[Tableau de bord Super Admin] › section[Organisations pa",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Suspendu 1",
+     "loc": "main[Tableau de bord Super Admin] › section[Organisations pa",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Voir tout →",
+     "loc": "main[Tableau de bord Super Admin] › section[Activité récente",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Voir toutes les organisations →",
+     "loc": "main[Tableau de bord Super Admin] › section[Organisations]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Gérer ▾",
+     "loc": "main[Tableau de bord Super Admin] › section[Organisations] ›",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Gérer ▾",
+     "loc": "main[Tableau de bord Super Admin] › section[Organisations] ›",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Gérer ▾",
+     "loc": "main[Tableau de bord Super Admin] › section[Organisations] ›",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Gérer ▾",
+     "loc": "main[Tableau de bord Super Admin] › section[Organisations] ›",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Gérer ▾",
+     "loc": "main[Tableau de bord Super Admin] › section[Organisations] ›",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "11 sites hors ligne dont 2 depuis plus de 24 h ›",
+     "loc": "main[Tableau de bord Super Admin] › section[État de la colle",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Voir les essais →",
+     "loc": "main[Tableau de bord Super Admin] › section[Essais à suivre]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Organisations",
+     "columns": 6,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 5,
+     "rowsApp": 5
+    }
+   ],
+   "charts": [
+    {
+     "n": 1,
+     "type": "area",
+     "inApp": true,
+     "colorsMissing": []
+    }
+   ],
+   "strings": {
+    "total": 108,
+    "missing": [
+     "Rechercher",
+     "Rechercher une organisation, un site…",
+     "Super Admin – Tableau de bord plateforme"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  }
+ ]
+}

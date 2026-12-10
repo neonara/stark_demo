@@ -1,0 +1,2383 @@
+{
+ "base": "http://localhost:3212",
+ "totals": {
+  "elements": 288,
+  "present": 288,
+  "workable": 288,
+  "working": 287,
+  "bad": 1
+ },
+ "results": [
+  {
+   "stem": "Admin client – Assistant IA (chatbot)",
+   "role": "admin",
+   "route": "/v2/admin/sites",
+   "url": "/v2/admin/sites?assistant=ouvert",
+   "state": "tiroir Assistant STARK ouvert",
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Utilisateurs",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA de mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "+ Ajouter un site",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Rechercher un site",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Statut : Tous ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Client ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Raccordement ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Exploitant ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Villa Hammamet",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Villa Hammamet",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Maison Korba",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Maison Korba",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Résidence Nabeul Centre",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Résidence Nabeul Centre",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Ferme Grombalia",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Ferme Grombalia",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Dar Kélibia",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Dar Kélibia",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Atelier Menzel Temime",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Atelier Menzel Temime",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Kiosque Soliman",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Kiosque Soliman",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Fermer l'assistant",
+     "loc": "aside(dialog)[Assistant IA] › header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Parler à un humain",
+     "loc": "aside(dialog)[Assistant IA]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Ouvrir Villa Hammamet ›",
+     "loc": "aside(dialog)[Assistant IA]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Voir le ticket",
+     "loc": "aside(dialog)[Assistant IA]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Votre question➤",
+     "loc": "aside(dialog)[Assistant IA]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Envoyer",
+     "loc": "aside(dialog)[Assistant IA]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Tableau 1",
+     "columns": 9,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 7,
+     "rowsApp": 7
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 154,
+    "missing": [
+     "Carte · P2",
+     "À vérifier avant toute décision.",
+     "Admin client – Assistant IA"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Admin client — Fiche site",
+   "role": "admin",
+   "route": "/v2/admin/sites/villa-hammamet",
+   "url": "/v2/admin/sites/villa-hammamet",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Utilisateurs",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA de mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Modifier",
+     "loc": "main[Villa Hammamet] › section[Villa Hammamet]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Vérifier les sources",
+     "loc": "main[Villa Hammamet] › section[Villa Hammamet]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "tab",
+     "label": "Aperçu",
+     "loc": "main[Villa Hammamet] › div(tablist)",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "tab",
+     "label": "Équipements (4)",
+     "loc": "main[Villa Hammamet] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "tab",
+     "label": "Sources de mesure (4)",
+     "loc": "main[Villa Hammamet] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "tab",
+     "label": "Photos et documents (9)",
+     "loc": "main[Villa Hammamet] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "tab",
+     "label": "Historique MES",
+     "loc": "main[Villa Hammamet] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Famille Gharbi",
+     "loc": "main[Villa Hammamet] › section[Informations]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Plan",
+     "loc": "main[Villa Hammamet] › section[Localisation] › div(group)[Ty",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Satellite",
+     "loc": "main[Villa Hammamet] › section[Localisation] › div(group)[Ty",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Zoomer",
+     "loc": "main[Villa Hammamet] › section[Localisation]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Dézoomer",
+     "loc": "main[Villa Hammamet] › section[Localisation]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Plein écran",
+     "loc": "main[Villa Hammamet] › section[Localisation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Copier",
+     "loc": "main[Villa Hammamet] › section[Localisation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Itinéraire",
+     "loc": "main[Villa Hammamet] › section[Localisation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Voir tous mes sites",
+     "loc": "main[Villa Hammamet] › section[Localisation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Vérifier",
+     "loc": "main[Villa Hammamet] › section[Sources de mesure] › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Vérifier",
+     "loc": "main[Villa Hammamet] › section[Sources de mesure] › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Vérifier",
+     "loc": "main[Villa Hammamet] › section[Sources de mesure] › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Vérifier",
+     "loc": "main[Villa Hammamet] › section[Sources de mesure] › table",
+     "inApp": true,
+     "works": "BROKEN page.goto: net::ERR_ABORTED at http://localhost:3212/v2/admin/sites/villa-hammam"
+    },
+    {
+     "kind": "button",
+     "label": "Fermer",
+     "loc": "aside(dialog)[Résultat de la vérification]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "button",
+     "label": "Relancer",
+     "loc": "aside(dialog)[Résultat de la vérification]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "link",
+     "label": "Créer un ticket",
+     "loc": "aside(dialog)[Résultat de la vérification]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Sources de mesure",
+     "columns": 6,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 4,
+     "rowsApp": 4
+    }
+   ],
+   "charts": [
+    {
+     "n": 1,
+     "type": "area",
+     "inApp": true,
+     "colorsMissing": []
+    },
+    {
+     "n": 2,
+     "type": "bar+line",
+     "inApp": true,
+     "colorsMissing": []
+    }
+   ],
+   "strings": {
+    "total": 182,
+    "missing": [
+     "Admin client – Fiche site Villa Hammamet",
+     "Dernière mesure à",
+     ": retard de plus de 30 min.",
+     "Dernière mesure reçue il y a 4 min.",
+     "Elles restent signalées « Estimées ».",
+     "100 % des mesures attendues sont présentes.",
+     "Aucun problème détecté",
+     "point à traiter",
+     "Dernière mesure à 10:58 : retard de plus de 30 min."
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Admin client — Sites, vue carte",
+   "role": "admin",
+   "route": "/v2/admin/sites",
+   "url": "/v2/admin/sites?vue=carte",
+   "state": "vue carte",
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Utilisateurs",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA de mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Liste",
+     "loc": "main[Sites 7] › div(group)[Affichage]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Carte",
+     "loc": "main[Sites 7] › div(group)[Affichage]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Exporter ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "menu-item",
+     "label": "XLSXExcel (.xlsx)Tableau mis en forme, une feuille par site",
+     "loc": "main[Sites 7] › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "CSVCSVDonnées brutes, séparateur « ; »",
+     "loc": "main[Sites 7] › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "link",
+     "label": "+ Ajouter un site",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Rechercher un site",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Statut : Tous ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Client ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Raccordement ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Exploitant ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Villa Hammamet, Hors ligne",
+     "loc": "main[Sites 7] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Maison Korba, En défaut",
+     "loc": "main[Sites 7] › section",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Résidence Nabeul Centre, En service",
+     "loc": "main[Sites 7] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Ferme Grombalia, En service",
+     "loc": "main[Sites 7] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Dar Kélibia, En service",
+     "loc": "main[Sites 7] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Atelier Menzel Temime, En service",
+     "loc": "main[Sites 7] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Kiosque Soliman, En mise en service",
+     "loc": "main[Sites 7] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Zoomer",
+     "loc": "main[Sites 7] › section",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Dézoomer",
+     "loc": "main[Sites 7] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Ouvrir la fiche",
+     "loc": "main[Sites 7] › aside[Maison Korba] › section[Maison Korba]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Voir l'énergie",
+     "loc": "main[Sites 7] › aside[Maison Korba] › section[Maison Korba]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Villa Hammamet Hammamet",
+     "loc": "main[Sites 7] › aside[Maison Korba] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Maison Korba Korba",
+     "loc": "main[Sites 7] › aside[Maison Korba] › section",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Résidence Nabeul Centre Nabeul",
+     "loc": "main[Sites 7] › aside[Maison Korba] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Ferme Grombalia Grombalia",
+     "loc": "main[Sites 7] › aside[Maison Korba] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Dar Kélibia Kélibia",
+     "loc": "main[Sites 7] › aside[Maison Korba] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Atelier Menzel Temime Menzel Temime",
+     "loc": "main[Sites 7] › aside[Maison Korba] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Kiosque Soliman Soliman",
+     "loc": "main[Sites 7] › aside[Maison Korba] › section",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [
+    {
+     "n": 1,
+     "type": "area",
+     "inApp": true,
+     "colorsMissing": []
+    }
+   ],
+   "strings": {
+    "total": 194,
+    "missing": [
+     "Admin client – Sites (carte)",
+     "Les équipements et compteurs se modifient depuis la fiche du site. Chaque modification est inscrite au journal d'audit.",
+     "Enregistrer",
+     "Exploitant · 5 sites suivis · exploitant actuel",
+     "Ines Gharsalli",
+     "Exploitante · 2 sites suivis",
+     "Sahel Maintenance",
+     "Sous-traitant · contrat jusqu'au 31/12/2026",
+     "Prévenir l'exploitant par e-mail",
+     "Les tickets ouverts du site passent au nouvel exploitant.",
+     "Désactiver le site ?",
+     "Le site ne remontera plus d'alarmes et ne comptera plus dans vos bilans. Ses données restent consultables et le site peut être réactivé.",
+     "Motif",
+     "Contrat terminé",
+     "Installation démontée",
+     "SiteClientPuissanceRaccordementStatutProduction aujourd'huiDernière mesureDonnéesActions Villa HammametHammamet Famille Gharbi 10 kWc Triphasé Hors ligne 19,8 kWh 07/12 11:35 Données manquantes ⋯ Maison KorbaKorba Famill",
+     "Modifier le siteMaison Korba · Korba× Nom du site Ville Puissance installée (kWc) RaccordementTriphaséMonophaséTriphasé Client lié Les équipements et compteurs se modifient depuis la fiche du site. Chaque modification es",
+     "Affecter un exploitantMaison Korba · Korba× Med TrabelsiExploitant · 5 sites suivis · exploitant actuelInes GharsalliExploitante · 2 sites suivisSahel MaintenanceSous-traitant · contrat jusqu'au 31/12/2026 Prévenir l'exp",
+     "Med TrabelsiExploitant · 5 sites suivis · exploitant actuel",
+     "Med Trabelsi Exploitant · 5 sites suivis · exploitant actuel",
+     "Ines GharsalliExploitante · 2 sites suivis",
+     "Ines Gharsalli Exploitante · 2 sites suivis",
+     "Sahel MaintenanceSous-traitant · contrat jusqu'au 31/12/2026",
+     "Sahel Maintenance Sous-traitant · contrat jusqu'au 31/12/2026",
+     "Désactiver le site ?Maison Korba · Korba× Le site ne remontera plus d'alarmes et ne comptera plus dans vos bilans. Ses données restent consultables et le site peut être réactivé.MotifContrat terminéInstallation démontéeA"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Admin client — Sites",
+   "role": "admin",
+   "route": "/v2/admin/sites",
+   "url": "/v2/admin/sites",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Utilisateurs",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA de mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Liste",
+     "loc": "main[Sites 7] › div(group)[Affichage]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Carte",
+     "loc": "main[Sites 7] › div(group)[Affichage]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Exporter ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "menu-item",
+     "label": "XLSXExcel (.xlsx)Tableau mis en forme, une feuille par site",
+     "loc": "main[Sites 7] › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "CSVCSVDonnées brutes, séparateur « ; »",
+     "loc": "main[Sites 7] › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "link",
+     "label": "+ Ajouter un site",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Rechercher un site",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Statut : Tous ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Client ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Raccordement ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Exploitant ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Villa Hammamet",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Villa Hammamet",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Maison Korba",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Maison Korba",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Ouvrir la fiche du site",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Voir l'énergie",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Tickets du site",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Vérifier les sources",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Modifier le site",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Affecter un exploitant",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Désactiver le site",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "link",
+     "label": "Résidence Nabeul Centre",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Résidence Nabeul Centre",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Ferme Grombalia",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Ferme Grombalia",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Dar Kélibia",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Dar Kélibia",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Atelier Menzel Temime",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Atelier Menzel Temime",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Kiosque Soliman",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Kiosque Soliman",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Tableau 1",
+     "columns": 9,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 7,
+     "rowsApp": 7
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 194,
+    "missing": [
+     "Admin client – Sites",
+     "Les équipements et compteurs se modifient depuis la fiche du site. Chaque modification est inscrite au journal d'audit.",
+     "Enregistrer",
+     "Exploitant · 5 sites suivis · exploitant actuel",
+     "Ines Gharsalli",
+     "Exploitante · 2 sites suivis",
+     "Sahel Maintenance",
+     "Sous-traitant · contrat jusqu'au 31/12/2026",
+     "Prévenir l'exploitant par e-mail",
+     "Les tickets ouverts du site passent au nouvel exploitant.",
+     "Désactiver le site ?",
+     "Le site ne remontera plus d'alarmes et ne comptera plus dans vos bilans. Ses données restent consultables et le site peut être réactivé.",
+     "Motif",
+     "Contrat terminé",
+     "Installation démontée",
+     "Modifier le siteMaison Korba · Korba× Nom du site Ville Puissance installée (kWc) RaccordementTriphaséMonophaséTriphasé Client lié Les équipements et compteurs se modifient depuis la fiche du site. Chaque modification es",
+     "Affecter un exploitantMaison Korba · Korba× Med TrabelsiExploitant · 5 sites suivis · exploitant actuelInes GharsalliExploitante · 2 sites suivisSahel MaintenanceSous-traitant · contrat jusqu'au 31/12/2026 Prévenir l'exp",
+     "Med TrabelsiExploitant · 5 sites suivis · exploitant actuel",
+     "Med Trabelsi Exploitant · 5 sites suivis · exploitant actuel",
+     "Ines GharsalliExploitante · 2 sites suivis",
+     "Ines Gharsalli Exploitante · 2 sites suivis",
+     "Sahel MaintenanceSous-traitant · contrat jusqu'au 31/12/2026",
+     "Sahel Maintenance Sous-traitant · contrat jusqu'au 31/12/2026",
+     "Désactiver le site ?Maison Korba · Korba× Le site ne remontera plus d'alarmes et ne comptera plus dans vos bilans. Ses données restent consultables et le site peut être réactivé.MotifContrat terminéInstallation démontéeA"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Exploitant — Sites",
+   "role": "exploitant",
+   "route": "/v2/exploitant/sites",
+   "url": "/v2/exploitant/sites",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon équipe",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Validation MES",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contrôle des données",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Liste",
+     "loc": "main[Sites 7] › div(group)[Affichage]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Carte",
+     "loc": "main[Sites 7] › div(group)[Affichage]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Exporter ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "menu-item",
+     "label": "XLSXExcel (.xlsx)Tableau mis en forme, une feuille par site",
+     "loc": "main[Sites 7] › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "CSVCSVDonnées brutes, séparateur « ; »",
+     "loc": "main[Sites 7] › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "input",
+     "label": "Rechercher un site",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Statut : Tous ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Client ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Raccordement ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Exploitant ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Villa Hammamet",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Villa Hammamet",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Maison Korba",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Maison Korba",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Ouvrir la fiche du site",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Voir l'énergie",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Tickets du site",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Vérifier les sources",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Modifier les informations",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Affecter un technicien",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "link",
+     "label": "Résidence Nabeul Centre",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Résidence Nabeul Centre",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Ferme Grombalia",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Ferme Grombalia",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Dar Kélibia",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Dar Kélibia",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Atelier Menzel Temime",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Atelier Menzel Temime",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Kiosque Soliman",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Kiosque Soliman",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Tableau 1",
+     "columns": 9,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 7,
+     "rowsApp": 7
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 192,
+    "missing": [
+     "Exploitant – Sites",
+     "Modifier le site",
+     "Nom du site",
+     "Puissance installée (kWc)",
+     "Client lié",
+     "Les équipements et compteurs se modifient depuis la fiche du site. Chaque modification est inscrite au journal d'audit.",
+     "Annuler",
+     "Enregistrer",
+     "Rami Jlassi",
+     "Technicien · 3 interventions cette semaine · affecté actuellement",
+     "Sami Ben Salem",
+     "Technicien · 1 intervention cette semaine",
+     "Sahel Maintenance",
+     "Sous-traitant · contrat jusqu'au 31/12/2026",
+     "Prévenir le technicien par notification",
+     "Le technicien reçoit les nouvelles alarmes de ce site.",
+     "Désactiver le site ?",
+     "Le site ne remontera plus d'alarmes et ne comptera plus dans vos bilans. Ses données restent consultables et le site peut être réactivé.",
+     "Motif",
+     "Contrat terminé",
+     "Installation démontée",
+     "Autre",
+     "Désactiver le site",
+     "Modifier le siteMaison Korba · Korba× Nom du site Ville Puissance installée (kWc) RaccordementTriphaséMonophaséTriphasé Client lié Les équipements et compteurs se modifient depuis la fiche du site. Chaque modification es",
+     "Fermer",
+     "Affecter un technicienMaison Korba · Korba× Rami JlassiTechnicien · 3 interventions cette semaine · affecté actuellementSami Ben SalemTechnicien · 1 intervention cette semaineSahel MaintenanceSous-traitant · contrat jusq",
+     "Rami JlassiTechnicien · 3 interventions cette semaine · affecté actuellement",
+     "Rami Jlassi Technicien · 3 interventions cette semaine · affecté actuellement",
+     "Sami Ben SalemTechnicien · 1 intervention cette semaine",
+     "Sami Ben Salem Technicien · 1 intervention cette semaine",
+     "Sahel MaintenanceSous-traitant · contrat jusqu'au 31/12/2026",
+     "Sahel Maintenance Sous-traitant · contrat jusqu'au 31/12/2026"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Installateur — Sites",
+   "role": "installateur",
+   "route": "/v2/installateur/sites",
+   "url": "/v2/installateur/sites",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mes clients",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mise en service",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Liste",
+     "loc": "main[Sites 7] › div(group)[Affichage]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Carte",
+     "loc": "main[Sites 7] › div(group)[Affichage]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Exporter ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "menu-item",
+     "label": "XLSXExcel (.xlsx)Tableau mis en forme, une feuille par site",
+     "loc": "main[Sites 7] › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "CSVCSVDonnées brutes, séparateur « ; »",
+     "loc": "main[Sites 7] › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "link",
+     "label": "+ Créer un site",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Rechercher un site",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Statut : Tous ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Client ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Raccordement ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Exploitant ▾",
+     "loc": "main[Sites 7]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Villa Hammamet",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Villa Hammamet",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Maison Korba",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Maison Korba",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Ouvrir la fiche du site",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Voir l'énergie",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Tickets du site",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Vérifier les sources",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Modifier le site",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "Demander une intervention",
+     "loc": "section › table › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "link",
+     "label": "Résidence Nabeul Centre",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Résidence Nabeul Centre",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Ferme Grombalia",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Ferme Grombalia",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Dar Kélibia",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Dar Kélibia",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Atelier Menzel Temime",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Atelier Menzel Temime",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Kiosque Soliman",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Actions pour Kiosque Soliman",
+     "loc": "main[Sites 7] › section › table",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Tableau 1",
+     "columns": 9,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 7,
+     "rowsApp": 7
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 188,
+    "missing": [
+     "Installateur – Sites",
+     "Nom du site",
+     "Puissance installée (kWc)",
+     "Client lié",
+     "Les équipements et compteurs se modifient depuis la fiche du site. Chaque modification est inscrite au journal d'audit.",
+     "Annuler",
+     "Enregistrer",
+     "Exploitant · 5 sites suivis · exploitant actuel",
+     "Ines Gharsalli",
+     "Exploitante · 2 sites suivis",
+     "Sahel Maintenance",
+     "Sous-traitant · contrat jusqu'au 31/12/2026",
+     "Prévenir l'exploitant par e-mail",
+     "Les tickets ouverts du site passent au nouvel exploitant.",
+     "Affecter",
+     "Désactiver le site ?",
+     "Le site ne remontera plus d'alarmes et ne comptera plus dans vos bilans. Ses données restent consultables et le site peut être réactivé.",
+     "Motif",
+     "Contrat terminé",
+     "Installation démontée",
+     "Autre",
+     "Désactiver le site",
+     "5 factures à valider",
+     "Factures estimées de novembre prêtes.",
+     "Aujourd'hui, 06:00",
+     "DT 5 factures à valider Factures estimées de novembre prêtes. Aujourd'hui, 06:00",
+     "Modifier le siteMaison Korba · Korba× Nom du site Ville Puissance installée (kWc) RaccordementTriphaséMonophaséTriphasé Client lié Les équipements et compteurs se modifient depuis la fiche du site. Chaque modification es",
+     "Fermer",
+     "Demander une interventionMaison Korba · Korba× Med TrabelsiExploitant · 5 sites suivis · exploitant actuelInes GharsalliExploitante · 2 sites suivisSahel MaintenanceSous-traitant · contrat jusqu'au 31/12/2026 Prévenir l'",
+     "Med TrabelsiExploitant · 5 sites suivis · exploitant actuel",
+     "Med Trabelsi Exploitant · 5 sites suivis · exploitant actuel",
+     "Ines GharsalliExploitante · 2 sites suivis",
+     "Ines Gharsalli Exploitante · 2 sites suivis",
+     "Sahel MaintenanceSous-traitant · contrat jusqu'au 31/12/2026",
+     "Sahel Maintenance Sous-traitant · contrat jusqu'au 31/12/2026"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Technicien — Sites",
+   "role": "technicien",
+   "route": "/v2/technicien/sites",
+   "url": "/v2/technicien/sites",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Cap Bon Énergie ▾",
+     "loc": "header[Mes sites]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Rechercher un site",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Itinéraire",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Fiche du site",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Itinéraire",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Fiche du site",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Itinéraire",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Fiche du site",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Itinéraire",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Fiche du site",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Aujourd'hui",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "3 Alarmes",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Plus",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [
+    {
+     "n": 1,
+     "type": "area",
+     "inApp": true,
+     "colorsMissing": []
+    }
+   ],
+   "strings": {
+    "total": 39,
+    "missing": [
+     "Technicien – Sites"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  }
+ ]
+}

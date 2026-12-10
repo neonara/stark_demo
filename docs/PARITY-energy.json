@@ -1,0 +1,1290 @@
+{
+ "base": "http://localhost:3214",
+ "totals": {
+  "elements": 148,
+  "present": 140,
+  "workable": 140,
+  "working": 139,
+  "bad": 9
+ },
+ "results": [
+  {
+   "stem": "Admin client — Énergie",
+   "role": "admin",
+   "route": "/v2/admin/energie",
+   "url": "/v2/admin/energie",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Utilisateurs",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA de mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Sites",
+     "loc": "main[Énergie] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Période",
+     "loc": "main[Énergie] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Pas de temps",
+     "loc": "main[Énergie] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Exporter ▾",
+     "loc": "main[Énergie] › section[Par site]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "menu-item",
+     "label": "XLSXExcel (.xlsx)Tableau mis en forme, une feuille par site",
+     "loc": "main[Énergie] › section[Par site] › div(menu)",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "menu-item",
+     "label": "CSVCSVDonnées brutes, séparateur « ; »",
+     "loc": "main[Énergie] › section[Par site] › div(menu)",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "link",
+     "label": "Villa Hammamet",
+     "loc": "main[Énergie] › section[Par site] › table",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Par site",
+     "columns": 7,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 7,
+     "rowsApp": 7
+    }
+   ],
+   "charts": [
+    {
+     "n": 1,
+     "type": "bar",
+     "inApp": true,
+     "colorsMissing": []
+    }
+   ],
+   "strings": {
+    "total": 146,
+    "missing": [
+     "Admin client – Énergie",
+     "NotificationsTout marquer comme lu ToutesNon lues (3) !Alarme critique · Maison KorbaDéfaut d'isolement onduleur. Ticket non affecté.Il y a 2 h 14⏻Villa Hammamet hors ligneAucune mesure depuis 11:35. Intervention aujourd"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Client — Mon énergie (3 étapes)",
+   "role": "client",
+   "route": "/v2/client/energie",
+   "url": "/v2/client/energie",
+   "state": null,
+   "rows": [
+    {
+     "kind": "button",
+     "label": "Production",
+     "loc": "main[Mon énergie] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Consommation",
+     "loc": "main[Mon énergie] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Utilisé chez vous",
+     "loc": "main[Mon énergie] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Envoyé au réseau",
+     "loc": "main[Mon énergie] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Acheté à la STEG",
+     "loc": "main[Mon énergie] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Bilan",
+     "loc": "main[Mon énergie] › section",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Facture estimée",
+     "loc": "main[Mon énergie] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Qualité des données",
+     "loc": "main[Mon énergie] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Semaine précédente",
+     "loc": "main[Mon énergie] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Semaine suivante",
+     "loc": "main[Mon énergie] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Assistant",
+     "loc": "",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Accueil",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Facture",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Demandes",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Compte",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 53,
+    "missing": [
+     "02/12 · produit 21,6 kWh · consommé 10,9 kWh · estimées",
+     "03/12 · produit 22,0 kWh · consommé 11,2 kWh · estimées",
+     "06/12 · produit 21,4 kWh · consommé 10,2 kWh · estimées",
+     "Client – Mon énergie",
+     "2px dashed #ffe39a"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client bran"
+   ]
+  },
+  {
+   "stem": "Exploitant — Énergie",
+   "role": "exploitant",
+   "route": "/v2/exploitant/energie",
+   "url": "/v2/exploitant/energie",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon équipe",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Validation MES",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contrôle des données",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Sites",
+     "loc": "main[Énergie] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Période",
+     "loc": "main[Énergie] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Pas de temps",
+     "loc": "main[Énergie] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Exporter ▾",
+     "loc": "main[Énergie] › section[Par site]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "menu-item",
+     "label": "XLSXExcel (.xlsx)Tableau mis en forme, une feuille par site",
+     "loc": "main[Énergie] › section[Par site] › div(menu)",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "menu-item",
+     "label": "CSVCSVDonnées brutes, séparateur « ; »",
+     "loc": "main[Énergie] › section[Par site] › div(menu)",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "link",
+     "label": "Villa Hammamet",
+     "loc": "main[Énergie] › section[Par site] › table",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Par site",
+     "columns": 7,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 7,
+     "rowsApp": 7
+    }
+   ],
+   "charts": [
+    {
+     "n": 1,
+     "type": "bar",
+     "inApp": true,
+     "colorsMissing": []
+    }
+   ],
+   "strings": {
+    "total": 145,
+    "missing": [
+     "Exploitant – Énergie",
+     "NotificationsTout marquer comme lu ToutesNon lues (3) !Alarme critique · Maison KorbaDéfaut d'isolement onduleur. Ticket non affecté.Il y a 2 h 14⏻Villa Hammamet hors ligneAucune mesure depuis 11:35. Intervention aujourd"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Installateur — Énergie",
+   "role": "installateur",
+   "route": "/v2/installateur/energie",
+   "url": "/v2/installateur/energie",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mes clients",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mise en service",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Sites",
+     "loc": "main[Énergie] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Période",
+     "loc": "main[Énergie] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Pas de temps",
+     "loc": "main[Énergie] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Exporter ▾",
+     "loc": "main[Énergie] › section[Par site]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "menu-item",
+     "label": "XLSXExcel (.xlsx)Tableau mis en forme, une feuille par site",
+     "loc": "main[Énergie] › section[Par site] › div(menu)",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "menu-item",
+     "label": "CSVCSVDonnées brutes, séparateur « ; »",
+     "loc": "main[Énergie] › section[Par site] › div(menu)",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "link",
+     "label": "Villa Hammamet",
+     "loc": "main[Énergie] › section[Par site] › table",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Par site",
+     "columns": 7,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 7,
+     "rowsApp": 7
+    }
+   ],
+   "charts": [
+    {
+     "n": 1,
+     "type": "bar",
+     "inApp": true,
+     "colorsMissing": []
+    }
+   ],
+   "strings": {
+    "total": 141,
+    "missing": [
+     "Installateur – Énergie",
+     "5 factures à valider",
+     "Factures estimées de novembre prêtes.",
+     "Aujourd'hui, 06:00",
+     "NotificationsTout marquer comme lu ToutesNon lues (3) !Alarme critique · Maison KorbaDéfaut d'isolement onduleur. Ticket non affecté.Il y a 2 h 14⏻Villa Hammamet hors ligneAucune mesure depuis 11:35. Intervention aujourd",
+     "DT 5 factures à valider Factures estimées de novembre prêtes. Aujourd'hui, 06:00"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Mode expert — Explorateur de données (Admin client)",
+   "role": "admin",
+   "route": "/v2/admin/explorateur",
+   "url": "/v2/admin/explorateur",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Utilisateurs",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA de mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Explorateur de données β",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Mode expert activé. Revenir au mode simple",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Donner mon avis sur la bêta",
+     "loc": "",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "checkbox",
+     "label": "Puissance ACkW",
+     "loc": "main[Explorateur de données BÊTA] › aside[Construire la vue]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "checkbox",
+     "label": "Énergie du jourkWh",
+     "loc": "main[Explorateur de données BÊTA] › aside[Construire la vue]",
+     "inApp": true,
+     "works": "ok (disabled as designed)"
+    },
+    {
+     "kind": "checkbox",
+     "label": "Énergie totalekWh",
+     "loc": "main[Explorateur de données BÊTA] › aside[Construire la vue]",
+     "inApp": true,
+     "works": "ok (disabled as designed)"
+    },
+    {
+     "kind": "checkbox",
+     "label": "Puissance activekW",
+     "loc": "main[Explorateur de données BÊTA] › aside[Construire la vue]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "checkbox",
+     "label": "Énergie cumuléekWh",
+     "loc": "main[Explorateur de données BÊTA] › aside[Construire la vue]",
+     "inApp": true,
+     "works": "ok (disabled as designed)"
+    },
+    {
+     "kind": "checkbox",
+     "label": "TensionV",
+     "loc": "main[Explorateur de données BÊTA] › aside[Construire la vue]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "checkbox",
+     "label": "CourantA",
+     "loc": "main[Explorateur de données BÊTA] › aside[Construire la vue]",
+     "inApp": true,
+     "works": "ok (disabled as designed)"
+    },
+    {
+     "kind": "checkbox",
+     "label": "FréquenceHz",
+     "loc": "main[Explorateur de données BÊTA] › aside[Construire la vue]",
+     "inApp": true,
+     "works": "ok (disabled as designed)"
+    },
+    {
+     "kind": "checkbox",
+     "label": "Facteur de puissancecos φ",
+     "loc": "main[Explorateur de données BÊTA] › aside[Construire la vue]",
+     "inApp": true,
+     "works": "ok (disabled as designed)"
+    },
+    {
+     "kind": "link",
+     "label": "Tableau",
+     "loc": "main[Explorateur de données BÊTA]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Exporter ▾",
+     "loc": "main[Explorateur de données BÊTA]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "menu-item",
+     "label": "XLSXExcel (.xlsx)Tableau mis en forme, une feuille par site",
+     "loc": "main[Explorateur de données BÊTA] › div(menu)",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "menu-item",
+     "label": "CSVCSVDonnées brutes, séparateur « ; »",
+     "loc": "main[Explorateur de données BÊTA] › div(menu)",
+     "inApp": false,
+     "works": "MISSING"
+    }
+   ],
+   "tables": [],
+   "charts": [
+    {
+     "n": 1,
+     "type": "line",
+     "inApp": true,
+     "colorsMissing": []
+    }
+   ],
+   "strings": {
+    "total": 121,
+    "missing": [
+     "1 min ▾",
+     "6 courbes au maximum",
+     "Admin client – Explorateur de données"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Mode expert — Explorateur mobile (Technicien)",
+   "role": "technicien",
+   "route": "/v2/technicien/explorateur",
+   "url": "/v2/technicien/explorateur",
+   "state": null,
+   "rows": [
+    {
+     "kind": "checkbox",
+     "label": "Puissance AC · OnduleurkW",
+     "loc": "section(dialog)[Construire la vue]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "checkbox",
+     "label": "Puissance active · CompteurkW",
+     "loc": "section(dialog)[Construire la vue]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "checkbox",
+     "label": "Tension · CompteurV",
+     "loc": "section(dialog)[Construire la vue]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [
+    {
+     "n": 1,
+     "type": "line",
+     "inApp": true,
+     "colorsMissing": []
+    }
+   ],
+   "strings": {
+    "total": 23,
+    "missing": [
+     "━ Puissance AC · Onduleur",
+     "Tension · Phase 1",
+     "Technicien – Explorateur de données (mobile)"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client bran"
+   ]
+  },
+  {
+   "stem": "Super Admin — Énergie (Bilan)",
+   "role": "super-admin",
+   "route": "/v2/super-admin/energie",
+   "url": "/v2/super-admin/energie",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Organisations",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sources de mesure",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures estimées",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Référentiels",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support niveau 2",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA et sous-traitants",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "YB Yassine Belhaj Super Admin ▾",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Exporter ▾",
+     "loc": "main[Analyse énergétique]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "menu-item",
+     "label": "XLSX Excel (.xlsx) Tableau mis en forme, une feuille par site",
+     "loc": "main[Analyse énergétique] › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "CSV CSV Données brutes, séparateur « ; »",
+     "loc": "main[Analyse énergétique] › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "PDF PDF Version imprimable",
+     "loc": "main[Analyse énergétique] › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "button",
+     "label": "Production",
+     "loc": "main[Analyse énergétique] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Consommation",
+     "loc": "main[Analyse énergétique] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Autoconsommation",
+     "loc": "main[Analyse énergétique] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Injection",
+     "loc": "main[Analyse énergétique] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Complément STEG",
+     "loc": "main[Analyse énergétique] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Bilan",
+     "loc": "main[Analyse énergétique] › section",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Facture estimée P2",
+     "loc": "main[Analyse énergétique] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Qualité des données",
+     "loc": "main[Analyse énergétique] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Réinitialiser",
+     "loc": "main[Analyse énergétique] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "‹ Période précédente",
+     "loc": "main[Analyse énergétique] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Période suivante ›",
+     "loc": "main[Analyse énergétique] › section",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Comment sont calculées ces valeurs ?",
+     "loc": "main[Analyse énergétique]",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 95,
+    "missing": [
+     "Plateforme › Énergie",
+     "Pour chaque site et chaque quart d'heure : Autoconsommation = la plus petite valeur entre production et consommation · Injection = surplus de production · Complément STEG = consommation non couverte par le solaire. Les intervalles sans mesure ne sont jamais comptés comme zéro.",
+     "Super Admin – Énergie",
+     "repeating-linear-gradient(45deg,#e3e8f1 0 3px,#fff 3px 6px)",
+     "XLSXExcel (.xlsx)Tableau mis en forme, une feuille par site",
+     "CSVCSVDonnées brutes, séparateur « ; »",
+     "PDFPDFVersion imprimable"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  }
+ ]
+}

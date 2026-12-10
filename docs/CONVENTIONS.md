@@ -99,3 +99,11 @@ npx eslint src/screens/<famille> src/mocks <vos fichiers>           # 0 erreur
 ## 8. Livrable de chaque flux
 
 Rapport final (court) : écrans convertis (liste route/état), contrôles non triviaux ajoutés, décisions prises, ce qui reste approximatif, fichiers du kit/coquille touchés.
+
+## 9. Parité (à lancer avant de rendre votre rapport)
+
+```bash
+node scripts/parity.mjs --base=http://localhost:<votre-port> --only="Sites|Fiche site" --out=PARITY-<flux> --concurrency=2
+```
+
+`--only` accepte plusieurs sous-chaînes de nom d'écran séparées par `|` (voir `docs/INVENTORY.md`). Le rapport est écrit dans `docs/PARITY-<flux>.md` (jamais dans `docs/PARITY.md`, réservé à l'exécution globale). Corrigez **chaque** ligne `MISSING` / `BROKEN` et chaque colonne de tableau absente, puis relancez. Libellés : le nom accessible d'un contrôle (aria-label sinon texte) doit être **identique** au design (chiffres ignorés). Chaînes absentes : le texte du design doit exister dans l'app (états cachés inclus : visitez l'état par `?etat=`/onglet/clic). Si un écart est volontaire (ex. donnée réelle remplacée par un exemple fictif), notez-le dans `docs/DECISIONS.d/<flux>.md`. Éléments du header (cloche, langue, compte), de la sidebar et du pied de page : propriété de la coquille, ne pas les modifier.

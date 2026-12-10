@@ -1,0 +1,938 @@
+{
+ "base": "http://localhost:3216",
+ "totals": {
+  "elements": 102,
+  "present": 102,
+  "workable": 102,
+  "working": 102,
+  "bad": 0
+ },
+ "results": [
+  {
+   "stem": "Client — Accueil en arabe (RTL)",
+   "role": "client",
+   "route": "/v2/client",
+   "url": "/v2/client?lang=ar",
+   "state": "langue arabe (RTL)",
+   "rows": [
+    {
+     "kind": "link",
+     "label": "دار قليبية · منشأتان ▾",
+     "loc": "main[منشأتك تعمل بشكل جيد]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "الإشعارات، إشعار جديد",
+     "loc": "main[منشأتك تعمل بشكل جيد]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "فاتورة الستاغ التقديرية · نوفمبر–ديسمبر 92,300 د.ت −122,300 د.ت بفضل الشمس ‹",
+     "loc": "main[منشأتك تعمل بشكل جيد]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "الصيانة القادمة الأربعاء 14/04/2027",
+     "loc": "main[منشأتك تعمل بشكل جيد]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "المساعد",
+     "loc": "",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "الرئيسية",
+     "loc": "nav[التنقل]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "الطاقة",
+     "loc": "nav[التنقل]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "الفاتورة",
+     "loc": "nav[التنقل]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "الطلبات",
+     "loc": "nav[التنقل]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "الحساب",
+     "loc": "nav[التنقل]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 31,
+    "missing": [
+     "العميل – الرئيسية"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Client — Accueil",
+   "role": "client",
+   "route": "/v2/client",
+   "url": "/v2/client",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Dar Kélibia · 2 installations ▾",
+     "loc": "main[Votre installation fonctionne bien]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Notifications, 1 nouvelle",
+     "loc": "main[Votre installation fonctionne bien]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Facture STEG estimée · nov.–déc. 92,300 DT −122,300 DT grâce au soleil ›",
+     "loc": "main[Votre installation fonctionne bien]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Prochain entretien Mercredi 14/04/2027",
+     "loc": "main[Votre installation fonctionne bien]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Assistant",
+     "loc": "",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Accueil",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Facture",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Demandes",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Compte",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 29,
+    "missing": [
+     "Client – Accueil"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Client — Alerte avec guide (P2)",
+   "role": "client",
+   "route": "/v2/client/alerte",
+   "url": "/v2/client/alerte",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "‹ Accueil",
+     "loc": "main[Votre installation produit moins que d'habitude]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Problème résolu",
+     "loc": "main[Votre installation produit moins que d'habitude]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "J'ai besoin d'un technicien",
+     "loc": "main[Votre installation produit moins que d'habitude]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 20,
+    "missing": [
+     "✦ Généré par IA",
+     "À vérifier avant toute décision. Ne touchez jamais aux câbles ni à l'onduleur ouvert.",
+     "Client – Alerte avec guide"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Client — Assistant IA (P2)",
+   "role": "client",
+   "route": "/v2/client/assistant",
+   "url": "/v2/client/assistant",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Retour",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Parler à un humain",
+     "loc": "",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Voir ma facture estimée ›",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Votre question➤",
+     "loc": "",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Envoyer",
+     "loc": "",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 21,
+    "missing": [
+     "✦ Généré par IA",
+     "À vérifier avant toute décision.",
+     "Client – Assistant"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Client — Maintenances (P2)",
+   "role": "client",
+   "route": "/v2/client/maintenances",
+   "url": "/v2/client/maintenances",
+   "state": null,
+   "rows": [
+    {
+     "kind": "button",
+     "label": "Ajouter à mon agenda",
+     "loc": "main[Maintenances] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Changer la date",
+     "loc": "main[Maintenances] › section",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapport",
+     "loc": "main[Maintenances] › article",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapport",
+     "loc": "main[Maintenances] › article",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapport",
+     "loc": "main[Maintenances] › article",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Assistant",
+     "loc": "",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Accueil",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Facture",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Demandes",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Compte",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 26,
+    "missing": [
+     "Client – Maintenances"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Client — Mes demandes (P2)",
+   "role": "client",
+   "route": "/v2/client/demandes",
+   "url": "/v2/client/demandes",
+   "state": null,
+   "rows": [
+    {
+     "kind": "button",
+     "label": "+ Nouvelle demande",
+     "loc": "main[Mes demandes]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Revoir le guide ›",
+     "loc": "main[Mes demandes] › section[Production plus faible que d'ha",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Question sur la facture estimée 22/11/2026 · réponse de Cap Bon Énergie Clôturée",
+     "loc": "main[Mes demandes]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Onduleur éteint après coupure 03/11/2026 · résolu par vous Résolue",
+     "loc": "main[Mes demandes]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Assistant",
+     "loc": "",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Accueil",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Facture",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Demandes",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Compte",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 29,
+    "missing": [
+     "Client – Mes demandes"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Client — Mon compte et mes données (W7)",
+   "role": "client",
+   "route": "/v2/client/compte",
+   "url": "/v2/client/compte",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "En savoir plus sur l'IA et mes données ›",
+     "loc": "main[Rania Toumi] › section[L'assistant IA]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Langue · Français ›",
+     "loc": "main[Rania Toumi] › nav[Mon compte]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mes informations ›",
+     "loc": "main[Rania Toumi] › nav[Mon compte]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mot de passe ›",
+     "loc": "main[Rania Toumi] › nav[Mon compte]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mes sessions ›",
+     "loc": "main[Rania Toumi] › nav[Mon compte]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Télécharger mes données ›",
+     "loc": "main[Rania Toumi] › nav[Mon compte]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Déconnexion ›",
+     "loc": "main[Rania Toumi] › nav[Mon compte]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Assistant",
+     "loc": "",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Accueil",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Facture",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Demandes",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Compte",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 26,
+    "missing": [
+     "Client – Mon compte et mes données"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Technicien — Changer d'organisation",
+   "role": "technicien",
+   "route": "/v2/technicien/plus",
+   "url": "/v2/technicien/plus?etat=organisation",
+   "state": "sélecteur d’organisation ouvert",
+   "rows": [
+    {
+     "kind": "radio",
+     "label": "Cap Bon ÉnergieExploitant : Med Trabelsi2 interventions aujourd'hui 1 critique",
+     "loc": "main[Changer d'organisation] › section[Changer d'organisatio",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "radio",
+     "label": "Djerba Sun InstallExploitant : Karim OuniAucune tâche aujourd'hui",
+     "loc": "main[Changer d'organisation] › section[Changer d'organisatio",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Refuser",
+     "loc": "main[Changer d'organisation] › section[Changer d'organisatio",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Accepter",
+     "loc": "main[Changer d'organisation] › section[Changer d'organisatio",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Langue · Français ›",
+     "loc": "main[Changer d'organisation] › nav[Mon compte]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon compte ›",
+     "loc": "main[Changer d'organisation] › nav[Mon compte]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Notifications ›",
+     "loc": "main[Changer d'organisation] › nav[Mon compte]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mes sessions ›",
+     "loc": "main[Changer d'organisation] › nav[Mon compte]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Déconnexion ›",
+     "loc": "main[Changer d'organisation] › nav[Mon compte]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Aujourd'hui",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "3 Alarmes",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Plus",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 31,
+    "missing": [
+     "Technicien – Changer d'organisation",
+     "2px solid #3f65ae",
+     "1px solid #e3e8f1"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Technicien — Mes tâches du jour",
+   "role": "technicien",
+   "route": "/v2/technicien",
+   "url": "/v2/technicien",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Cap Bon Énergie ▾",
+     "loc": "header[Mes tâches du jour]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "14:30 Critique Dépannage · défaut d'isolement Maison Korba · 10 kWc Route de Menzel Bouzel",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "16:00 Majeure Contrôle compteurs · site hors ligne Villa Hammamet · 10 kWc Route touristiq",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "10:00 Terminée Maintenance préventive (MNT) Dar Kélibia · 6 kWc Terminée à 11:20 · checkli",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Aujourd'hui",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "3 Alarmes",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Plus",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 27,
+    "missing": [
+     "Technicien – Mes tâches du jour"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Technicien — Plus",
+   "role": "technicien",
+   "route": "/v2/technicien/plus",
+   "url": "/v2/technicien/plus",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Cap Bon Énergie ▾",
+     "loc": "header[Plus]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon organisation Cap Bon Énergie · changer ›",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions terminées 18 ce mois ›",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mes disponibilités Absent le 24/12 ›",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Documents techniques Fiches onduleurs, schémas ›",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Notifications Alarmes critiques et nouvelles tâches ›",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Langue Français FR ›",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mode hors ligne Tâches du jour téléchargées à 07:40",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Assistant IA Généré par IA · à vérifier ›",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Parler à un humain Support STARK, 08:00 – 18:00 ›",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Confidentialité ›",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Se déconnecter",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Aujourd'hui",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "3 Alarmes",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Plus",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 36,
+    "missing": [
+     "Technicien – Plus"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 1,
+   "errors": []
+  }
+ ]
+}

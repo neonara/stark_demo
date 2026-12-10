@@ -1,0 +1,4851 @@
+{
+ "base": "http://localhost:3215",
+ "totals": {
+  "elements": 645,
+  "present": 637,
+  "workable": 637,
+  "working": 571,
+  "bad": 74
+ },
+ "results": [
+  {
+   "stem": "Admin client — Factures à valider",
+   "role": "admin",
+   "route": "/v2/admin/factures",
+   "url": "/v2/admin/factures",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Utilisateurs",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA de mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Toutes 8",
+     "loc": "main[Factures estimées à valider P2] › div(group)[Filtrer le",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "À valider 3",
+     "loc": "main[Factures estimées à valider P2] › div(group)[Filtrer le",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Données manquantes 2",
+     "loc": "main[Factures estimées à valider P2] › div(group)[Filtrer le",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Validées 3",
+     "loc": "main[Factures estimées à valider P2] › div(group)[Filtrer le",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Famille Gharbi, 01/11/2026 – 31/12/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Famille Gharbi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Famille Gharbi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Villa Hammamet Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Villa Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 – 31/12/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 – 31/12/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Montant incomplet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Montant incomplet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚠ Non",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚠ Non",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "08/12/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "08/12/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Rania Toumi, 01/11/2026 – 31/12/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 – 31/12/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 – 31/12/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "10,255 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "10,255 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "08/12/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "08/12/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Syndic Ennour, 01/11/2026 – 31/12/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Syndic Ennour",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Syndic Ennour",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Résidence Nabeul Centre Nabeul",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Résidence Nabeul Centre",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Nabeul",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN page.goto: net::ERR_ABORTED at http://localhost:3215/v2/admin/factures"
+    },
+    {
+     "kind": "clickable",
+     "label": "Nabeul",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 – 31/12/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 – 31/12/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "68,184 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "68,184 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "08/12/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "08/12/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Famille Gharbi, 01/09/2026 – 31/10/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Famille Gharbi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Famille Gharbi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Villa Hammamet Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Villa Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "25,651 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "25,651 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Estimation validée",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Estimation validée",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Estimation validée",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Rania Toumi, 01/09/2026 – 31/10/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Montant incomplet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Montant incomplet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚠ Non",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚠ Non",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Syndic Ennour, 01/09/2026 – 31/10/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Syndic Ennour",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Syndic Ennour",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Résidence Nabeul Centre Nabeul",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Résidence Nabeul Centre",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Nabeul",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "Nabeul",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "157,833 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "157,833 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Rania Toumi, 01/07/2026 – 31/08/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/07/2026 – 31/08/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/07/2026 – 31/08/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "32,290 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "32,290 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Estimation validée",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Estimation validée",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Estimation validée",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Rania Toumi, 01/05/2026 – 30/06/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/05/2026 – 30/06/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/05/2026 – 30/06/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "27,064 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "27,064 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚖ Comparée à la facture réelle",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚖ Comparée à la facture réelle",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚖ Comparée à la facture réelle",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/07/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/07/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "button",
+     "label": "Fermer",
+     "loc": "aside(dialog)[Détail de l’estimation]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Détail du calcul · grille EX-2026.1 (exemple fictif) · en vigueur depuis le 01/01/2026",
+     "loc": "aside(dialog)[Détail de l’estimation]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "button",
+     "label": "✓ Valider ce REPORT",
+     "loc": "aside(dialog)[Détail de l’estimation]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "button",
+     "label": "Refuser…",
+     "loc": "aside(dialog)[Détail de l’estimation]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "button",
+     "label": "⊘ Rejeter",
+     "loc": "aside(dialog)[Détail de l’estimation]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "button",
+     "label": "✓ Valider l'estimation",
+     "loc": "aside(dialog)[Détail de l’estimation]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Factures estimées à valider",
+     "columns": 7,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 8,
+     "rowsApp": 8
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 288,
+    "missing": [
+     "Période ↓",
+     "Facture du 01/09 au 31/10/2026",
+     "Facture du 01/07 au 31/08/2026",
+     "Facture du 01/05 au 30/06/2026",
+     "Admin client – Factures à valider",
+     "Aucune estimation pour ce filtre",
+     "Essayez « Toutes » pour revoir toute la liste.",
+     "Motif du rejet (obligatoire)",
+     "Écrivez le motif du rejet.",
+     "Annuler",
+     "Confirmer le rejet",
+     "Atelier Sud",
+     "Atelier Kairouan Sud",
+     "Kairouan",
+     "Kairouan PV Services",
+     "Société Sfax Nord",
+     "Centre commercial Sfax Nord",
+     "Sfax",
+     "Djerba Sun Install",
+     "vous, à l'instant",
+     "Validé à l'instant · remplace la version 1 (58 kWh)",
+     "10px 12px",
+     "1px solid #f3d7a6",
+     "REPORT validé · Rania Toumi, 61 kWh",
+     "Estimation validée ·"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Client — Ajouter un REPORT",
+   "role": "client",
+   "route": "/v2/client/facture/report",
+   "url": "/v2/client/facture/report",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Fermer",
+     "loc": "div(dialog)[Ajouter un REPORT]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Valeur du REPORT (kWh)",
+     "loc": "div(dialog)[Ajouter un REPORT]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Début de la période",
+     "loc": "div(dialog)[Ajouter un REPORT]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Fin de la périodeCe champ est obligatoire.",
+     "loc": "div(dialog)[Ajouter un REPORT]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Numéro de facture",
+     "loc": "div(dialog)[Ajouter un REPORT] › fieldset[RECOMMANDÉ]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Date d'émission",
+     "loc": "div(dialog)[Ajouter un REPORT] › fieldset[RECOMMANDÉ]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Annuler",
+     "loc": "div(dialog)[Ajouter un REPORT]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Enregistrer",
+     "loc": "div(dialog)[Ajouter un REPORT]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 22,
+    "missing": [
+     "Client – Ajouter un REPORT"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Client — Facture, REPORT en attente de validation + confirmation",
+   "role": "client",
+   "route": "/v2/client/facture",
+   "url": "/v2/client/facture?etat=report-en-attente",
+   "state": "REPORT en attente + confirmation",
+   "rows": [
+    {
+     "kind": "button",
+     "label": "Période précédente",
+     "loc": "main[Ma facture STEG] › nav[Période de facturation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Période suivante",
+     "loc": "main[Ma facture STEG] › nav[Période de facturation]",
+     "inApp": true,
+     "works": "BROKEN disabled"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Détail du calcul ▾",
+     "loc": "main[Ma facture STEG]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "link",
+     "label": "+ Ajouter",
+     "loc": "main[Ma facture STEG] › section[Mon REPORT]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Demander à l'assistant",
+     "loc": "main[Ma facture STEG] › section[Aide]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Parler à un humain",
+     "loc": "main[Ma facture STEG] › section[Aide]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Montant TTC de la factureDT",
+     "loc": "main[Ma facture STEG] › section[Ma facture réelle]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Enregistrer et comparer",
+     "loc": "main[Ma facture STEG] › section[Ma facture réelle]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Assistant",
+     "loc": "",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Accueil",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Facture",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Demandes",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Compte",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 131,
+    "missing": [
+     "Facture du 01/09 au 31/10/2026",
+     "Facture du 01/07 au 31/08/2026",
+     "Facture du 01/05 au 30/06/2026",
+     "Client – Ma facture STEG (REPORT en attente)",
+     "Le détail n'est pas calculé : il manque des mesures sur cette période.",
+     "Sans mesure du 14/09 au 16/09/2026"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Client — Facture, chargement et erreur",
+   "role": "client",
+   "route": "/v2/client/facture",
+   "url": "/v2/client/facture?etat=chargement",
+   "state": "chargement puis erreur",
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Assistant",
+     "loc": "",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Accueil",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Facture",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Demandes",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Compte",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Réessayer",
+     "loc": "main[Ma facture STEG] › section(alert)[Impossible d’afficher",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "link",
+     "label": "Parler à un humain",
+     "loc": "main[Ma facture STEG] › section(alert)[Impossible d’afficher",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "link",
+     "label": "Assistant",
+     "loc": "",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "link",
+     "label": "Accueil",
+     "loc": "nav[Navigation]",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Navigation]",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "link",
+     "label": "Facture",
+     "loc": "nav[Navigation]",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "link",
+     "label": "Demandes",
+     "loc": "nav[Navigation]",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "link",
+     "label": "Compte",
+     "loc": "nav[Navigation]",
+     "inApp": false,
+     "works": "MISSING"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 19,
+    "missing": [
+     "Impossible d'afficher votre estimation",
+     "Le service ne répond pas pour le moment. Vos données ne sont pas perdues.",
+     "Réessayer",
+     "Code de l'erreur : EST-503 · à donner au support si besoin",
+     "Client – Ma facture STEG (chargement et erreur)"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Client — Facture, compte en lecture seule",
+   "role": "client",
+   "route": "/v2/client/facture",
+   "url": "/v2/client/facture?etat=lecture-seule",
+   "state": "compte en lecture seule",
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Contacter le support",
+     "loc": "main[Ma facture STEG] › div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Période précédente",
+     "loc": "main[Ma facture STEG] › nav[Période de facturation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Période suivante",
+     "loc": "main[Ma facture STEG] › nav[Période de facturation]",
+     "inApp": true,
+     "works": "BROKEN disabled"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Détail du calcul ▾",
+     "loc": "main[Ma facture STEG]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Ajouter",
+     "loc": "main[Ma facture STEG] › section[Mon REPORT]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "link",
+     "label": "Demander à l'assistant",
+     "loc": "main[Ma facture STEG] › section[Aide]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Parler à un humain",
+     "loc": "main[Ma facture STEG] › section[Aide]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Montant TTC de la factureDT",
+     "loc": "main[Ma facture STEG] › section[Ma facture réelle]",
+     "inApp": true,
+     "works": "BROKEN disabled"
+    },
+    {
+     "kind": "button",
+     "label": "Enregistrer et comparer",
+     "loc": "main[Ma facture STEG] › section[Ma facture réelle]",
+     "inApp": true,
+     "works": "ok (disabled as designed)"
+    },
+    {
+     "kind": "link",
+     "label": "Assistant",
+     "loc": "",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Accueil",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Facture",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Demandes",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Compte",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 128,
+    "missing": [
+     "Facture du 01/09 au 31/10/2026",
+     "Facture du 01/07 au 31/08/2026",
+     "Facture du 01/05 au 30/06/2026",
+     "Client – Ma facture STEG (lecture seule)",
+     "Le détail n'est pas calculé : il manque des mesures sur cette période.",
+     "Sans mesure du 14/09 au 16/09/2026"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Client — Facture, première fois (vide)",
+   "role": "client",
+   "route": "/v2/client/facture",
+   "url": "/v2/client/facture?etat=vide",
+   "state": "première fois (vide)",
+   "rows": [
+    {
+     "kind": "link",
+     "label": "+ Ajouter mon premier REPORT",
+     "loc": "main[Ma facture STEG] › section[Mon REPORT]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Assistant",
+     "loc": "",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Accueil",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Facture",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Demandes",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Compte",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 30,
+    "missing": [
+     "Client – Ma facture STEG (première fois)"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Client — Ma facture STEG estimée (P2)",
+   "role": "client",
+   "route": "/v2/client/facture",
+   "url": "/v2/client/facture",
+   "state": null,
+   "rows": [
+    {
+     "kind": "button",
+     "label": "Période précédente",
+     "loc": "main[Ma facture STEG] › nav[Période de facturation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Période suivante",
+     "loc": "main[Ma facture STEG] › nav[Période de facturation]",
+     "inApp": true,
+     "works": "BROKEN disabled"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Détail du calcul ▾",
+     "loc": "main[Ma facture STEG]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "link",
+     "label": "+ Ajouter",
+     "loc": "main[Ma facture STEG] › section[Mon REPORT]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Corriger",
+     "loc": "main[Ma facture STEG] › section[Mon REPORT]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Demander à l'assistant",
+     "loc": "main[Ma facture STEG] › section[Aide]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Parler à un humain",
+     "loc": "main[Ma facture STEG] › section[Aide]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Montant TTC de la factureDT",
+     "loc": "main[Ma facture STEG] › section[Ma facture réelle]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Enregistrer et comparer",
+     "loc": "main[Ma facture STEG] › section[Ma facture réelle]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Assistant",
+     "loc": "",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Accueil",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Facture",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Demandes",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Compte",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 124,
+    "missing": [
+     "Facture du 01/09 au 31/10/2026",
+     "Facture du 01/07 au 31/08/2026",
+     "Facture du 01/05 au 30/06/2026",
+     "Client – Ma facture STEG",
+     "Le détail n'est pas calculé : il manque des mesures sur cette période.",
+     "Sans mesure du 14/09 au 16/09/2026"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Client — Ma facture STEG, période comparée à la facture réelle",
+   "role": "client",
+   "route": "/v2/client/facture",
+   "url": "/v2/client/facture?etat=comparee",
+   "state": "période comparée à la facture réelle",
+   "rows": [
+    {
+     "kind": "button",
+     "label": "Période précédente",
+     "loc": "main[Ma facture STEG] › nav[Période de facturation]",
+     "inApp": true,
+     "works": "BROKEN disabled"
+    },
+    {
+     "kind": "button",
+     "label": "Période suivante",
+     "loc": "main[Ma facture STEG] › nav[Période de facturation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Détail du calcul ▾",
+     "loc": "main[Ma facture STEG]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "link",
+     "label": "+ Ajouter",
+     "loc": "main[Ma facture STEG] › section[Mon REPORT]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Corriger",
+     "loc": "main[Ma facture STEG] › section[Mon REPORT]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Demander à l'assistant",
+     "loc": "main[Ma facture STEG] › section[Aide]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Parler à un humain",
+     "loc": "main[Ma facture STEG] › section[Aide]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Assistant",
+     "loc": "",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Accueil",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Facture",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Demandes",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Compte",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 124,
+    "missing": [
+     "Facture du 01/09 au 31/10/2026",
+     "Facture du 01/07 au 31/08/2026",
+     "Facture du 01/05 au 30/06/2026",
+     "Client – Ma facture STEG (comparée)",
+     "Le détail n'est pas calculé : il manque des mesures sur cette période.",
+     "Sans mesure du 14/09 au 16/09/2026"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Exploitant — Factures à valider",
+   "role": "exploitant",
+   "route": "/v2/exploitant/factures",
+   "url": "/v2/exploitant/factures",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon équipe",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Validation MES",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contrôle des données",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Toutes 8",
+     "loc": "main[Factures estimées à valider P2] › div(group)[Filtrer le",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "À valider 3",
+     "loc": "main[Factures estimées à valider P2] › div(group)[Filtrer le",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Données manquantes 2",
+     "loc": "main[Factures estimées à valider P2] › div(group)[Filtrer le",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Validées 3",
+     "loc": "main[Factures estimées à valider P2] › div(group)[Filtrer le",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Famille Gharbi, 01/11/2026 – 31/12/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Famille Gharbi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Famille Gharbi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Villa Hammamet Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Villa Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 – 31/12/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 – 31/12/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Montant incomplet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Montant incomplet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚠ Non",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚠ Non",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "08/12/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "08/12/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Rania Toumi, 01/11/2026 – 31/12/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN page.goto: net::ERR_ABORTED at http://localhost:3215/v2/exploitant/factures"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 – 31/12/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 – 31/12/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "10,255 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "10,255 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "08/12/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "08/12/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Syndic Ennour, 01/11/2026 – 31/12/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Syndic Ennour",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Syndic Ennour",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Résidence Nabeul Centre Nabeul",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Résidence Nabeul Centre",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Nabeul",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Nabeul",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 – 31/12/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 – 31/12/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "68,184 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "68,184 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "08/12/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "08/12/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Famille Gharbi, 01/09/2026 – 31/10/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Famille Gharbi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Famille Gharbi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Villa Hammamet Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Villa Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "25,651 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "25,651 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Estimation validée",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Estimation validée",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Estimation validée",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Rania Toumi, 01/09/2026 – 31/10/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Montant incomplet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Montant incomplet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚠ Non",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚠ Non",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Syndic Ennour, 01/09/2026 – 31/10/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Syndic Ennour",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Syndic Ennour",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Résidence Nabeul Centre Nabeul",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "Résidence Nabeul Centre",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "Nabeul",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "Nabeul",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "157,833 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "157,833 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Rania Toumi, 01/07/2026 – 31/08/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/07/2026 – 31/08/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/07/2026 – 31/08/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "32,290 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "32,290 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Estimation validée",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Estimation validée",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Estimation validée",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Rania Toumi, 01/05/2026 – 30/06/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/05/2026 – 30/06/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/05/2026 – 30/06/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "27,064 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "27,064 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚖ Comparée à la facture réelle",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚖ Comparée à la facture réelle",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚖ Comparée à la facture réelle",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/07/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/07/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN target not clickable"
+    },
+    {
+     "kind": "button",
+     "label": "Fermer",
+     "loc": "aside(dialog)[Détail de l’estimation]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Détail du calcul · grille EX-2026.1 (exemple fictif) · en vigueur depuis le 01/01/2026",
+     "loc": "aside(dialog)[Détail de l’estimation]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "button",
+     "label": "+ Saisir un REPORT pour le client",
+     "loc": "aside(dialog)[Détail de l’estimation]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "button",
+     "label": "⊘ Rejeter",
+     "loc": "aside(dialog)[Détail de l’estimation]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "button",
+     "label": "✓ Valider l'estimation",
+     "loc": "aside(dialog)[Détail de l’estimation]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Factures estimées à valider",
+     "columns": 7,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 8,
+     "rowsApp": 8
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 276,
+    "missing": [
+     "Période ↓",
+     "Facture du 01/09 au 31/10/2026",
+     "Facture du 01/07 au 31/08/2026",
+     "Exploitant – Factures à valider",
+     "Aucune estimation pour ce filtre",
+     "Essayez « Toutes » pour revoir toute la liste.",
+     "Motif du rejet (obligatoire)",
+     "Écrivez le motif du rejet.",
+     "Annuler",
+     "Confirmer le rejet",
+     "Atelier Sud",
+     "Atelier Kairouan Sud",
+     "Kairouan",
+     "Kairouan PV Services",
+     "Société Sfax Nord",
+     "Centre commercial Sfax Nord",
+     "Sfax",
+     "Djerba Sun Install",
+     "Facture du 01/05 au 30/06/2026",
+     "vous, à l'instant",
+     "Validé à l'instant · remplace la version 1 (58 kWh)",
+     "10px 12px",
+     "1px solid #f3d7a6",
+     "REPORT validé · Rania Toumi, 61 kWh",
+     "Estimation validée ·",
+     "✓REPORT validé · Rania Toumi, 61 kWh×"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Super Admin — Factures estimées",
+   "role": "super-admin",
+   "route": "/v2/super-admin/factures",
+   "url": "/v2/super-admin/factures",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Organisations",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sources de mesure",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures estimées",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Référentiels",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support niveau 2",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA et sous-traitants",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "YB Yassine Belhaj Super Admin ▾",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Toutes 10",
+     "loc": "main[Factures estimées à valider P2] › div(group)[Filtrer le",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "À valider 4",
+     "loc": "main[Factures estimées à valider P2] › div(group)[Filtrer le",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Données manquantes 3",
+     "loc": "main[Factures estimées à valider P2] › div(group)[Filtrer le",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Validées 3",
+     "loc": "main[Factures estimées à valider P2] › div(group)[Filtrer le",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Famille Gharbi, 01/11/2026 – 31/12/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Famille Gharbi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Famille Gharbi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Villa Hammamet Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Villa Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Cap Bon Énergie",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Cap Bon Énergie",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 – 31/12/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 – 31/12/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Montant incomplet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Montant incomplet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚠ Non",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚠ Non",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "08/12/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "08/12/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Rania Toumi, 01/11/2026 – 31/12/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Cap Bon Énergie",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Cap Bon Énergie",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 – 31/12/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 – 31/12/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "10,255 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "10,255 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "08/12/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "08/12/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Syndic Ennour, 01/11/2026 – 31/12/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Syndic Ennour",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Syndic Ennour",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Résidence Nabeul Centre Nabeul",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Résidence Nabeul Centre",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Nabeul",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Nabeul",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Cap Bon Énergie",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Cap Bon Énergie",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 – 31/12/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 – 31/12/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "68,184 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "68,184 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "BROKEN page.goto: net::ERR_ABORTED at http://localhost:3215/v2/super-admin/factures"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "08/12/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "08/12/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Famille Gharbi, 01/09/2026 – 31/10/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Famille Gharbi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Famille Gharbi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Villa Hammamet Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Villa Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "Hammamet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "Cap Bon Énergie",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Cap Bon Énergie",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "25,651 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "25,651 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Estimation validée",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Estimation validée",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Estimation validée",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Rania Toumi, 01/09/2026 – 31/10/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Cap Bon Énergie",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Cap Bon Énergie",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Montant incomplet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Montant incomplet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚠ Non",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚠ Non",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Syndic Ennour, 01/09/2026 – 31/10/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Syndic Ennour",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Syndic Ennour",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Résidence Nabeul Centre Nabeul",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Résidence Nabeul Centre",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Nabeul",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "Nabeul",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "Cap Bon Énergie",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Cap Bon Énergie",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "157,833 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "157,833 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Rania Toumi, 01/07/2026 – 31/08/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "Cap Bon Énergie",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Cap Bon Énergie",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/07/2026 – 31/08/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/07/2026 – 31/08/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "32,290 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "32,290 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Estimation validée",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Estimation validée",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Estimation validée",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Rania Toumi, 01/05/2026 – 30/06/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Rania Toumi",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Dar Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kélibia",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "Cap Bon Énergie",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Cap Bon Énergie",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/05/2026 – 30/06/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/05/2026 – 30/06/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "27,064 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "27,064 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚖ Comparée à la facture réelle",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚖ Comparée à la facture réelle",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚖ Comparée à la facture réelle",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/07/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/07/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Atelier Sud, 01/09/2026 – 31/10/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Atelier Sud",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Atelier Sud",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Atelier Kairouan Sud Kairouan",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Atelier Kairouan Sud",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kairouan",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kairouan",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kairouan PV Services",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Kairouan PV Services",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Montant incomplet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Montant incomplet",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚠ Non",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "⚠ Non",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Ouvrir l'estimation de Société Sfax Nord, 01/09/2026 – 31/10/2026",
+     "loc": "main[Factures estimées à valider P2] › section[Factures esti",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Société Sfax Nord",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Société Sfax Nord",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Centre commercial Sfax Nord Sfax",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Centre commercial Sfax Nord",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Sfax",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Sfax",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "Djerba Sun Install",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "Djerba Sun Install",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/09/2026 – 31/10/2026",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "569,520 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "569,520 DT",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "◷ Calcul provisoire",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "✓ Oui",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "clickable",
+     "label": "01/11/2026 07:00",
+     "loc": "section[Factures estimées à valider] › table[Factures estimé",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Factures estimées à valider",
+     "columns": 8,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 10,
+     "rowsApp": 10
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 229,
+    "missing": [
+     "Traçabilité › Factures estimées",
+     "Période ↓",
+     "Super Admin – Factures estimées",
+     "Aucune estimation pour ce filtre",
+     "Essayez « Toutes » pour revoir toute la liste.",
+     "Motif du rejet (obligatoire)",
+     "Écrivez le motif du rejet.",
+     "Annuler",
+     "Confirmer le rejet",
+     "Facture du 01/09 au 31/10/2026",
+     "Facture du 01/07 au 31/08/2026",
+     "Facture du 01/05 au 30/06/2026",
+     "vous, à l'instant",
+     "Validé à l'instant · remplace la version 1 (58 kWh)",
+     "10px 12px",
+     "1px solid #f3d7a6",
+     "REPORT validé · Rania Toumi, 61 kWh",
+     "Estimation validée ·",
+     "✓REPORT validé · Rania Toumi, 61 kWh×",
+     "Estimation validée · Rania Toumi, 01/11/2026 – 31/12/2026",
+     "✓Estimation validée · Rania Toumi, 01/11/2026 – 31/12/2026×",
+     "Estimation validée · Syndic Ennour, 01/11/2026 – 31/12/2026",
+     "✓Estimation validée · Syndic Ennour, 01/11/2026 – 31/12/2026×",
+     "Estimation validée · Syndic Ennour, 01/09/2026 – 31/10/2026",
+     "✓Estimation validée · Syndic Ennour, 01/09/2026 – 31/10/2026×"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  }
+ ]
+}

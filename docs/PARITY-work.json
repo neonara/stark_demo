@@ -1,0 +1,2156 @@
+{
+ "base": "http://localhost:3213",
+ "totals": {
+  "elements": 257,
+  "present": 257,
+  "workable": 257,
+  "working": 257,
+  "bad": 0
+ },
+ "results": [
+  {
+   "stem": "Admin client — Interventions",
+   "role": "admin",
+   "route": "/v2/admin/interventions",
+   "url": "/v2/admin/interventions",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Utilisateurs",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA de mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "À venir (3)",
+     "loc": "main[Interventions P2] › div(tablist)",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "link",
+     "label": "En cours (1)",
+     "loc": "main[Interventions P2] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Terminées (18)",
+     "loc": "main[Interventions P2] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Voir les photos (4)",
+     "loc": "main[Interventions P2] › section[Rapport d’intervention]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Télécharger le PDF",
+     "loc": "main[Interventions P2] › section[Rapport d’intervention]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Tableau 1",
+     "columns": 5,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 4,
+     "rowsApp": 3
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 93,
+    "missing": [
+     "Admin client – Interventions"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Admin client — Planning MES MNT",
+   "role": "admin",
+   "route": "/v2/admin/planning",
+   "url": "/v2/admin/planning",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Utilisateurs",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA de mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "‹ Semaine précédente",
+     "loc": "main[Planning MES/MNT P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Aujourd'hui",
+     "loc": "main[Planning MES/MNT P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Semaine suivante ›",
+     "loc": "main[Planning MES/MNT P2]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "À planifier",
+     "columns": 4,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 2,
+     "rowsApp": 2
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 96,
+    "missing": [
+     "Admin client – Planning MES/MNT"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Admin client — Rapports",
+   "role": "admin",
+   "route": "/v2/admin/rapports",
+   "url": "/v2/admin/rapports",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Utilisateurs",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA de mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Télécharger",
+     "loc": "main[Rapports P2] › section[Rapports générés] › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Télécharger",
+     "loc": "main[Rapports P2] › section[Rapports générés] › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Télécharger",
+     "loc": "main[Rapports P2] › section[Rapports générés] › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Télécharger",
+     "loc": "main[Rapports P2] › section[Rapports générés] › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Type",
+     "loc": "main[Rapports P2] › section[Créer un rapport]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Sites",
+     "loc": "main[Rapports P2] › section[Créer un rapport]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Période",
+     "loc": "main[Rapports P2] › section[Créer un rapport]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "checkbox",
+     "label": "Envoyer automatiquement chaque mois",
+     "loc": "main[Rapports P2] › section[Créer un rapport]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Créer le rapport",
+     "loc": "main[Rapports P2] › section[Créer un rapport]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Rapports générés",
+     "columns": 4,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 4,
+     "rowsApp": 4
+    },
+    {
+     "title": "Envois automatiques",
+     "columns": 4,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 2,
+     "rowsApp": 2
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 95,
+    "missing": [
+     "Admin client – Rapports"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Admin client — Tickets et alarmes",
+   "role": "admin",
+   "route": "/v2/admin/tickets",
+   "url": "/v2/admin/tickets",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Utilisateurs",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA de mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Exporter ▾",
+     "loc": "main[Tickets et alarmes P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "menu-item",
+     "label": "XLSXExcel (.xlsx)Tableau mis en forme, une feuille par site",
+     "loc": "main[Tickets et alarmes P2] › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "CSVCSVDonnées brutes, séparateur « ; »",
+     "loc": "main[Tickets et alarmes P2] › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "button",
+     "label": "+ Signaler un problème",
+     "loc": "main[Tickets et alarmes P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Ouverts (4)",
+     "loc": "main[Tickets et alarmes P2] › div(tablist)",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "link",
+     "label": "Non affectés (1)",
+     "loc": "main[Tickets et alarmes P2] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "En cours (2)",
+     "loc": "main[Tickets et alarmes P2] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Résolus (12)",
+     "loc": "main[Tickets et alarmes P2] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tous",
+     "loc": "main[Tickets et alarmes P2] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Rechercher un ticket ou un site",
+     "loc": "main[Tickets et alarmes P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Site ▾",
+     "loc": "main[Tickets et alarmes P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Sévérité ▾",
+     "loc": "main[Tickets et alarmes P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Exploitant ▾",
+     "loc": "main[Tickets et alarmes P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Ouvrir ›",
+     "loc": "main[Tickets et alarmes P2] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Ouvrir ›",
+     "loc": "main[Tickets et alarmes P2] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Ouvrir ›",
+     "loc": "main[Tickets et alarmes P2] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Ouvrir ›",
+     "loc": "main[Tickets et alarmes P2] › section › table",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Tableau 1",
+     "columns": 6,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 4,
+     "rowsApp": 7
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 115,
+    "missing": [
+     "Admin client – Tickets et alarmes"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Exploitant — Interventions",
+   "role": "exploitant",
+   "route": "/v2/exploitant/interventions",
+   "url": "/v2/exploitant/interventions",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon équipe",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Validation MES",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contrôle des données",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "À venir (3)",
+     "loc": "main[Interventions P2] › div(tablist)",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "link",
+     "label": "En cours (1)",
+     "loc": "main[Interventions P2] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Terminées (18)",
+     "loc": "main[Interventions P2] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Voir les photos (4)",
+     "loc": "main[Interventions P2] › section[Rapport d’intervention]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Télécharger le PDF",
+     "loc": "main[Interventions P2] › section[Rapport d’intervention]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Tableau 1",
+     "columns": 5,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 4,
+     "rowsApp": 3
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 92,
+    "missing": [
+     "Exploitant – Interventions"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Exploitant — Planning MES MNT",
+   "role": "exploitant",
+   "route": "/v2/exploitant/planning",
+   "url": "/v2/exploitant/planning",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon équipe",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Validation MES",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contrôle des données",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "‹ Semaine précédente",
+     "loc": "main[Planning MES/MNT P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Aujourd'hui",
+     "loc": "main[Planning MES/MNT P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Semaine suivante ›",
+     "loc": "main[Planning MES/MNT P2]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "À planifier",
+     "columns": 4,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 2,
+     "rowsApp": 2
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 95,
+    "missing": [
+     "Exploitant – Planning MES/MNT"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Exploitant — Rapports",
+   "role": "exploitant",
+   "route": "/v2/exploitant/rapports",
+   "url": "/v2/exploitant/rapports",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon équipe",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Validation MES",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contrôle des données",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Télécharger",
+     "loc": "main[Rapports P2] › section[Rapports générés] › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Télécharger",
+     "loc": "main[Rapports P2] › section[Rapports générés] › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Télécharger",
+     "loc": "main[Rapports P2] › section[Rapports générés] › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Télécharger",
+     "loc": "main[Rapports P2] › section[Rapports générés] › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Type",
+     "loc": "main[Rapports P2] › section[Créer un rapport]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Sites",
+     "loc": "main[Rapports P2] › section[Créer un rapport]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Période",
+     "loc": "main[Rapports P2] › section[Créer un rapport]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "checkbox",
+     "label": "Envoyer automatiquement chaque mois",
+     "loc": "main[Rapports P2] › section[Créer un rapport]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Créer le rapport",
+     "loc": "main[Rapports P2] › section[Créer un rapport]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Rapports générés",
+     "columns": 4,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 4,
+     "rowsApp": 4
+    },
+    {
+     "title": "Envois automatiques",
+     "columns": 4,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 2,
+     "rowsApp": 2
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 94,
+    "missing": [
+     "Exploitant – Rapports"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Exploitant — Tickets et alarmes (P2)",
+   "role": "exploitant",
+   "route": "/v2/exploitant/tickets",
+   "url": "/v2/exploitant/tickets",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon équipe",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Validation MES",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contrôle des données",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 5 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "MT Med Trabelsi Exploitant · Cap Bon Énergie ▾",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "+ Ouvrir un ticket",
+     "loc": "main[Tickets et alarmes P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Affecter à *",
+     "loc": "main[Tickets et alarmes P2] › aside[Défaut d'isolement ondul",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "textarea",
+     "label": "Note pour le technicien",
+     "loc": "main[Tickets et alarmes P2] › aside[Défaut d'isolement ondul",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Affecter le ticket",
+     "loc": "main[Tickets et alarmes P2] › aside[Défaut d'isolement ondul",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Tableau 1",
+     "columns": 6,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 5,
+     "rowsApp": 7
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 85,
+    "missing": [
+     "Sévérité ↓",
+     "Prévoir le mégohmmètre.",
+     "Exploitant – Tickets et alarmes"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Installateur — Rapports",
+   "role": "installateur",
+   "route": "/v2/installateur/rapports",
+   "url": "/v2/installateur/rapports",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mes clients",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mise en service",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Télécharger",
+     "loc": "main[Rapports P2] › section[Rapports générés] › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Télécharger",
+     "loc": "main[Rapports P2] › section[Rapports générés] › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Télécharger",
+     "loc": "main[Rapports P2] › section[Rapports générés] › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Télécharger",
+     "loc": "main[Rapports P2] › section[Rapports générés] › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Type",
+     "loc": "main[Rapports P2] › section[Créer un rapport]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Sites",
+     "loc": "main[Rapports P2] › section[Créer un rapport]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "select",
+     "label": "Période",
+     "loc": "main[Rapports P2] › section[Créer un rapport]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "checkbox",
+     "label": "Envoyer automatiquement chaque mois",
+     "loc": "main[Rapports P2] › section[Créer un rapport]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Créer le rapport",
+     "loc": "main[Rapports P2] › section[Créer un rapport]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Rapports générés",
+     "columns": 4,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 4,
+     "rowsApp": 4
+    },
+    {
+     "title": "Envois automatiques",
+     "columns": 4,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 2,
+     "rowsApp": 2
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 90,
+    "missing": [
+     "Installateur – Rapports",
+     "5 factures à valider",
+     "Factures estimées de novembre prêtes.",
+     "Aujourd'hui, 06:00",
+     "DT 5 factures à valider Factures estimées de novembre prêtes. Aujourd'hui, 06:00"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Installateur — Tickets",
+   "role": "installateur",
+   "route": "/v2/installateur/tickets",
+   "url": "/v2/installateur/tickets",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mes clients",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mise en service",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Exporter ▾",
+     "loc": "main[Tickets et alarmes P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "menu-item",
+     "label": "XLSXExcel (.xlsx)Tableau mis en forme, une feuille par site",
+     "loc": "main[Tickets et alarmes P2] › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "menu-item",
+     "label": "CSVCSVDonnées brutes, séparateur « ; »",
+     "loc": "main[Tickets et alarmes P2] › div(menu)",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "button",
+     "label": "+ Signaler un problème",
+     "loc": "main[Tickets et alarmes P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Ouverts (4)",
+     "loc": "main[Tickets et alarmes P2] › div(tablist)",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "link",
+     "label": "Non affectés (1)",
+     "loc": "main[Tickets et alarmes P2] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "En cours (2)",
+     "loc": "main[Tickets et alarmes P2] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Résolus (12)",
+     "loc": "main[Tickets et alarmes P2] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tous",
+     "loc": "main[Tickets et alarmes P2] › div(tablist)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "input",
+     "label": "Rechercher un ticket ou un site",
+     "loc": "main[Tickets et alarmes P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Site ▾",
+     "loc": "main[Tickets et alarmes P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Sévérité ▾",
+     "loc": "main[Tickets et alarmes P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Exploitant ▾",
+     "loc": "main[Tickets et alarmes P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Ouvrir ›",
+     "loc": "main[Tickets et alarmes P2] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Ouvrir ›",
+     "loc": "main[Tickets et alarmes P2] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Ouvrir ›",
+     "loc": "main[Tickets et alarmes P2] › section › table",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Ouvrir ›",
+     "loc": "main[Tickets et alarmes P2] › section › table",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Tableau 1",
+     "columns": 6,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 4,
+     "rowsApp": 7
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 111,
+    "missing": [
+     "Cap Bon Énergie › Tickets et alarmes",
+     "Installateur – Tickets et alarmes",
+     "5 factures à valider",
+     "Factures estimées de novembre prêtes.",
+     "Aujourd'hui, 06:00",
+     "DT 5 factures à valider Factures estimées de novembre prêtes. Aujourd'hui, 06:00"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  },
+  {
+   "stem": "Technicien — Alarmes et tickets (P2)",
+   "role": "technicien",
+   "route": "/v2/technicien/alarmes",
+   "url": "/v2/technicien/alarmes",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Cap Bon Énergie ▾",
+     "loc": "header[Alarmes et tickets P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "! CRITIQUE il y a 2 h 14 Défaut d'isolement onduleur Maison Korba · code 202 TK-2026-1042 ",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "! MAJEURE il y a 3 h 12 Site hors ligne Villa Hammamet · 4 sources TK-2026-1043 · Affectée",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "! MAJEURE il y a 1 j 2 h Tension réseau élevée Ferme Grombalia · code 117 TK-2026-1038 · E",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "! MINEURE il y a 3 j Valeurs estimées répétées Dar Kélibia · PZEM-004T TK-2026-1031 · En a",
+     "loc": "main",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Aujourd'hui",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "3 Alarmes",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Plus",
+     "loc": "nav[Navigation]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [],
+   "charts": [],
+   "strings": {
+    "total": 33,
+    "missing": [
+     "Technicien – Alarmes et tickets"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": []
+  }
+ ]
+}

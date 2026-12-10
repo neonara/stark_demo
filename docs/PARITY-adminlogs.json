@@ -1,0 +1,1275 @@
+{
+ "base": "http://localhost:3217",
+ "totals": {
+  "elements": 152,
+  "present": 145,
+  "workable": 145,
+  "working": 134,
+  "bad": 18
+ },
+ "results": [
+  {
+   "stem": "Admin client — Historique d’accès",
+   "role": "admin",
+   "route": "/v2/admin/acces",
+   "url": "/v2/admin/acces",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Utilisateurs",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA de mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Exporter ▾",
+     "loc": "main[Historique d’accès]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "menu-item",
+     "label": "XLSXExcel (.xlsx)Tableau mis en forme, une feuille par site",
+     "loc": "main[Historique d’accès] › div(menu)",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "menu-item",
+     "label": "CSVCSVDonnées brutes, séparateur « ; »",
+     "loc": "main[Historique d’accès] › div(menu)",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "input",
+     "label": "Rechercher un utilisateur",
+     "loc": "main[Historique d’accès]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Utilisateur ▾",
+     "loc": "main[Historique d’accès]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Rôle ▾",
+     "loc": "main[Historique d’accès]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Résultat ▾",
+     "loc": "main[Historique d’accès]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "7 derniers jours ▾",
+     "loc": "main[Historique d’accès]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Tableau 1",
+     "columns": 6,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 8,
+     "rowsApp": 8
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 105,
+    "missing": [
+     "Admin client – Historique d'accès",
+     "NotificationsTout marquer comme lu ToutesNon lues (3) !Alarme critique · Maison KorbaDéfaut d'isolement onduleur. Ticket non affecté.Il y a 2 h 14⏻Villa Hammamet hors ligneAucune mesure depuis 11:35. Intervention aujourd"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Admin client — Journal d’audit",
+   "role": "admin",
+   "route": "/v2/admin/audit",
+   "url": "/v2/admin/audit",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Utilisateurs",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA de mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Exporter ▾",
+     "loc": "main[Journal d’audit]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "menu-item",
+     "label": "XLSXExcel (.xlsx)Tableau mis en forme, une feuille par site",
+     "loc": "main[Journal d’audit] › div(menu)",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "menu-item",
+     "label": "CSVCSVDonnées brutes, séparateur « ; »",
+     "loc": "main[Journal d’audit] › div(menu)",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "input",
+     "label": "Rechercher dans le journal",
+     "loc": "main[Journal d’audit]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Utilisateur ▾",
+     "loc": "main[Journal d’audit]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Type d'action ▾",
+     "loc": "main[Journal d’audit]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Objet ▾",
+     "loc": "main[Journal d’audit]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "30 derniers jours ▾",
+     "loc": "main[Journal d’audit]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Tableau 1",
+     "columns": 5,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 8,
+     "rowsApp": 8
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 106,
+    "missing": [
+     "Admin client – Journal d'audit",
+     "NotificationsTout marquer comme lu ToutesNon lues (3) !Alarme critique · Maison KorbaDéfaut d'isolement onduleur. Ticket non affecté.Il y a 2 h 14⏻Villa Hammamet hors ligneAucune mesure depuis 11:35. Intervention aujourd"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Admin client — Tableau de bord entreprise",
+   "role": "admin",
+   "route": "/v2/admin",
+   "url": "/v2/admin",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Utilisateurs",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA de mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "SF Sana Ferchichi Admin client ▾",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Contacter STARK ›",
+     "loc": "div(status)",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Voir tout →",
+     "loc": "main[Évolution énergétique] › section[Alertes récentes]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "! Données manquantes Villa Hammamet · depuis 11:35 Attention",
+     "loc": "main[Évolution énergétique] › section[Alertes récentes]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "! Alarme critique onduleur Maison Korba · défaut d'isolement Critique",
+     "loc": "main[Évolution énergétique] › section[Alertes récentes]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "! Mise en service en cours Kiosque Soliman · mesures partielles Info",
+     "loc": "main[Évolution énergétique] › section[Alertes récentes]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Voir tous →",
+     "loc": "main[Évolution énergétique] › section[Mes sites]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "En service Résidence Nabeul Centre 15 kWc · 58,2 kWh",
+     "loc": "main[Évolution énergétique] › section[Mes sites]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "En défaut Maison Korba 10 kWc · 21,4 kWh",
+     "loc": "main[Évolution énergétique] › section[Mes sites]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "En service Ferme Grombalia 8 kWc · 30,1 kWh",
+     "loc": "main[Évolution énergétique] › section[Mes sites]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "▸ Discuter maintenant",
+     "loc": "main[Évolution énergétique] › section[Assistant IA P2]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Ouvrir l'assistant",
+     "loc": "",
+     "inApp": false,
+     "works": "MISSING"
+    }
+   ],
+   "tables": [],
+   "charts": [
+    {
+     "n": 1,
+     "type": "area",
+     "inApp": true,
+     "colorsMissing": []
+    }
+   ],
+   "strings": {
+    "total": 128,
+    "missing": [
+     "Ouvrir l'assistant",
+     "Admin client – Tableau de bord entreprise",
+     "NotificationsTout marquer comme lu ToutesNon lues (3) !Alarme critique · Maison KorbaDéfaut d'isolement onduleur. Ticket non affecté.Il y a 2 h 14⏻Villa Hammamet hors ligneAucune mesure depuis 11:35. Intervention aujourd"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Admin client — Utilisateurs + inviter",
+   "role": "admin",
+   "route": "/v2/admin/utilisateurs",
+   "url": "/v2/admin/utilisateurs",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sites",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Utilisateurs",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Tickets et alarmes",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Interventions",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Planning MES/MNT",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures à valider",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Rapports",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA de mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Mon organisation",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Notifications, 3 non lues",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "+ Inviter un utilisateur",
+     "loc": "main[Utilisateurs 12]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Tous 12",
+     "loc": "main[Utilisateurs 12]",
+     "inApp": true,
+     "works": "ok (no visible effect, as designed)"
+    },
+    {
+     "kind": "button",
+     "label": "Exploitants 1",
+     "loc": "main[Utilisateurs 12]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Installateurs 2",
+     "loc": "main[Utilisateurs 12]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Techniciens 3",
+     "loc": "main[Utilisateurs 12]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Clients 5",
+     "loc": "main[Utilisateurs 12]",
+     "inApp": true,
+     "works": "BROKEN page.evaluate: Execution context was destroyed, most likely because of a navigat"
+    },
+    {
+     "kind": "button",
+     "label": "Invitations 1",
+     "loc": "main[Utilisateurs 12]",
+     "inApp": true,
+     "works": "BROKEN page.goto: Navigation to \"http://localhost:3217/v2/admin/utilisateurs\" is interr"
+    },
+    {
+     "kind": "input",
+     "label": "Rechercher un utilisateur",
+     "loc": "main[Utilisateurs 12]",
+     "inApp": true,
+     "works": "BROKEN page.goto: Navigation to \"http://localhost:3217/v2/admin/utilisateurs\" is interr"
+    },
+    {
+     "kind": "link",
+     "label": "—",
+     "loc": "main[Utilisateurs 12] › section › table",
+     "inApp": true,
+     "works": "BROKEN page.goto: Navigation to \"http://localhost:3217/v2/admin/utilisateurs\" is interr"
+    },
+    {
+     "kind": "link",
+     "label": "Désactiver",
+     "loc": "main[Utilisateurs 12] › section › table",
+     "inApp": true,
+     "works": "BROKEN page.goto: Navigation to \"http://localhost:3217/v2/admin/utilisateurs\" is interr"
+    },
+    {
+     "kind": "link",
+     "label": "Désactiver",
+     "loc": "main[Utilisateurs 12] › section › table",
+     "inApp": true,
+     "works": "BROKEN page.goto: Navigation to \"http://localhost:3217/v2/admin/utilisateurs\" is interr"
+    },
+    {
+     "kind": "link",
+     "label": "Renvoyer",
+     "loc": "main[Utilisateurs 12] › section › table",
+     "inApp": true,
+     "works": "BROKEN page.goto: Navigation to \"http://localhost:3217/v2/admin/utilisateurs\" is interr"
+    },
+    {
+     "kind": "link",
+     "label": "Désactiver",
+     "loc": "main[Utilisateurs 12] › section › table",
+     "inApp": true,
+     "works": "BROKEN page.goto: Navigation to \"http://localhost:3217/v2/admin/utilisateurs\" is interr"
+    },
+    {
+     "kind": "link",
+     "label": "Réactiver",
+     "loc": "main[Utilisateurs 12] › section › table",
+     "inApp": true,
+     "works": "BROKEN page.goto: Navigation to \"http://localhost:3217/v2/admin/utilisateurs\" is interr"
+    },
+    {
+     "kind": "link",
+     "label": "Désactiver",
+     "loc": "main[Utilisateurs 12] › section › table",
+     "inApp": true,
+     "works": "BROKEN page.goto: Navigation to \"http://localhost:3217/v2/admin/utilisateurs\" is interr"
+    },
+    {
+     "kind": "link",
+     "label": "Désactiver",
+     "loc": "main[Utilisateurs 12] › section › table",
+     "inApp": true,
+     "works": "BROKEN page.goto: Navigation to \"http://localhost:3217/v2/admin/utilisateurs\" is interr"
+    },
+    {
+     "kind": "button",
+     "label": "Fermer",
+     "loc": "aside(dialog)[Inviter un utilisateur]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "input",
+     "label": "Adresse e-mail *",
+     "loc": "aside(dialog)[Inviter un utilisateur]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "input",
+     "label": "Prénom",
+     "loc": "aside(dialog)[Inviter un utilisateur]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "input",
+     "label": "Nom",
+     "loc": "aside(dialog)[Inviter un utilisateur]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "radio",
+     "label": "Exploitant",
+     "loc": "aside(dialog)[Inviter un utilisateur] › fieldset[Rôle *]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "radio",
+     "label": "Installateur",
+     "loc": "aside(dialog)[Inviter un utilisateur] › fieldset[Rôle *]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "radio",
+     "label": "Technicien",
+     "loc": "aside(dialog)[Inviter un utilisateur] › fieldset[Rôle *]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "radio",
+     "label": "Client",
+     "loc": "aside(dialog)[Inviter un utilisateur] › fieldset[Rôle *]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "select",
+     "label": "Rattaché à *",
+     "loc": "aside(dialog)[Inviter un utilisateur]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "button",
+     "label": "Annuler",
+     "loc": "aside(dialog)[Inviter un utilisateur]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    },
+    {
+     "kind": "button",
+     "label": "Envoyer l'invitation",
+     "loc": "aside(dialog)[Inviter un utilisateur]",
+     "inApp": true,
+     "works": "ok (revealed by a click)"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Tableau 1",
+     "columns": 6,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 8,
+     "rowsApp": 8
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 107,
+    "missing": [
+     "Ce technicien travaille déjà pour une autre entreprise. Il recevra une invitation à rejoindre Cap Bon Énergie, sans créer de nouveau compte.",
+     "Admin client – Utilisateurs",
+     "NotificationsTout marquer comme lu ToutesNon lues (3) !Alarme critique · Maison KorbaDéfaut d'isolement onduleur. Ticket non affecté.Il y a 2 h 14⏻Villa Hammamet hors ligneAucune mesure depuis 11:35. Intervention aujourd"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Mode expert — composants et règles",
+   "role": "admin",
+   "route": "/v2/admin/mode-expert",
+   "url": "/v2/admin/mode-expert",
+   "state": null,
+   "rows": [
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "section[1 · Interrupteur « Mode expert »]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Mode expert activé",
+     "loc": "section[1 · Interrupteur « Mode expert »]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Activer le mode expert",
+     "loc": "section[2 · Première activation] › div(dialog)[Mode expert]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "textarea",
+     "label": "Qu'est-ce qui vous aide ou vous gêne ?",
+     "loc": "section[2 · Première activation]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "∿ Ouvrir dans l'explorateur",
+     "loc": "section[4 · Ajouts sur les pages d'énergie]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Tableau 1",
+     "columns": 5,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 3,
+     "rowsApp": 3
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 68,
+    "missing": [
+     "Pouvoir comparer deux phases sur la même courbe est très utile.",
+     "Mode expert – composants et règles"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  },
+  {
+   "stem": "Super Admin — Journal d’audit",
+   "role": "super-admin",
+   "route": "/v2/super-admin/audit",
+   "url": "/v2/super-admin/audit",
+   "state": null,
+   "rows": [
+    {
+     "kind": "link",
+     "label": "Tableau de bord",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Énergie",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Organisations",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Sources de mesure",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Factures estimées",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Référentiels",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Support niveau 2",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "IA et sous-traitants",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Historique d'accès",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "link",
+     "label": "Journal d'audit",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "YB Yassine Belhaj Super Admin ▾",
+     "loc": "nav[Menu principal]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "toggle",
+     "label": "Activer le mode expert",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Langue : Français. Changer de langue",
+     "loc": "header",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "disclosure",
+     "label": "Exporter ▾",
+     "loc": "main[Journal d’audit P1]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "menu-item",
+     "label": "XLSXExcel (.xlsx)Tableau mis en forme, une feuille par site",
+     "loc": "main[Journal d’audit P1] › div(menu)",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "menu-item",
+     "label": "CSVCSVDonnées brutes, séparateur « ; »",
+     "loc": "main[Journal d’audit P1] › div(menu)",
+     "inApp": false,
+     "works": "MISSING"
+    },
+    {
+     "kind": "input",
+     "label": "Rechercher un objet…",
+     "loc": "main[Journal d’audit P1]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Période : 7 jours ▾",
+     "loc": "main[Journal d’audit P1]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Organisation ▾",
+     "loc": "main[Journal d’audit P1]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Auteur ▾",
+     "loc": "main[Journal d’audit P1]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Catégorie ▾",
+     "loc": "main[Journal d’audit P1]",
+     "inApp": true,
+     "works": "ok"
+    },
+    {
+     "kind": "button",
+     "label": "Action ▾",
+     "loc": "main[Journal d’audit P1]",
+     "inApp": true,
+     "works": "ok"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Tableau 1",
+     "columns": 8,
+     "missingCols": [],
+     "sortMissing": [],
+     "rowsDesign": 6,
+     "rowsApp": 10
+    }
+   ],
+   "charts": [],
+   "strings": {
+    "total": 86,
+    "missing": [
+     "Traçabilité › Journal d'audit",
+     "1–6 sur 1 248 · l'export est lui-même inscrit au journal",
+     "Super Admin – Journal d'audit"
+    ]
+   },
+   "notes": [],
+   "unlabeled": 0,
+   "errors": [
+    "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozill",
+    "PAGEERROR Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/clien"
+   ]
+  }
+ ]
+}
