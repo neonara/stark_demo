@@ -6,12 +6,20 @@ import { useTranslation } from 'react-i18next';
 import { useSlice } from '@/mocks/store';
 import { useRoleCtx } from '@/lib/session';
 import { hrefFor } from '@/config/roles';
+import { matchRoute } from '@/screens/route-match';
 import Icon from '@/components/ui/Icon';
 import { TONES } from '@/components/ui/Badge';
 import { cx } from '@/components/ui/cx';
 
+// A target the role does not have (e.g. « tickets » for the Client) falls back to the closest page it does have.
+const ALT = { tickets: ['alarmes', 'alerte', 'demandes'], planning: ['plus'], factures: ['facture'], 'sites/villa-hammamet': ['sites'], support: ['demandes', 'plus'] };
+function target(role, to) {
+  for (const c of [to, ...(ALT[to] || [])]) if (matchRoute(role, c ? c.split('/') : [])) return hrefFor(role, c);
+  return hrefFor(role, '');
+}
+
 /** Bell + notification panel (all / unread tabs, mark all as read, links). tone="dark" for the Client app. */
-export default function NotificationBell({ role: roleProp, tone = 'light', className = '' }) {
+export default function NotificationBell({ role: roleProp, tone = 'light', className = '', ariaLabel }) {
   const { t } = useTranslation();
   const ctx = useRoleCtx();
   const role = roleProp || ctx?.role;
@@ -22,7 +30,7 @@ export default function NotificationBell({ role: roleProp, tone = 'light', class
   const shown = useMemo(() => (tab === 'unread' ? items.filter((n) => n.unread) : items), [items, tab]);
   const mark = (id) => setAll((a) => ({ ...a, [role]: (a[role] || []).map((n) => (n.id === id ? { ...n, unread: false } : n)) }));
   const markAll = () => setAll((a) => ({ ...a, [role]: (a[role] || []).map((n) => ({ ...n, unread: false })) }));
-  const label = unread ? t('header.notificationsUnread', { count: unread }) : t('header.notificationsNone');
+  const label = ariaLabel && unread ? ariaLabel : unread ? t('header.notificationsUnread', { count: unread }) : t('header.notificationsNone');
   const dark = tone === 'dark';
 
   return (
@@ -50,7 +58,7 @@ export default function NotificationBell({ role: roleProp, tone = 'light', class
           {shown.length ? shown.map((n) => {
             const [bg, fg] = TONES[n.tone] || TONES.muted;
             return (
-              <Link key={n.id} href={hrefFor(role, n.to)} onClick={() => mark(n.id)} className={cx('flex gap-3 px-4 py-3 text-ink no-underline hover:bg-brand-soft', n.unread && 'bg-[#f7f9ff]')}>
+              <Link key={n.id} href={target(role, n.to)} onClick={() => mark(n.id)} className={cx('flex gap-3 px-4 py-3 text-ink no-underline hover:bg-brand-soft', n.unread && 'bg-[#f7f9ff]')}>
                 <span className="w-9 h-9 rounded-full flex-none flex items-center justify-center text-[12px] font-extrabold" style={{ background: bg, color: fg }} aria-hidden="true">{n.glyph}</span>
                 <span className="min-w-0 flex-1 leading-[1.35]">
                   <strong className="block text-[13px]">{t(n.title)}</strong>
@@ -63,8 +71,8 @@ export default function NotificationBell({ role: roleProp, tone = 'light', class
           }) : <div role="status" className="px-4 py-8 text-center text-[13px] text-muted">{tab === 'unread' ? t('header.noUnread') : t('header.noNotifications')}</div>}
         </div>
         <div className="flex justify-between gap-2 px-4 py-3 border-t border-line text-[13px] font-semibold">
-          <Link href={hrefFor(role, role === 'super-admin' ? 'organisations' : 'tickets')} className="text-brand">{t('header.seeAllAlerts')}</Link>
-          <Link href={hrefFor(role, role === 'admin' ? 'organisation' : role === 'technicien' || role === 'client' ? (role === 'client' ? 'compte' : 'plus') : 'support')} className="text-brand">{t('header.notificationSettings')}</Link>
+          <Link href={target(role, role === 'super-admin' ? 'organisations' : 'tickets')} className="text-brand">{t('header.seeAllAlerts')}</Link>
+          <Link href={target(role, role === 'admin' ? 'organisation' : role === 'technicien' || role === 'client' ? (role === 'client' ? 'compte' : 'plus') : 'support')} className="text-brand">{t('header.notificationSettings')}</Link>
         </div>
       </PopoverPanel>
     </Popover>

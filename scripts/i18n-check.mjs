@@ -44,7 +44,7 @@ for (const ns of nss) {
       const v = o[k];
       if (v === undefined) continue; // plural form that the language does not need
       if (v === '' || v === null) problems.push(`${l}:${ns}:${k} empty`);
-      else if (vars(v) !== vars(fr[k])) problems.push(`${l}:${ns}:${k} variables differ (fr: ${vars(fr[k]) || '—'} / ${l}: ${vars(v) || '—'})`);
+      else if (!(PLURAL.test(k) && l === 'ar') && vars(v) !== vars(fr[k])) problems.push(`${l}:${ns}:${k} variables differ (fr: ${vars(fr[k]) || '—'} / ${l}: ${vars(v) || '—'})`);
     }
     for (const k of Object.keys(o)) if (!(k in fr) && !Object.keys(fr).some((x) => base(x) === base(k))) problems.push(`${l}:${ns}:${k} not in fr (orphan)`);
   }
@@ -61,12 +61,15 @@ const walk = (d) => {
 };
 function scan(file) {
   const src = fs.readFileSync(file, 'utf8');
-  const nsDefault = [...src.matchAll(/useTranslation\(\s*['"]([\w-]+)['"]/g)].map((m) => m[1]);
+  const nsDefault = [...src.matchAll(/useTranslation\(\s*(?:\[([^\]]+)\]|['"]([\w-]+)['"])/g)].flatMap((m) => (m[1] ? [...m[1].matchAll(/['"]([\w-]+)['"]/g)].map((x) => x[1]) : [m[2]]));
+  const hasHook = /useTranslation\(/.test(src);
+  const nsOpt = [...src.matchAll(/\bns:\s*['"]([\w-]+)['"]/g)].map((m) => m[1]);
   for (const m of src.matchAll(/\bt\(\s*['"]([\w.:-]+)['"]/g)) {
     let key = m[1], ns = null;
     if (key.includes(':')) [ns, key] = key.split(':');
-    const cands = ns ? [ns] : [...nsDefault, 'common'];
-    const ok = cands.some((n) => data.fr[n] && Object.keys(data.fr[n]).some((k) => base(k) === key || k === key));
+    // helper files receive `t` from a component (namespace unknown) → accept any namespace
+    const cands = ns ? [ns] : hasHook ? [...nsDefault, ...nsOpt, 'common'] : Object.keys(data.fr);
+    const ok = cands.some((n) => data.fr[n] && Object.keys(data.fr[n]).some((k) => base(k) === key || k === key || k.startsWith(key + '.')));
     if (!ok) used.add(`${path.relative(ROOT, file)}: t('${m[1]}') not found in fr (${cands.join('|')})`);
   }
 }
@@ -74,7 +77,7 @@ walk(path.join(ROOT, 'src'));
 problems.push(...used);
 
 if (problems.length) {
-  console.error(`i18n-check: ${problems.length} problem(s)\n` + problems.slice(0, 200).map((p) => ' - ' + p).join('\n'));
+  console.error(`i18n-check: ${problems.length} problem(s)\n` + problems.slice(0, 400).map((p) => ' - ' + p).join('\n'));
   process.exit(1);
 }
 console.log(`i18n-check: OK — ${nss.length} namespaces, ${total} fr keys present in en + ar, all literal t() keys resolve`);

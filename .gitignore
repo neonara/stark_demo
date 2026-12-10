@@ -5,9 +5,9 @@ out/
 next-env.d.ts
 .DS_Store
 .env*
-docs/screens/
 docs/inventory.partial.json
 docs/INVENTORY.partial.md
 playwright-report/
 test-results/
 public/serwist/
+.next-*/

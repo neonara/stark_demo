@@ -10,7 +10,11 @@
     "lint": "eslint .",
     "locales": "node scripts/gen-locales.mjs",
     "inventory": "node scripts/inventory.mjs",
-    "parity": "node scripts/parity.mjs"
+    "parity": "node scripts/parity.mjs",
+    "i18n:check": "node scripts/i18n-check.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "routes": "node scripts/route-check.mjs",
+    "pwa": "node scripts/pwa-check.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.10",

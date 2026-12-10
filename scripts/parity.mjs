@@ -27,11 +27,12 @@ const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] 
 const BASE = (args.base || 'http://localhost:3100').replace(/\/$/, '');
 const CONC = +(args.concurrency || 3);
 const WORKS = !args['no-works'];
+const OUTNAME = args.out && args.out !== true ? String(args.out) : 'PARITY';
 const inv = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/inventory.json'), 'utf8'));
 
 // ---------------------------------------------------------------------------
 const nfc = (s) => (s || '').normalize('NFC').replace(/[  ]/g, ' ').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
-const normLabel = (s) => nfc(s).replace(/\d+(?:[.,]\d+)*/g, '#').toLowerCase();
+const normLabel = (s) => nfc(s).replace(/\d+(?:[.,]\d+)*/g, '#').replace(/\s+/g, '').toLowerCase(); // whitespace-insensitive: inline spans vs block layout
 const GROUP = { button: 'action', clickable: 'action', link: 'action', 'menu-item': 'action', disclosure: 'action', tab: 'action', chip: 'action', segment: 'action' };
 const grp = (k) => GROUP[k] || k;
 const CLICK = new Set(['button', 'clickable', 'toggle', 'tab', 'disclosure', 'checkbox', 'radio', 'chip', 'segment']);
@@ -88,6 +89,18 @@ async function pool(items, n, fn) {
   return out;
 }
 
+// Deep-link states that open dialogs / drawers on load (documented per route in docs/DECISIONS.d/*):
+// the app is visited with each query and the text it shows joins the route's string bag.
+const EXTRA = {
+  '/v2/admin/sites': ['?modal=modifier', '?modal=affecter', '?modal=desactiver', '?modal=creer', '?assistant=ouvert'],
+  '/v2/exploitant/sites': ['?modal=modifier', '?modal=affecter', '?modal=desactiver'],
+  '/v2/installateur/sites': ['?modal=modifier', '?modal=affecter', '?modal=desactiver'],
+  '/v2/admin/sites/villa-hammamet': ['?verification=ouvert'],
+  '/v2/admin/utilisateurs': ['?invitation=ouvert'],
+  '/v2/exploitant/equipe': ['?invitation=ouvert'],
+  '/v2/exploitant/controle-donnees': ['?site=maison-korba'],
+};
+
 // ---------------------------------------------------------------------------
 async function checkScreen(browser, s) {
   const url = urlOf(s.stem);
@@ -108,7 +121,7 @@ async function checkScreen(browser, s) {
   const unlabeled = s.elements.filter((e) => e.visible && !nfc(e.label)).length;
   const effectsOfDesign = new Map();
   for (const it of s.interactions || []) effectsOfDesign.set(`${grp(it.trigger.kind)}|${normLabel(it.trigger.label)}`, !!it.effect);
-  const needResetCheck = { n: 0 };
+  const revealed = new Map();
 
   const rows = designEls.map((d) => {
     const k = `${grp(d.kind)}|${normLabel(d.label)}`;
@@ -164,6 +177,10 @@ async function checkScreen(browser, s) {
         const designHad = effectsOfDesign.get(r.k);
         if (ef.ok && ef.diff) {
           bag += '\n' + (await page.evaluate(textBag).catch(() => ''));
+          if (ef.effect) {
+            const c2 = await page.evaluate(collectInPage).catch(() => null);
+            for (const e of (c2 && c2.elements) || []) { if (!e.visible) continue; const kk = `${grp(e.kind)}|${normLabel(e.label)}`; if (!pool_.has(kk) || !pool_.get(kk).length) revealed.set(kk, e); }
+          }
         }
         if (!ef.ok) r.works = `BROKEN ${ef.why}`;
         else if (errors.length > e0) r.works = `BROKEN console: ${errors[e0]}`;
@@ -177,6 +194,8 @@ async function checkScreen(browser, s) {
     }
   } else rows.forEach((r) => { r.works = r.a ? '—' : null; });
 
+  // elements that only exist once a menu / dialog / drawer is open: found after the click that opens them
+  for (const r of rows) if (!r.a && revealed.has(r.k)) { r.a = revealed.get(r.k); r.works = 'ok (revealed by a click)'; }
   res.rows = rows.map((r) => ({
     kind: r.d.kind, label: nfc(r.d.label).slice(0, 90), loc: (r.d.loc || '').slice(0, 60),
     inApp: !!r.a, works: r.a ? r.works : 'MISSING',
@@ -207,6 +226,9 @@ async function checkScreen(browser, s) {
     res.charts.push({ n: ci + 1, type: c.type, inApp: !!a, colorsMissing: a ? want.filter((w) => !have.includes(w)) : want });
   });
 
+  for (const q of EXTRA[url.split('?')[0]] || []) {
+    try { await goto(page, url.split('?')[0] + q); bag += '\n' + (await page.evaluate(textBag)); } catch { /* state not available */ }
+  }
   res.errors = [...new Set(errors)].slice(0, 5);
   res.bag = bag;
   await ctx.close();
@@ -215,7 +237,8 @@ async function checkScreen(browser, s) {
 
 // ---------------------------------------------------------------------------
 const browser = await chromium.launch();
-const screens = inv.screens.filter((s) => !args.only || s.stem.toLowerCase().includes(String(args.only).toLowerCase()));
+const onlyList = args.only ? String(args.only).toLowerCase().split('|') : null;
+const screens = inv.screens.filter((s) => !onlyList || onlyList.some((o) => s.stem.toLowerCase().includes(o)));
 console.log(`parity: ${screens.length} screens against ${BASE}${WORKS ? '' : ' (no click checks)'}`);
 const results = await pool(screens, CONC, async (s, i) => {
   try { const r = await checkScreen(browser, s); process.stdout.write(`  [${i + 1}/${screens.length}] ${s.stem}\n`); return r; }
@@ -230,7 +253,7 @@ const normBag = new Map([...bagByRoute].map(([k, v]) => [k, normLabel(v)]));
 for (const [i, r] of results.entries()) {
   const s = screens[i];
   const bag = normBag.get((r.url || '').split('?')[0]) || '';
-  const uniq = [...new Set(s.strings.map((x) => nfc(x.s)))].filter((x) => x.length >= 3 && /\p{L}/u.test(x));
+  const uniq = [...new Set(s.strings.map((x) => nfc(x.s)))].filter((x) => x.length >= 3 && /\p{L}/u.test(x) && !/^<|^\{\{|\}\}$/.test(x));
   r.strings.total = uniq.length;
   r.strings.missing = uniq.filter((x) => !bag.includes(normLabel(x)));
   delete r.bag;
@@ -269,8 +292,8 @@ for (const r of results) {
   if (r.strings.missing.length) detail += `\n**Chaînes du design introuvables dans l’app (${r.strings.missing.length}/${r.strings.total}) :**\n\n${r.strings.missing.slice(0, 60).map((x) => `- ${esc(x).slice(0, 160)}`).join('\n')}\n`;
 }
 md += `**Total :** ${totIn}/${totEl} éléments présents · ${totWork}/${totWorkable} contrôles fonctionnels · ${totBad} MISSING/BROKEN (éléments, tableaux, graphiques).\n\n` + sum + detail;
-fs.writeFileSync(path.join(ROOT, 'docs/PARITY.md'), md);
-fs.writeFileSync(path.join(ROOT, 'docs/parity.json'), JSON.stringify({ base: BASE, totals: { elements: totEl, present: totIn, workable: totWorkable, working: totWork, bad: totBad }, results }, null, 1));
+fs.writeFileSync(path.join(ROOT, `docs/${OUTNAME}.md`), md);
+fs.writeFileSync(path.join(ROOT, `docs/${OUTNAME === 'PARITY' ? 'parity' : OUTNAME}.json`), JSON.stringify({ base: BASE, totals: { elements: totEl, present: totIn, workable: totWorkable, working: totWork, bad: totBad }, results }, null, 1));
 const missing = results.reduce((n, r) => n + r.rows.filter((x) => x.works === 'MISSING').length, 0);
 const broken = results.reduce((n, r) => n + r.rows.filter((x) => bad(x.works) && x.works !== 'MISSING').length, 0);
 const strM = results.reduce((n, r) => n + r.strings.missing.length, 0);

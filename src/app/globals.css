@@ -143,7 +143,7 @@ button { font: inherit; }
   .tbl tbody tr:hover { background: rgba(237, 243, 255, .5); }
   .tbl .num { text-align: end; font-variant-numeric: tabular-nums; }
 
-  .sr-only-abs { position: absolute; left: -9999px; }
+  .sr-only-abs { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
   .side-photo {
     background: linear-gradient(180deg, rgba(17, 31, 62, .88) 0%, rgba(21, 38, 74, .2) 45%, rgba(21, 38, 74, .85) 100%), url('/img/solar-side.jpg') center / cover;
   }
@@ -159,3 +159,7 @@ bdi { unicode-bidi: isolate; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Admin dashboard hero: the fade sits on the reading side (start), the photo on the end side — mirrored in RTL */
+.hero-dash { background: linear-gradient(90deg, rgba(236,241,252,.96) 0%, rgba(236,241,252,.8) 32%, rgba(236,241,252,0) 62%), url(/img/solar-hero.jpg) right center / cover; }
+[dir='rtl'] .hero-dash { background: linear-gradient(270deg, rgba(236,241,252,.96) 0%, rgba(236,241,252,.8) 32%, rgba(236,241,252,0) 62%), url(/img/solar-hero.jpg) left center / cover; }

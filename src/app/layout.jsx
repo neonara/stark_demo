@@ -1,6 +1,7 @@
 import './globals.css';
 import { SerwistProvider } from '@serwist/turbopack/react';
 import Providers from '@/components/Providers';
+import SwRegister from '@/components/SwRegister';
 import { langBootScript } from '@/components/I18nProvider';
 
 const APP = 'STARK Renewable Energy';
@@ -21,7 +22,8 @@ export default function RootLayout({ children }) {
     <html lang="fr" dir="ltr" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: langBootScript }} /></head>
       <body>
-        <SerwistProvider swUrl="/serwist/sw.js" disable={process.env.NODE_ENV !== 'production'}>
+        <SerwistProvider swUrl="/serwist/sw.js" register={false} disable={process.env.NODE_ENV !== 'production'}>
+          <SwRegister />
           <Providers>{children}</Providers>
         </SerwistProvider>
       </body>

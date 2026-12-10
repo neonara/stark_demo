@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
+import { usePathname } from 'next/navigation';
 import { useRoleCtx } from '@/lib/session';
 import { hrefFor } from '@/config/roles';
 import Notice from '@/components/ui/Notice';
@@ -9,7 +10,9 @@ import Notice from '@/components/ui/Notice';
 export default function OrgBanner() {
   const { t } = useTranslation();
   const ctx = useRoleCtx();
+  const pathname = usePathname() || '';
   if (!ctx || ctx.role === 'super-admin' || !ctx.org) return null;
+  if (ctx.role === 'admin' && pathname.endsWith('/organisation')) return null; // the page has its own trial/read-only hero (design)
   const contact = hrefFor(ctx.role, ctx.role === 'admin' ? 'organisation' : 'support');
   const link = <Link href={contact} className="font-semibold text-warn-ink">{t('banner.contact')}</Link>;
   if (ctx.readOnly) {

@@ -22,10 +22,10 @@ export default function AccountMenu({ tone = 'light', compact = false, className
   const dark = tone === 'dark';
   return (
     <Menu as="div" className={cx('relative', className)}>
-      <MenuButton aria-label={t('header.account', { name: u.name })} className="flex items-center gap-2.5 bg-transparent border-0 text-start cursor-pointer min-h-touch">
+      <MenuButton aria-label={compact ? t('header.account', { name: u.name }) : undefined} className="flex items-center gap-2.5 bg-transparent border-0 text-start cursor-pointer min-h-touch">
         <span className={cx('w-10 h-10 rounded-full flex items-center justify-center font-bold flex-none', dark ? 'bg-sun text-navy-2' : compact ? 'bg-brand-soft text-brand' : 'bg-brand text-white')}>{u.initials}</span>
         {compact ? null : (
-          <span className="leading-tight hidden sm:block max-w-[140px]">
+          <span className="leading-tight hidden sm:block max-w-[116px]">
             <span className="block font-bold text-[13px] truncate">{u.name}</span>
             <span className="block text-[12px] text-muted truncate">{t(u.roleKey)}{ctx.org && ctx.role !== 'admin' ? ` · ${ctx.org.name}` : ''}</span>
           </span>

@@ -18,7 +18,7 @@ export default function Field({ label, hint, error, required, children, classNam
   return (
     <div className={cx('flex flex-col gap-1.5', className)}>
       <label htmlFor={id} className={cx('text-[13px] font-semibold text-ink', labelClassName)}>
-        {label}{required ? <span className="text-danger ms-0.5" aria-hidden="true">*</span> : null}
+        {label}{required ? <>{' '}<span className="text-danger" aria-hidden="true">*</span></> : null}
       </label>
       {control}
       {hint && !error ? <div id={`${id}-hint`} className="text-[12px] text-muted">{hint}</div> : null}

@@ -31,7 +31,7 @@ export default function LangMenu({ role, tone = 'light', className = '' }) {
             </button>
           </MenuItem>
         ))}
-        {role ? (<><div className="menu-sep" role="separator" /><MenuItem><Link href={hrefFor(role === 'super-admin' ? 'admin' : role, 'langues')} className="menu-item">{t('header.languageRules')}</Link></MenuItem></>) : null}
+        {role === 'admin' || role === 'super-admin' ? (<><div className="menu-sep" role="separator" /><MenuItem><Link href={hrefFor('admin', 'langues')} className="menu-item">{t('header.languageRules')}</Link></MenuItem></>) : null}
       </MenuItems>
     </Menu>
   );

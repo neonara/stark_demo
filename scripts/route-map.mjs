@@ -57,7 +57,7 @@ export const ROUTE_MAP = {
   'Exploitant — Tableau de bord': { role: 'exploitant', route: ex },
   'Exploitant — Énergie': { role: 'exploitant', route: `${ex}/energie`, shared: 'energy' },
   'Exploitant — Sites': { role: 'exploitant', route: `${ex}/sites`, shared: 'sites' },
-  'Exploitant — Mon équipe + inviter un technicien': { role: 'exploitant', route: `${ex}/equipe` },
+  'Exploitant — Mon équipe + inviter un technicien': { role: 'exploitant', route: `${ex}/equipe`, query: 'etat=inviter', state: 'modale « Inviter un technicien » ouverte' },
   'Exploitant — Tickets et alarmes (P2)': { role: 'exploitant', route: `${ex}/tickets`, shared: 'tickets' },
   'Exploitant — Interventions': { role: 'exploitant', route: `${ex}/interventions`, shared: 'interventions' },
   'Exploitant — Planning MES MNT': { role: 'exploitant', route: `${ex}/planning`, shared: 'planning' },
@@ -70,15 +70,15 @@ export const ROUTE_MAP = {
 
   // ───────────── Installateur ─────────────
   'Installateur — Tableau de bord': { role: 'installateur', route: ins },
-  'Installateur — Mes clients + créer un accès': { role: 'installateur', route: `${ins}/clients` },
+  'Installateur — Mes clients + créer un accès': { role: 'installateur', route: `${ins}/clients`, query: 'etat=creer-acces', state: 'tiroir « Créer un accès client » ouvert (e-mail invalide)' },
   'Installateur — Sites': { role: 'installateur', route: `${ins}/sites`, shared: 'sites' },
-  'Installateur — Créer un site (équipements)': { role: 'installateur', route: `${ins}/sites/nouveau` },
+  'Installateur — Créer un site (équipements)': { role: 'installateur', route: `${ins}/sites/nouveau`, query: 'etape=3', state: 'étape Équipements (n° de série du compteur manquant)' },
   'Installateur — Mise en service (P2)': { role: 'installateur', route: `${ins}/mise-en-service` },
   'Installateur — Tickets': { role: 'installateur', route: `${ins}/tickets`, shared: 'tickets' },
   'Installateur — Planning': { role: 'installateur', route: `${ins}/planning`, shared: 'planning' },
   'Installateur — Énergie': { role: 'installateur', route: `${ins}/energie`, shared: 'energy' },
   'Installateur — Rapports': { role: 'installateur', route: `${ins}/rapports`, shared: 'reports' },
-  'Installateur – Support': { role: 'installateur', route: `${ins}/support`, shared: 'support' },
+  'Installateur – Support': { role: 'installateur', route: `${ins}/support`, query: 'etat=creer-acces', state: 'tiroir « Créer un accès client » ouvert (rendu du design)', shared: 'support' },
 
   // ───────────── Technicien (téléphone) ─────────────
   'Technicien — Mes tâches du jour': { role: 'technicien', route: te },

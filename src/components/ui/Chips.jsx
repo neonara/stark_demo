@@ -13,7 +13,7 @@ export default function Chips({ value, onChange, options, label, tone = 'light',
               tone === 'dark'
                 ? on ? 'bg-white text-navy-2 border-white' : 'bg-white/10 text-white border-white/20'
                 : on ? 'bg-brand text-white border-brand' : 'bg-white text-ink border-line hover:bg-[#f6f8fc]')}>
-            {o.label}{o.count != null ? <span className="ms-1.5 opacity-70">{o.count}</span> : null}
+            {o.label}{o.count != null ? <>{' '}<span className="ms-0.5 opacity-70">{o.count}</span></> : null}
           </button>
         );
       })}

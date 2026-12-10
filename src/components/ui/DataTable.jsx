@@ -10,21 +10,22 @@ import { RowMenu } from './DropMenu';
  * Sortable, paginated table (TanStack Table v8) with the design's glass look.
  *   columns : TanStack ColumnDef[]. meta: { num: true } right-aligns numbers; header is the label.
  *             `cell` may return a node; a null/undefined value renders « — » (NEVER 0).
+ *   actionsHeader : visually hidden header of the actions column (default « Ouvrir »; lists use « Actions »)
  *   rowActions(row) → DropMenu items → a « ⋯ » column (header is visually hidden but present)
  *   globalFilter : string to filter every column (pass your own search input's value)
  *   rowClassName(rowData) → extra classes for a row (e.g. selected row highlight)
  *   Sorting: header buttons with aria-sort. Pagination: « 1–7 sur 7 » + previous/next when > 1 page.
  */
 export default function DataTable({
-  columns, data, pageSize = 10, globalFilter = '', initialSort, rowActions, rowName, caption, empty, onRowClick, getRowId, footerExtra, className = '', dense = false, rowClassName,
+  columns, data, pageSize = 10, globalFilter = '', initialSort, rowActions, rowName, caption, empty, onRowClick, getRowId, footerExtra, className = '', dense = false, rowClassName, rowLabel, actionsHeader,
 }) {
   const { t } = useTranslation();
   const [sorting, setSorting] = useState(initialSort ? [initialSort] : []);
   const [pageIndex, setPageIndex] = useState(0);
   const cols = useMemo(() => {
     if (!rowActions) return columns;
-    return [...columns, { id: '__actions', header: () => <span className="sr-only-abs">{t('actions.open')}</span>, enableSorting: false, cell: ({ row }) => <div className="text-end"><RowMenu name={rowName ? rowName(row.original) : ''} items={rowActions(row.original)} /></div> }];
-  }, [columns, rowActions, rowName, t]);
+    return [...columns, { id: '__actions', header: () => <span className="sr-only-abs">{actionsHeader || t('actions.open')}</span>, enableSorting: false, cell: ({ row }) => <div className="text-end"><RowMenu name={rowName ? rowName(row.original) : ''} items={rowActions(row.original)} /></div> }];
+  }, [columns, rowActions, rowName, t, actionsHeader]);
 
   const table = useReactTable({
     data, columns: cols, getRowId,
@@ -41,8 +42,8 @@ export default function DataTable({
   const to = Math.min(total, (pageIndex + 1) * pageSize);
 
   return (
-    <div className={cx('glass overflow-visible', className)}>
-      <div className="overflow-x-auto">
+    <div className={cx('glass overflow-visible min-w-0 max-w-full', className)}>
+      <div className="relative overflow-x-auto">
         <table className="tbl">
           {caption ? <caption className="sr-only-abs">{caption}</caption> : null}
           <thead>
@@ -67,7 +68,7 @@ export default function DataTable({
           </thead>
           <tbody>
             {table.getRowModel().rows.map((row) => (
-              <tr key={row.id} onClick={onRowClick ? () => onRowClick(row.original) : undefined} className={cx(onRowClick && 'cursor-pointer', rowClassName?.(row.original)) || undefined}>
+              <tr key={row.id} onClick={onRowClick ? () => onRowClick(row.original) : undefined} {...(onRowClick && rowLabel ? { tabIndex: 0, 'aria-label': rowLabel(row.original), onKeyDown: (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onRowClick(row.original); } } } : {})} className={cx(onRowClick && 'cursor-pointer', rowClassName?.(row.original)) || undefined}>
                 {row.getVisibleCells().map((cell) => {
                   const v = cell.getValue();
                   const custom = cell.column.columnDef.cell;

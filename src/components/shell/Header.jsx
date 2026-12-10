@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import { useTranslation } from 'react-i18next';
 import { useRoleCtx } from '@/lib/session';
@@ -31,10 +31,12 @@ export default function Header() {
   const assistantOpen = assistantLocal || assistantParam === 'ouvert';
   const closeAssistant = () => { setAssistantLocal(false); setAssistantParam(''); };
   const isSA = ctx.role === 'super-admin';
+  const router = useRouter();
+  const [search, setSearch] = useState('');
   const d = ctx.trialDaysLeft;
 
   return (
-    <header className="glass-bar px-6 py-3.5 flex items-center gap-2 min-w-0 [&>*:not(:first-child)]:whitespace-nowrap [&>*:not(:first-child)]:flex-none">
+    <header className="glass-bar px-5 py-3.5 flex items-center gap-1.5 min-w-0 [&>*:not(:first-child)]:whitespace-nowrap [&>*:not(:first-child)]:flex-none">
       <div className="flex-1 min-w-[190px] mr-1">
         {isSA ? (
           <Menu as="div" className="relative inline-block">
@@ -47,9 +49,14 @@ export default function Header() {
         ) : <div className="text-[12px] text-muted truncate">{ctx.org?.name} › {title}</div>}
         <div className="text-[20px] font-bold leading-tight truncate">{title}</div>
       </div>
+      {isSA ? (
+        <form role="search" onSubmit={(e) => { e.preventDefault(); router.push(`/v2/super-admin/organisations${search.trim() ? `?q=${encodeURIComponent(search.trim())}` : ''}`); }} className="w-[260px] hidden lg:block">
+          <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} aria-label={t('header.search')} placeholder={t('header.searchPh')} className="field w-full !h-11" />
+        </form>
+      ) : null}
       <span className="text-muted text-[13px] whitespace-nowrap hidden xl:inline" aria-label={t('header.dateAria')}><bdi>{fmtDate(NOW, 'ddd DD/MM/YYYY', lng)}</bdi></span>
       {!isSA && d !== null && !ctx.readOnly ? (
-        <span className="h-10 px-3.5 rounded-pill bg-warn-soft text-warn-ink flex items-center gap-2 text-[13px] font-semibold">
+        <span className="h-10 px-3 rounded-pill bg-warn-soft text-warn-ink flex items-center gap-2 text-[13px] font-semibold">
           <Icon name="cal" size={16} className="text-[#d78a24]" />{t('header.trial', { count: d })}
         </span>
       ) : null}
@@ -58,7 +65,7 @@ export default function Header() {
       <ExpertToggle />
       {ctx.role === 'admin' ? (
         <button type="button" onClick={() => setAssistantLocal(true)} aria-haspopup="dialog" aria-label={t('header.assistant')} className="h-10 min-w-touch px-3 rounded-pill border border-line bg-white/60 flex items-center gap-1.5 text-[13px] font-semibold cursor-pointer">
-          <Icon name="sparkSm" size={16} className="text-brand" />{t('header.assistant')}
+          <Icon name="sparkSm" size={16} className="text-brand" /><span className="hidden 2xl:inline">{t('header.assistant')}</span>
         </button>
       ) : null}
       <LangMenu role={ctx.role} />

@@ -1,4 +1,5 @@
 'use client';
+import { usePathname } from 'next/navigation';
 import { useRoleCtx } from '@/lib/session';
 import { ROLES } from '@/config/roles';
 import BottomTabs from './BottomTabs';
@@ -11,12 +12,15 @@ import { cx } from '@/components/ui/cx';
  */
 export default function PhoneShell({ children }) {
   const ctx = useRoleCtx();
+  const pathname = usePathname() || '';
+  // the full-screen intervention page has its own header and close bar, no bottom tabs (design)
+  const fullScreen = ctx.role === 'technicien' && /\/interventions\/[^/]+$/.test(pathname);
   const dark = ROLES[ctx.role].theme === 'dark';
   return (
     <div className={cx('relative mx-auto max-w-phone min-h-screen overflow-x-clip', dark ? 'app-dark client-bg text-white shadow-dock' : 'tech-bg')}>
       <InstallPrompt tone={dark ? 'dark' : 'light'} />
       <main id="contenu" tabIndex={-1} className={cx('flex flex-col', dark ? 'px-4 pt-[22px] pb-[120px] gap-3.5' : 'pb-[96px]')}>{children}</main>
-      <BottomTabs />
+      {fullScreen ? null : <BottomTabs />}
     </div>
   );
 }

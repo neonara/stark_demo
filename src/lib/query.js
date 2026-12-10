@@ -3,7 +3,19 @@
 import { useCallback, useSyncExternalStore } from 'react';
 
 const EVT = 'stark:query';
+// Next's router navigates with history.pushState/replaceState (no popstate): notify subscribers too,
+// so a <Link> to the same route with another ?query (e.g. the « Plus » tab while ?etat=organisation) re-renders.
+let patched = false;
+function patchHistory() {
+  if (patched || typeof window === 'undefined') return;
+  patched = true;
+  for (const m of ['pushState', 'replaceState']) {
+    const orig = window.history[m];
+    window.history[m] = function patchedState(...a) { const r = orig.apply(this, a); setTimeout(() => window.dispatchEvent(new Event(EVT)), 0); return r; }; // async: Next calls pushState inside useInsertionEffect (no updates allowed there)
+  }
+}
 const subscribe = (cb) => {
+  patchHistory();
   window.addEventListener('popstate', cb);
   window.addEventListener(EVT, cb);
   return () => { window.removeEventListener('popstate', cb); window.removeEventListener(EVT, cb); };

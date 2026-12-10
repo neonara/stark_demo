@@ -2,7 +2,7 @@ import nextVitals from 'eslint-config-next/core-web-vitals';
 
 const config = [
   ...nextVitals,
-  { ignores: ['.next/**', 'node_modules/**', 'design-export/**', 'docs/**', 'public/**', 'scripts/**', 'next-env.d.ts'] },
+  { ignores: ['.next/**', '.next-*/**', 'node_modules/**', 'design-export/**', 'docs/**', 'public/**', 'scripts/**', 'next-env.d.ts'] },
   {
     rules: {
       // design-fidelity pages legitimately use apostrophes / quotes in French copy
