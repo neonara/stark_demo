@@ -20,6 +20,7 @@ Comptes de démonstration (mot de passe `stark-demo`) : voir la liste repliable 
 | `npm run inventory` | régénère `docs/inventory.json` et `docs/INVENTORY.md` à partir des fichiers de conception |
 | `npm run parity` | **preuve de parité** design ⇄ app (Playwright) → `docs/PARITY.md` |
 | `npm run screenshots` | captures côte à côte design / app → `docs/screens/` (1440×900 et 390×844) |
+| `npm run rgpd` | vérifie que le Super Admin n'atteint que les fiches d'organisation, les compteurs de plateforme et les tarifs STEG (lancé avant chaque `build`) |
 | `npm run routes` | charge chaque route en FR/EN/AR (HTTP 200, console propre, aucune clé brute, `lang`/`dir`) et vérifie les 404 → `docs/ROUTES.md` |
 | `npm run pwa` | installabilité, service worker, page hors-ligne (sur un build de production lancé) |
 
@@ -55,16 +56,15 @@ docs/                    INVENTORY, PARITY, DECISIONS, CONVENTIONS, ROUTES, scre
 
 ### Super Admin — `/v2/super-admin`
 
+> RGPD : le personnel STARK ne voit une entreprise que comme une fiche (nom, statut, essai, contact, compteurs). Toute page « entreprise » (énergie, sites, utilisateurs, tickets, factures, codes alarme…) affiche « Accès refusé ». Voir `docs/DECISIONS.md` §2.
+
 | Route | Écran | États / onglets |
 |---|---|---|
 | `/v2/super-admin` | Tableau de bord |  |
-| `/v2/super-admin/energie` | Énergie |  |
 | `/v2/super-admin/organisations` | Organisations |  |
 | `/v2/super-admin/organisations/nouvelle` | Créer une organisation |  |
 | `/v2/super-admin/organisations/:orgId` | Fiche organisation |  |
-| `/v2/super-admin/sources` | Sources de mesure |  |
-| `/v2/super-admin/factures` | Factures estimées |  |
-| `/v2/super-admin/referentiels` | Référentiels | ?onglet=codes-defauts|tarifs-steg |
+| `/v2/super-admin/referentiels` | Référentiels |  |
 | `/v2/super-admin/support` | Support niveau 2 |  |
 | `/v2/super-admin/ia` | IA et sous-traitants | ?onglet=configuration|sous-traitants |
 | `/v2/super-admin/acces` | Historique d’accès |  |
@@ -77,6 +77,7 @@ docs/                    INVENTORY, PARITY, DECISIONS, CONVENTIONS, ROUTES, scre
 | `/v2/admin` | Tableau de bord |  |
 | `/v2/admin/energie` | Énergie |  |
 | `/v2/admin/sites` | Sites | ?vue=liste|carte |
+| `/v2/admin/sites/nouveau` | Créer un site |  |
 | `/v2/admin/sites/:siteId` | Fiche site |  |
 | `/v2/admin/utilisateurs` | Utilisateurs |  |
 | `/v2/admin/tickets` | Tickets et alarmes |  |
@@ -85,6 +86,7 @@ docs/                    INVENTORY, PARITY, DECISIONS, CONVENTIONS, ROUTES, scre
 | `/v2/admin/factures` | Factures à valider |  |
 | `/v2/admin/rapports` | Rapports |  |
 | `/v2/admin/support` | Support |  |
+| `/v2/admin/codes-alarme` | Codes alarme |  |
 | `/v2/admin/ia` | IA de mon organisation |  |
 | `/v2/admin/acces` | Historique d’accès |  |
 | `/v2/admin/audit` | Journal d’audit |  |
@@ -100,6 +102,7 @@ docs/                    INVENTORY, PARITY, DECISIONS, CONVENTIONS, ROUTES, scre
 | `/v2/exploitant` | Tableau de bord |  |
 | `/v2/exploitant/energie` | Énergie |  |
 | `/v2/exploitant/sites` | Sites | ?vue=liste|carte |
+| `/v2/exploitant/sites/nouveau` | Créer un site |  |
 | `/v2/exploitant/sites/:siteId` | Fiche site |  |
 | `/v2/exploitant/equipe` | Mon équipe |  |
 | `/v2/exploitant/tickets` | Tickets et alarmes |  |
@@ -111,6 +114,7 @@ docs/                    INVENTORY, PARITY, DECISIONS, CONVENTIONS, ROUTES, scre
 | `/v2/exploitant/rapports` | Rapports |  |
 | `/v2/exploitant/acces` | Historique d’accès |  |
 | `/v2/exploitant/support` | Support |  |
+| `/v2/exploitant/codes-alarme` | Codes alarme |  |
 
 ### Installateur — `/v2/installateur`
 
@@ -127,6 +131,7 @@ docs/                    INVENTORY, PARITY, DECISIONS, CONVENTIONS, ROUTES, scre
 | `/v2/installateur/energie` | Énergie |  |
 | `/v2/installateur/rapports` | Rapports |  |
 | `/v2/installateur/support` | Support |  |
+| `/v2/installateur/codes-alarme` | Codes alarme |  |
 
 ### Technicien (mobile) — `/v2/technicien`
 
@@ -153,8 +158,6 @@ docs/                    INVENTORY, PARITY, DECISIONS, CONVENTIONS, ROUTES, scre
 | `/v2/client/alerte` | Alerte |  |
 | `/v2/client/assistant` | Assistant |  |
 | `/v2/client/compte` | Compte |  |
-
-Hors rôle : `/login` (+ `?etat=erreur|suspendu`), `/offline`, `/manifest.webmanifest`.
 
 ## PWA
 

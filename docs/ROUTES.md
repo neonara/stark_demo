@@ -1,9 +1,9 @@
 # STARK — Routes, langues et 404
 
-Généré par `scripts/route-check.mjs` contre http://localhost:3100 : 84 URL × fr/en/ar = 252 chargements.
+Généré par `scripts/route-check.mjs` contre http://localhost:3100 : 85 URL × fr/en/ar = 255 chargements.
 Contrôles : HTTP 200, aucune erreur console / requête échouée, aucune clé i18n brute visible, `lang`/`dir` (ar → rtl), pas de débordement horizontal, pas d'écran « placeholder ».
 
-**Résultat : 252/252 OK.**
+**Résultat : 255/255 OK.**
 
 ## URL inconnues → 404
 
@@ -28,13 +28,9 @@ Aucun.
 | `/login?etat=erreur` | ✅ | ✅ | ✅ |
 | `/login?etat=suspendu` | ✅ | ✅ | ✅ |
 | `/v2/super-admin` | ✅ | ✅ | ✅ |
-| `/v2/super-admin/energie` | ✅ | ✅ | ✅ |
 | `/v2/super-admin/organisations` | ✅ | ✅ | ✅ |
 | `/v2/super-admin/organisations/nouvelle` | ✅ | ✅ | ✅ |
 | `/v2/super-admin/organisations/cap-bon-energie` | ✅ | ✅ | ✅ |
-| `/v2/super-admin/sources` | ✅ | ✅ | ✅ |
-| `/v2/super-admin/factures` | ✅ | ✅ | ✅ |
-| `/v2/super-admin/referentiels?onglet=codes-defauts` | ✅ | ✅ | ✅ |
 | `/v2/super-admin/referentiels?onglet=tarifs-steg` | ✅ | ✅ | ✅ |
 | `/v2/super-admin/support` | ✅ | ✅ | ✅ |
 | `/v2/super-admin/ia?onglet=configuration` | ✅ | ✅ | ✅ |
@@ -107,5 +103,10 @@ Aucun.
 | `/v2/client/alerte` | ✅ | ✅ | ✅ |
 | `/v2/client/assistant` | ✅ | ✅ | ✅ |
 | `/v2/client/compte` | ✅ | ✅ | ✅ |
+| `/v2/admin/codes-alarme` | ✅ | ✅ | ✅ |
+| `/v2/exploitant/codes-alarme` | ✅ | ✅ | ✅ |
+| `/v2/admin/sites/nouveau` | ✅ | ✅ | ✅ |
+| `/v2/exploitant/sites/nouveau` | ✅ | ✅ | ✅ |
+| `/v2/installateur/codes-alarme` | ✅ | ✅ | ✅ |
 | `/login` | ✅ | ✅ | ✅ |
 | `/offline` | ✅ | ✅ | ✅ |

@@ -1,10 +1,14 @@
 # STARK — Parité design ⇄ application
 
-Généré par `scripts/parity.mjs` contre http://localhost:3100 — 82 écrans/états.
+Généré par `scripts/parity.mjs` contre http://localhost:3100 — 78 écrans/états.
+
+**Écrans du design retirés volontairement (décision RGPD, voir DECISIONS.md) : 4** — Énergie (Bilan) · Sources de mesure · Factures estimées · Référentiels codes défauts (P2). Ils ne comptent ni comme présents ni comme manquants ; leur URL affiche « Accès refusé ».
 
 Colonnes : **Dans le design** (élément visible et nommé dans le rendu du design) · **Dans l’app** · **Fonctionne** (clic/saisie exécutés dans l’app ; l’effet du design — menu, modale, tiroir, toast, changement d’état — doit se reproduire ; liens résolus ; aucune erreur console).
 
-**Total :** 2343/2351 éléments présents · 2343/2343 contrôles fonctionnels · 8 MISSING/BROKEN (éléments, tableaux, graphiques).
+**Contrôles retirés volontairement (RGPD) :** 48 — non comptés ci-dessous.
+
+**Total :** 1990/1999 éléments présents · 1990/1990 contrôles fonctionnels · 11 MISSING/BROKEN (éléments, tableaux, graphiques).
 
 ## Synthèse
 
@@ -21,8 +25,8 @@ Colonnes : **Dans le design** (élément visible et nommé dans le rendu du desi
 | Admin client — Mon organisation | `/v2/admin/organisation` | 20 | 20/20 | 20/20 | 0/0 | 0/0 | 1/83 | ❌ |
 | Admin client — Planning MES MNT | `/v2/admin/planning` | 21 | 21/21 | 21/21 | 1/1 | 0/0 | 1/96 | ❌ |
 | Admin client — Rapports | `/v2/admin/rapports` | 27 | 27/27 | 27/27 | 2/2 | 0/0 | 1/95 | ❌ |
-| Admin client — Sites, vue carte | `/v2/admin/sites?vue=carte` | 47 | 47/47 | 47/47 | 0/0 | 1/1 | 25/194 | ❌ |
-| Admin client — Sites | `/v2/admin/sites` | 50 | 50/50 | 50/50 | 1/1 | 0/0 | 24/194 | ❌ |
+| Admin client — Sites, vue carte | `/v2/admin/sites?vue=carte` | 47 | 47/47 | 47/47 | 0/0 | 1/1 | 27/194 | ❌ |
+| Admin client — Sites | `/v2/admin/sites` | 50 | 50/50 | 50/50 | 1/1 | 0/0 | 26/194 | ❌ |
 | Admin client — Tableau de bord entreprise | `/v2/admin` | 29 | 29/29 | 29/29 | 0/0 | 1/1 | 1/128 | ❌ |
 | Admin client — Tickets et alarmes | `/v2/admin/tickets` | 35 | 35/35 | 35/35 | 1/1 | 0/0 | 1/115 | ❌ |
 | Admin client — Utilisateurs + inviter | `/v2/admin/utilisateurs` | 44 | 44/44 | 44/44 | 1/1 | 0/0 | 1/107 | ❌ |
@@ -71,20 +75,16 @@ Colonnes : **Dans le design** (élément visible et nommé dans le rendu du desi
 | Mode expert — Explorateur de données (Admin client) | `/v2/admin/explorateur` | 31 | 31/31 | 31/31 | 0/0 | 1/1 | 3/121 | ❌ |
 | Mode expert — Explorateur mobile (Technicien) | `/v2/technicien/explorateur` | 3 | 3/3 | 3/3 | 0/0 | 1/1 | 3/23 | ❌ |
 | Mode expert — composants et règles | `/v2/admin/mode-expert` | 5 | 5/5 | 5/5 | 1/1 | 0/0 | 2/68 | ❌ |
-| Super Admin — Configuration IA (W7) | `/v2/super-admin/ia?onglet=configuration` | 18 | 18/18 | 18/18 | 1/1 | 0/0 | 2/67 | ❌ |
-| Super Admin — Créer une organisation | `/v2/super-admin/organisations/nouvelle` | 30 | 30/30 | 30/30 | 0/0 | 0/0 | 3/62 | ❌ |
-| Super Admin — Factures estimées | `/v2/super-admin/factures` | 217 | 217/217 | 217/217 | 1/1 | 0/0 | 25/229 | ❌ |
-| Super Admin — Fiche organisation + motif | `/v2/super-admin/organisations/cap-bon-energie` | 29 | 29/29 | 29/29 | 0/0 | 0/0 | 3/77 | ❌ |
-| Super Admin — Historique d’accès | `/v2/super-admin/acces` | 21 | 21/21 | 21/21 | 1/1 | 0/0 | 3/83 | ❌ |
-| Super Admin — Journal d’audit | `/v2/super-admin/audit` | 22 | 22/22 | 22/22 | 1/1 | 0/0 | 3/86 | ❌ |
-| Super Admin — Organisations | `/v2/super-admin/organisations` | 48 | 48/48 | 48/48 | 1/1 | 0/0 | 4/106 | ❌ |
-| Super Admin — Référentiels codes défauts (P2) | `/v2/super-admin/referentiels?onglet=codes-defauts` | 29 | 29/29 | 29/29 | 1/1 | 0/0 | 5/80 | ❌ |
-| Super Admin — Référentiels tarifs STEG (P2) | `/v2/super-admin/referentiels?onglet=tarifs-steg` | 29 | 29/29 | 29/29 | 1/1 | 0/0 | 2/57 | ❌ |
-| Super Admin — Sources de mesure | `/v2/super-admin/sources` | 30 | 30/30 | 30/30 | 1/1 | 0/0 | 2/82 | ❌ |
-| Super Admin — Sous-traitants (W7) | `/v2/super-admin/ia?onglet=sous-traitants` | 24 | 24/24 | 24/24 | 1/1 | 0/0 | 2/71 | ❌ |
-| Super Admin — Support niveau 2 (P2) | `/v2/super-admin/support` | 22 | 22/22 | 22/22 | 1/1 | 0/0 | 1/86 | ❌ |
-| Super Admin — Tableau de bord plateforme | `/v2/super-admin` | 32 | 32/32 | 32/32 | 1/1 | 1/1 | 1/108 | ❌ |
-| Super Admin — Énergie (Bilan) | `/v2/super-admin/energie` | 29 | 29/29 | 29/29 | 0/0 | 0/0 | 3/95 | ❌ |
+| Super Admin — Configuration IA (W7) | `/v2/super-admin/ia?onglet=configuration` | 14 | 14/14 | 14/14 | 1/1 | 0/0 | 6/67 | ❌ |
+| Super Admin — Créer une organisation | `/v2/super-admin/organisations/nouvelle` | 26 | 26/26 | 26/26 | 0/0 | 0/0 | 9/62 | ❌ |
+| Super Admin — Fiche organisation + motif | `/v2/super-admin/organisations/cap-bon-energie` | 22 | 22/22 | 22/22 | 0/0 | 0/0 | 15/77 | ❌ |
+| Super Admin — Historique d’accès | `/v2/super-admin/acces` | 16 | 16/16 | 16/16 | 0/1 | 0/0 | 33/83 | ❌ |
+| Super Admin — Journal d’audit | `/v2/super-admin/audit` | 18 | 18/18 | 18/18 | 1/1 | 0/0 | 22/86 | ❌ |
+| Super Admin — Organisations | `/v2/super-admin/organisations` | 44 | 44/44 | 44/44 | 0/1 | 0/0 | 17/106 | ❌ |
+| Super Admin — Référentiels tarifs STEG (P2) | `/v2/super-admin/referentiels?onglet=tarifs-steg` | 23 | 23/23 | 23/23 | 1/1 | 0/0 | 9/57 | ❌ |
+| Super Admin — Sous-traitants (W7) | `/v2/super-admin/ia?onglet=sous-traitants` | 20 | 20/20 | 20/20 | 1/1 | 0/0 | 6/71 | ❌ |
+| Super Admin — Support niveau 2 (P2) | `/v2/super-admin/support` | 18 | 18/18 | 18/18 | 1/1 | 0/0 | 15/86 | ❌ |
+| Super Admin — Tableau de bord plateforme | `/v2/super-admin` | 27 | 26/27 | 26/26 | 1/1 | 0/0 | 27/108 | ❌ |
 | Technicien — Alarmes et tickets (P2) | `/v2/technicien/alarmes` | 10 | 10/10 | 10/10 | 0/0 | 0/0 | 1/33 | ❌ |
 | Technicien — Changer d'organisation | `/v2/technicien/plus?etat=organisation` | 14 | 14/14 | 14/14 | 0/0 | 0/0 | 3/31 | ❌ |
 | Technicien — Intervention (P2, écran complet) | `/v2/technicien/interventions/int-2041` | 14 | 14/14 | 14/14 | 0/0 | 0/0 | 2/37 | ❌ |
@@ -804,9 +804,11 @@ Route : `/v2/admin/sites?vue=carte` — état : vue carte
 |---|---|---|---|
 | 1 | area | ✓ | — |
 
-**Chaînes du design introuvables dans l’app (25/194) :**
+**Chaînes du design introuvables dans l’app (27/194) :**
 
 - Admin client – Sites (carte)
+- Puissance installée (kWc)
+- Client lié
 - Les équipements et compteurs se modifient depuis la fiche du site. Chaque modification est inscrite au journal d'audit.
 - Enregistrer
 - Exploitant · 5 sites suivis · exploitant actuel
@@ -893,9 +895,11 @@ Route : `/v2/admin/sites`
 |---|---|---|---|---|
 | Tableau 1 | 9 | — | — | 7 / 7 |
 
-**Chaînes du design introuvables dans l’app (24/194) :**
+**Chaînes du design introuvables dans l’app (26/194) :**
 
 - Admin client – Sites
+- Puissance installée (kWc)
+- Client lié
 - Les équipements et compteurs se modifient depuis la fiche du site. Chaque modification est inscrite au journal d'audit.
 - Enregistrer
 - Exploitant · 5 sites suivis · exploitant actuel
@@ -2864,17 +2868,13 @@ Route : `/v2/super-admin/ia?onglet=configuration` — état : onglet configurati
 | Élément | Dans le design | Dans l’app | Fonctionne |
 |---|---|---|---|
 | link · Tableau de bord <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Énergie <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Organisations <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Sources de mesure <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Factures estimées <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Référentiels <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Support niveau 2 <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · IA et sous-traitants <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Historique d'accès <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Journal d'audit <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | button · YB Yassine Belhaj Super Admin ▾ <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| toggle · Activer le mode expert <sub>header</sub> | ✓ | ✓ | ok |
 | button · Langue : Français. Changer de langue <sub>header</sub> | ✓ | ✓ | ok |
 | link · Configuration IA <sub>main[IA et conformité W7] › div(tablist)</sub> | ✓ | ✓ | ok |
 | link · Sous-traitants <sub>main[IA et conformité W7] › div(tablist)</sub> | ✓ | ✓ | ok |
@@ -2882,13 +2882,19 @@ Route : `/v2/super-admin/ia?onglet=configuration` — état : onglet configurati
 | select · « Parler à un humain » envoie vers <sub>main[IA et conformité W7] › section[Réglages]</sub> | ✓ | ✓ | ok |
 | select · Langue des réponses <sub>main[IA et conformité W7] › section[Réglages]</sub> | ✓ | ✓ | ok |
 
+**Retirés volontairement (RGPD, le Super Admin ne voit pas les données d’une entreprise) :** Énergie · Sources de mesure · Factures estimées · Activer le mode expert
+
 | Tableau | Colonnes design | Colonnes absentes | Tri absent | Lignes design / app |
 |---|---|---|---|---|
 | Par organisation | 5 | — | — | 4 / 4 |
 
-**Chaînes du design introuvables dans l’app (2/67) :**
+**Chaînes du design introuvables dans l’app (6/67) :**
 
+- Sources de mesure
 - IA et conformité › Configuration IA
+- Mode expert
+- BÊTA
+- Activer le mode expert
 - Super Admin – IA et conformité
 
 ## Super Admin — Créer une organisation
@@ -2898,17 +2904,13 @@ Route : `/v2/super-admin/organisations/nouvelle`
 | Élément | Dans le design | Dans l’app | Fonctionne |
 |---|---|---|---|
 | link · Tableau de bord <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Énergie <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Organisations <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Sources de mesure <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Factures estimées <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Référentiels <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Support niveau 2 <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · IA et sous-traitants <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Historique d'accès <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Journal d'audit <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | button · YB Yassine Belhaj Super Admin ▾ <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| toggle · Activer le mode expert <sub>header</sub> | ✓ | ✓ | ok |
 | button · Langue : Français. Changer de langue <sub>header</sub> | ✓ | ✓ | ok |
 | input · Raison sociale * <sub>main[Créer une organisation P1] › section[1 Entreprise]</sub> | ✓ | ✓ | ok |
 | radio · B2BEntreprise qui installe ou exploite pour ses clients <sub>main[Créer une organisation P1] › section[1 Entreprise] › fi</sub> | ✓ | ✓ | ok (no visible effect, as designed) |
@@ -2928,267 +2930,19 @@ Route : `/v2/super-admin/organisations/nouvelle`
 | button · Créer et envoyer l'invitation <sub>main[Créer une organisation P1] › section[Récapitulatif]</sub> | ✓ | ✓ | ok (no visible effect, as designed) |
 | link · Annuler <sub>main[Créer une organisation P1] › section[Récapitulatif]</sub> | ✓ | ✓ | ok |
 
-**Chaînes du design introuvables dans l’app (3/62) :**
+**Retirés volontairement (RGPD, le Super Admin ne voit pas les données d’une entreprise) :** Énergie · Sources de mesure · Factures estimées · Activer le mode expert
 
+**Chaînes du design introuvables dans l’app (9/62) :**
+
+- Énergie
+- Sources de mesure
+- Factures estimées
 - Gestion › Organisations › Créer
+- Mode expert
+- BÊTA
 - Contact obtenu au salon ENR Tunis.
+- Activer le mode expert
 - Super Admin – Créer une organisation
-
-## Super Admin — Factures estimées
-
-Route : `/v2/super-admin/factures`
-
-| Élément | Dans le design | Dans l’app | Fonctionne |
-|---|---|---|---|
-| link · Tableau de bord <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Énergie <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Organisations <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Sources de mesure <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Factures estimées <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Référentiels <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Support niveau 2 <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · IA et sous-traitants <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Historique d'accès <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Journal d'audit <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| button · YB Yassine Belhaj Super Admin ▾ <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| toggle · Activer le mode expert <sub>header</sub> | ✓ | ✓ | ok |
-| button · Langue : Français. Changer de langue <sub>header</sub> | ✓ | ✓ | ok |
-| button · Toutes 10 <sub>main[Factures estimées à valider P2] › div(group)[Filtrer le</sub> | ✓ | ✓ | ok (no visible effect, as designed) |
-| button · À valider 4 <sub>main[Factures estimées à valider P2] › div(group)[Filtrer le</sub> | ✓ | ✓ | ok |
-| button · Données manquantes 3 <sub>main[Factures estimées à valider P2] › div(group)[Filtrer le</sub> | ✓ | ✓ | ok |
-| button · Validées 3 <sub>main[Factures estimées à valider P2] › div(group)[Filtrer le</sub> | ✓ | ✓ | ok |
-| clickable · Ouvrir l'estimation de Famille Gharbi, 01/11/2026 – 31/12/2026 <sub>main[Factures estimées à valider P2] › section[Factures esti</sub> | ✓ | ✓ | ok |
-| clickable · Famille Gharbi <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Famille Gharbi <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Villa Hammamet Hammamet <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Villa Hammamet <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Hammamet <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Hammamet <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Cap Bon Énergie <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Cap Bon Énergie <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/11/2026 – 31/12/2026 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/11/2026 – 31/12/2026 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Montant incomplet <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Montant incomplet <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ⚠ Non <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ⚠ Non <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 08/12/2026 07:00 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 08/12/2026 07:00 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Ouvrir l'estimation de Rania Toumi, 01/11/2026 – 31/12/2026 <sub>main[Factures estimées à valider P2] › section[Factures esti</sub> | ✓ | ✓ | ok |
-| clickable · Rania Toumi <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Rania Toumi <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Dar Kélibia Kélibia <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Dar Kélibia <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Kélibia <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Kélibia <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Cap Bon Énergie <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Cap Bon Énergie <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/11/2026 – 31/12/2026 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/11/2026 – 31/12/2026 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 10,255 DT <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 10,255 DT <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ✓ Oui <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ✓ Oui <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 08/12/2026 07:00 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 08/12/2026 07:00 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Ouvrir l'estimation de Syndic Ennour, 01/11/2026 – 31/12/2026 <sub>main[Factures estimées à valider P2] › section[Factures esti</sub> | ✓ | ✓ | ok |
-| clickable · Syndic Ennour <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Syndic Ennour <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Résidence Nabeul Centre Nabeul <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Résidence Nabeul Centre <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Nabeul <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Nabeul <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Cap Bon Énergie <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Cap Bon Énergie <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/11/2026 – 31/12/2026 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/11/2026 – 31/12/2026 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 68,184 DT <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 68,184 DT <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ✓ Oui <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ✓ Oui <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 08/12/2026 07:00 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 08/12/2026 07:00 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Ouvrir l'estimation de Famille Gharbi, 01/09/2026 – 31/10/2026 <sub>main[Factures estimées à valider P2] › section[Factures esti</sub> | ✓ | ✓ | ok |
-| clickable · Famille Gharbi <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Famille Gharbi <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Villa Hammamet Hammamet <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Villa Hammamet <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Hammamet <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok (revealed by a click) |
-| clickable · Hammamet <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok (revealed by a click) |
-| clickable · Cap Bon Énergie <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Cap Bon Énergie <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/09/2026 – 31/10/2026 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/09/2026 – 31/10/2026 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 25,651 DT <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 25,651 DT <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ✓ Estimation validée <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ✓ Estimation validée <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ✓ Estimation validée <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ✓ Oui <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ✓ Oui <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/11/2026 07:00 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/11/2026 07:00 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Ouvrir l'estimation de Rania Toumi, 01/09/2026 – 31/10/2026 <sub>main[Factures estimées à valider P2] › section[Factures esti</sub> | ✓ | ✓ | ok |
-| clickable · Rania Toumi <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Rania Toumi <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Dar Kélibia Kélibia <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Dar Kélibia <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Kélibia <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Kélibia <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Cap Bon Énergie <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Cap Bon Énergie <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/09/2026 – 31/10/2026 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/09/2026 – 31/10/2026 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Montant incomplet <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Montant incomplet <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ⚠ Non <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ⚠ Non <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/11/2026 07:00 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/11/2026 07:00 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Ouvrir l'estimation de Syndic Ennour, 01/09/2026 – 31/10/2026 <sub>main[Factures estimées à valider P2] › section[Factures esti</sub> | ✓ | ✓ | ok |
-| clickable · Syndic Ennour <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Syndic Ennour <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Résidence Nabeul Centre Nabeul <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Résidence Nabeul Centre <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Nabeul <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok (revealed by a click) |
-| clickable · Nabeul <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok (revealed by a click) |
-| clickable · Cap Bon Énergie <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Cap Bon Énergie <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/09/2026 – 31/10/2026 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/09/2026 – 31/10/2026 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 157,833 DT <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 157,833 DT <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok (revealed by a click) |
-| clickable · ✓ Oui <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ✓ Oui <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/11/2026 07:00 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/11/2026 07:00 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Ouvrir l'estimation de Rania Toumi, 01/07/2026 – 31/08/2026 <sub>main[Factures estimées à valider P2] › section[Factures esti</sub> | ✓ | ✓ | ok |
-| clickable · Rania Toumi <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Rania Toumi <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Dar Kélibia Kélibia <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Dar Kélibia <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Kélibia <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok (revealed by a click) |
-| clickable · Kélibia <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok (revealed by a click) |
-| clickable · Cap Bon Énergie <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Cap Bon Énergie <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/07/2026 – 31/08/2026 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/07/2026 – 31/08/2026 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 32,290 DT <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 32,290 DT <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ✓ Estimation validée <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ✓ Estimation validée <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok (revealed by a click) |
-| clickable · ✓ Estimation validée <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok (revealed by a click) |
-| clickable · ✓ Oui <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ✓ Oui <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/09/2026 07:00 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/09/2026 07:00 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Ouvrir l'estimation de Rania Toumi, 01/05/2026 – 30/06/2026 <sub>main[Factures estimées à valider P2] › section[Factures esti</sub> | ✓ | ✓ | ok |
-| clickable · Rania Toumi <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Rania Toumi <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Dar Kélibia Kélibia <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Dar Kélibia <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Kélibia <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok (revealed by a click) |
-| clickable · Kélibia <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok (revealed by a click) |
-| clickable · Cap Bon Énergie <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Cap Bon Énergie <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/05/2026 – 30/06/2026 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/05/2026 – 30/06/2026 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 27,064 DT <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 27,064 DT <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ⚖ Comparée à la facture réelle <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ⚖ Comparée à la facture réelle <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ⚖ Comparée à la facture réelle <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok (revealed by a click) |
-| clickable · ✓ Oui <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ✓ Oui <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/07/2026 07:00 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/07/2026 07:00 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Ouvrir l'estimation de Atelier Sud, 01/09/2026 – 31/10/2026 <sub>main[Factures estimées à valider P2] › section[Factures esti</sub> | ✓ | ✓ | ok |
-| clickable · Atelier Sud <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Atelier Sud <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Atelier Kairouan Sud Kairouan <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Atelier Kairouan Sud <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Kairouan <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Kairouan <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok (revealed by a click) |
-| clickable · Kairouan PV Services <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Kairouan PV Services <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/09/2026 – 31/10/2026 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/09/2026 – 31/10/2026 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Montant incomplet <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Montant incomplet <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok (revealed by a click) |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok (revealed by a click) |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok (revealed by a click) |
-| clickable · ⚠ Non <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ⚠ Non <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/11/2026 07:00 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/11/2026 07:00 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Ouvrir l'estimation de Société Sfax Nord, 01/09/2026 – 31/10/2026 <sub>main[Factures estimées à valider P2] › section[Factures esti</sub> | ✓ | ✓ | ok |
-| clickable · Société Sfax Nord <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Société Sfax Nord <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Centre commercial Sfax Nord Sfax <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Centre commercial Sfax Nord <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Sfax <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Sfax <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok (revealed by a click) |
-| clickable · Djerba Sun Install <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · Djerba Sun Install <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/09/2026 – 31/10/2026 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/09/2026 – 31/10/2026 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 569,520 DT <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 569,520 DT <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok (revealed by a click) |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok (revealed by a click) |
-| clickable · ◷ Calcul provisoire <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok (revealed by a click) |
-| clickable · ✓ Oui <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · ✓ Oui <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/11/2026 07:00 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-| clickable · 01/11/2026 07:00 <sub>section[Factures estimées à valider] › table[Factures estimé</sub> | ✓ | ✓ | ok |
-
-| Tableau | Colonnes design | Colonnes absentes | Tri absent | Lignes design / app |
-|---|---|---|---|---|
-| Factures estimées à valider | 8 | — | — | 10 / 10 |
-
-**Chaînes du design introuvables dans l’app (25/229) :**
-
-- Traçabilité › Factures estimées
-- Période ↓
-- Super Admin – Factures estimées
-- Aucune estimation pour ce filtre
-- Essayez « Toutes » pour revoir toute la liste.
-- Motif du rejet (obligatoire)
-- Écrivez le motif du rejet.
-- Annuler
-- Confirmer le rejet
-- Facture du 01/09 au 31/10/2026
-- Facture du 01/07 au 31/08/2026
-- Facture du 01/05 au 30/06/2026
-- vous, à l'instant
-- Validé à l'instant · remplace la version 1 (58 kWh)
-- 10px 12px
-- 1px solid #f3d7a6
-- REPORT validé · Rania Toumi, 61 kWh
-- Estimation validée ·
-- ✓REPORT validé · Rania Toumi, 61 kWh×
-- Estimation validée · Rania Toumi, 01/11/2026 – 31/12/2026
-- ✓Estimation validée · Rania Toumi, 01/11/2026 – 31/12/2026×
-- Estimation validée · Syndic Ennour, 01/11/2026 – 31/12/2026
-- ✓Estimation validée · Syndic Ennour, 01/11/2026 – 31/12/2026×
-- Estimation validée · Syndic Ennour, 01/09/2026 – 31/10/2026
-- ✓Estimation validée · Syndic Ennour, 01/09/2026 – 31/10/2026×
 
 ## Super Admin — Fiche organisation + motif
 
@@ -3197,10 +2951,7 @@ Route : `/v2/super-admin/organisations/cap-bon-energie`
 | Élément | Dans le design | Dans l’app | Fonctionne |
 |---|---|---|---|
 | link · Tableau de bord <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Énergie <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Organisations <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Sources de mesure <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Factures estimées <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Référentiels <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Support niveau 2 <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · IA et sous-traitants <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
@@ -3208,28 +2959,38 @@ Route : `/v2/super-admin/organisations/cap-bon-energie`
 | link · Journal d'audit <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | button · YB Yassine Belhaj Super Admin ▾ <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Organisations <sub>header</sub> | ✓ | ✓ | ok (revealed by a click) |
-| toggle · Activer le mode expert <sub>header</sub> | ✓ | ✓ | ok |
 | button · Langue : Français. Changer de langue <sub>header</sub> | ✓ | ✓ | ok |
 | button · Prolonger l'essai <sub>main[Cap Bon Énergie] › section[Cap Bon Énergie]</sub> | ✓ | ✓ | ok |
 | button · Activer <sub>main[Cap Bon Énergie] › section[Cap Bon Énergie]</sub> | ✓ | ✓ | ok |
 | button · Suspendre <sub>main[Cap Bon Énergie] › section[Cap Bon Énergie]</sub> | ✓ | ✓ | ok |
 | tab · Aperçu <sub>main[Cap Bon Énergie] › div(tablist)</sub> | ✓ | ✓ | ok (no visible effect, as designed) |
-| tab · Utilisateurs (12) <sub>main[Cap Bon Énergie] › div(tablist)</sub> | ✓ | ✓ | ok |
-| tab · Sites (7) <sub>main[Cap Bon Énergie] › div(tablist)</sub> | ✓ | ✓ | ok |
 | tab · Historique des statuts <sub>main[Cap Bon Énergie] › div(tablist)</sub> | ✓ | ✓ | ok |
 | tab · Notes internes <sub>main[Cap Bon Énergie] › div(tablist)</sub> | ✓ | ✓ | ok |
 | link · Modifier <sub>main[Cap Bon Énergie] › section[Informations]</sub> | ✓ | ✓ | ok |
-| link · Voir l'énergie de cette organisation › <sub>main[Cap Bon Énergie] › section[Usage]</sub> | ✓ | ✓ | ok |
 | input · Nombre de jours * <sub>div(dialog)[Prolonger l'essai]</sub> | ✓ | ✓ | ok (revealed by a click) |
 | textarea · Motif * Le motif est obligatoire (10 caractères minimum). <sub>div(dialog)[Prolonger l'essai]</sub> | ✓ | ✓ | ok (revealed by a click) |
 | checkbox · Informer l'administrateur par e-mail <sub>div(dialog)[Prolonger l'essai]</sub> | ✓ | ✓ | ok (revealed by a click) |
 | button · Annuler <sub>div(dialog)[Prolonger l'essai]</sub> | ✓ | ✓ | ok (revealed by a click) |
 | button · Prolonger l'essai <sub>div(dialog)[Prolonger l'essai]</sub> | ✓ | ✓ | ok (revealed by a click) |
 
-**Chaînes du design introuvables dans l’app (3/77) :**
+**Retirés volontairement (RGPD, le Super Admin ne voit pas les données d’une entreprise) :** Énergie · Sources de mesure · Factures estimées · Activer le mode expert · Utilisateurs (12) · Sites (7) · Voir l'énergie de cette organisation ›
 
+**Chaînes du design introuvables dans l’app (15/77) :**
+
+- Sources de mesure
+- Factures estimées
 - › Cap Bon Énergie
+- Mode expert
+- BÊTA
+- Utilisateurs (12)
+- Sites (7)
+- 5 en service · 1 hors ligne
+- 3 techniciens · 5 clients
+- Production 30 j
+- kWh
+- Voir l'énergie de cette organisation ›
 - Attente
+- Activer le mode expert
 - Super Admin – Fiche organisation
 
 ## Super Admin — Historique d’accès
@@ -3239,35 +3000,62 @@ Route : `/v2/super-admin/acces`
 | Élément | Dans le design | Dans l’app | Fonctionne |
 |---|---|---|---|
 | link · Tableau de bord <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Énergie <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Organisations <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Sources de mesure <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Factures estimées <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Référentiels <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Support niveau 2 <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · IA et sous-traitants <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Historique d'accès <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Journal d'audit <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | button · YB Yassine Belhaj Super Admin ▾ <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| toggle · Activer le mode expert <sub>header</sub> | ✓ | ✓ | ok |
 | button · Langue : Français. Changer de langue <sub>header</sub> | ✓ | ✓ | ok |
 | disclosure · Exporter ▾ <sub>main[Historique d’accès P1]</sub> | ✓ | ✓ | ok |
 | menu-item · XLSXExcel (.xlsx)Tableau mis en forme, une feuille par site <sub>main[Historique d’accès P1] › div(menu)</sub> | ✓ | ✓ | ok (revealed by a click) |
 | menu-item · CSVCSVDonnées brutes, séparateur « ; » <sub>main[Historique d’accès P1] › div(menu)</sub> | ✓ | ✓ | ok (revealed by a click) |
 | input · Rechercher un e-mail ou une adresse IP… <sub>main[Historique d’accès P1]</sub> | ✓ | ✓ | ok |
 | button · Période : 24 h ▾ <sub>main[Historique d’accès P1]</sub> | ✓ | ✓ | ok |
-| button · Organisation ▾ <sub>main[Historique d’accès P1]</sub> | ✓ | ✓ | ok |
 | button · Rôle ▾ <sub>main[Historique d’accès P1]</sub> | ✓ | ✓ | ok |
 | button · Résultat ▾ <sub>main[Historique d’accès P1]</sub> | ✓ | ✓ | ok |
 
+**Retirés volontairement (RGPD, le Super Admin ne voit pas les données d’une entreprise) :** Énergie · Sources de mesure · Factures estimées · Activer le mode expert · Organisation ▾
+
 | Tableau | Colonnes design | Colonnes absentes | Tri absent | Lignes design / app |
 |---|---|---|---|---|
-| Tableau 1 | 8 | — | — | 6 / 6 |
+| Tableau 1 | 8 | **organisation** | — | 6 / 4 |
 
-**Chaînes du design introuvables dans l’app (3/83) :**
+**Chaînes du design introuvables dans l’app (33/83) :**
 
+- Énergie
+- Sources de mesure
+- Factures estimées
 - Traçabilité › Historique d'accès
+- Mode expert
+- BÊTA
+- Toutes les tentatives de connexion à la plateforme, pour repérer les accès inhabituels.
+- ▲ 64 % : à surveiller
+- Refus « organisation suspendue »
+- Gabès Énergie Verte
+- Organisation ▾
+- Sana Ferchichi
+- s.ferchichi@capbon-energie.tn
+- Admin client
+- Cap Bon Énergie
+- Nabeul
+- k.ouni@djerbasun.tn
+- Djerba Sun Install
+- Med Trabelsi
+- m.trabelsi@capbon-energie.tn
+- Exploitant
+- Mourad Hamdi
+- m.hamdi@gev.tn
+- Refusée – suspendue
+- Safari · iOS
+- Gabès
+- Karim Jebali
+- k.jebali@exemple.tn
+- Technicien
+- Korba
 - 1–6 sur 523 · 50 par page · historique conservé 12 mois
+- Activer le mode expert
 - Super Admin – Historique d'accès
 
 ## Super Admin — Journal d’audit
@@ -3277,17 +3065,13 @@ Route : `/v2/super-admin/audit`
 | Élément | Dans le design | Dans l’app | Fonctionne |
 |---|---|---|---|
 | link · Tableau de bord <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Énergie <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Organisations <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Sources de mesure <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Factures estimées <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Référentiels <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Support niveau 2 <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · IA et sous-traitants <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Historique d'accès <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Journal d'audit <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | button · YB Yassine Belhaj Super Admin ▾ <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| toggle · Activer le mode expert <sub>header</sub> | ✓ | ✓ | ok |
 | button · Langue : Français. Changer de langue <sub>header</sub> | ✓ | ✓ | ok |
 | disclosure · Exporter ▾ <sub>main[Journal d’audit P1]</sub> | ✓ | ✓ | ok |
 | menu-item · XLSXExcel (.xlsx)Tableau mis en forme, une feuille par site <sub>main[Journal d’audit P1] › div(menu)</sub> | ✓ | ✓ | ok (revealed by a click) |
@@ -3299,14 +3083,35 @@ Route : `/v2/super-admin/audit`
 | button · Catégorie ▾ <sub>main[Journal d’audit P1]</sub> | ✓ | ✓ | ok |
 | button · Action ▾ <sub>main[Journal d’audit P1]</sub> | ✓ | ✓ | ok |
 
+**Retirés volontairement (RGPD, le Super Admin ne voit pas les données d’une entreprise) :** Énergie · Sources de mesure · Factures estimées · Activer le mode expert
+
 | Tableau | Colonnes design | Colonnes absentes | Tri absent | Lignes design / app |
 |---|---|---|---|---|
-| Tableau 1 | 8 | — | — | 6 / 10 |
+| Tableau 1 | 8 | — | — | 6 / 6 |
 
-**Chaînes du design introuvables dans l’app (3/86) :**
+**Chaînes du design introuvables dans l’app (22/86) :**
 
+- Sources de mesure
+- Factures estimées
 - Traçabilité › Journal d'audit
+- Mode expert
+- BÊTA
+- Chaque action sensible de la plateforme : qui, quoi, quand, sur quoi et pourquoi.
+- Source de mesure
+- a vérifié une source
+- PZ-0194
+- Sana Ferchichi
+- Admin client
+- Utilisateur
+- a invité
+- Karim Jebali
+- Système
+- a détecté une perte de mesures
+- Villa Hammamet
+- a passé en lecture seule
+- Fin d'essai sans activation
 - 1–6 sur 1 248 · l'export est lui-même inscrit au journal
+- Activer le mode expert
 - Super Admin – Journal d'audit
 
 ## Super Admin — Organisations
@@ -3316,17 +3121,13 @@ Route : `/v2/super-admin/organisations`
 | Élément | Dans le design | Dans l’app | Fonctionne |
 |---|---|---|---|
 | link · Tableau de bord <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Énergie <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Organisations <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Sources de mesure <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Factures estimées <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Référentiels <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Support niveau 2 <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · IA et sous-traitants <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Historique d'accès <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Journal d'audit <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | button · YB Yassine Belhaj Super Admin ▾ <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| toggle · Activer le mode expert <sub>header</sub> | ✓ | ✓ | ok |
 | button · Langue : Français. Changer de langue <sub>header</sub> | ✓ | ✓ | ok |
 | disclosure · Exporter ▾ <sub>main[Organisations]</sub> | ✓ | ✓ | ok |
 | menu-item · XLSXExcel (.xlsx)Tableau mis en forme, une feuille par site <sub>main[Organisations] › div(menu)</sub> | ✓ | ✓ | ok (revealed by a click) |
@@ -3364,64 +3165,31 @@ Route : `/v2/super-admin/organisations`
 | link · Gabès Énergie Verte <sub>main[Organisations] › section › table</sub> | ✓ | ✓ | ok |
 | button · Actions pour Gabès Énergie Verte <sub>main[Organisations] › section › table</sub> | ✓ | ✓ | ok |
 
+**Retirés volontairement (RGPD, le Super Admin ne voit pas les données d’une entreprise) :** Énergie · Sources de mesure · Factures estimées · Activer le mode expert
+
 | Tableau | Colonnes design | Colonnes absentes | Tri absent | Lignes design / app |
 |---|---|---|---|---|
-| Tableau 1 | 9 | — | — | 8 / 25 |
+| Tableau 1 | 9 | **production#j** | — | 8 / 25 |
 
-**Chaînes du design introuvables dans l’app (4/106) :**
+**Chaînes du design introuvables dans l’app (17/106) :**
 
+- Sources de mesure
+- Factures estimées
 - Gestion › Organisations
+- Mode expert
+- BÊTA
 - Essai ↑
+- Production 30 j
 - s.ferchichi@exemple.tn
+- 4 210,5 kWh
+- 1 102,8 kWh
+- 640,2 kWh
+- 2 980,0 kWh
+- 38 412,7 kWh
+- 15 890,3 kWh
+- 3 015,6 kWh
+- Activer le mode expert
 - Super Admin – Organisations
-
-## Super Admin — Référentiels codes défauts (P2)
-
-Route : `/v2/super-admin/referentiels?onglet=codes-defauts` — état : onglet codes défauts
-
-| Élément | Dans le design | Dans l’app | Fonctionne |
-|---|---|---|---|
-| link · Tableau de bord <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Énergie <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Organisations <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Sources de mesure <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Factures estimées <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Référentiels <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Support niveau 2 <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · IA et sous-traitants <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Historique d'accès <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Journal d'audit <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| button · YB Yassine Belhaj Super Admin ▾ <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| toggle · Activer le mode expert <sub>header</sub> | ✓ | ✓ | ok |
-| button · Langue : Français. Changer de langue <sub>header</sub> | ✓ | ✓ | ok |
-| button · Importer un CSV <sub>main[Référentiels P2]</sub> | ✓ | ✓ | ok (no visible effect, as designed) |
-| button · + Ajouter un code <sub>main[Référentiels P2]</sub> | ✓ | ✓ | ok |
-| link · Codes défauts onduleurs <sub>main[Référentiels P2] › div(tablist)</sub> | ✓ | ✓ | ok |
-| link · Tarifs STEG <sub>main[Référentiels P2] › div(tablist)</sub> | ✓ | ✓ | ok |
-| input · Rechercher un code ou un libellé… <sub>main[Référentiels P2]</sub> | ✓ | ✓ | ok |
-| button · Marque ▾ <sub>main[Référentiels P2]</sub> | ✓ | ✓ | ok |
-| button · Sévérité ▾ <sub>main[Référentiels P2]</sub> | ✓ | ✓ | ok |
-| button · Guide client ▾ <sub>main[Référentiels P2]</sub> | ✓ | ✓ | ok |
-| input · Code * <sub>main[Référentiels P2] › section[Modifier le code 202]</sub> | ✓ | ✓ | ok |
-| input · Marque * <sub>main[Référentiels P2] › section[Modifier le code 202]</sub> | ✓ | ✓ | ok |
-| input · Libellé technique * <sub>main[Référentiels P2] › section[Modifier le code 202]</sub> | ✓ | ✓ | ok |
-| input · Libellé client (mots simples) * <sub>main[Référentiels P2] › section[Modifier le code 202]</sub> | ✓ | ✓ | ok |
-| select · Sévérité * <sub>main[Référentiels P2] › section[Modifier le code 202]</sub> | ✓ | ✓ | ok |
-| button · + Ajouter une étape <sub>main[Référentiels P2] › section[Modifier le code 202]</sub> | ✓ | ✓ | ok |
-| button · Annuler <sub>main[Référentiels P2] › section[Modifier le code 202]</sub> | ✓ | ✓ | ok |
-| button · Enregistrer <sub>main[Référentiels P2] › section[Modifier le code 202]</sub> | ✓ | ✓ | ok |
-
-| Tableau | Colonnes design | Colonnes absentes | Tri absent | Lignes design / app |
-|---|---|---|---|---|
-| Tableau 1 | 9 | — | — | 5 / 5 |
-
-**Chaînes du design introuvables dans l’app (5/80) :**
-
-- Gestion › Référentiels › Codes défauts
-- Ne touchez pas à l'installation et éloignez les enfants.
-- Notez si l'écran de l'onduleur affiche un voyant rouge.
-- Un technicien va être envoyé : vous serez prévenu.
-- Super Admin – Référentiels
 
 ## Super Admin — Référentiels tarifs STEG (P2)
 
@@ -3430,21 +3198,15 @@ Route : `/v2/super-admin/referentiels?onglet=tarifs-steg` — état : onglet tar
 | Élément | Dans le design | Dans l’app | Fonctionne |
 |---|---|---|---|
 | link · Tableau de bord <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Énergie <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Organisations <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Sources de mesure <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Factures estimées <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Référentiels <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Support niveau 2 <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · IA et sous-traitants <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Historique d'accès <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Journal d'audit <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | button · YB Yassine Belhaj Super Admin ▾ <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| toggle · Activer le mode expert <sub>header</sub> | ✓ | ✓ | ok |
 | button · Langue : Français. Changer de langue <sub>header</sub> | ✓ | ✓ | ok |
 | button · + Nouvelle grille tarifaire <sub>main[Référentiels P2]</sub> | ✓ | ✓ | ok |
-| link · Codes défauts onduleurs <sub>main[Référentiels P2] › div(tablist)</sub> | ✓ | ✓ | ok |
-| link · Tarifs STEG <sub>main[Référentiels P2] › div(tablist)</sub> | ✓ | ✓ | ok (no visible effect, as designed) |
 | link · Basse tension · résidentiel À venir Effet le 01/01/2027 <sub>main[Référentiels P2]</sub> | ✓ | ✓ | ok (no visible effect, as designed) |
 | link · Basse tension · résidentiel En vigueur Effet le 01/01/2026 <sub>main[Référentiels P2]</sub> | ✓ | ✓ | ok |
 | link · Basse tension · professionnel En vigueur Effet le 01/01/2026 <sub>main[Référentiels P2]</sub> | ✓ | ✓ | ok |
@@ -3459,60 +3221,23 @@ Route : `/v2/super-admin/referentiels?onglet=tarifs-steg` — état : onglet tar
 | input · Achat à la STEG (kWh) * <sub>main[Référentiels P2] › section[Simuler une facture]</sub> | ✓ | ✓ | ok |
 | input · Injection (kWh) * <sub>main[Référentiels P2] › section[Simuler une facture]</sub> | ✓ | ✓ | ok |
 
+**Retirés volontairement (RGPD, le Super Admin ne voit pas les données d’une entreprise) :** Énergie · Sources de mesure · Factures estimées · Activer le mode expert · Codes défauts onduleurs · Tarifs STEG
+
 | Tableau | Colonnes design | Colonnes absentes | Tri absent | Lignes design / app |
 |---|---|---|---|---|
 | Basse tension · résidentiel · effet le 01/01/2027 | 4 | — | — | 4 / 4 |
 
-**Chaînes du design introuvables dans l’app (2/57) :**
+**Chaînes du design introuvables dans l’app (9/57) :**
 
+- Énergie
+- Sources de mesure
 - Gestion › Référentiels › Tarifs STEG
+- Mode expert
+- BÊTA
+- La grille tarifaire datée sert à calculer les factures STEG estimées.
+- Codes défauts onduleurs
+- Activer le mode expert
 - Super Admin – Référentiels
-
-## Super Admin — Sources de mesure
-
-Route : `/v2/super-admin/sources`
-
-| Élément | Dans le design | Dans l’app | Fonctionne |
-|---|---|---|---|
-| link · Tableau de bord <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Énergie <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Organisations <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Sources de mesure <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Factures estimées <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Référentiels <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Support niveau 2 <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · IA et sous-traitants <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Historique d'accès <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Journal d'audit <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| button · YB Yassine Belhaj Super Admin ▾ <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| toggle · Activer le mode expert <sub>header</sub> | ✓ | ✓ | ok |
-| button · Langue : Français. Changer de langue <sub>header</sub> | ✓ | ✓ | ok |
-| disclosure · Exporter ▾ <sub>main[Sources de mesure P1]</sub> | ✓ | ✓ | ok |
-| menu-item · XLSXExcel (.xlsx)Tableau mis en forme, une feuille par site <sub>main[Sources de mesure P1] › div(menu)</sub> | ✓ | ✓ | ok (revealed by a click) |
-| menu-item · CSVCSVDonnées brutes, séparateur « ; » <sub>main[Sources de mesure P1] › div(menu)</sub> | ✓ | ✓ | ok (revealed by a click) |
-| input · Rechercher un site, un n° de série… <sub>main[Sources de mesure P1]</sub> | ✓ | ✓ | ok |
-| button · Organisation : Toutes ▾ <sub>main[Sources de mesure P1]</sub> | ✓ | ✓ | ok |
-| button · Type de source ▾ <sub>main[Sources de mesure P1]</sub> | ✓ | ✓ | ok |
-| button · Mesure ▾ <sub>main[Sources de mesure P1]</sub> | ✓ | ✓ | ok |
-| button · État ▾ <sub>main[Sources de mesure P1]</sub> | ✓ | ✓ | ok |
-| link · Ouvrir le site <sub>main[Sources de mesure P1] › section</sub> | ✓ | ✓ | ok |
-| link · ∿ Ouvrir dans l'explorateur expert <sub>main[Sources de mesure P1] › section</sub> | ✓ | ✓ | ok |
-| button · Vérifier <sub>main[Sources de mesure P1] › section › table</sub> | ✓ | ✓ | ok |
-| button · Vérifier <sub>main[Sources de mesure P1] › section › table</sub> | ✓ | ✓ | ok |
-| button · Vérifier <sub>main[Sources de mesure P1] › section › table</sub> | ✓ | ✓ | ok |
-| button · Vérifier <sub>main[Sources de mesure P1] › section › table</sub> | ✓ | ✓ | ok |
-| button · Vérifier <sub>main[Sources de mesure P1] › section › table</sub> | ✓ | ✓ | ok |
-| button · Vérifier <sub>main[Sources de mesure P1] › section › table</sub> | ✓ | ✓ | ok |
-| button · Vérifier <sub>main[Sources de mesure P1] › section › table</sub> | ✓ | ✓ | ok |
-
-| Tableau | Colonnes design | Colonnes absentes | Tri absent | Lignes design / app |
-|---|---|---|---|---|
-| Tableau 1 | 5 | — | — | 7 / 27 |
-
-**Chaînes du design introuvables dans l’app (2/82) :**
-
-- Gestion › Sources de mesure
-- Super Admin – Sources de mesure
 
 ## Super Admin — Sous-traitants (W7)
 
@@ -3521,17 +3246,13 @@ Route : `/v2/super-admin/ia?onglet=sous-traitants` — état : onglet sous-trait
 | Élément | Dans le design | Dans l’app | Fonctionne |
 |---|---|---|---|
 | link · Tableau de bord <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Énergie <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Organisations <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Sources de mesure <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Factures estimées <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Référentiels <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Support niveau 2 <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · IA et sous-traitants <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Historique d'accès <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Journal d'audit <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | button · YB Yassine Belhaj Super Admin ▾ <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| toggle · Activer le mode expert <sub>header</sub> | ✓ | ✓ | ok |
 | button · Langue : Français. Changer de langue <sub>header</sub> | ✓ | ✓ | ok |
 | button · + Ajouter un sous-traitant <sub>main[IA et conformité W7]</sub> | ✓ | ✓ | ok |
 | link · Configuration IA <sub>main[IA et conformité W7] › div(tablist)</sub> | ✓ | ✓ | ok |
@@ -3545,13 +3266,19 @@ Route : `/v2/super-admin/ia?onglet=sous-traitants` — état : onglet sous-trait
 | button · Retirer… <sub>main[IA et conformité W7] › section[Fournisseur IA · en revu</sub> | ✓ | ✓ | ok |
 | button · Enregistrer <sub>main[IA et conformité W7] › section[Fournisseur IA · en revu</sub> | ✓ | ✓ | ok |
 
+**Retirés volontairement (RGPD, le Super Admin ne voit pas les données d’une entreprise) :** Énergie · Sources de mesure · Factures estimées · Activer le mode expert
+
 | Tableau | Colonnes design | Colonnes absentes | Tri absent | Lignes design / app |
 |---|---|---|---|---|
 | Tableau 1 | 8 | — | — | 4 / 4 |
 
-**Chaînes du design introuvables dans l’app (2/71) :**
+**Chaînes du design introuvables dans l’app (6/71) :**
 
+- Sources de mesure
 - IA et conformité › Sous-traitants
+- Mode expert
+- BÊTA
+- Activer le mode expert
 - Super Admin – IA et conformité
 
 ## Super Admin — Support niveau 2 (P2)
@@ -3561,17 +3288,13 @@ Route : `/v2/super-admin/support`
 | Élément | Dans le design | Dans l’app | Fonctionne |
 |---|---|---|---|
 | link · Tableau de bord <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Énergie <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Organisations <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Sources de mesure <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Factures estimées <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Référentiels <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Support niveau 2 <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · IA et sous-traitants <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Historique d'accès <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Journal d'audit <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | button · YB Yassine Belhaj Super Admin ▾ <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| toggle · Activer le mode expert <sub>header</sub> | ✓ | ✓ | ok |
 | button · Langue : Français. Changer de langue <sub>header</sub> | ✓ | ✓ | ok |
 | link · Toutes <sub>main[Support niveau 2 P2] › div(tablist)</sub> | ✓ | ✓ | ok (no visible effect, as designed) |
 | link · Nouvelles <sub>main[Support niveau 2 P2] › div(tablist)</sub> | ✓ | ✓ | ok |
@@ -3583,12 +3306,28 @@ Route : `/v2/super-admin/support`
 | button · Changer le statut <sub>main[Support niveau 2 P2] › section[SUP-0142 · Écart product</sub> | ✓ | ✓ | ok |
 | button · Répondre <sub>main[Support niveau 2 P2] › section[SUP-0142 · Écart product</sub> | ✓ | ✓ | ok |
 
+**Retirés volontairement (RGPD, le Super Admin ne voit pas les données d’une entreprise) :** Énergie · Sources de mesure · Factures estimées · Activer le mode expert
+
 | Tableau | Colonnes design | Colonnes absentes | Tri absent | Lignes design / app |
 |---|---|---|---|---|
 | Tableau 1 | 9 | — | — | 4 / 4 |
 
-**Chaînes du design introuvables dans l’app (1/86) :**
+**Chaînes du design introuvables dans l’app (15/86) :**
 
+- Sources de mesure
+- Factures estimées
+- Mode expert
+- BÊTA
+- Les demandes que les organisations font remonter à STARK.
+- Écart production Growatt vs compteur
+- Exploitant
+- SUP-0142 · Écart production Growatt vs compteur
+- Med Trabelsi · Exploitant
+- Sur Villa Hammamet, la production lue sur l'onduleur dépasse de 8 % celle du compteur depuis lundi. Capture jointe.
+- Pièce jointe : capture-hammamet.png
+- Vérifier le rapport du transformateur de courant sur PZ-0192.
+- Contexte : Cap Bon Énergie · Villa Hammamet · Growatt MOD 10KTL3-X · PZEM-004T PZ-0192
+- Activer le mode expert
 - Super Admin – Support niveau 2
 
 ## Super Admin — Tableau de bord plateforme
@@ -3598,10 +3337,7 @@ Route : `/v2/super-admin`
 | Élément | Dans le design | Dans l’app | Fonctionne |
 |---|---|---|---|
 | link · Tableau de bord <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Énergie <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Organisations <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Sources de mesure <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Factures estimées <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Référentiels <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · Support niveau 2 <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
 | link · IA et sous-traitants <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
@@ -3611,11 +3347,9 @@ Route : `/v2/super-admin`
 | input · Rechercher <sub>header</sub> | ✓ | ✓ | ok |
 | button · Toutes les organisations ▾ <sub>header</sub> | ✓ | ✓ | ok |
 | button · Notifications, 4 non lues <sub>header</sub> | ✓ | ✓ | ok |
-| toggle · Activer le mode expert <sub>header</sub> | ✓ | ✓ | ok |
 | button · Langue : Français. Changer de langue <sub>header</sub> | ✓ | ✓ | ok |
 | button · 30 derniers jours ▾ <sub>main[Tableau de bord Super Admin]</sub> | ✓ | ✓ | ok |
 | link · + Créer une organisation <sub>main[Tableau de bord Super Admin]</sub> | ✓ | ✓ | ok |
-| link · Analyser dans Énergie › <sub>main[Tableau de bord Super Admin] › section[Production et co</sub> | ✓ | ✓ | ok |
 | link · Essai 6 <sub>main[Tableau de bord Super Admin] › section[Organisations pa</sub> | ✓ | ✓ | ok |
 | link · Actif 18 <sub>main[Tableau de bord Super Admin] › section[Organisations pa</sub> | ✓ | ✓ | ok |
 | link · Lecture seule 3 <sub>main[Tableau de bord Super Admin] › section[Organisations pa</sub> | ✓ | ✓ | ok |
@@ -3627,62 +3361,44 @@ Route : `/v2/super-admin`
 | link · Gérer ▾ <sub>main[Tableau de bord Super Admin] › section[Organisations] ›</sub> | ✓ | ✓ | ok |
 | link · Gérer ▾ <sub>main[Tableau de bord Super Admin] › section[Organisations] ›</sub> | ✓ | ✓ | ok |
 | link · Gérer ▾ <sub>main[Tableau de bord Super Admin] › section[Organisations] ›</sub> | ✓ | ✓ | ok |
-| link · 11 sites hors ligne dont 2 depuis plus de 24 h › <sub>main[Tableau de bord Super Admin] › section[État de la colle</sub> | ✓ | ✓ | ok |
+| link · 11 sites hors ligne dont 2 depuis plus de 24 h › <sub>main[Tableau de bord Super Admin] › section[État de la colle</sub> | ✓ | **MISSING** | — |
 | link · Voir les essais → <sub>main[Tableau de bord Super Admin] › section[Essais à suivre]</sub> | ✓ | ✓ | ok |
+
+**Retirés volontairement (RGPD, le Super Admin ne voit pas les données d’une entreprise) :** Énergie · Sources de mesure · Factures estimées · Activer le mode expert · Analyser dans Énergie › · courbe de production de la plateforme
 
 | Tableau | Colonnes design | Colonnes absentes | Tri absent | Lignes design / app |
 |---|---|---|---|---|
 | Organisations | 6 | — | — | 5 / 5 |
 
-| Graphique | Type | Dans l’app | Couleurs de séries absentes |
-|---|---|---|---|
-| 1 | area | ✓ | — |
+**Chaînes du design introuvables dans l’app (27/108) :**
 
-**Chaînes du design introuvables dans l’app (1/108) :**
-
+- Sources de mesure
+- Factures estimées
+- Mode expert
+- BÊTA
+- 203 en ligne · 11 hors ligne
+- Production 30 jours
+- 286 412 kWh
+- toutes organisations
+- Production et consommation globales
+- Semaine
+- Mois
+- Année
+- Production
+- Consommation
+- Autoconsommation
+- kWh par quart d'heure · toutes organisations · maintenant 14:47
+- Analyser dans Énergie ›
+- Utilisateur invité
+- Karim Jebali · Cap Bon Énergie
+- Site hors ligne
+- Villa Hammamet · Cap Bon Énergie
+- il y a 3 h 12
+- sites hors ligne
+- dont 2 depuis plus de 24 h ›
+- Activer le mode expert
+- Courbe du jour par quart d'heure jusqu'à 14 h 45 : production jusqu'à environ 540 kWh, consommation entre 160 et 230 kWh
 - Super Admin – Tableau de bord plateforme
-
-## Super Admin — Énergie (Bilan)
-
-Route : `/v2/super-admin/energie`
-
-| Élément | Dans le design | Dans l’app | Fonctionne |
-|---|---|---|---|
-| link · Tableau de bord <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Énergie <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Organisations <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Sources de mesure <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Factures estimées <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Référentiels <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Support niveau 2 <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · IA et sous-traitants <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Historique d'accès <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| link · Journal d'audit <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| button · YB Yassine Belhaj Super Admin ▾ <sub>nav[Menu principal]</sub> | ✓ | ✓ | ok |
-| toggle · Activer le mode expert <sub>header</sub> | ✓ | ✓ | ok |
-| button · Langue : Français. Changer de langue <sub>header</sub> | ✓ | ✓ | ok |
-| disclosure · Exporter ▾ <sub>main[Analyse énergétique]</sub> | ✓ | ✓ | ok |
-| menu-item · XLSX Excel (.xlsx) Tableau mis en forme, une feuille par site <sub>main[Analyse énergétique] › div(menu)</sub> | ✓ | ✓ | ok (revealed by a click) |
-| menu-item · CSV CSV Données brutes, séparateur « ; » <sub>main[Analyse énergétique] › div(menu)</sub> | ✓ | ✓ | ok (revealed by a click) |
-| menu-item · PDF PDF Version imprimable <sub>main[Analyse énergétique] › div(menu)</sub> | ✓ | ✓ | ok (revealed by a click) |
-| button · Production <sub>main[Analyse énergétique] › section</sub> | ✓ | ✓ | ok |
-| button · Consommation <sub>main[Analyse énergétique] › section</sub> | ✓ | ✓ | ok |
-| button · Autoconsommation <sub>main[Analyse énergétique] › section</sub> | ✓ | ✓ | ok |
-| button · Injection <sub>main[Analyse énergétique] › section</sub> | ✓ | ✓ | ok |
-| button · Complément STEG <sub>main[Analyse énergétique] › section</sub> | ✓ | ✓ | ok |
-| button · Bilan <sub>main[Analyse énergétique] › section</sub> | ✓ | ✓ | ok (no visible effect, as designed) |
-| button · Facture estimée P2 <sub>main[Analyse énergétique] › section</sub> | ✓ | ✓ | ok |
-| button · Qualité des données <sub>main[Analyse énergétique] › section</sub> | ✓ | ✓ | ok |
-| link · Réinitialiser <sub>main[Analyse énergétique] › section</sub> | ✓ | ✓ | ok |
-| button · ‹ Période précédente <sub>main[Analyse énergétique] › section</sub> | ✓ | ✓ | ok |
-| button · Période suivante › <sub>main[Analyse énergétique] › section</sub> | ✓ | ✓ | ok |
-| disclosure · Comment sont calculées ces valeurs ? <sub>main[Analyse énergétique]</sub> | ✓ | ✓ | ok (no visible effect, as designed) |
-
-**Chaînes du design introuvables dans l’app (3/95) :**
-
-- Plateforme › Énergie
-- Super Admin – Énergie
-- repeating-linear-gradient(45deg,#e3e8f1 0 3px,#fff 3px 6px)
 
 ## Technicien — Alarmes et tickets (P2)
 

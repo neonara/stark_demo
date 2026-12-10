@@ -260,11 +260,13 @@ for (const [i, r] of results.entries()) {
 }
 
 // ---- RGPD: controls of the design that expose a company's data are removed on purpose for the Super Admin (docs/DECISIONS.md §2)
-const RGPD_RX = /^(?:Énergie|Sources de mesure|Factures estimées|Activer le mode expert|Utilisateurs \(\d+\)|Sites \(\d+\)|Voir l.énergie de cette organisation.*|Organisation ▾)$/i;
+const RGPD_RX = /^(?:Énergie|Sources de mesure|Factures estimées|Activer le mode expert|Utilisateurs \(\d+\)|Sites \(\d+\)|Voir l.énergie de cette organisation.*|Organisation ▾|Codes défauts onduleurs|Tarifs STEG|Analyser dans Énergie.*|\\d+ sites hors ligne.*)$/i;
 for (const r of results) {
   if (r.role !== 'super-admin') continue;
   r.removed = r.rows.filter((x) => !x.inApp && RGPD_RX.test(String(x.label).trim()));
   r.rows = r.rows.filter((x) => !r.removed.includes(x));
+  // the platform production chart of the dashboard (energy of the companies) is removed too
+  if (/Tableau de bord plateforme/.test(r.stem)) { r.removedCharts = r.charts.filter((c) => !c.inApp); r.charts = r.charts.filter((c) => c.inApp); }
 }
 
 // ---- report
@@ -288,7 +290,7 @@ for (const r of results) {
   sum += `| ${esc(r.stem)} | \`${r.url || '—'}\` | ${els} | ${inApp}/${els} | ${worked}/${workable} | ${r.tables.length - tblBad}/${r.tables.length} | ${r.charts.length - chBad}/${r.charts.length} | ${strMiss}/${r.strings.total} | ${fail || strMiss ? '❌' : '✅'} |\n`;
   detail += `\n## ${r.stem}\n\nRoute : \`${r.url}\`${r.state ? ` — état : ${r.state}` : ''}${(r.notes || []).length ? `\n\n> ${r.notes.join(' · ')}` : ''}${r.errors && r.errors.length ? `\n\n> Erreurs console : ${r.errors.map(esc).join(' · ')}` : ''}\n\n| Élément | Dans le design | Dans l’app | Fonctionne |\n|---|---|---|---|\n`;
   for (const x of r.rows) detail += `| ${esc(x.kind)} · ${esc(x.label)}${x.loc ? ` <sub>${esc(x.loc)}</sub>` : ''} | ✓ | ${x.inApp ? '✓' : '**MISSING**'} | ${x.works === 'MISSING' ? '—' : esc(x.works === 'n/a' ? '— (non interactif)' : x.works)} |\n`;
-  if (r.removed?.length) detail += `\n**Retirés volontairement (RGPD, le Super Admin ne voit pas les données d’une entreprise) :** ${r.removed.map((x) => esc(x.label)).join(' · ')}\n`;
+  if (r.removed?.length || r.removedCharts?.length) detail += `\n**Retirés volontairement (RGPD, le Super Admin ne voit pas les données d’une entreprise) :** ${[...r.removed.map((x) => x.label), ...(r.removedCharts || []).map(() => 'courbe de production de la plateforme')].map(esc).join(' · ')}\n`;
   if (r.unlabeled) detail += `\n_${r.unlabeled} éléments décoratifs sans libellé non comparés._\n`;
   if (r.tables.length) {
     detail += `\n| Tableau | Colonnes design | Colonnes absentes | Tri absent | Lignes design / app |\n|---|---|---|---|---|\n`;
@@ -300,7 +302,7 @@ for (const r of results) {
   }
   if (r.strings.missing.length) detail += `\n**Chaînes du design introuvables dans l’app (${r.strings.missing.length}/${r.strings.total}) :**\n\n${r.strings.missing.slice(0, 60).map((x) => `- ${esc(x).slice(0, 160)}`).join('\n')}\n`;
 }
-const nRemoved = results.reduce((n, r) => n + (r.removed?.length || 0), 0);
+const nRemoved = results.reduce((n, r) => n + (r.removed?.length || 0) + (r.removedCharts?.length || 0), 0);
 md += `**Contrôles retirés volontairement (RGPD) :** ${nRemoved} — non comptés ci-dessous.\n\n**Total :** ${totIn}/${totEl} éléments présents · ${totWork}/${totWorkable} contrôles fonctionnels · ${totBad} MISSING/BROKEN (éléments, tableaux, graphiques).\n\n` + sum + detail;
 fs.writeFileSync(path.join(ROOT, `docs/${OUTNAME}.md`), md);
 fs.writeFileSync(path.join(ROOT, `docs/${OUTNAME === 'PARITY' ? 'parity' : OUTNAME}.json`), JSON.stringify({ base: BASE, totals: { elements: totEl, present: totIn, workable: totWorkable, working: totWork, bad: totBad }, results }, null, 1));

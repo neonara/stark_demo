@@ -107,3 +107,12 @@ node scripts/parity.mjs --base=http://localhost:<votre-port> --only="Sites|Fiche
 ```
 
 `--only` accepte plusieurs sous-chaînes de nom d'écran séparées par `|` (voir `docs/INVENTORY.md`). Le rapport est écrit dans `docs/PARITY-<flux>.md` (jamais dans `docs/PARITY.md`, réservé à l'exécution globale). Corrigez **chaque** ligne `MISSING` / `BROKEN` et chaque colonne de tableau absente, puis relancez. Libellés : le nom accessible d'un contrôle (aria-label sinon texte) doit être **identique** au design (chiffres ignorés). Chaînes absentes : le texte du design doit exister dans l'app (états cachés inclus : visitez l'état par `?etat=`/onglet/clic). Si un écart est volontaire (ex. donnée réelle remplacée par un exemple fictif), notez-le dans `docs/DECISIONS.d/<flux>.md`. Éléments du header (cloche, langue, compte), de la sidebar et du pied de page : propriété de la coquille, ne pas les modifier.
+
+## 10. RGPD — what the Super Admin may see (revised spec)
+
+STARK staff see a company **only as a record**: name, status, trial dates, contact and platform counts (sites, users, AI calls). Never its users, clients, sites, equipment, energy, tickets, invoices or login history.
+
+- A Super Admin screen (`src/screens/super-admin/**`) may import only `@/mocks/{sa,saAi,saRef,saOrgIds,store,audit}` and read the slices `saOrgs`, `orgStatusLog`, `saAi`, `saSubs`, `saTariffs`, `prefs`. `npm run rgpd` (also run by `prebuild`) enforces it.
+- Company pages requested by the Super Admin render `AccessDenied` (« Accès refusé »): see `SA_DENIED` in `src/screens/registry.js`. Never add a Super Admin menu item or route for company data.
+- Shared pages he reaches (audit, access history, support niveau 2) must list only STARK staff actions / escalated requests.
+- Alarm codes belong to the organisation (`src/mocks/alarmCodes.js`), not to the platform.
