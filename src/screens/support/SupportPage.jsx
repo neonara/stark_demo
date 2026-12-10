@@ -16,6 +16,7 @@ import { NOW_ISO } from '@/lib/clock';
 import HumanChat from './HumanChat';
 import AiAssistant from './AiAssistant';
 import Level2View from './Level2View';
+import { CreateAccessDrawer } from '../installateur/ClientsPage';
 
 const STATUS_TONE = { waitStark: 'warn', answered: 'ok', inProgress: 'info', resolved: 'muted' };
 const CATEGORIES = ['account', 'data', 'reports', 'bills', 'other'];
@@ -49,7 +50,7 @@ function MemberSupport({ role }) {
   const lng = i18n.language;
   const ctx = useRoleCtx();
   const [all] = useSlice('supportRequests');
-  const [etat] = useQueryParam('etat');
+  const [etat, setEtat] = useQueryParam('etat');
   const [chat, setChat] = useState(false);
   const [ai, setAi] = useState(false);
   const [selId, setSelId] = useState(null);
@@ -177,7 +178,7 @@ function MemberSupport({ role }) {
               <form onSubmit={send} className="flex gap-2">
                 <label className="flex gap-2 flex-1 min-w-0"><span className="sr-only-abs">{t('thread.replyLabel')}</span>
                   <input value={reply} onChange={(e) => setReply(e.target.value)} placeholder={t('thread.replyPh')} className="flex-1 min-w-0 h-11 rounded-chip border border-[#d8dfeb] bg-white/90 px-3 text-[14px]" />
-                  <button type="submit" disabled={!reply.trim()} className="h-11 px-4 rounded-chip bg-brand hover:bg-brand-dark text-white font-bold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">{t('thread.send')}</button>
+                  <button type="submit" aria-disabled={!reply.trim() || undefined} className={`h-11 px-4 rounded-chip bg-brand hover:bg-brand-dark text-white font-bold cursor-pointer ${reply.trim() ? "" : "opacity-60"}`}>{t('thread.send')}</button>
                 </label>
               </form>
             </Card>
@@ -230,6 +231,7 @@ function MemberSupport({ role }) {
 
       <HumanChat open={chat} onClose={() => setChat(false)} />
       <AiAssistant open={ai} onClose={() => setAi(false)} onHuman={() => setChat(true)} ticketsHref={ticketsHref} />
+      {role === 'installateur' ? <CreateAccessDrawer open={etat === 'creer-acces'} onClose={() => setEtat('')} demo /> : null}
     </>
   );
 }

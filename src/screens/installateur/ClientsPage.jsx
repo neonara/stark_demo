@@ -18,7 +18,7 @@ const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const DEMO = { type: 'person', first: 'Mounir', last: 'Khelifi', mail: 'm.khelifi@exemple', tel: '+216 98 000 000', city: 'Nabeul', createSite: true };
 const EMPTY = { type: 'person', first: '', last: '', mail: '', tel: '', city: '', createSite: true };
 
-function CreateAccessDrawer({ open, onClose, demo }) {
+export function CreateAccessDrawer({ open, onClose, demo }) {
   const { t } = useTranslation('installateur');
   const { t: tc } = useTranslation('common');
   const ctx = useRoleCtx();
@@ -59,9 +59,11 @@ function CreateAccessDrawer({ open, onClose, demo }) {
             <input className="field" autoComplete="family-name" {...register('last', { required: tc('form.required') })} />
           </Field>
         </div>
-        <Field label={t('create.mail')} required error={errors.mail?.message}>
-          <input type="email" dir="ltr" className="field" autoComplete="off" {...register('mail', { required: tc('form.required'), pattern: { value: EMAIL_RE, message: t('create.mailInvalid') } })} />
-        </Field>
+        <label className="flex flex-col gap-1.5">
+          <span className="text-[13px] font-semibold text-ink">{t('create.mail')} <span className="text-danger" aria-hidden="true">*</span></span>
+          <input type="email" dir="ltr" className="field" autoComplete="off" aria-required="true" aria-invalid={errors.mail ? true : undefined} {...register('mail', { required: tc('form.required'), pattern: { value: EMAIL_RE, message: t('create.mailInvalid') } })} />
+          {errors.mail ? <span role="alert" className="text-[12px] font-semibold text-danger">{errors.mail.message}</span> : null}
+        </label>
         <Field label={t('create.tel')} required error={errors.tel?.message}>
           <input type="tel" dir="ltr" className="field" autoComplete="off" {...register('tel', { required: tc('form.required'), pattern: { value: /^\+?[\d\s]{8,}$/, message: tc('form.phone') } })} />
         </Field>

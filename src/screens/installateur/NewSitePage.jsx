@@ -1,5 +1,5 @@
 'use client';
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useFieldArray, useForm } from 'react-hook-form';
@@ -87,13 +87,15 @@ export default function NewSitePage() {
   const tri = v.phase === 'tri';
   const meters = tri ? [0, 1, 2] : [0];
 
-  // initial state: ?etape=3 → the design's equipment screen; ?client= → client preselected
+  // initial state: ?etape=3 → the design's equipment screen; ?client= → client preselected (query is read after hydration)
+  const init = useRef(false);
   useEffect(() => {
-    const firstClient = clients.find((c) => c.id === clientQ)?.id || '';
-    if (etape === '3') {
-      reset(demo('demo-khelifi')); setStep(3); setTimeout(() => trigger(['meters']), 0);
-    } else if (firstClient) setValue('clientId', firstClient);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    const q = new URLSearchParams(window.location.search);
+    if (init.current || (!q.get('etape') && !q.get('client'))) return;
+    init.current = true;
+    if (q.get('etape') === '3') { reset(demo('demo-khelifi')); setStep(3); setTimeout(() => trigger(['meters']), 0); }
+    else if (q.get('client')) setValue('clientId', q.get('client'));
+  }, [etape, clientQ]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const client = clients.find((c) => c.id === v.clientId);
   const req = { required: tc('form.required') };
@@ -190,7 +192,7 @@ export default function NewSitePage() {
                     <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(150px,1fr))]">
                       <Field label={t('site.s3.model')} required><select className="field" {...register(`meters.${i}.model`)}>{METER_MODELS.map((m) => <option key={m}>{m}</option>)}</select></Field>
                       <Field label={t('site.s3.serial')} required error={err}><input className="field" {...register(`meters.${i}.serial`, meterRule(i))} /></Field>
-                      <Field label={t('site.s3.phase')}><input className="field" readOnly value={t('site.s3.phaseN', { n: i + 1 })} /></Field>
+                      <Field label={t('site.s3.phase')}><input className="field" autoComplete="off" defaultValue={t('site.s3.phaseN', { n: i + 1 })} {...register(`meters.${i}.phaseName`)} /></Field>
                     </div>
                   </EquipCard>
                 );

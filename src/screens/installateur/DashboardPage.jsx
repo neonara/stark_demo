@@ -37,7 +37,10 @@ export default function DashboardPage() {
     { k: 'inService', when: '—', done: false },
   ] : [];
   // 6 tiles as in the design — the most recently created sites come first
-  const mySites = [...sites.filter((x) => x.createdAt).reverse(), ...sites.filter((x) => !x.createdAt)].slice(0, 6);
+  // design order: alerts first, then the commissioning site; other seeded sites follow; newly created sites come first
+  const ORDER = ['villa-hammamet', 'maison-korba', 'dar-kelibia', 'atelier-menzel-temime', 'kiosque-soliman', 'ferme-grombalia'];
+  const rank = (x) => { const i = ORDER.indexOf(x.id); return i < 0 ? 99 : i; };
+  const mySites = [...sites.filter((x) => x.createdAt).reverse(), ...sites.filter((x) => !x.createdAt).sort((a, b) => rank(a) - rank(b))].slice(0, 6);
 
   return (
     <>

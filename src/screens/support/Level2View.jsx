@@ -49,6 +49,7 @@ export default function Level2View() {
 
   return (
     <>
+      <div className="text-[12px] text-muted -mb-3">{t('l2.crumb')}</div>
       <Title title={t('l2.title')} tag="P2" sub={t('l2.sub')} />
       <div className="grid gap-3.5 grid-cols-[repeat(auto-fit,minmax(210px,1fr))]">
         <StatTile color="#3f65ae" label={t('l2.kpi.open')} value={stats.open} sub={t('l2.kpi.openSub', { count: stats.high })} />
