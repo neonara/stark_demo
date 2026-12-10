@@ -34,7 +34,9 @@ export function PageHead({ sub, title }) {
 }
 
 /** « › » chevron that mirrors in RTL */
-export const Chev = ({ size = 16, className = '' }) => <Icon name="chevron" size={size} className={cx('rtl:-scale-x-100 opacity-70', className)} />;
+export const Chev = ({ className = '' }) => (
+  <span aria-hidden="true" className={cx('opacity-70', className)}><span className="rtl:hidden">›</span><span className="hidden rtl:inline">‹</span></span>
+);
 
 /** floating assistant button (white disc, sun ring) — bottom of the phone column, above the tabs */
 export function AssistantFab() {

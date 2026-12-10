@@ -33,7 +33,7 @@ export default function AssistantPage() {
     : m.text);
   const messages = c.chat.map((m) => ({
     id: m.id, from: m.from, node: body(m),
-    extra: m.link ? <Link href={`${HOME}/${m.link}`} className="block mt-2 text-[13px] font-bold">{t(`assistant.links.${m.link}`)} <Icon name="chevron" size={12} className="inline rtl:-scale-x-100" /></Link> : null,
+    extra: m.link ? <Link href={`${HOME}/${m.link}`} className="block mt-2 text-[13px] font-bold">{t(`assistant.links.${m.link}`)} <span aria-hidden="true" className="rtl-flip inline-block">›</span></Link> : null,
   }));
 
   const send = (text) => {

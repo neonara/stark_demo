@@ -28,9 +28,9 @@ const card = 'bg-white/[.62] border border-white/75 rounded-[18px] shadow-[0_8px
 const ddmm = (iso) => dmy(iso).slice(0, 5);
 
 /* eslint-disable @next/next/no-img-element */
-function Row({ icon, d, img, title, sub, trailing, onClick, danger = false, chevron = true }) {
+function Row({ icon, d, img, title, sub, trailing, onClick, danger = false, chevron = true, pressed }) {
   return (
-    <button type="button" onClick={onClick} className={cx('w-full flex items-center gap-3 px-3.5 py-[13px] min-h-[44px] text-start border-b border-ink/[.07] last:border-b-0', danger ? 'text-danger' : 'text-ink')}>
+    <button type="button" onClick={onClick} aria-pressed={pressed} className={cx('w-full flex items-center gap-3 px-3.5 py-[13px] min-h-[44px] text-start border-b border-ink/[.07] last:border-b-0', danger ? 'text-danger' : 'text-ink')}>
       <span className="w-9 h-9 rounded-[11px] bg-brand-soft flex items-center justify-center flex-none text-brand">
         {img ? <img src={img} alt="" className="w-[30px] mt-1.5" /> : <Icon d={d} size={18} className={danger ? 'text-danger' : ''} />}
       </span>
@@ -39,7 +39,7 @@ function Row({ icon, d, img, title, sub, trailing, onClick, danger = false, chev
         {sub ? <span className="text-[12px] text-muted">{sub}</span> : null}
       </span>
       {trailing}
-      {chevron ? <Icon name="chevron" size={14} className="text-[#9aa5ba] rtl:-scale-x-100 flex-none" /> : null}
+      {chevron ? <span aria-hidden="true" className="rtl-flip inline-block text-[13px] text-[#9aa5ba] flex-none">›</span> : null}
     </button>
   );
 }
@@ -86,7 +86,7 @@ export default function MorePage() {
     const join = () => { const o = acceptInvitation(); if (o) notify.success(t('org.joined', { name: o.name })); };
     const refuse = () => { const o = declineInvitation(); if (o) notify.info(t('org.declined', { name: o.name })); };
     const rows = [
-      ['lang', `${t('more.language')} · ${langName?.label}`], ['profile', t('org.account')], ['notif', t('more.notifications')], ['sessions', t('org.sessions')], ['logout', t('more.logout'), true],
+      ['lang', `${t('more.language')} · ${langName?.label}`], ['profile', t('org.account')], ['notif', t('more.notifications')], ['sessions', t('org.sessions')], ['logout', t('org.logout'), true],
     ];
     return (
       <>
@@ -112,7 +112,7 @@ export default function MorePage() {
                       <span className="block text-[12px] text-ink-2">{t('org.exploitant')} : {TECH_ORGS[o.id]?.exploitant}</span>
                       <span className="block text-[12px] text-muted">{o.pending ? t('org.today', { count: o.pending }) : t('org.noTask')}</span>
                     </span>
-                    {o.critical ? <span className="bg-danger text-white text-[11px] font-bold rounded-[10px] px-2 py-0.5">{t('org.critical', { count: o.critical })}</span> : null}
+                    {' '}{o.critical ? <span className="bg-danger text-white text-[11px] font-bold rounded-[10px] px-2 py-0.5">{t('org.critical', { count: o.critical })}</span> : null}
                   </label>
                 );
               })}
@@ -135,7 +135,7 @@ export default function MorePage() {
             {rows.map(([k, label, danger]) => (
               <button key={k} type="button" onClick={() => (k === 'logout' ? logout() : setModal(k))}
                 className={cx('flex justify-between items-center px-4 min-h-[52px] border-b border-line last:border-b-0 font-semibold text-start w-full', danger ? 'text-danger' : 'text-ink')}>
-                <span>{label}</span><Icon name="chevron" size={14} className="text-muted rtl:-scale-x-100" />
+                <span>{label}</span><span aria-hidden="true" className="rtl-flip inline-block text-muted">›</span>
               </button>
             ))}
           </nav>
@@ -157,7 +157,7 @@ export default function MorePage() {
             <strong className="text-[17px]">{data.profile.name}</strong>
             <span className="block text-[13px] text-muted">{tc('roles.technicien')} · <bdi dir="ltr">{data.profile.email}</bdi></span>
           </span>
-          <Icon name="chevron" size={14} className="text-[#9aa5ba] rtl:-scale-x-100" />
+          <span aria-hidden="true" className="rtl-flip inline-block text-[#9aa5ba]">›</span>
         </button>
 
         <Group title={t('more.work')}>
@@ -169,15 +169,9 @@ export default function MorePage() {
 
         <Group title={t('more.app')}>
           <Row d={P.bell} title={t('more.notifications')} sub={t('more.notificationsSub')} onClick={() => setModal('notif')} />
-          <Row d={P.lang} title={t('more.language')} sub={langName?.label} trailing={<span className="text-[13px] text-muted"><bdi>{langName?.short}</bdi></span>} onClick={() => setModal('lang')} />
-          <div className="flex items-center gap-3 px-3.5 py-[13px] min-h-[44px]">
-            <span className="w-9 h-9 rounded-[11px] bg-brand-soft flex items-center justify-center flex-none text-brand"><Icon d={P.down} size={18} /></span>
-            <span className="flex-1 min-w-0">
-              <strong className="block text-[15px] font-semibold">{t('more.offline')}</strong>
-              <span className="text-[12px] text-muted">{t('more.offlineSub', { time: data.prefs.offlineAt })}</span>
-            </span>
-            <Toggle checked={data.prefs.offline} onChange={(v) => setPref('offline', v)} label={t('more.offline')} className="data-[checked]:!bg-ok" />
-          </div>
+          <Row d={P.lang} title={t('more.language')} sub={langName?.label} trailing={<span className="text-[13px] text-muted">{langName?.short} ›</span>} chevron={false} onClick={() => setModal('lang')} />
+          <Row d={P.down} title={t('more.offline')} sub={t('more.offlineSub', { time: data.prefs.offlineAt })} pressed={data.prefs.offline} chevron={false} onClick={() => setPref('offline', !data.prefs.offline)}
+            trailing={<span aria-hidden="true" className={cx('relative inline-flex flex-none w-[44px] h-[26px] rounded-[13px] transition-colors', data.prefs.offline ? 'bg-ok' : 'bg-[#d5dcea]')}><span className={cx('absolute top-[3px] w-5 h-5 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,.2)] transition-all', data.prefs.offline ? 'start-[21px]' : 'start-[3px]')} /></span>} />
         </Group>
 
         <Group title={t('more.help')}>

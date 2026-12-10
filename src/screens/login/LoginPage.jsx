@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -26,6 +26,14 @@ export default function LoginPage() {
   const router = useRouter();
   const [etat] = useQueryParam('etat');
   const [show, setShow] = useState(false);
+  // the phone layout of the design has no « Afficher » button and no arrow: render them only from md up
+  const [wide, setWide] = useState(true);
+  useEffect(() => {
+    const m = window.matchMedia('(min-width: 768px)');
+    const f = () => setWide(m.matches);
+    f(); m.addEventListener('change', f);
+    return () => m.removeEventListener('change', f);
+  }, []);
   const preset = etat === 'erreur' ? { email: 'sana.ferchichi@exemple.tn', password: 'motdepasse' } : etat === 'suspendu' ? { email: 'karim.jebali@exemple.tn', password: 'motdepasse' } : { email: '', password: '' };
   const [submitError, setSubmitError] = useState(null);
   const { register, handleSubmit, formState: { errors } } = useForm({ defaultValues: preset, values: preset });
@@ -56,7 +64,7 @@ export default function LoginPage() {
           <input type={show ? 'text' : 'password'} autoComplete="current-password" aria-invalid={errors.password || invalid ? true : undefined} aria-required="true"
             className={cx('flex-1 h-12 border rounded-field text-[14px] font-normal bg-white ps-4 pe-[88px] max-md:pe-4', errors.password || invalid ? 'border-danger' : 'border-line')}
             {...register('password', { required: tc('form.required') })} />
-          <button type="button" onClick={() => setShow((s) => !s)} aria-pressed={show} className="absolute end-2 top-2 h-8 min-w-touch text-brand text-[13px] font-semibold max-md:hidden">{show ? t('hide') : t('show')}</button>
+          {wide ? <button type="button" onClick={() => setShow((s) => !s)} aria-pressed={show} className="absolute end-2 top-2 h-8 min-w-touch text-brand text-[13px] font-semibold">{show ? t('hide') : t('show')}</button> : null}
         </span>
         {errors.password ? <span role="alert" className="text-[12px] font-semibold text-danger">{errors.password.message}</span> : null}
       </label>
@@ -65,7 +73,7 @@ export default function LoginPage() {
         <button type="button" onClick={() => notify.info(t('forgotToast'))} className="font-semibold underline text-brand min-h-touch max-md:order-3 max-md:self-center">{t('forgot')}</button>
       </div>
       <button type="submit" className="h-[52px] rounded-field bg-brand hover:bg-brand-dark text-white text-[15px] font-bold flex items-center justify-center gap-2 cursor-pointer max-md:order-2">
-        {t('submit')} <span className="rtl-flip max-md:hidden" aria-hidden="true">→</span>
+        {t('submit')}{wide ? <> <span className="rtl-flip" aria-hidden="true">→</span></> : null}
       </button>
     </form>
   );

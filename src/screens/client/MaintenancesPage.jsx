@@ -60,10 +60,10 @@ export default function MaintenancesPage() {
               <span className="text-[10px] opacity-75"><bdi>{d.month} {d.year}</bdi></span>
             </span>
             <span className="flex-1 leading-[1.35]">
-              <span className="block font-bold">{t(h.titleKey)}</span>
+              <span id={`mh-${h.id}`} className="block font-bold">{t(h.titleKey)}</span>
               <span className="text-[12px] text-white/[.72]">{h.tech ? <>{h.tech} · </> : null}{t(h.noteKey)}</span>
             </span>
-            <button type="button" onClick={() => setReport(h)} aria-label={t('maint.reportOf', { title: t(h.titleKey), date: dmy(h.date) })}
+            <button type="button" onClick={() => setReport(h)} aria-describedby={`mh-${h.id}`}
               className="min-h-[44px] px-1 text-[12px] font-bold text-sun">{t('maint.report')}</button>
           </article>
         );

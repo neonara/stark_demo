@@ -35,10 +35,10 @@ export default function HomePage() {
   return (
     <>
       <div className="flex items-center justify-between gap-3">
-        <DropMenu label={t('home.switcher')} items={[{ heading: t('home.myInstallations') }, ...switcher]} anchor="bottom start"
+        <DropMenu items={[{ heading: t('home.myInstallations') }, ...switcher]} anchor="bottom start"
           triggerClassName={cx('flex items-center gap-2 text-white font-semibold text-[13px] px-3.5 py-2 min-h-[44px] rounded-2xl', glass)}
           trigger={<>{active.name} <span className="opacity-70">{t('home.switcherSuffix', { count })}</span></>} />
-        <NotificationBell role="client" tone="dark" />
+        <NotificationBell role="client" tone="dark" ariaLabel={t('home.bellAria', { count: 1 })} />
       </div>
 
       <div className="pt-[26px] px-1 pb-1.5">

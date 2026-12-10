@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
-import { AiAnswer, Notice, Icon, notify } from '@/components/ui';
+import { AiAnswer, Notice, notify } from '@/components/ui';
 import { cx } from '@/components/ui/cx';
 import { fmtTime } from '@/lib/format';
 import { requestTechnician, resolveRequest } from '@/mocks/client';
@@ -25,7 +25,7 @@ export default function AlertPage() {
   return (
     <>
       <Link href={HOME} className="self-start !text-white no-underline font-semibold text-[14px] min-h-[44px] flex items-center gap-1">
-        <Icon name="chevron" size={16} className="rotate-180 rtl:rotate-0" />{t('alert.back')}
+        <span aria-hidden="true" className="rtl-flip">‹</span> {t('alert.back')}
       </Link>
 
       <section className="bg-white/10 border border-sun/[.55] rounded-[24px] p-5 flex flex-col gap-2.5">
