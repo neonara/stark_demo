@@ -262,7 +262,8 @@
    "addFirst": "+ Add my first REPORT",
    "later": "No bill at hand? You can add it later.",
    "realLater": "You will be able to compare it with the estimate once the first period is over, after {{date}}."
-  }
+  },
+  "addLocked": "Add"
  },
  "report": {
   "title": "Add a REPORT",

@@ -215,7 +215,7 @@
   "tileUsed": "Utilisé chez vous",
   "tileSent": "Envoyé au réseau",
   "tileBought": "Acheté à la STEG",
-  "estimated": "estimé",
+  "estimated": "estimées",
   "produced": "produit",
   "consumed": "consommé",
   "estimatedNote": "Pointillés : valeurs estimées ({{days}})",
@@ -246,7 +246,7 @@
   "monoShort": "monophasé",
   "measures": "Mesures",
   "limits": "{{curves}} courbes sur {{maxCurves}} · {{units}} unités sur {{maxUnits}}",
-  "searchMeasure": "Rechercher une mesure",
+  "searchMeasure": "⌕ Rechercher une mesure",
   "limitReached": "Limite atteinte : 6 courbes et 2 unités au maximum",
   "phase": "Phase",
   "monoNote": "Installation monophasée : pas de détail par phase.",
@@ -341,6 +341,19 @@
   "groupHead": {
    "inverter": "Onduleur · Growatt",
    "meter": "Compteur · PZEM"
+  },
+  "limitUnits": "Deux unités au maximum : retirez une mesure",
+  "limitCurves": "6 courbes au maximum",
+  "chartAriaMissing": "Courbes sur {{span}}, avec des données manquantes depuis {{time}}",
+  "chartAriaOk": "Courbes sur {{span}}",
+  "chartAriaShort": "Courbe sur {{span}}, données manquantes depuis {{time}}",
+  "span": {
+   "hour": "1 heure",
+   "24h": "24 heures",
+   "7d": "7 jours",
+   "30d": "30 jours",
+   "12m": "12 mois",
+   "custom": "la période choisie"
   }
  }
 }

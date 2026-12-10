@@ -1,292 +1,294 @@
 {
- "app": {
-  "name": "STARK Renewable Energy",
-  "tagline": "RENEWABLE ENERGY"
- },
- "roles": {
-  "superAdmin": "Super Admin",
-  "admin": "Client admin",
-  "exploitant": "Operator",
-  "installateur": "Installer",
-  "technicien": "Technician",
-  "client": "End customer",
-  "platform": "Platform"
- },
- "nav": {
-  "super-admin": {
-   "dashboard": "Dashboard",
-   "energy": "Energy",
-   "organisations": "Organisations",
-   "sources": "Measurement sources",
-   "bills": "Estimated bills",
-   "referentials": "Reference data",
-   "support": "Level 2 support",
-   "ai": "AI and subcontractors",
-   "access": "Access history",
-   "audit": "Audit log"
+  "app": {
+    "name": "STARK Renewable Energy",
+    "tagline": "RENEWABLE ENERGY"
   },
-  "admin": {
-   "dashboard": "Dashboard",
-   "energy": "Energy",
-   "sites": "Sites",
-   "users": "Users",
-   "tickets": "Tickets and alarms",
-   "interventions": "Interventions",
-   "planning": "Commissioning / maintenance schedule",
-   "bills": "Bills to validate",
-   "reports": "Reports",
-   "support": "Support",
-   "ai": "My organisation’s AI",
-   "access": "Access history",
-   "audit": "Audit log",
-   "organisation": "My organisation",
-   "explorer": "Data explorer"
+  "roles": {
+    "superAdmin": "Super Admin",
+    "admin": "Client admin",
+    "exploitant": "Operator",
+    "installateur": "Installer",
+    "technicien": "Technician",
+    "client": "End customer",
+    "platform": "Platform"
   },
-  "exploitant": {
-   "dashboard": "Dashboard",
-   "energy": "Energy",
-   "sites": "Sites",
-   "team": "My team",
-   "tickets": "Tickets and alarms",
-   "interventions": "Interventions",
-   "planning": "Commissioning / maintenance schedule",
-   "mesValidation": "Commissioning validation",
-   "bills": "Bills to validate",
-   "dataControl": "Data control",
-   "reports": "Reports",
-   "access": "Access history",
-   "support": "Support"
+  "nav": {
+    "super-admin": {
+      "dashboard": "Dashboard",
+      "energy": "Energy",
+      "organisations": "Organisations",
+      "sources": "Measurement sources",
+      "bills": "Estimated bills",
+      "referentials": "Reference data",
+      "support": "Level 2 support",
+      "ai": "AI and subcontractors",
+      "access": "Access history",
+      "audit": "Audit log"
+    },
+    "admin": {
+      "dashboard": "Dashboard",
+      "energy": "Energy",
+      "sites": "Sites",
+      "users": "Users",
+      "tickets": "Tickets and alarms",
+      "interventions": "Interventions",
+      "planning": "Commissioning / maintenance schedule",
+      "bills": "Bills to validate",
+      "reports": "Reports",
+      "support": "Support",
+      "ai": "My organisation’s AI",
+      "access": "Access history",
+      "audit": "Audit log",
+      "organisation": "My organisation",
+      "explorer": "Data explorer"
+    },
+    "exploitant": {
+      "dashboard": "Dashboard",
+      "energy": "Energy",
+      "sites": "Sites",
+      "team": "My team",
+      "tickets": "Tickets and alarms",
+      "interventions": "Interventions",
+      "planning": "Commissioning / maintenance schedule",
+      "mesValidation": "Commissioning validation",
+      "bills": "Bills to validate",
+      "dataControl": "Data control",
+      "reports": "Reports",
+      "access": "Access history",
+      "support": "Support"
+    },
+    "installateur": {
+      "dashboard": "Dashboard",
+      "clients": "My customers",
+      "sites": "Sites",
+      "commissioning": "Commissioning",
+      "tickets": "Tickets",
+      "planning": "Schedule",
+      "energy": "Energy",
+      "reports": "Reports",
+      "support": "Support"
+    },
+    "technicien": {
+      "today": "Today",
+      "alarms": "Alarms",
+      "planning": "Schedule",
+      "sites": "Sites",
+      "more": "More"
+    },
+    "client": {
+      "home": "Home",
+      "energy": "Energy",
+      "bill": "Bill",
+      "requests": "Requests",
+      "account": "Account"
+    },
+    "mainMenu": "Main menu",
+    "navigation": "Navigation",
+    "skip": "Skip to content",
+    "expert": {}
   },
-  "installateur": {
-   "dashboard": "Dashboard",
-   "clients": "My customers",
-   "sites": "Sites",
-   "commissioning": "Commissioning",
-   "tickets": "Tickets",
-   "planning": "Schedule",
-   "energy": "Energy",
-   "reports": "Reports",
-   "support": "Support"
+  "header": {
+    "live": "Live",
+    "expertMode": "Expert mode",
+    "beta": "BETA",
+    "expertEnable": "Enable expert mode",
+    "expertDisable": "Expert mode on. Back to simple mode",
+    "expertOnToast": "Expert mode on: the data explorer is available.",
+    "expertOffToast": "Back to simple mode.",
+    "language": "Language: {{lang}}. Change language",
+    "languageMenu": "Choose language",
+    "languageSaved": "Language saved: {{lang}}",
+    "languageRules": "Language and writing-direction rules",
+    "notifications": "Notifications",
+    "notificationsUnread_one": "Notifications, {{count}} unread",
+    "notificationsUnread_other": "Notifications, {{count}} unread",
+    "notificationsNone": "Notifications, none unread",
+    "markAllRead": "Mark all as read",
+    "all": "All",
+    "unread": "Unread ({{count}})",
+    "seeAllAlerts": "See all alerts",
+    "notificationSettings": "Notification settings",
+    "noNotifications": "No notifications for now.",
+    "noUnread": "You’re all caught up.",
+    "account": "Account menu for {{name}}",
+    "signOut": "Sign out",
+    "signedOut": "You have been signed out.",
+    "demoStates": "Page states (demo)",
+    "resetData": "Reset sample data",
+    "resetDone": "Sample data reset.",
+    "allOrgs": "All organisations",
+    "org": "Organisation",
+    "orgPicker": "Change organisation: {{org}}",
+    "trial_one": "Free trial: {{count}} day left",
+    "trial_other": "Free trial: {{count}} days left",
+    "readOnlyBadge": "Read-only account",
+    "dateAria": "Today’s date",
+    "openMenu": "Open menu",
+    "assistant": "STARK assistant",
+    "search": "Search",
+    "searchPh": "Search for an organisation, a site…"
   },
-  "technicien": {
-   "today": "Today",
-   "alarms": "Alarms",
-   "planning": "Schedule",
-   "sites": "Sites",
-   "more": "More"
+  "banner": {
+    "lastDayTitle": "Last day of the trial.",
+    "lastDayBody": "Without activation, your account becomes read-only tomorrow.",
+    "daysTitle": "Free trial.",
+    "daysBody_one": "{{count}} day left before the account becomes read-only.",
+    "daysBody_other": "{{count}} days left before the account becomes read-only.",
+    "readOnlyTitle": "Read-only account.",
+    "readOnlyBody": "You can view and export your data but can no longer change anything. Only STARK can change this status; contact support.",
+    "contact": "Contact STARK ›"
   },
-  "client": {
-   "home": "Home",
-   "energy": "Energy",
-   "bill": "Bill",
-   "requests": "Requests",
-   "account": "Account"
-  },
-  "mainMenu": "Main menu",
-  "navigation": "Navigation",
-  "skip": "Skip to content",
-  "expert": {}
- },
- "header": {
-  "live": "Live",
-  "expertMode": "Expert mode",
-  "beta": "BETA",
-  "expertEnable": "Enable expert mode",
-  "expertDisable": "Expert mode on. Back to simple mode",
-  "expertOnToast": "Expert mode on: the data explorer is available.",
-  "expertOffToast": "Back to simple mode.",
-  "language": "Language: {{lang}}. Change language",
-  "languageMenu": "Choose language",
-  "languageSaved": "Language saved: {{lang}}",
-  "languageRules": "Language and writing-direction rules",
-  "notifications": "Notifications",
-  "notificationsUnread_one": "Notifications, {{count}} unread",
-  "notificationsUnread_other": "Notifications, {{count}} unread",
-  "notificationsNone": "Notifications, none unread",
-  "markAllRead": "Mark all as read",
-  "all": "All",
-  "unread": "Unread ({{count}})",
-  "seeAllAlerts": "See all alerts",
-  "notificationSettings": "Notification settings",
-  "noNotifications": "No notifications for now.",
-  "noUnread": "You’re all caught up.",
-  "account": "Account menu for {{name}}",
-  "signOut": "Sign out",
-  "signedOut": "You have been signed out.",
-  "demoStates": "Page states (demo)",
-  "resetData": "Reset sample data",
-  "resetDone": "Sample data reset.",
-  "allOrgs": "All organisations",
-  "org": "Organisation",
-  "orgPicker": "Change organisation: {{org}}",
-  "trial_one": "Free trial: {{count}} day left",
-  "trial_other": "Free trial: {{count}} days left",
-  "readOnlyBadge": "Read-only account",
-  "dateAria": "Today’s date",
-  "openMenu": "Open menu",
-  "assistant": "STARK assistant"
- },
- "banner": {
-  "lastDayTitle": "Last day of the trial.",
-  "lastDayBody": "Without activation, your account becomes read-only tomorrow.",
-  "daysTitle": "Free trial.",
-  "daysBody_one": "{{count}} day left before the account becomes read-only.",
-  "daysBody_other": "{{count}} days left before the account becomes read-only.",
-  "readOnlyTitle": "Read-only account.",
-  "readOnlyBody": "You can view and export your data but can no longer change anything. Only STARK can change this status; contact support.",
-  "contact": "Contact STARK ›"
- },
- "readOnly": "Read-only account",
- "actions": {
-  "export": "Export",
-  "cancel": "Cancel",
-  "save": "Save",
-  "confirm": "Confirm",
-  "close": "Close",
-  "search": "Search",
-  "retry": "Try again",
-  "back": "Back",
-  "next": "Next",
-  "previous": "Previous",
-  "apply": "Apply",
-  "reset": "Reset",
-  "moreActions": "Actions for {{name}}",
-  "open": "Open",
-  "all": "All",
-  "yes": "Yes",
-  "no": "No",
-  "done": "Done.",
-  "saved": "Changes saved.",
-  "loading": "Loading…"
- },
- "export": {
-  "csv": "CSV",
-  "excel": "Excel (.xlsx)",
-  "pdf": "PDF",
-  "csvHint": "Raw data, « ; » separator",
-  "excelHint": "Formatted spreadsheet",
-  "pdfHint": "Document ready to share",
-  "note": "The export follows your filters and perimeter. A missing measurement stays an empty cell, never 0. The export is recorded in the audit log.",
-  "csvDone": "CSV export downloaded: {{file}}",
-  "serverPrepared": "{{format}} export prepared by the server: you will get the file as soon as it is ready."
- },
- "table": {
-  "rows": "{{from}}–{{to}} of {{total}}",
-  "sortBy": "Sort by {{col}}",
-  "prevPage": "Previous page",
-  "nextPage": "Next page",
-  "page": "Page {{n}}",
-  "empty": "No result for this filter",
-  "emptyHint": "Try “All” to see the whole list again.",
-  "search": "Search",
-  "missing": "Missing data"
- },
- "form": {
-  "required": "This field is required",
-  "email": "Enter a valid e-mail address",
-  "minLength": "At least {{count}} characters",
-  "number": "Enter a valid number",
-  "positive": "The value must be greater than 0",
-  "phone": "Enter a valid phone number",
-  "reason": "A reason is required",
-  "errorsSummary_one": "{{count}} field to fix",
-  "errorsSummary_other": "{{count}} fields to fix"
- },
- "ai": {
-  "generated": "Generated by AI",
-  "verify": "To be checked before any decision",
-  "human": "Talk to a human",
-  "humanDone": "Your request was passed to the STARK team. A human will reply.",
-  "noAction": "The assistant takes no technical action on your behalf."
- },
- "pwa": {
-  "title": "Install the app",
-  "body": "Add STARK to your home screen to open it like an app.",
-  "install": "Install the app",
-  "later": "Later",
-  "ios": "On iPhone: tap Share, then “Add to Home Screen”.",
-  "installed": "App installed."
- },
- "offline": {
-  "title": "You are offline",
-  "body": "Pages you already opened stay available. Personal data is never kept offline: reconnect to see it.",
-  "retry": "Try again",
-  "login": "Go to sign in"
- },
- "notFound": {
-  "title": "Page not found",
-  "body": "This page does not exist or is not available for your role.",
-  "home": "Back to sign in"
- },
- "states": {
-  "default": "Normal view",
-  "empty": "Empty (first time)",
-  "loading": "Loading",
-  "error": "Error",
   "readOnly": "Read-only account",
-  "waiting": "Waiting for validation",
-  "compared": "Compared with the real bill",
-  "org": "Organisation picker"
- },
- "titles": {
-  "newOrganisation": "Create an organisation",
-  "organisation": "Organisation file",
-  "siteFile": "Site file",
-  "newSite": "Create a site",
-  "intervention": "Intervention",
-  "explorer": "Data explorer",
-  "expertRules": "Expert mode",
-  "languages": "Languages and writing direction",
-  "addReport": "Add a CARRY-OVER",
-  "maintenances": "Maintenance",
-  "alert": "Alert",
-  "assistant": "Assistant"
- },
- "notif": {
-  "critical": {
-   "title": "Critical alarm · Maison Korba",
-   "text": "Inverter insulation fault. Ticket not assigned.",
-   "when": "2 h 14 ago"
+  "actions": {
+    "export": "Export",
+    "cancel": "Cancel",
+    "save": "Save",
+    "confirm": "Confirm",
+    "close": "Close",
+    "search": "Search",
+    "retry": "Try again",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "apply": "Apply",
+    "reset": "Reset",
+    "moreActions": "Actions for {{name}}",
+    "open": "Open",
+    "all": "All",
+    "yes": "Yes",
+    "no": "No",
+    "done": "Done.",
+    "saved": "Changes saved.",
+    "loading": "Loading…"
+  },
+  "export": {
+    "csv": "CSV",
+    "excel": "Excel (.xlsx)",
+    "pdf": "PDF",
+    "csvHint": "Raw data, « ; » separator",
+    "excelHint": "Formatted spreadsheet",
+    "pdfHint": "Document ready to share",
+    "note": "The export follows your filters and perimeter. A missing measurement stays an empty cell, never 0. The export is recorded in the audit log.",
+    "csvDone": "CSV export downloaded: {{file}}",
+    "serverPrepared": "{{format}} export prepared by the server: you will get the file as soon as it is ready."
+  },
+  "table": {
+    "rows": "{{from}}–{{to}} of {{total}}",
+    "sortBy": "Sort by {{col}}",
+    "prevPage": "Previous page",
+    "nextPage": "Next page",
+    "page": "Page {{n}}",
+    "empty": "No result for this filter",
+    "emptyHint": "Try “All” to see the whole list again.",
+    "search": "Search",
+    "missing": "Missing data"
+  },
+  "form": {
+    "required": "This field is required",
+    "email": "Enter a valid e-mail address",
+    "minLength": "At least {{count}} characters",
+    "number": "Enter a valid number",
+    "positive": "The value must be greater than 0",
+    "phone": "Enter a valid phone number",
+    "reason": "A reason is required",
+    "errorsSummary_one": "{{count}} field to fix",
+    "errorsSummary_other": "{{count}} fields to fix"
+  },
+  "ai": {
+    "generated": "Generated by AI",
+    "verify": "To be checked before any decision",
+    "human": "Talk to a human",
+    "humanDone": "Your request was passed to the STARK team. A human will reply.",
+    "noAction": "The assistant takes no technical action on your behalf."
+  },
+  "pwa": {
+    "title": "Install the app",
+    "body": "Add STARK to your home screen to open it like an app.",
+    "install": "Install the app",
+    "later": "Later",
+    "ios": "On iPhone: tap Share, then “Add to Home Screen”.",
+    "installed": "App installed."
   },
   "offline": {
-   "title": "Villa Hammamet offline",
-   "text": "No measurement since 11:35. Intervention today 14:00.",
-   "when": "3 h ago"
+    "title": "You are offline",
+    "body": "Pages you already opened stay available. Personal data is never kept offline: reconnect to see it.",
+    "retry": "Try again",
+    "login": "Go to sign in"
   },
-  "bills": {
-   "title": "5 bills to validate",
-   "text": "November estimated bills are ready.",
-   "when": "Today, 06:00"
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page does not exist or is not available for your role.",
+    "home": "Back to sign in"
   },
-  "mes": {
-   "title": "Commissioning validated",
-   "text": "Atelier Menzel Temime, by Med Trabelsi.",
-   "when": "Yesterday, 11:15"
+  "states": {
+    "default": "Normal view",
+    "empty": "Empty (first time)",
+    "loading": "Loading",
+    "error": "Error",
+    "readOnly": "Read-only account",
+    "waiting": "Waiting for validation",
+    "compared": "Compared with the real bill",
+    "org": "Organisation picker"
   },
-  "support": {
-   "title": "STARK support reply",
-   "text": "Your request SUP-2026-0185 has been handled.",
-   "when": "Yesterday, 17:30"
+  "titles": {
+    "newOrganisation": "Create an organisation",
+    "organisation": "Organisation file",
+    "siteFile": "Site file",
+    "newSite": "Create a site",
+    "intervention": "Intervention",
+    "explorer": "Data explorer",
+    "expertRules": "Expert mode",
+    "languages": "Languages and writing direction",
+    "addReport": "Add a CARRY-OVER",
+    "maintenances": "Maintenance",
+    "alert": "Alert",
+    "assistant": "Assistant"
   },
-  "trials": {
-   "title": "Trials to follow",
-   "text": "4 organisations end their trial within 5 days, including Cap Bon Énergie tomorrow.",
-   "when": "Today, 08:00"
-  },
-  "source": {
-   "title": "Measurement source in fault",
-   "text": "A source has not answered since 11:35 (Villa Hammamet).",
-   "when": "3 h ago"
-  },
-  "support2": {
-   "title": "Level 2 support request",
-   "text": "A request was escalated by Cap Bon Énergie.",
-   "when": "Yesterday, 17:30"
-  },
-  "clientBill": {
-   "title": "Your estimate is ready",
-   "text": "Estimated STEG bill for November–December.",
-   "when": "Today, 06:00"
+  "notif": {
+    "critical": {
+      "title": "Critical alarm · Maison Korba",
+      "text": "Inverter insulation fault. Ticket not assigned.",
+      "when": "2 h 14 ago"
+    },
+    "offline": {
+      "title": "Villa Hammamet offline",
+      "text": "No measurement since 11:35. Intervention today 14:00.",
+      "when": "3 h ago"
+    },
+    "bills": {
+      "title": "5 bills to validate",
+      "text": "November estimated bills are ready.",
+      "when": "Today, 06:00"
+    },
+    "mes": {
+      "title": "Commissioning validated",
+      "text": "Atelier Menzel Temime, by Med Trabelsi.",
+      "when": "Yesterday, 11:15"
+    },
+    "support": {
+      "title": "STARK support reply",
+      "text": "Your request SUP-2026-0185 has been handled.",
+      "when": "Yesterday, 17:30"
+    },
+    "trials": {
+      "title": "Trials to follow",
+      "text": "4 organisations end their trial within 5 days, including Cap Bon Énergie tomorrow.",
+      "when": "Today, 08:00"
+    },
+    "source": {
+      "title": "Measurement source in fault",
+      "text": "A source has not answered since 11:35 (Villa Hammamet).",
+      "when": "3 h ago"
+    },
+    "support2": {
+      "title": "Level 2 support request",
+      "text": "A request was escalated by Cap Bon Énergie.",
+      "when": "Yesterday, 17:30"
+    },
+    "clientBill": {
+      "title": "Your estimate is ready",
+      "text": "Estimated STEG bill for November–December.",
+      "when": "Today, 06:00"
+    }
   }
- }
 }

@@ -47,7 +47,8 @@
       "prod": "Production aujourd'hui",
       "last": "Dernière mesure",
       "quality": "Données"
-    }
+    },
+    "actionsCol": "Actions"
   },
   "csv": {
     "city": "Ville",
@@ -239,7 +240,8 @@
       "full": "Plein écran",
       "exitFull": "Quitter le plein écran",
       "ariaPlan": "Carte : {{name}}, vue plan",
-      "ariaSat": "Vue satellite : toiture de {{name}} avec ses panneaux"
+      "ariaSat": "Vue satellite : toiture de {{name}} avec ses panneaux",
+      "ariaPlanSea": "Carte : {{name}}, {{street}}, à {{dist}} m de la mer"
     },
     "sources": "Sources de mesure",
     "noSources": "Aucune source de mesure",
@@ -355,7 +357,8 @@
     },
     "gapJoin": "{{a}}, et {{b}}",
     "phases": "Les 3 phases sont présentes.",
-    "inverterFault": "Défaut d’isolement signalé depuis 12:33. Un ticket critique est ouvert."
+    "inverterFault": "Défaut d’isolement signalé depuis 12:33. Un ticket critique est ouvert.",
+    "dialogLabel": "Résultat de la vérification"
   },
   "tech": {
     "title": "Mes sites",
@@ -372,6 +375,9 @@
     "file": "Fiche du site",
     "routeToast": "Itinéraire vers {{name}} ouvert dans votre application de cartes.",
     "emptyTitle": "Aucun site affecté",
-    "emptyHint": "Vous n’avez aucun site affecté dans « {{org}} ». Changez d’organisation depuis l’onglet Plus."
+    "emptyHint": "Vous n’avez aucun site affecté dans « {{org}} ». Changez d’organisation depuis l’onglet Plus.",
+    "others_zero": "Sites de {{org}} sur lesquels vous intervenez · aucun autre site",
+    "others_one": "Sites de {{org}} sur lesquels vous intervenez · {{count}} autre site",
+    "others_other": "Sites de {{org}} sur lesquels vous intervenez · {{count}} autres sites"
   }
 }

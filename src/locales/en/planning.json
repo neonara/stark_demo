@@ -169,7 +169,8 @@
   "availability": "Site availability",
   "dailyExport": "Daily measurements export",
   "monthlyShort": "Monthly summary",
-  "availabilityShort": "Availability"
+  "availabilityShort": "Availability",
+  "phase3Full": "Phase 3 not responding"
  },
  "reports": {
   "title": "Reports",

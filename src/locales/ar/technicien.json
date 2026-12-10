@@ -110,7 +110,8 @@
   "back": "الرجوع إلى المزيد",
   "switched": "المؤسسة النشطة: {{name}}",
   "joined": "لقد انضممت إلى {{name}}.",
-  "declined": "تم رفض دعوة {{name}}."
+  "declined": "تم رفض دعوة {{name}}.",
+  "logout": "تسجيل الخروج"
  },
  "availability": {
   "reasons": {

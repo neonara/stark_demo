@@ -237,7 +237,8 @@
     "context": "السياق",
     "noteSaved": "تم حفظ الملاحظة الداخلية.",
     "replySent": "تم إرسال الرد إلى {{org}}.",
-    "statusChanged": "{{id}}: الحالة «{{status}}»."
+    "statusChanged": "{{id}}: الحالة «{{status}}».",
+    "crumb": "الدعم › دعم المستوى 2"
   },
   "l2seed": {
     "l0142": {

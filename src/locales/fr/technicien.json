@@ -86,7 +86,8 @@
   "back": "Retour à Plus",
   "switched": "Organisation active : {{name}}",
   "joined": "Vous avez rejoint {{name}}.",
-  "declined": "Invitation de {{name}} refusée."
+  "declined": "Invitation de {{name}} refusée.",
+  "logout": "Déconnexion"
  },
  "availability": {
   "reasons": {

@@ -169,7 +169,8 @@
   "availability": "توفّر المواقع",
   "dailyExport": "تصدير القياسات اليومية",
   "monthlyShort": "الحصيلة الشهرية",
-  "availabilityShort": "التوفّر"
+  "availabilityShort": "التوفّر",
+  "phase3Full": "المرحلة 3 لا تستجيب"
  },
  "reports": {
   "title": "التقارير",

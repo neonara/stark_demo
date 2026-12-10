@@ -1,0 +1,633 @@
+{
+ "common": {
+  "excelHint": "Formatted workbook, one sheet per site",
+  "perPage": "{{count}} per page",
+  "prev": "Previous page",
+  "next": "Next page",
+  "page": "Page {{n}}"
+ },
+ "dayCount_one": "{{count}} day",
+ "dayCount_other": "{{count}} days",
+ "dayUnit_one": "day",
+ "dayUnit_other": "days",
+ "status": {
+  "trial": "Trial",
+  "active": "Active",
+  "read-only": "Read-only",
+  "suspended": "Suspended"
+ },
+ "series": {
+  "production": "Production",
+  "consumption": "Consumption",
+  "selfConsumption": "Self-consumption"
+ },
+ "dash": {
+  "title": "Super Admin dashboard",
+  "sub": "Platform-wide view of STARK · {{date}}",
+  "period": "Period",
+  "lastDays_one": "Last {{count}} day",
+  "lastDays_other": "Last {{count}} days",
+  "create": "+ Create an organisation",
+  "kpi": {
+   "active": "Active organisations",
+   "activeSub": "out of {{total}} created",
+   "sites": "Monitored sites",
+   "sitesSub": "{{online}} online · {{offline}} offline",
+   "production_one": "Production {{count}} day",
+   "production_other": "Production {{count}} days",
+   "productionSub": "all organisations",
+   "trials": "Trials ≤ 5 days",
+   "trialsTomorrow_one": "{{count}} ending tomorrow",
+   "trialsTomorrow_other": "{{count}} ending tomorrow",
+   "trialsSub": "to activate or extend"
+  },
+  "chart": {
+   "title": "Global production and consumption",
+   "period": "Chart period",
+   "jour": "Day",
+   "semaine": "Week",
+   "mois": "Month",
+   "annee": "Year",
+   "aria": {
+    "day": "Daily curve per quarter-hour up to 2:45 pm: production up to about 540 kWh, consumption between 160 and 230 kWh",
+    "week": "Production, consumption and self-consumption per day over the week; the current day is not counted",
+    "month": "Production, consumption and self-consumption per day over 30 days; the current day is not counted",
+    "year": "Production, consumption and self-consumption per month in 2026; December is in progress"
+   },
+   "caption": {
+    "day": "kWh per quarter-hour · all organisations · now 14:47",
+    "week": "kWh per day · all organisations · 07/12 (current day) is not counted",
+    "month": "kWh per day · all organisations · 07/12 (current day) is not counted",
+    "year": "kWh per month · all organisations · December in progress, not counted"
+   },
+   "analyse": "Analyse in Energy ›"
+  },
+  "byStatus": "Organisations by status",
+  "donutAria": "{{total}} organisations: {{trial}} on trial, {{active}} active, {{ro}} read-only, {{susp}} suspended",
+  "orgsWord": "organisations",
+  "activity": "Recent activity",
+  "seeAll": "See all →",
+  "act": {
+   "orgCreated": "New organisation",
+   "orgCreatedDetail": "{{who}} · {{count}}-day trial",
+   "trialExtended": "Trial extended",
+   "trialExtendedDetail": "{{who}} · +{{count}} days",
+   "userInvited": "User invited",
+   "siteOffline": "Site offline",
+   "orgActivated": "Organisation activated",
+   "statusChanged": "Status changed"
+  },
+  "hoursAgo": "{{n}} h ago",
+  "hoursMinAgo": "{{h}} h {{m}} ago",
+  "yesterdayAt": "yesterday, {{at}}",
+  "justNow": "just now",
+  "orgs": "Organisations",
+  "allOrgs": "See all organisations →",
+  "actions": "Actions",
+  "manage": "Manage",
+  "expired": "expired",
+  "collect": {
+   "title": "Collection status",
+   "growatt": "Growatt inverter API",
+   "operational": "Operational",
+   "pzem": "PZEM meters",
+   "connected": "{{n}} / {{total}} connected",
+   "calc": "Energy calculations",
+   "operationalPl": "Operational",
+   "last": "Last collection",
+   "offlineTitle": "sites offline",
+   "offlineSub_one": "of which {{count}} for more than 24 h ›",
+   "offlineSub_other": "of which {{count}} for more than 24 h ›"
+  },
+  "followTitle": "Trials to follow",
+  "followText_one": "{{count}} organisation ends its trial within the next 5 days, including {{name}} tomorrow.",
+  "followText_other": "{{count}} organisations end their trial within the next 5 days, including {{name}} tomorrow.",
+  "followTextNoTomorrow_one": "{{count}} organisation ends its trial within the next 5 days.",
+  "followTextNoTomorrow_other": "{{count}} organisations end their trial within the next 5 days.",
+  "seeTrials": "See the trials →"
+ },
+ "orgs": {
+  "title": "Organisations",
+  "tabAll": "All",
+  "filterStatus": "Filter by status",
+  "search": "Search",
+  "searchPh": "Search an organisation, an e-mail…",
+  "type": "Type",
+  "all": "All",
+  "gov": "Governorate",
+  "allGov": "All",
+  "trialEnd": "Trial end",
+  "within_one": "Within {{count}} day",
+  "within_other": "Within {{count}} days",
+  "expired": "Expired",
+  "cols": {
+   "org": "Organisation",
+   "status": "Status",
+   "trial": "Trial",
+   "admin": "Main admin",
+   "sites": "Sites",
+   "users": "Users",
+   "prod30": "Production 30 d",
+   "created": "Created on",
+   "type": "Type",
+   "actions": "Actions"
+  },
+  "csvEmail": "Admin e-mail",
+  "invitePending": "Invitation pending",
+  "daysLeft_one": "{{count}} d left",
+  "daysLeft_other": "{{count}} d left",
+  "expiredOn": "Expired on {{date}}",
+  "actionsFor": "Actions for {{name}}"
+ },
+ "orgMenu": {
+  "open": "Open the file",
+  "extend": "Extend the trial",
+  "activate": "Activate the organisation",
+  "resend": "Resend the invitation",
+  "resent": "Invitation resent to {{email}}.",
+  "accessLog": "See the access log",
+  "readOnly": "Switch to read-only",
+  "suspend": "Suspend the organisation",
+  "reactivate": "Reactivate the organisation"
+ },
+ "modal": {
+  "cancel": "Cancel",
+  "days": "Number of days",
+  "daysRange": "Between 1 and 60 days.",
+  "newEnd": "New trial end: {{date}}",
+  "reason": "Reason",
+  "reasonPlaceholder": "Explain why the status is changing",
+  "reasonMin": "The reason is required (10 characters minimum).",
+  "inform": "Inform the administrator by e-mail",
+  "extend": {
+   "title": "Extend the trial of {{name}}",
+   "desc": "The organisation stays on trial with all its features. The administrator will be told the new date.",
+   "submit": "Extend the trial"
+  },
+  "activate": {
+   "title": "Activate {{name}}",
+   "desc": "The free trial ends: the organisation becomes Active with all its features. No online payment.",
+   "submit": "Activate"
+  },
+  "readOnly": {
+   "title": "Switch {{name}} to read-only",
+   "desc": "Users can view their data but can no longer change anything. Write controls stay visible and disabled.",
+   "submit": "Switch to read-only"
+  },
+  "suspend": {
+   "title": "Suspend {{name}}",
+   "desc": "The organisation’s users can no longer sign in. Data is kept.",
+   "submit": "Suspend"
+  },
+  "reactivate": {
+   "title": "Reactivate {{name}}",
+   "desc": "The organisation regains access to the platform with the Active status.",
+   "submit": "Reactivate"
+  },
+  "done": {
+   "extend": "Trial of {{name}} extended until {{date}}.",
+   "activate": "{{name}} is now active.",
+   "readOnly": "{{name}} is now read-only.",
+   "suspend": "{{name}} is suspended.",
+   "reactivate": "{{name}} is reactivated."
+  }
+ },
+ "create": {
+  "title": "Create an organisation",
+  "sub": "Create the space of a client company and invite its first administrator. The free trial starts right away.",
+  "company": "Company",
+  "name": "Company name",
+  "type": "Type",
+  "typeB2B": "Company that installs or operates for its clients",
+  "typeB2C": "Company that directly manages individual customers",
+  "taxId": "Tax ID",
+  "taxIdFormat": "Expected format: 1234567/A/M/000.",
+  "gov": "Governorate",
+  "choose": "Choose…",
+  "city": "City",
+  "contact": "Main contact",
+  "contactName": "Contact name",
+  "email": "E-mail",
+  "phone": "Phone",
+  "admin": "First administrator",
+  "first": "First name",
+  "last": "Last name",
+  "inviteHint": "They will receive an invitation to activate their account.",
+  "same": "Same as the main contact",
+  "trial": "Trial",
+  "days": "Trial length (days)",
+  "daysHint": "Between 1 and 60 days · ends on {{date}}",
+  "daysRange": "Enter a whole number between 1 and 60.",
+  "note": "Internal note",
+  "noteHint": "Visible only to the STARK team",
+  "recap": "Summary",
+  "recapCompany": "Company",
+  "recapTrial": "Trial",
+  "recapDays_one": "{{count}} day, from {{from}} to {{to}}",
+  "recapDays_other": "{{count}} days, from {{from}} to {{to}}",
+  "recapInvite": "Invitation",
+  "recapStatus": "Status",
+  "submit": "Create and send the invitation",
+  "noPayment": "No online payment: STARK activates the organisation afterwards from its file.",
+  "done": "{{name}} created. Invitation sent to {{email}}."
+ },
+ "fiche": {
+  "notFound": "Organisation not found",
+  "backToList": "Back to organisations",
+  "meta": "Created on {{date}} · {{city}} · admin {{admin}}",
+  "elapsedAria": "{{done}} days elapsed out of {{total}}",
+  "daysLeft_one": "{{count}} day left",
+  "daysLeft_other": "{{count}} days left",
+  "outOf": "out of {{total}} · ends on {{date}}",
+  "state": {
+   "active": "Active organisation",
+   "read-only": "Read-only",
+   "suspended": "Access suspended"
+  },
+  "stateSub": {
+   "active": "All features are available",
+   "read-only": "View only",
+   "suspended": "Users can no longer sign in"
+  },
+  "extend": "Extend the trial",
+  "activate": "Activate",
+  "suspend": "Suspend",
+  "info": "Information",
+  "modify": "Edit",
+  "editInfo": "Edit the information of {{name}}",
+  "infoSaved": "Information saved.",
+  "taxId": "Tax ID",
+  "address": "Address",
+  "contact": "Main contact",
+  "contactName": "Contact name",
+  "adminMain": "Main admin",
+  "invited": "invitation pending",
+  "activated": "activated",
+  "usage": "Usage",
+  "sites": "Sites",
+  "sitesSub": "{{ok}} in service · {{off}} offline",
+  "users": "Users",
+  "usersSub": "{{techs}} technicians · {{clients}} clients",
+  "aiUsage": "AI usage · W7",
+  "aiOn": "Enabled",
+  "aiOff": "Not enabled",
+  "seeEnergy": "See this organisation’s energy ›",
+  "lastChanges": "Latest status changes",
+  "tabsLabel": "File sections",
+  "tabs": {
+   "overview": "Overview",
+   "users": "Users ({{count}})",
+   "sites": "Sites ({{count}})",
+   "history": "Status history",
+   "notes": "Internal notes"
+  },
+  "cols": {
+   "name": "Name",
+   "email": "E-mail",
+   "role": "Role",
+   "state": "State",
+   "last": "Last sign-in",
+   "site": "Site",
+   "city": "City",
+   "phase": "Phase"
+  },
+  "userState": {
+   "active": "Active",
+   "disabled": "Disabled",
+   "invited": "Invitation pending"
+  },
+  "phase": {
+   "tri": "Three-phase",
+   "mono": "Single-phase"
+  },
+  "siteStatus": {
+   "ok": "In service",
+   "fault": "Faulty",
+   "offline": "Offline",
+   "commissioning": "Commissioning"
+  },
+  "hist": {
+   "create": "Creation · {{days}}-day trial",
+   "reminder": "D-{{n}} reminder sent",
+   "extend": "Trial extended · +{{days}} days",
+   "trial": "Trial restarted · {{days}} days",
+   "active": "Organisation activated",
+   "read-only": "Switched to read-only",
+   "suspended": "Organisation suspended",
+   "reactivate": "Organisation reactivated"
+  },
+  "system": "System",
+  "reasonLabel": "Reason:",
+  "newNote": "New note",
+  "addNote": "Add the note",
+  "noNotes": "No internal note",
+  "noteAdded": "Note added.",
+  "noteRequired": "Enter the note."
+ },
+ "sources": {
+  "title": "Measurement sources",
+  "sub": "Check that every site is linked to the right meters and that they are sending their measurements.",
+  "kpi": {
+   "connected": "Connected sources",
+   "late": "Late (> 30 min)",
+   "lateSub": "of which {{n}} in {{place}}",
+   "offline": "Offline (> 24 h)",
+   "offlineSub": "{{n}} for more than 3 days",
+   "incomplete": "Incomplete sites",
+   "incompleteSub": "missing source"
+  },
+  "searchPh": "Search a site, a serial number…",
+  "org": "Organisation",
+  "allFem": "All",
+  "all": "All",
+  "type": "Source type",
+  "types": {
+   "inverter": "Growatt inverter (API)",
+   "pzem": "PZEM-004T meter"
+  },
+  "measure": "Measurement",
+  "measures": {
+   "production": "Production",
+   "consumption": "Consumption"
+  },
+  "stateFilter": "State",
+  "state": {
+   "connected": "Connected",
+   "late": "Late",
+   "offline": "Offline",
+   "unattached": "Not linked"
+  },
+  "verify": {
+   "title": "Check · {{name}}",
+   "running": "Check in progress…",
+   "connection": "Connection…",
+   "reading": "Reading…",
+   "button": "Check",
+   "msg": {
+    "offline": "Source unreachable for {{since}}. Possible causes: internet outage on site, gateway switched off.",
+    "late": "Measurements {{since}} late. Possible causes: unstable network, slow gateway.",
+    "unattached": "No source linked to this measurement. Link a meter from commissioning.",
+    "ok": "Source reachable, last measurement at {{at}}."
+   },
+   "toast": {
+    "offline": "{{name}}: source unreachable.",
+    "late": "{{name}}: measurements late.",
+    "unattached": "{{name}}: source not linked.",
+    "ok": "{{name}}: source reachable."
+   }
+  },
+  "openSite": "Open the site",
+  "openExplorer": "∿ Open in the explorer",
+  "expert": "expert",
+  "cols": {
+   "site": "Site / equipment",
+   "coverage": "Coverage",
+   "completeness": "Completeness 24 h",
+   "state": "State",
+   "last": "Last measurement"
+  },
+  "cov": {
+   "conso": "Cons."
+  },
+  "phase": {
+   "tri": "three-phase",
+   "mono": "single-phase"
+  },
+  "phaseN": "Phase {{n}}",
+  "rows": "{{from}}–{{to}} sites of {{total}}",
+  "empty": "No site for this filter",
+  "resetFilters": "Reset the filters"
+ },
+ "ref": {
+  "title": "Reference data",
+  "tabCodes": "Inverter fault codes",
+  "tabTariffs": "STEG tariffs",
+  "sev": {
+   "critical": "Critical",
+   "major": "Major",
+   "minor": "Minor",
+   "info": "Info"
+  },
+  "codes": {
+   "sub": "Fault codes set the severity of alarms, the automatic creation of tickets and the simple guide sent to the client.",
+   "import": "Import a CSV",
+   "importError": "Unreadable file: expected columns code ; brand ; technical label ; client label ; severity.",
+   "imported_one": "{{count}} code imported.",
+   "imported_other": "{{count}} codes imported.",
+   "add": "+ Add a code",
+   "searchPh": "Search a code or a label…",
+   "brand": "Brand",
+   "severity": "Severity",
+   "clientGuide": "Client guide",
+   "withGuide": "With guide",
+   "withoutGuide": "Without guide",
+   "cols": {
+    "code": "Code",
+    "brand": "Brand / models",
+    "technical": "Technical label",
+    "client": "Client label",
+    "severity": "Severity",
+    "auto": "Auto ticket",
+    "guide": "Guide",
+    "close": "Client closing",
+    "modified": "Modified on"
+   },
+   "select": "Edit code {{code}}",
+   "allModels": "all",
+   "steps_one": "{{count}} step",
+   "steps_other": "{{count}} steps",
+   "critParen": "(critical)",
+   "empty": "No code for this filter",
+   "newTitle": "New code",
+   "editTitle": "Edit code {{code}}",
+   "f": {
+    "code": "Code",
+    "brand": "Brand",
+    "technical": "Technical label",
+    "client": "Client label (plain words)",
+    "severity": "Severity",
+    "autoTicket": "Automatic ticket",
+    "clientClose": "Allow “Problem solved” by the client"
+   },
+   "criticalNote": "Not allowed for critical faults: a technician always intervenes.",
+   "guide": "Client guide (3 to 5 steps)",
+   "step": "Step {{n}}",
+   "removeStep": "Remove step {{n}}",
+   "addStep": "+ Add a step",
+   "guideRule": "The client guide has 3 to 5 steps (required for a critical fault).",
+   "saved": "Code {{code}} saved.",
+   "duplicate": "This code already exists for this brand."
+  },
+  "tariffs": {
+   "sub": "The dated tariff grid is used to compute the estimated STEG bills.",
+   "new": "+ New tariff grid",
+   "created": "New grid created.",
+   "names": {
+    "btResidential": "Low voltage · residential",
+    "btProfessional": "Low voltage · professional"
+   },
+   "status": {
+    "upcoming": "Upcoming",
+    "active": "In force",
+    "archived": "Archived"
+   },
+   "effect": "Effective {{date}}",
+   "gridTitle": "{{name}} · effective {{date}}",
+   "example": "Example values to replace with the official STEG schedule. A grid in force or archived cannot be edited: it is duplicated.",
+   "cols": {
+    "tranche": "Tier",
+    "from": "From (kWh)",
+    "to": "To (kWh)",
+    "price": "Price (millimes / kWh)"
+   },
+   "priceOf": "Price of tier {{n}}",
+   "f": {
+    "fixed": "Fixed fee (DT / period)",
+    "contributions": "Contributions (DT)",
+    "vat": "VAT (%)",
+    "injection": "Injection valuation"
+   },
+   "duplicate": "Duplicate as a new grid",
+   "duplicated": "Grid duplicated: edit the copy.",
+   "save": "Save the grid",
+   "saved": "Grid saved.",
+   "readOnlyGrid": "A grid in force or archived cannot be edited: duplicate it.",
+   "numberExpected": "Enter a number.",
+   "replaceToken": "Replace the example value.",
+   "simulate": "Simulate a bill",
+   "sim": {
+    "consumption": "Consumption (kWh)",
+    "import": "Purchase from STEG (kWh)",
+    "injection": "Injection (kWh)",
+    "credit": "Purchase {{imp}} − injection credit {{inj}} = to bill {{net}} · REPORT to carry over {{report}} · self-consumption {{self}}.",
+    "tranche": "Tier {{n}}",
+    "vat": "VAT",
+    "total": "Estimated total",
+    "note": "Result with the entered prices: breakdown per tier, fees, VAT and estimated total. The calculation is the same as for clients’ estimated bills."
+   }
+  }
+ },
+ "ai": {
+  "title": "AI and compliance",
+  "sub": "The available AI features, their safeguards and the organisations that have access.",
+  "subSub": "The register of third parties that process the platform’s data.",
+  "tabConfig": "AI configuration",
+  "tabSubs": "Sub-processors",
+  "cfg": {
+   "features": "Features",
+   "f": {
+    "platform": "AI enabled on the platform",
+    "platformSub": "Master switch. Turning it off requires a reason.",
+    "chat": "Client assistant (chat)",
+    "chatSub": "Client questions about their installation · P2",
+    "alertGuide": "Alert guide in simple steps",
+    "alertGuideSub": "3 to 5 steps sent with an alert",
+    "billExplain": "Explanation of estimated bills",
+    "billExplainSub": "Simple sentence under the estimated bill",
+    "reportSummary": "Report summary",
+    "reportSummarySub": "Synthesis at the top of monthly reports"
+   },
+   "guard": "Safeguards",
+   "guardSub": "required by compliance · cannot be changed",
+   "g": {
+    "badge": "“Generated by AI” badge and “To be checked before any decision” sentence on every AI content.",
+    "human": "“Talk to a human” button always visible in the chat.",
+    "refuse": "The client can refuse AI from their account.",
+    "noAction": "AI performs no technical action.",
+    "noClose": "AI cannot close a critical ticket."
+   },
+   "settings": "Settings",
+   "retention": "Conversation retention",
+   "humanTo": "“Talk to a human” sends to",
+   "language": "Reply language",
+   "opt": {
+    "retention": {
+     "30": "30 days",
+     "90": "90 days",
+     "180": "180 days",
+     "365": "365 days"
+    },
+    "humanTo": {
+     "org-then-n2": "Organisation support, then STARK L2",
+     "n2": "STARK L2 directly"
+    },
+    "language": {
+     "user": "Language chosen by the user",
+     "fr": "French",
+     "ar": "Arabic",
+     "en": "English"
+    }
+   },
+   "settingSaved": "Setting saved.",
+   "byOrg": "By organisation",
+   "cols": {
+    "org": "Organisation",
+    "allowed": "AI allowed",
+    "active": "Active features",
+    "refused": "Clients who refused",
+    "limit": "Monthly limit"
+   },
+   "allowedFor": "AI allowed for {{name}}",
+   "messages": "{{n}} messages",
+   "usage": "Usage · December",
+   "usageSub": "{{n}} messages in November · {{rate}} % handed to a human",
+   "usageAria": "Messages per day from 1 to 7 December",
+   "usageDay": "{{d}} December: {{n}} messages",
+   "offTitle": "Turn AI off on the platform",
+   "offDesc": "No AI feature will be available to any organisation. A reason is required.",
+   "offSubmit": "Turn AI off",
+   "offDone": "AI disabled on the platform.",
+   "onDone": "AI enabled on the platform."
+  },
+  "subs": {
+   "add": "+ Add a sub-processor",
+   "cols": {
+    "name": "Name",
+    "service": "Service",
+    "data": "Data processed",
+    "country": "Country",
+    "transfer": "Transfer",
+    "agreement": "Agreement",
+    "status": "Status",
+    "review": "Last review"
+   },
+   "data": {
+    "identity": "Identity",
+    "energy": "Energy measurements",
+    "conversations": "AI conversations"
+   },
+   "yes": "Yes",
+   "no": "No",
+   "toProvide": "— to provide",
+   "status": {
+    "active": "Active",
+    "review": "Under review",
+    "withdrawn": "Withdrawn"
+   },
+   "note": "Names and values in brackets are to be completed. “Withdraw” asks for a reason; the row stays in the history.",
+   "newTitle": "New sub-processor · under review",
+   "aiProvider": "AI provider",
+   "f": {
+    "name": "Name",
+    "service": "Service provided",
+    "country": "Hosting country",
+    "transfer": "Transfer outside Tunisia",
+    "safeguards": "Planned safeguards",
+    "authority": "Reference with the data protection authority",
+    "reviewDue": "Review date"
+   },
+   "safeguardsError": "Specify the safeguards for the transfer.",
+   "replaceToken": "Replace the value in brackets.",
+   "attach": "+ Attach the processing agreement (PDF)",
+   "attached": "Agreement attached: {{file}}",
+   "pdfOnly": "Only PDF files are accepted.",
+   "withdraw": "Withdraw…",
+   "withdrawTitle": "Withdraw {{name}}",
+   "withdrawDesc": "The sub-processor no longer processes the platform’s data. The row stays in the history. A reason is required.",
+   "withdrawSubmit": "Withdraw",
+   "withdrawn": "{{name}} withdrawn from the register.",
+   "saved": "{{name}} saved: still under review.",
+   "savedActive": "{{name}} saved: active."
+  }
+ }
+}

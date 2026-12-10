@@ -237,7 +237,8 @@
     "context": "Contexte",
     "noteSaved": "Note interne enregistrée.",
     "replySent": "Réponse envoyée à {{org}}.",
-    "statusChanged": "{{id}} : statut « {{status}} »."
+    "statusChanged": "{{id}} : statut « {{status}} ».",
+    "crumb": "Support › Support niveau 2"
   },
   "l2seed": {
     "l0142": {

@@ -47,7 +47,8 @@
       "prod": "Production today",
       "last": "Last measurement",
       "quality": "Data"
-    }
+    },
+    "actionsCol": "Actions"
   },
   "csv": {
     "city": "City",
@@ -239,7 +240,8 @@
       "full": "Full screen",
       "exitFull": "Exit full screen",
       "ariaPlan": "Map: {{name}}, street view",
-      "ariaSat": "Satellite view: roof of {{name}} with its panels"
+      "ariaSat": "Satellite view: roof of {{name}} with its panels",
+      "ariaPlanSea": "Map: {{name}}, {{street}}, {{dist}} m from the sea"
     },
     "sources": "Measurement sources",
     "noSources": "No measurement source",
@@ -355,7 +357,8 @@
     },
     "gapJoin": "{{a}}, and {{b}}",
     "phases": "The 3 phases are present.",
-    "inverterFault": "Insulation fault reported since 12:33. A critical ticket is open."
+    "inverterFault": "Insulation fault reported since 12:33. A critical ticket is open.",
+    "dialogLabel": "Verification result"
   },
   "tech": {
     "title": "My sites",
@@ -372,6 +375,9 @@
     "file": "Site file",
     "routeToast": "Directions to {{name}} opened in your maps app.",
     "emptyTitle": "No site assigned",
-    "emptyHint": "You have no site assigned in “{{org}}”. Change organisation from the More tab."
+    "emptyHint": "You have no site assigned in “{{org}}”. Change organisation from the More tab.",
+    "others_zero": "{{org}} sites you work on · no other site",
+    "others_one": "{{org}} sites you work on · {{count}} other site",
+    "others_other": "{{org}} sites you work on · {{count}} other sites"
   }
 }

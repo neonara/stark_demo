@@ -262,7 +262,8 @@
    "addFirst": "+ Ajouter mon premier REPORT",
    "later": "Pas de facture sous la main ? Vous pourrez l’ajouter plus tard.",
    "realLater": "Vous pourrez la comparer à l’estimation quand la première période sera terminée, après le {{date}}."
-  }
+  },
+  "addLocked": "Ajouter"
  },
  "report": {
   "title": "Ajouter un REPORT",

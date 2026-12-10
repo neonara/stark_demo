@@ -282,8 +282,8 @@
   "parts": "Pièces utilisées",
   "noParts": "Aucune pièce utilisée.",
   "addPart": "+ Ajouter une pièce",
-  "less": "Moins : {{part}}",
-  "more": "Plus : {{part}}",
+  "less": "Moins",
+  "more": "Plus",
   "partAdded": "{{part}} ajoutée.",
   "report": "Compte rendu",
   "errors": {

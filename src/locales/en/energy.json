@@ -246,7 +246,7 @@
   "monoShort": "single-phase",
   "measures": "Measures",
   "limits": "{{curves}} curves out of {{maxCurves}} · {{units}} units out of {{maxUnits}}",
-  "searchMeasure": "Search a measure",
+  "searchMeasure": "⌕ Search a measure",
   "limitReached": "Limit reached: 6 curves and 2 units at most",
   "phase": "Phase",
   "monoNote": "Single-phase installation: no detail by phase.",
@@ -341,6 +341,19 @@
   "groupHead": {
    "inverter": "Inverter · Growatt",
    "meter": "Meter · PZEM"
+  },
+  "limitUnits": "Two units at most: remove a measure",
+  "limitCurves": "6 curves at most",
+  "chartAriaMissing": "Curves over {{span}}, with missing data since {{time}}",
+  "chartAriaOk": "Curves over {{span}}",
+  "chartAriaShort": "Curve over {{span}}, missing data since {{time}}",
+  "span": {
+   "hour": "1 hour",
+   "24h": "24 hours",
+   "7d": "7 days",
+   "30d": "30 days",
+   "12m": "12 months",
+   "custom": "the chosen period"
   }
  }
 }

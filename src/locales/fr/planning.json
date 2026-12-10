@@ -169,7 +169,8 @@
   "availability": "Disponibilité des sites",
   "dailyExport": "Export mesures journalières",
   "monthlyShort": "Bilan mensuel",
-  "availabilityShort": "Disponibilité"
+  "availabilityShort": "Disponibilité",
+  "phase3Full": "Phase 3 sans réponse"
  },
  "reports": {
   "title": "Rapports",

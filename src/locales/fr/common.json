@@ -1,292 +1,294 @@
 {
- "app": {
-  "name": "STARK Renewable Energy",
-  "tagline": "RENEWABLE ENERGY"
- },
- "roles": {
-  "superAdmin": "Super Admin",
-  "admin": "Admin client",
-  "exploitant": "Exploitant",
-  "installateur": "Installateur",
-  "technicien": "Technicien",
-  "client": "Client final",
-  "platform": "Plateforme"
- },
- "nav": {
-  "super-admin": {
-   "dashboard": "Tableau de bord",
-   "energy": "Énergie",
-   "organisations": "Organisations",
-   "sources": "Sources de mesure",
-   "bills": "Factures estimées",
-   "referentials": "Référentiels",
-   "support": "Support niveau 2",
-   "ai": "IA et sous-traitants",
-   "access": "Historique d’accès",
-   "audit": "Journal d’audit"
+  "app": {
+    "name": "STARK Renewable Energy",
+    "tagline": "RENEWABLE ENERGY"
   },
-  "admin": {
-   "dashboard": "Tableau de bord",
-   "energy": "Énergie",
-   "sites": "Sites",
-   "users": "Utilisateurs",
-   "tickets": "Tickets et alarmes",
-   "interventions": "Interventions",
-   "planning": "Planning MES/MNT",
-   "bills": "Factures à valider",
-   "reports": "Rapports",
-   "support": "Support",
-   "ai": "IA de mon organisation",
-   "access": "Historique d’accès",
-   "audit": "Journal d’audit",
-   "organisation": "Mon organisation",
-   "explorer": "Explorateur de données"
+  "roles": {
+    "superAdmin": "Super Admin",
+    "admin": "Admin client",
+    "exploitant": "Exploitant",
+    "installateur": "Installateur",
+    "technicien": "Technicien",
+    "client": "Client final",
+    "platform": "Plateforme"
   },
-  "exploitant": {
-   "dashboard": "Tableau de bord",
-   "energy": "Énergie",
-   "sites": "Sites",
-   "team": "Mon équipe",
-   "tickets": "Tickets et alarmes",
-   "interventions": "Interventions",
-   "planning": "Planning MES/MNT",
-   "mesValidation": "Validation MES",
-   "bills": "Factures à valider",
-   "dataControl": "Contrôle des données",
-   "reports": "Rapports",
-   "access": "Historique d’accès",
-   "support": "Support"
+  "nav": {
+    "super-admin": {
+      "dashboard": "Tableau de bord",
+      "energy": "Énergie",
+      "organisations": "Organisations",
+      "sources": "Sources de mesure",
+      "bills": "Factures estimées",
+      "referentials": "Référentiels",
+      "support": "Support niveau 2",
+      "ai": "IA et sous-traitants",
+      "access": "Historique d’accès",
+      "audit": "Journal d’audit"
+    },
+    "admin": {
+      "dashboard": "Tableau de bord",
+      "energy": "Énergie",
+      "sites": "Sites",
+      "users": "Utilisateurs",
+      "tickets": "Tickets et alarmes",
+      "interventions": "Interventions",
+      "planning": "Planning MES/MNT",
+      "bills": "Factures à valider",
+      "reports": "Rapports",
+      "support": "Support",
+      "ai": "IA de mon organisation",
+      "access": "Historique d’accès",
+      "audit": "Journal d’audit",
+      "organisation": "Mon organisation",
+      "explorer": "Explorateur de données"
+    },
+    "exploitant": {
+      "dashboard": "Tableau de bord",
+      "energy": "Énergie",
+      "sites": "Sites",
+      "team": "Mon équipe",
+      "tickets": "Tickets et alarmes",
+      "interventions": "Interventions",
+      "planning": "Planning MES/MNT",
+      "mesValidation": "Validation MES",
+      "bills": "Factures à valider",
+      "dataControl": "Contrôle des données",
+      "reports": "Rapports",
+      "access": "Historique d’accès",
+      "support": "Support"
+    },
+    "installateur": {
+      "dashboard": "Tableau de bord",
+      "clients": "Mes clients",
+      "sites": "Sites",
+      "commissioning": "Mise en service",
+      "tickets": "Tickets",
+      "planning": "Planning",
+      "energy": "Énergie",
+      "reports": "Rapports",
+      "support": "Support"
+    },
+    "technicien": {
+      "today": "Aujourd’hui",
+      "alarms": "Alarmes",
+      "planning": "Planning",
+      "sites": "Sites",
+      "more": "Plus"
+    },
+    "client": {
+      "home": "Accueil",
+      "energy": "Énergie",
+      "bill": "Facture",
+      "requests": "Demandes",
+      "account": "Compte"
+    },
+    "mainMenu": "Menu principal",
+    "navigation": "Navigation",
+    "skip": "Aller au contenu",
+    "expert": {}
   },
-  "installateur": {
-   "dashboard": "Tableau de bord",
-   "clients": "Mes clients",
-   "sites": "Sites",
-   "commissioning": "Mise en service",
-   "tickets": "Tickets",
-   "planning": "Planning",
-   "energy": "Énergie",
-   "reports": "Rapports",
-   "support": "Support"
+  "header": {
+    "live": "En direct",
+    "expertMode": "Mode expert",
+    "beta": "BÊTA",
+    "expertEnable": "Activer le mode expert",
+    "expertDisable": "Mode expert activé. Revenir au mode simple",
+    "expertOnToast": "Mode expert activé : l’explorateur de données est disponible.",
+    "expertOffToast": "Retour au mode simple.",
+    "language": "Langue : {{lang}}. Changer de langue",
+    "languageMenu": "Choisir la langue",
+    "languageSaved": "Langue enregistrée : {{lang}}",
+    "languageRules": "Règles de langue et sens d’écriture",
+    "notifications": "Notifications",
+    "notificationsUnread_one": "Notifications, {{count}} non lue",
+    "notificationsUnread_other": "Notifications, {{count}} non lues",
+    "notificationsNone": "Notifications, aucune non lue",
+    "markAllRead": "Tout marquer comme lu",
+    "all": "Toutes",
+    "unread": "Non lues ({{count}})",
+    "seeAllAlerts": "Voir toutes les alertes",
+    "notificationSettings": "Réglages des notifications",
+    "noNotifications": "Aucune notification pour le moment.",
+    "noUnread": "Tout est lu.",
+    "account": "Menu du compte de {{name}}",
+    "signOut": "Déconnexion",
+    "signedOut": "Vous êtes déconnecté.",
+    "demoStates": "États de la page (démo)",
+    "resetData": "Réinitialiser les données d’exemple",
+    "resetDone": "Données d’exemple réinitialisées.",
+    "allOrgs": "Toutes les organisations",
+    "org": "Organisation",
+    "orgPicker": "Changer d’organisation : {{org}}",
+    "trial_one": "Essai gratuit : {{count}} jour restant",
+    "trial_other": "Essai gratuit : {{count}} jours restants",
+    "readOnlyBadge": "Compte en lecture seule",
+    "dateAria": "Date du jour",
+    "openMenu": "Ouvrir le menu",
+    "assistant": "Assistant STARK",
+    "search": "Rechercher",
+    "searchPh": "Rechercher une organisation, un site…"
   },
-  "technicien": {
-   "today": "Aujourd’hui",
-   "alarms": "Alarmes",
-   "planning": "Planning",
-   "sites": "Sites",
-   "more": "Plus"
+  "banner": {
+    "lastDayTitle": "Dernier jour d'essai.",
+    "lastDayBody": "Sans activation, votre compte passera en lecture seule demain.",
+    "daysTitle": "Essai gratuit.",
+    "daysBody_one": "Il reste {{count}} jour avant le passage en lecture seule.",
+    "daysBody_other": "Il reste {{count}} jours avant le passage en lecture seule.",
+    "readOnlyTitle": "Compte en lecture seule.",
+    "readOnlyBody": "Vous consultez et exportez vos données, mais vous ne pouvez plus rien modifier. Seul STARK peut changer ce statut ; écrivez au support.",
+    "contact": "Contacter STARK ›"
   },
-  "client": {
-   "home": "Accueil",
-   "energy": "Énergie",
-   "bill": "Facture",
-   "requests": "Demandes",
-   "account": "Compte"
-  },
-  "mainMenu": "Menu principal",
-  "navigation": "Navigation",
-  "skip": "Aller au contenu",
-  "expert": {}
- },
- "header": {
-  "live": "En direct",
-  "expertMode": "Mode expert",
-  "beta": "BÊTA",
-  "expertEnable": "Activer le mode expert",
-  "expertDisable": "Mode expert activé. Revenir au mode simple",
-  "expertOnToast": "Mode expert activé : l’explorateur de données est disponible.",
-  "expertOffToast": "Retour au mode simple.",
-  "language": "Langue : {{lang}}. Changer de langue",
-  "languageMenu": "Choisir la langue",
-  "languageSaved": "Langue enregistrée : {{lang}}",
-  "languageRules": "Règles de langue et sens d’écriture",
-  "notifications": "Notifications",
-  "notificationsUnread_one": "Notifications, {{count}} non lue",
-  "notificationsUnread_other": "Notifications, {{count}} non lues",
-  "notificationsNone": "Notifications, aucune non lue",
-  "markAllRead": "Tout marquer comme lu",
-  "all": "Toutes",
-  "unread": "Non lues ({{count}})",
-  "seeAllAlerts": "Voir toutes les alertes",
-  "notificationSettings": "Réglages des notifications",
-  "noNotifications": "Aucune notification pour le moment.",
-  "noUnread": "Tout est lu.",
-  "account": "Menu du compte de {{name}}",
-  "signOut": "Déconnexion",
-  "signedOut": "Vous êtes déconnecté.",
-  "demoStates": "États de la page (démo)",
-  "resetData": "Réinitialiser les données d’exemple",
-  "resetDone": "Données d’exemple réinitialisées.",
-  "allOrgs": "Toutes les organisations",
-  "org": "Organisation",
-  "orgPicker": "Changer d’organisation : {{org}}",
-  "trial_one": "Essai gratuit : {{count}} jour restant",
-  "trial_other": "Essai gratuit : {{count}} jours restants",
-  "readOnlyBadge": "Compte en lecture seule",
-  "dateAria": "Date du jour",
-  "openMenu": "Ouvrir le menu",
-  "assistant": "Assistant STARK"
- },
- "banner": {
-  "lastDayTitle": "Dernier jour d'essai.",
-  "lastDayBody": "Sans activation, votre compte passera en lecture seule demain.",
-  "daysTitle": "Essai gratuit.",
-  "daysBody_one": "Il reste {{count}} jour avant le passage en lecture seule.",
-  "daysBody_other": "Il reste {{count}} jours avant le passage en lecture seule.",
-  "readOnlyTitle": "Compte en lecture seule.",
-  "readOnlyBody": "Vous consultez et exportez vos données, mais vous ne pouvez plus rien modifier. Seul STARK peut changer ce statut ; écrivez au support.",
-  "contact": "Contacter STARK ›"
- },
- "readOnly": "Compte en lecture seule",
- "actions": {
-  "export": "Exporter",
-  "cancel": "Annuler",
-  "save": "Enregistrer",
-  "confirm": "Confirmer",
-  "close": "Fermer",
-  "search": "Rechercher",
-  "retry": "Réessayer",
-  "back": "Retour",
-  "next": "Suivant",
-  "previous": "Précédent",
-  "apply": "Appliquer",
-  "reset": "Réinitialiser",
-  "moreActions": "Actions pour {{name}}",
-  "open": "Ouvrir",
-  "all": "Tous",
-  "yes": "Oui",
-  "no": "Non",
-  "done": "Fait.",
-  "saved": "Modifications enregistrées.",
-  "loading": "Chargement…"
- },
- "export": {
-  "csv": "CSV",
-  "excel": "Excel (.xlsx)",
-  "pdf": "PDF",
-  "csvHint": "Données brutes, séparateur « ; »",
-  "excelHint": "Tableau mis en forme",
-  "pdfHint": "Document prêt à partager",
-  "note": "L’export suit vos filtres et votre périmètre. Une mesure manquante reste une cellule vide, jamais 0. L’export est inscrit au journal d’audit.",
-  "csvDone": "Export CSV téléchargé : {{file}}",
-  "serverPrepared": "Export {{format}} préparé par le serveur : le fichier vous sera remis dès qu’il est prêt."
- },
- "table": {
-  "rows": "{{from}}–{{to}} sur {{total}}",
-  "sortBy": "Trier par {{col}}",
-  "prevPage": "Page précédente",
-  "nextPage": "Page suivante",
-  "page": "Page {{n}}",
-  "empty": "Aucun résultat pour ce filtre",
-  "emptyHint": "Essayez « Toutes » pour revoir toute la liste.",
-  "search": "Rechercher",
-  "missing": "Donnée manquante"
- },
- "form": {
-  "required": "Ce champ est obligatoire",
-  "email": "Saisissez une adresse e-mail valide",
-  "minLength": "{{count}} caractères minimum",
-  "number": "Saisissez un nombre valide",
-  "positive": "La valeur doit être supérieure à 0",
-  "phone": "Saisissez un numéro de téléphone valide",
-  "reason": "Le motif est obligatoire",
-  "errorsSummary_one": "{{count}} champ à corriger",
-  "errorsSummary_other": "{{count}} champs à corriger"
- },
- "ai": {
-  "generated": "Généré par IA",
-  "verify": "À vérifier avant toute décision",
-  "human": "Parler à un humain",
-  "humanDone": "Votre demande est transmise à l’équipe STARK. Un humain vous répond.",
-  "noAction": "L’assistant ne fait aucune action technique à votre place."
- },
- "pwa": {
-  "title": "Installer l’application",
-  "body": "Ajoutez STARK à votre écran d’accueil pour l’ouvrir comme une application.",
-  "install": "Installer l’application",
-  "later": "Plus tard",
-  "ios": "Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».",
-  "installed": "Application installée."
- },
- "offline": {
-  "title": "Vous êtes hors connexion",
-  "body": "Les pages déjà ouvertes restent consultables. Les données personnelles ne sont jamais conservées hors ligne : reconnectez-vous pour les voir.",
-  "retry": "Réessayer",
-  "login": "Aller à la connexion"
- },
- "notFound": {
-  "title": "Page introuvable",
-  "body": "Cette page n’existe pas ou n’est pas accessible avec votre rôle.",
-  "home": "Retour à la connexion"
- },
- "states": {
-  "default": "Affichage normal",
-  "empty": "Vide (première fois)",
-  "loading": "Chargement",
-  "error": "Erreur",
   "readOnly": "Compte en lecture seule",
-  "waiting": "En attente de validation",
-  "compared": "Comparée à la facture réelle",
-  "org": "Sélecteur d’organisation"
- },
- "titles": {
-  "newOrganisation": "Créer une organisation",
-  "organisation": "Fiche organisation",
-  "siteFile": "Fiche site",
-  "newSite": "Créer un site",
-  "intervention": "Intervention",
-  "explorer": "Explorateur de données",
-  "expertRules": "Mode expert",
-  "languages": "Langues et sens d’écriture",
-  "addReport": "Ajouter un REPORT",
-  "maintenances": "Maintenances",
-  "alert": "Alerte",
-  "assistant": "Assistant"
- },
- "notif": {
-  "critical": {
-   "title": "Alarme critique · Maison Korba",
-   "text": "Défaut d’isolement onduleur. Ticket non affecté.",
-   "when": "Il y a 2 h 14"
+  "actions": {
+    "export": "Exporter",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "confirm": "Confirmer",
+    "close": "Fermer",
+    "search": "Rechercher",
+    "retry": "Réessayer",
+    "back": "Retour",
+    "next": "Suivant",
+    "previous": "Précédent",
+    "apply": "Appliquer",
+    "reset": "Réinitialiser",
+    "moreActions": "Actions pour {{name}}",
+    "open": "Ouvrir",
+    "all": "Tous",
+    "yes": "Oui",
+    "no": "Non",
+    "done": "Fait.",
+    "saved": "Modifications enregistrées.",
+    "loading": "Chargement…"
+  },
+  "export": {
+    "csv": "CSV",
+    "excel": "Excel (.xlsx)",
+    "pdf": "PDF",
+    "csvHint": "Données brutes, séparateur « ; »",
+    "excelHint": "Tableau mis en forme",
+    "pdfHint": "Document prêt à partager",
+    "note": "L’export suit vos filtres et votre périmètre. Une mesure manquante reste une cellule vide, jamais 0. L’export est inscrit au journal d’audit.",
+    "csvDone": "Export CSV téléchargé : {{file}}",
+    "serverPrepared": "Export {{format}} préparé par le serveur : le fichier vous sera remis dès qu’il est prêt."
+  },
+  "table": {
+    "rows": "{{from}}–{{to}} sur {{total}}",
+    "sortBy": "Trier par {{col}}",
+    "prevPage": "Page précédente",
+    "nextPage": "Page suivante",
+    "page": "Page {{n}}",
+    "empty": "Aucun résultat pour ce filtre",
+    "emptyHint": "Essayez « Toutes » pour revoir toute la liste.",
+    "search": "Rechercher",
+    "missing": "Donnée manquante"
+  },
+  "form": {
+    "required": "Ce champ est obligatoire",
+    "email": "Saisissez une adresse e-mail valide",
+    "minLength": "{{count}} caractères minimum",
+    "number": "Saisissez un nombre valide",
+    "positive": "La valeur doit être supérieure à 0",
+    "phone": "Saisissez un numéro de téléphone valide",
+    "reason": "Le motif est obligatoire",
+    "errorsSummary_one": "{{count}} champ à corriger",
+    "errorsSummary_other": "{{count}} champs à corriger"
+  },
+  "ai": {
+    "generated": "Généré par IA",
+    "verify": "À vérifier avant toute décision",
+    "human": "Parler à un humain",
+    "humanDone": "Votre demande est transmise à l’équipe STARK. Un humain vous répond.",
+    "noAction": "L’assistant ne fait aucune action technique à votre place."
+  },
+  "pwa": {
+    "title": "Installer l’application",
+    "body": "Ajoutez STARK à votre écran d’accueil pour l’ouvrir comme une application.",
+    "install": "Installer l’application",
+    "later": "Plus tard",
+    "ios": "Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».",
+    "installed": "Application installée."
   },
   "offline": {
-   "title": "Villa Hammamet hors ligne",
-   "text": "Aucune mesure depuis 11:35. Intervention aujourd’hui 14:00.",
-   "when": "Il y a 3 h"
+    "title": "Vous êtes hors connexion",
+    "body": "Les pages déjà ouvertes restent consultables. Les données personnelles ne sont jamais conservées hors ligne : reconnectez-vous pour les voir.",
+    "retry": "Réessayer",
+    "login": "Aller à la connexion"
   },
-  "bills": {
-   "title": "5 factures à valider",
-   "text": "Factures estimées de novembre prêtes.",
-   "when": "Aujourd’hui, 06:00"
+  "notFound": {
+    "title": "Page introuvable",
+    "body": "Cette page n’existe pas ou n’est pas accessible avec votre rôle.",
+    "home": "Retour à la connexion"
   },
-  "mes": {
-   "title": "Mise en service validée",
-   "text": "Atelier Menzel Temime, par Med Trabelsi.",
-   "when": "Hier, 11:15"
+  "states": {
+    "default": "Affichage normal",
+    "empty": "Vide (première fois)",
+    "loading": "Chargement",
+    "error": "Erreur",
+    "readOnly": "Compte en lecture seule",
+    "waiting": "En attente de validation",
+    "compared": "Comparée à la facture réelle",
+    "org": "Sélecteur d’organisation"
   },
-  "support": {
-   "title": "Réponse du support STARK",
-   "text": "Votre demande SUP-2026-0185 a été traitée.",
-   "when": "Hier, 17:30"
+  "titles": {
+    "newOrganisation": "Créer une organisation",
+    "organisation": "Fiche organisation",
+    "siteFile": "Fiche site",
+    "newSite": "Créer un site",
+    "intervention": "Intervention",
+    "explorer": "Explorateur de données",
+    "expertRules": "Mode expert",
+    "languages": "Langues et sens d’écriture",
+    "addReport": "Ajouter un REPORT",
+    "maintenances": "Maintenances",
+    "alert": "Alerte",
+    "assistant": "Assistant"
   },
-  "trials": {
-   "title": "Essais à suivre",
-   "text": "4 organisations terminent leur essai dans les 5 prochains jours, dont Cap Bon Énergie demain.",
-   "when": "Aujourd’hui, 08:00"
-  },
-  "source": {
-   "title": "Source de mesure en défaut",
-   "text": "Une source n’a plus répondu depuis 11:35 (Villa Hammamet).",
-   "when": "Il y a 3 h"
-  },
-  "support2": {
-   "title": "Demande de support niveau 2",
-   "text": "Une demande a été escaladée par Cap Bon Énergie.",
-   "when": "Hier, 17:30"
-  },
-  "clientBill": {
-   "title": "Votre estimation est prête",
-   "text": "Facture STEG estimée de novembre–décembre.",
-   "when": "Aujourd’hui, 06:00"
+  "notif": {
+    "critical": {
+      "title": "Alarme critique · Maison Korba",
+      "text": "Défaut d’isolement onduleur. Ticket non affecté.",
+      "when": "Il y a 2 h 14"
+    },
+    "offline": {
+      "title": "Villa Hammamet hors ligne",
+      "text": "Aucune mesure depuis 11:35. Intervention aujourd’hui 14:00.",
+      "when": "Il y a 3 h"
+    },
+    "bills": {
+      "title": "5 factures à valider",
+      "text": "Factures estimées de novembre prêtes.",
+      "when": "Aujourd’hui, 06:00"
+    },
+    "mes": {
+      "title": "Mise en service validée",
+      "text": "Atelier Menzel Temime, par Med Trabelsi.",
+      "when": "Hier, 11:15"
+    },
+    "support": {
+      "title": "Réponse du support STARK",
+      "text": "Votre demande SUP-2026-0185 a été traitée.",
+      "when": "Hier, 17:30"
+    },
+    "trials": {
+      "title": "Essais à suivre",
+      "text": "4 organisations terminent leur essai dans les 5 prochains jours, dont Cap Bon Énergie demain.",
+      "when": "Aujourd’hui, 08:00"
+    },
+    "source": {
+      "title": "Source de mesure en défaut",
+      "text": "Une source n’a plus répondu depuis 11:35 (Villa Hammamet).",
+      "when": "Il y a 3 h"
+    },
+    "support2": {
+      "title": "Demande de support niveau 2",
+      "text": "Une demande a été escaladée par Cap Bon Énergie.",
+      "when": "Hier, 17:30"
+    },
+    "clientBill": {
+      "title": "Votre estimation est prête",
+      "text": "Facture STEG estimée de novembre–décembre.",
+      "when": "Aujourd’hui, 06:00"
+    }
   }
- }
 }

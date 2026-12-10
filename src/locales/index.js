@@ -11,6 +11,7 @@ import fr_login from './fr/login.json';
 import fr_logs from './fr/logs.json';
 import fr_phone from './fr/phone.json';
 import fr_planning from './fr/planning.json';
+import fr_sa from './fr/sa.json';
 import fr_sites from './fr/sites.json';
 import fr_support from './fr/support.json';
 import fr_technicien from './fr/technicien.json';
@@ -27,6 +28,7 @@ import en_login from './en/login.json';
 import en_logs from './en/logs.json';
 import en_phone from './en/phone.json';
 import en_planning from './en/planning.json';
+import en_sa from './en/sa.json';
 import en_sites from './en/sites.json';
 import en_support from './en/support.json';
 import en_technicien from './en/technicien.json';
@@ -43,12 +45,13 @@ import ar_login from './ar/login.json';
 import ar_logs from './ar/logs.json';
 import ar_phone from './ar/phone.json';
 import ar_planning from './ar/planning.json';
+import ar_sa from './ar/sa.json';
 import ar_sites from './ar/sites.json';
 import ar_support from './ar/support.json';
 import ar_technicien from './ar/technicien.json';
 import ar_tickets from './ar/tickets.json';
 
-export const namespaces = ["admin","assistant","bills","client","common","energy","exploitant","installateur","login","logs","phone","planning","sites","support","technicien","tickets"];
+export const namespaces = ["admin","assistant","bills","client","common","energy","exploitant","installateur","login","logs","phone","planning","sa","sites","support","technicien","tickets"];
 export const resources = {
   fr: {
     'admin': fr_admin,
@@ -63,6 +66,7 @@ export const resources = {
     'logs': fr_logs,
     'phone': fr_phone,
     'planning': fr_planning,
+    'sa': fr_sa,
     'sites': fr_sites,
     'support': fr_support,
     'technicien': fr_technicien,
@@ -81,6 +85,7 @@ export const resources = {
     'logs': en_logs,
     'phone': en_phone,
     'planning': en_planning,
+    'sa': en_sa,
     'sites': en_sites,
     'support': en_support,
     'technicien': en_technicien,
@@ -99,6 +104,7 @@ export const resources = {
     'logs': ar_logs,
     'phone': ar_phone,
     'planning': ar_planning,
+    'sa': ar_sa,
     'sites': ar_sites,
     'support': ar_support,
     'technicien': ar_technicien,

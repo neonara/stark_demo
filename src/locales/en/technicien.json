@@ -86,7 +86,8 @@
   "back": "Back to More",
   "switched": "Active organisation: {{name}}",
   "joined": "You joined {{name}}.",
-  "declined": "Invitation from {{name}} declined."
+  "declined": "Invitation from {{name}} declined.",
+  "logout": "Sign out"
  },
  "availability": {
   "reasons": {
