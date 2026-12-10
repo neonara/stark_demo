@@ -8,8 +8,6 @@
         "statusBar.debuggingBackground": "#2E2266",
         "statusBar.debuggingForeground": "#FCFCFE",
         "statusBar.noFolderBackground": "#2E2266",
-        "statusBar.noFolderForeground": "#FCFCFE",
-        "statusBar.background": "#2E2266",
-        "statusBar.foreground": "#FCFCFE"
+        "statusBar.noFolderForeground": "#FCFCFE"
     }
 }
