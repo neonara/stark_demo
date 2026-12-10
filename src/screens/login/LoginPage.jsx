@@ -86,7 +86,7 @@ export default function LoginPage() {
   ) : null;
 
   const demo = (
-    <details className="max-w-[440px] w-full text-[12px] text-white/90 md:text-white/90 max-md:text-ink">
+    <details className="max-w-[440px] w-full text-[12px] text-ink">
       <summary className="cursor-pointer min-h-touch flex items-center font-semibold">{t('demo.title')}</summary>
       <div className="flex flex-col gap-1.5 pb-2">
         <span>{t('demo.hint', { pwd: DEMO_PASSWORD })}</span>
@@ -95,7 +95,7 @@ export default function LoginPage() {
             const p = PEOPLE.find((x) => x.role === r);
             return (
               <button key={r} type="button" onClick={() => { const a = authenticate(p.email, DEMO_PASSWORD); if (a.ok) { notify.success(t('welcome', { name: p.name })); router.push(homeOf(r)); } }}
-                className="min-h-[44px] px-3 rounded-pill bg-white/[.15] border border-white/30 max-md:bg-white max-md:border-line font-semibold">
+                className="min-h-[44px] px-3 rounded-pill bg-white border border-line font-semibold">
                 {t('demo.as', { role: tc(`roles.${r === 'super-admin' ? 'superAdmin' : r}`) })}
               </button>
             );
@@ -105,41 +105,32 @@ export default function LoginPage() {
     </details>
   );
 
+  const langGroup = (
+    <div role="group" aria-label={t('langGroup')} className="self-start flex gap-1 p-1 rounded-2xl bg-white/[.12] border border-white/20 backdrop-blur-[16px] max-md:bg-white max-md:border-line">
+      {[['fr', 'Français'], ['ar', 'العربية'], ['en', 'English']].map(([code, label]) => (
+        <button key={code} type="button" lang={code} aria-pressed={lng === code} onClick={() => setLanguage(code)}
+          className={cx('min-h-[44px] px-3.5 rounded-xl text-[13px] font-semibold', lng === code ? 'bg-white text-navy-2 max-md:bg-brand max-md:text-white' : 'text-white max-md:text-ink')}>{label}</button>
+      ))}
+    </div>
+  );
+
   return (
     <div className="min-h-screen">
-      {/* ───── phone layout (390) ───── */}
+      {/* ───── phone layout (390): only the card ───── */}
       <div className="md:hidden">
-        <header className="rounded-b-[28px] px-5 pt-6 pb-5 text-white" style={{ background: 'linear-gradient(180deg,rgba(13,24,50,.55),rgba(13,24,50,.93)), url(/img/solar-hero.jpg) center 30%/cover' }}>
-          <div className="flex items-center gap-3 mb-6">
-            <span className="w-9 h-9 rounded-[10px] bg-sun text-navy-2 font-extrabold flex items-center justify-center text-[18px]" aria-hidden="true">S</span>
-            <span className="font-extrabold tracking-[.12em] text-[15px]">STARK</span>
-          </div>
-          <h1 className="m-0 text-[22px] leading-7 font-extrabold">{t('hero.short')}</h1>
-        </header>
-        <main className="px-4 pt-6 pb-10 flex flex-col gap-4">
-          <h2 className="m-0 text-[24px] font-bold">{t('title')}</h2>
+        <main className="px-4 pt-8 pb-10 flex flex-col gap-4">
+          <div className="flex items-center gap-3 mb-2"><Brand dark={false} tagline="RENEWABLE ENERGY" /></div>
+          <h1 className="m-0 text-[24px] font-bold">{t('title')}</h1>
           {alert}
           {form}
           <div className="mt-2">{demo}</div>
+          {langGroup}
         </main>
       </div>
 
-      {/* ───── desktop layout (1440) ───── */}
-      <div className="hidden md:flex flex-wrap min-h-screen" style={{ background: 'linear-gradient(100deg,rgba(13,24,50,.93) 0%,rgba(13,24,50,.66) 48%,rgba(13,24,50,.3) 100%), url(/img/solar-hero.jpg) 70% center/cover' }}>
-        <section className="flex-[1_1_420px] text-white p-14 box-border flex flex-col justify-between gap-10 min-h-[320px]">
-          <div dir="ltr" className="flex items-center gap-3"><Brand tagline="RENEWABLE ENERGY" /></div>
-          <div className="flex flex-col gap-4 max-w-[480px]">
-            <h1 className="m-0 text-[40px] leading-[52px] font-extrabold">{t('hero.title')}</h1>
-            <p className="m-0 text-[16px] leading-[26px] text-[#dbe3f3]">{t('hero.sub')}</p>
-          </div>
-          <div role="group" aria-label={t('langGroup')} className="self-start flex gap-1 p-1 rounded-2xl bg-white/[.12] border border-white/20 backdrop-blur-[16px]">
-            {[['fr', 'Français'], ['ar', 'العربية'], ['en', 'English']].map(([code, label]) => (
-              <button key={code} type="button" lang={code} aria-pressed={lng === code} onClick={() => setLanguage(code)}
-                className={cx('min-h-[40px] px-3.5 rounded-xl text-[13px] font-semibold', lng === code ? 'bg-white text-navy-2' : 'text-white')}>{label}</button>
-            ))}
-          </div>
-        </section>
-        <main className="flex-[999_1_560px] min-w-0 px-6 py-14 box-border flex flex-col items-center justify-center gap-5">
+      {/* ───── desktop layout (1440): card on the start side, dark brand panel on the end side (swaps in RTL) ───── */}
+      <div className="hidden md:flex flex-wrap min-h-screen">
+        <main className="flex-[1_1_560px] min-w-0 px-6 py-14 box-border flex flex-col items-center justify-center gap-5">
           <div className="w-full max-w-[440px] bg-white/[.85] backdrop-blur-[24px] saturate-150 border border-white/80 rounded-[26px] shadow-[0_18px_55px_rgba(22,42,82,.11)] p-10 box-border flex flex-col gap-6">
             <div className="flex flex-col gap-1">
               <h2 className="m-0 text-[28px] leading-[38px] font-bold">{t('title')}</h2>
@@ -148,9 +139,17 @@ export default function LoginPage() {
             {alert}
             {form}
           </div>
-          <p className="m-0 max-w-[440px] text-center text-[13px] leading-[21px] text-white/90">{t('note')}</p>
+          <p className="m-0 max-w-[440px] text-center text-[13px] leading-[21px] text-th">{t('note')}</p>
           {demo}
         </main>
+        <section className="flex-[1_1_420px] text-white p-14 box-border flex flex-col justify-between gap-10 min-h-[320px]" style={{ background: 'linear-gradient(160deg,rgba(13,24,50,.93) 0%,rgba(13,24,50,.8) 55%,rgba(13,24,50,.6) 100%), url(/img/solar-hero.jpg) 70% center/cover' }}>
+          <div dir="ltr" className="flex items-center gap-3"><Brand tagline="RENEWABLE ENERGY" /></div>
+          <div className="flex flex-col gap-4 max-w-[480px]">
+            <h1 className="m-0 text-[40px] leading-[52px] font-extrabold">{t('hero.title')}</h1>
+            <p className="m-0 text-[16px] leading-[26px] text-[#dbe3f3]">{t('hero.sub')}</p>
+          </div>
+          {langGroup}
+        </section>
       </div>
     </div>
   );
