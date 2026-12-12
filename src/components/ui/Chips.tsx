@@ -1,8 +1,17 @@
 'use client';
+import type { ReactNode } from 'react';
 import { cx } from './cx';
 
+type ChipsProps = {
+  value?: unknown;
+  onChange?: (value: any) => void;
+  options: { value: unknown; label?: ReactNode; count?: number | string | null }[];
+  label?: string;
+  tone?: string;
+  className?: string;
+};
 /** Filter chips (single choice). options: [{ value, label, count? }] — aria-pressed on each chip. */
-export default function Chips({ value, onChange, options, label, tone = 'light', className = '' }) {
+export default function Chips({ value, onChange, options, label, tone = 'light', className = '' }: ChipsProps) {
   return (
     <div role="group" aria-label={label} className={cx('flex flex-wrap gap-2', className)}>
       {options.map((o) => {

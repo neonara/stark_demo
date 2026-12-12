@@ -5,9 +5,10 @@ import { Card, Icon, notify } from '@/components/ui';
 import { useLanguage } from '@/components/I18nProvider';
 import { LANGS } from '@/lib/i18n';
 import { RTL_PREVIEW_BARS } from '@/mocks/admin';
+import type { Lang } from '@/types/common';
 
 const RULES = ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8'];
-const NAMES = { fr: 'Français', ar: 'العربية', en: 'English' };
+const NAMES: Record<Lang, string> = { fr: 'Français', ar: 'العربية', en: 'English' };
 
 /**
  * Admin client › Langues et sens d'écriture — spec page reproduced from the design.
@@ -16,11 +17,11 @@ const NAMES = { fr: 'Français', ar: 'العربية', en: 'English' };
  */
 export default function Languages() {
   const { t } = useTranslation('admin');
-  const ar = (k) => t(`lang.preview.${k}`, { lng: 'ar' });
+  const ar = (k: string) => t(`lang.preview.${k}`, { lng: 'ar' });
   const { lng, setLanguage } = useLanguage();
   const [open, setOpen] = useState(true);
-  const pick = (code) => { setLanguage(code); notify.success(t('lang.pick', { lang: NAMES[code] })); };
-  const hint = { fr: null, ar: t('lang.arabicRtl'), en: t('lang.english') };
+  const pick = (code: Lang) => { setLanguage(code); notify.success(t('lang.pick', { lang: NAMES[code] })); };
+  const hint: Record<Lang, string | null> = { fr: null, ar: t('lang.arabicRtl'), en: t('lang.english') };
   const kpis = [['prod', '#3f65ae', '211,0'], ['self', '#168760', '84,6'], ['inj', '#7f64c5', '126,4'], ['steg', '#c3454e', '54,6']];
 
   return (
@@ -39,7 +40,7 @@ export default function Languages() {
             </button>
             {open ? (
               <div role="listbox" aria-label={t('lang.listLabel')} className="w-60 bg-white/[.92] backdrop-blur-[24px] border border-white/80 rounded-2xl shadow-[0_18px_55px_rgba(22,42,82,.16)] p-1.5 flex flex-col">
-                {['fr', 'ar', 'en'].map((c) => (
+                {(['fr', 'ar', 'en'] satisfies Lang[]).map((c) => (
                   <button key={c} type="button" role="option" lang={c} aria-selected={lng === c} onClick={() => pick(c)}
                     className={`flex justify-between items-center px-3 py-2.5 rounded-chip text-start min-h-[44px] ${lng === c ? 'bg-brand-soft text-brand-dark font-bold' : ''}`}>
                     <span>{NAMES[c]}</span>{lng === c ? <span aria-hidden="true">✓</span> : <span className="text-[11px] text-muted-design font-normal">{hint[c]}</span>}
@@ -50,7 +51,7 @@ export default function Languages() {
           </div>
           <div className="text-[12px] text-th">{t('lang.mobileLogin')}</div>
           <div role="group" aria-label={t('lang.listLabel')} className="flex gap-1 p-1 rounded-2xl bg-navy-2 self-start">
-            {['fr', 'ar', 'en'].map((c) => (
+            {(['fr', 'ar', 'en'] satisfies Lang[]).map((c) => (
               <button key={c} type="button" lang={c} aria-pressed={lng === c} onClick={() => pick(c)} className={`h-9 px-3.5 rounded-chip text-[13px] flex items-center min-w-touch ${lng === c ? 'bg-white text-navy-2 font-bold' : 'text-white'}`}>{NAMES[c]}</button>
             ))}
           </div>

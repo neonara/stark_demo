@@ -1,5 +1,6 @@
 'use client';
 import { useRef, useState } from 'react';
+import type { ChangeEvent } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Modal, notify } from '@/components/ui';
@@ -8,24 +9,27 @@ import { DarkButton, DarkField, useClient } from './ui';
 
 export const PROBLEM_TYPES = ['noProduction', 'lowProduction', 'inverterFault', 'billMeter', 'other'];
 const MAX_BYTES = 5 * 1024 * 1024;
+/** values of the « Signaler un problème » form */
+type ProblemValues = { installationId: string; type: string; description: string; photo: { name: string; url: string } | null };
 
 /**
  * « Signaler un problème » (Client): installation, type, description, optional photo.
  * Creates an alert-type request « Nouvelle » that appears at the top of « Mes demandes ». The AI takes no action.
  */
-export function ReportProblemModal({ open, onClose }) {
+type ReportProblemModalProps = { open: boolean; onClose: () => void };
+export function ReportProblemModal({ open, onClose }: ReportProblemModalProps) {
   const { t } = useTranslation('client');
   const { t: tc } = useTranslation('common');
   const { c, active } = useClient();
-  const fileRef = useRef(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   const [photoErr, setPhotoErr] = useState('');
-  const { register, control, handleSubmit, reset, watch, setValue, formState: { errors } } = useForm({
+  const { register, control, handleSubmit, reset, watch, setValue, formState: { errors } } = useForm<ProblemValues>({
     defaultValues: { installationId: '', type: '', description: '', photo: null }, shouldFocusError: true,
   });
   const photo = watch('photo');
 
   const close = () => { reset(); setPhotoErr(''); onClose(); };
-  const pick = (e) => {
+  const pick = (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     e.target.value = '';
     if (!f) return;
@@ -36,7 +40,7 @@ export function ReportProblemModal({ open, onClose }) {
     r.onload = () => setValue('photo', { name: f.name, url: String(r.result) }, { shouldDirty: true });
     r.readAsDataURL(f);
   };
-  const submit = (v) => {
+  const submit = (v: ProblemValues) => {
     const id = createAlertReport({ installationId: v.installationId || active.id, type: v.type, description: v.description.trim(), photo: v.photo?.url || null });
     notify.success(t('report.created', { id }));
     close();

@@ -17,14 +17,22 @@ import HumanChat from './HumanChat';
 import AiAssistant from './AiAssistant';
 import Level2View from './Level2View';
 import { CreateAccessDrawer } from '../installateur/ClientsPage';
+import type { FieldErrors } from 'react-hook-form';
+import type { TFunction } from 'i18next';
+import type { RoleId } from '@/types/roles';
+import type { SupportCategory, SupportMessage, SupportRequest, SupportStatus } from '@/types/support';
+import type { FormEvent } from 'react';
 
-const STATUS_TONE = { waitStark: 'warn', answered: 'ok', inProgress: 'info', resolved: 'muted' };
-const CATEGORIES = ['account', 'data', 'reports', 'bills', 'other'];
-const FAQ = { admin: ['missing', 'trial', 'ai'], exploitant: ['missing', 'trial', 'ai'], installateur: ['meter', 'missing', 'trial'] };
+/** Form values of « Écrire une demande ». */
+type SupportForm = { category: SupportCategory; site: string; subject: string; description: string; escalate: boolean };
+
+const STATUS_TONE: Record<SupportStatus, string> = { waitStark: 'warn', answered: 'ok', inProgress: 'info', resolved: 'muted' };
+const CATEGORIES: SupportCategory[] = ['account', 'data', 'reports', 'bills', 'other'];
+const FAQ: Partial<Record<RoleId, string[]>> = { admin: ['missing', 'trial', 'ai'], exploitant: ['missing', 'trial', 'ai'], installateur: ['meter', 'missing', 'trial'] };
 
 /** « Aujourd'hui, 14:02 » · « Hier, 17:30 » · « 25/11 » */
-export function whenLabel(iso, t, lng) {
-  const day = (d) => fmtDate(d, 'YYYY-MM-DD');
+export function whenLabel(iso: string, t: TFunction<'support'>, lng: string) {
+  const day = (d: string | Date) => fmtDate(d, 'YYYY-MM-DD');
   const today = day(NOW_ISO);
   const yest = day(new Date(new Date(NOW_ISO).getTime() - 86400000));
   const d = day(iso);
@@ -39,12 +47,12 @@ export function whenLabel(iso, t, lng) {
  *   super-admin                       : « Support niveau 2 » (requests escalated by the organisations)
  * Support stays usable when the organisation is read-only (nothing here is a write control).
  */
-export default function SupportPage({ role }) {
+export default function SupportPage({ role }: { role: RoleId }) {
   if (role === 'super-admin') return <Level2View />;
   return <MemberSupport role={role} />;
 }
 
-function MemberSupport({ role }) {
+function MemberSupport({ role }: { role: RoleId }) {
   const { t, i18n } = useTranslation('support');
   const { t: tc } = useTranslation('common');
   const lng = i18n.language;
@@ -53,30 +61,30 @@ function MemberSupport({ role }) {
   const [etat, setEtat] = useQueryParam('etat');
   const [chat, setChat] = useState(false);
   const [ai, setAi] = useState(false);
-  const [selId, setSelId] = useState(null);
+  const [selId, setSelId] = useState<string | null>(null);
   const [reply, setReply] = useState('');
-  const [file, setFile] = useState(null);
-  const fileRef = useRef(null);
-  const formRef = useRef(null);
+  const [file, setFile] = useState<File | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLHeadingElement>(null);
 
   const mine = useMemo(() => (etat === 'vide' ? [] : all.filter((r) => r.scope === role).sort((a, b) => b.lastAt.localeCompare(a.lastAt))), [all, role, etat]);
   const sel = mine.find((r) => r.id === selId) || mine[0] || null;
   const ticketsHref = hrefFor(role, 'tickets');
   const sites = ctx.perimeter;
-  const subj = (r) => (r.k ? t(`seed.${r.k}.subject`) : r.subject);
-  const msgText = (r, m) => (m.k ? t(`seed.${r.k}.${m.k}`) : m.text);
+  const subj = (r: SupportRequest) => (r.k ? t(`seed.${r.k}.subject`) : r.subject);
+  const msgText = (r: SupportRequest, m: SupportMessage) => (m.k ? t(`seed.${r.k}.${m.k}`) : m.text);
 
-  const { register, handleSubmit, reset, setFocus, formState: { errors } } = useForm({ defaultValues: { category: 'account', site: '', subject: '', description: '', escalate: false } });
+  const { register, handleSubmit, reset, setFocus, formState: { errors } } = useForm<SupportForm>({ defaultValues: { category: 'account', site: '', subject: '', description: '', escalate: false } });
   const cancel = () => { reset(); setFile(null); };
-  const onSubmit = (v) => {
+  const onSubmit = (v: SupportForm) => {
     const siteName = sites.find((s) => s.id === v.site)?.name || '';
     const r = createRequest({ role, org: ctx.org, user: ctx.user, category: v.category, siteName, subject: v.subject.trim(), description: v.description.trim(), attachment: file?.name || '', escalate: v.escalate });
     notify.success(t(r.l2 ? 'form.sentEscalated' : 'form.sent', { id: r.id }));
     setSelId(r.id); reset(); setFile(null);
   };
-  const onInvalid = (errs) => { const k = ['subject', 'description'].find((x) => errs[x]); if (k) setFocus(k); };
+  const onInvalid = (errs: FieldErrors<SupportForm>) => { const k = (['subject', 'description'] as const).find((x) => errs[x]); if (k) setFocus(k); };
 
-  const send = (e) => {
+  const send = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const v = reply.trim();
     if (!v || !sel) return;
@@ -223,7 +231,7 @@ function MemberSupport({ role }) {
 
           <Card as="section" aria-labelledby="sup-faq" padded={false} className="px-5 pt-2 pb-3">
             <h2 id="sup-faq" className="mt-3 mb-1 text-[18px] font-extrabold">{t('faq.title')}</h2>
-            {FAQ[role].map((k, i) => (
+            {FAQ[role]!.map((k, i) => (
               <details key={k} open={i === 0} className="border-b border-[rgba(24,35,59,.08)] py-3 last:border-b-0">
                 <summary className="cursor-pointer font-semibold text-[14px]">{t(`faq.${k}.q`)}</summary>
                 <p className="mt-2 mb-0 text-[13px] leading-5 text-ink-2">{t(`faq.${k}.a`)}</p>

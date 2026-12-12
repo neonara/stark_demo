@@ -1,7 +1,8 @@
 /** Tokens copied from the STARK design export (inline styles → theme). */
-/** @type {import('tailwindcss').Config} */
+import type { Config } from 'tailwindcss';
+
 export default {
-  content: ['./src/**/*.{js,jsx}'],
+  content: ['./src/**/*.{js,jsx,ts,tsx}'],
   theme: {
     extend: {
       colors: {
@@ -38,4 +39,4 @@ export default {
     },
   },
   plugins: [],
-};
+} satisfies Config;

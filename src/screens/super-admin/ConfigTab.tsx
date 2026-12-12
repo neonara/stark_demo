@@ -8,14 +8,15 @@ import {Button, Card, Icon, Modal, Toggle, notify } from '@/components/ui';
 import { fmtNum } from '@/lib/format';
 import { useSlice } from '@/mocks/store';
 import { AI_FEATURES, patchAi, setAiFeature, setAiOrg } from '@/mocks/saAi';
+import type { SaAiState } from '@/types/sa';
 
 const LOCK = 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z';
 
-function KillModal({ onClose }) {
+function KillModal({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation('sa');
   const id = useId();
   const { register, handleSubmit, formState: { errors } } = useForm({ defaultValues: { reason: '' } });
-  const go = ({ reason }) => {
+  const go = ({ reason }: { reason: string }) => {
     patchAi({ platform: false }, 'IA plateforme désactivée', 'IA', reason.trim());
     notify.success(t('ai.cfg.offDone'));
     onClose();
@@ -38,11 +39,11 @@ export default function ConfigTab() {
   const [ai] = useSlice('saAi');
   const [orgs] = useSlice('saOrgs');
   const [asking, setAsking] = useState(false);
-  const name = (id) => orgs.find((o) => o.id === id)?.name || id;
+  const name = (id: string) => orgs.find((o) => o.id === id)?.name || id;
   const max = Math.max(...ai.usage.map((u) => u.n));
   const on = ai.platform;
 
-  const setting = (key, label, options) => (
+  const setting = (key: keyof SaAiState & ('retention' | 'humanTo' | 'language'), label: string, options: string[]) => (
     <SaField select label={label} className="flex-[1_1_240px] min-w-0">
       <select className="field font-semibold" value={ai[key]} onChange={(e) => { patchAi({ [key]: e.target.value }, 'Réglage IA modifié', key, e.target.value); notify.success(t('ai.cfg.settingSaved')); }}>
         {options.map((o) => <option key={o} value={o}>{t(`ai.cfg.opt.${key}.${o}`)}</option>)}

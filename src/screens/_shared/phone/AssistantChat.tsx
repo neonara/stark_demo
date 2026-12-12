@@ -2,6 +2,7 @@
 // Chat UI of the AI assistant (Client page + Technicien sheet). Every AI answer is wrapped in <AiAnswer>
 // (« Généré par IA » + « À vérifier avant toute décision »); the AI performs NO technical action.
 import { useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AiAnswer } from '@/components/ui';
 import { cx } from '@/components/ui/cx';
@@ -11,10 +12,24 @@ import { cx } from '@/components/ui/cx';
  * suggestions: string[]   ·   onSend(text)   ·   pending: shows « L'assistant écrit… »
  * fixed: composer pinned above the phone tabs (full page) · otherwise inline (sheet)
  */
-export default function AssistantChat({ messages, suggestions = [], onSend, pending = false, tone = 'dark', fixed = false, dayLabel, labels }) {
+/** One chat bubble; `node` is already translated content, `extra` is appended under an AI answer. */
+export type AssistantChatMessage = { id: string; from: 'user' | 'ai'; node: ReactNode; extra?: ReactNode };
+/** Optional overrides of the default (« phone » namespace) texts. */
+export type AssistantChatLabels = { question?: string; placeholder?: string; send?: string; typing?: string; log?: string; suggestions?: string };
+type AssistantChatProps = {
+  messages: AssistantChatMessage[];
+  suggestions?: string[];
+  onSend: (text: string) => void;
+  pending?: boolean;
+  tone?: 'dark' | 'light';
+  fixed?: boolean;
+  dayLabel?: ReactNode;
+  labels?: AssistantChatLabels;
+};
+export default function AssistantChat({ messages, suggestions = [], onSend, pending = false, tone = 'dark', fixed = false, dayLabel, labels }: AssistantChatProps) {
   const { t } = useTranslation('phone');
   const [text, setText] = useState('');
-  const end = useRef(null);
+  const end = useRef<HTMLDivElement>(null);
   const first = useRef(true);
   const dark = tone === 'dark';
 
@@ -23,7 +38,7 @@ export default function AssistantChat({ messages, suggestions = [], onSend, pend
     end.current?.scrollIntoView?.({ block: 'end', behavior: 'smooth' });
   }, [messages.length, pending]);
 
-  const send = (v) => {
+  const send = (v?: string) => {
     const q = (v ?? text).trim();
     if (!q || pending) return;
     onSend(q);

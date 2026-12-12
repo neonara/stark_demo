@@ -7,8 +7,11 @@ import { Button, Modal, Notice, TextField, notify, cx } from '@/components/ui';
 import { useRoleCtx } from '@/lib/session';
 import { useSlice } from '@/mocks/store';
 import { clientDirectory, createClientAccount, findClientByEmail } from '@/mocks/clients';
+import type { ClientEntry } from '@/types/installateur';
 
-const CREATE = { id: '__create__' };
+/** an option of the combobox: a client, or the « + Créer un nouveau client » entry (id only) */
+type PickerOption = Partial<ClientEntry> & { id: string };
+const CREATE: PickerOption = { id: '__create__' };
 
 /** the clients the current role may pick (own perimeter only) */
 export function useClientDirectory() {
@@ -17,7 +20,7 @@ export function useClientDirectory() {
   const [instClients] = useSlice('instClients');
   const [sites] = useSlice('sites');
   return useMemo(
-    () => clientDirectory({ role: ctx.role, userId: ctx.user.id, orgId: ctx.org?.id, perimeter: ctx.perimeter, people, instClients, sites }),
+    () => clientDirectory({ role: ctx.role, userId: ctx.user.id, orgId: ctx.org?.id!, perimeter: ctx.perimeter, people, instClients, sites }),
     [ctx.role, ctx.user.id, ctx.org?.id, ctx.perimeter, people, instClients, sites],
   );
 }
@@ -27,17 +30,26 @@ export function useClientDirectory() {
  * with « + Créer un nouveau client » at the end of the list (opens a small popup).
  *   value = client id · onChange(id) · aria = props from <Field> (id, aria-invalid, aria-describedby)
  */
-export default function ClientPicker({ value, onChange, aria = {}, clients, onCreateRequest, suspended = false }) {
+type ClientPickerProps = {
+  value: string;
+  onChange: (id: string) => void;
+  /** props from <Field> (id, aria-invalid, aria-describedby, aria-required) */
+  aria?: { id?: string; 'aria-invalid'?: boolean; 'aria-describedby'?: string; 'aria-required'?: boolean };
+  clients: Pick<ClientEntry, 'id' | 'name' | 'email'>[];
+  onCreateRequest: () => void;
+  suspended?: boolean;
+};
+export default function ClientPicker({ value, onChange, aria = {}, clients, onCreateRequest, suspended = false }: ClientPickerProps) {
   const { t } = useTranslation('sites');
   const [query, setQuery] = useState('');
-  const inputRef = useRef(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const selected = clients.find((c) => c.id === value) || null;
   const q = query.trim().toLowerCase();
   const shown = q ? clients.filter((c) => `${c.name} ${c.email}`.toLowerCase().includes(q)) : clients;
   return (
-    <Combobox value={selected} onChange={(c) => { if (c?.id === CREATE.id) { setQuery(''); inputRef.current?.blur(); onCreateRequest(); } else { onChange(c?.id || ''); } }} onClose={() => setQuery('')} immediate>
+    <Combobox value={selected} onChange={(c: PickerOption | null) => { if (c?.id === CREATE.id) { setQuery(''); inputRef.current?.blur(); onCreateRequest(); } else { onChange(c?.id || ''); } }} onClose={() => setQuery('')} immediate>
       <ComboboxInput ref={inputRef} {...aria} className="field" autoComplete="off" placeholder={t('picker.placeholder')} aria-label={undefined}
-        displayValue={(c) => c?.name || ''} onChange={(e) => setQuery(e.target.value)} />
+        displayValue={(c: PickerOption | null) => c?.name || ''} onChange={(e) => setQuery(e.target.value)} />
       {suspended ? null : <ComboboxOptions anchor="bottom start" modal={false} aria-label={t('picker.placeholder')}
         className="z-[80] w-[var(--input-width)] [--anchor-gap:4px] [--anchor-max-height:18rem] rounded-field bg-white border border-line shadow-pop p-1.5 empty:invisible">
         {shown.map((c) => (
@@ -55,23 +67,28 @@ export default function ClientPicker({ value, onChange, aria = {}, clients, onCr
   );
 }
 
+/** an existing client found by e-mail, and whether it is in the user's own list */
+type DupClient = NonNullable<ReturnType<typeof findClientByEmail>> & { own: boolean };
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** small popup « Nouveau client »: name, e-mail, phone (optional). Duplicate e-mail → offer to select the existing client. */
-export function NewClientPopup({ clients, onClose, onDone }) {
+type NewClientValues = { name: string; email: string; tel: string };
+type NewClientPopupProps = { clients: Pick<ClientEntry, 'id'>[]; onClose: () => void; onDone: (clientId: string) => void };
+export function NewClientPopup({ clients, onClose, onDone }: NewClientPopupProps) {
   const { t } = useTranslation('sites');
   const { t: tc } = useTranslation('common');
   const ctx = useRoleCtx();
   const [people] = useSlice('people');
   const [instClients] = useSlice('instClients');
-  const [dup, setDup] = useState(null);
-  const { register, handleSubmit, formState: { errors } } = useForm({ defaultValues: { name: '', email: '', tel: '' }, shouldFocusError: true });
+  const [dup, setDup] = useState<DupClient | null>(null);
+  const { register, handleSubmit, formState: { errors } } = useForm<NewClientValues>({ defaultValues: { name: '', email: '', tel: '' }, shouldFocusError: true });
 
-  const submit = (v) => {
+  const submit = (v: NewClientValues) => {
     const name = v.name.trim(); const email = v.email.trim(); const tel = v.tel.trim();
     const existing = findClientByEmail(email, people, instClients);
     if (existing) { setDup({ ...existing, own: clients.some((c) => c.id === existing.id) }); return; }
-    const c = createClientAccount({ name, email, tel }, { actor: ctx.user.name, role: ctx.role, userId: ctx.user.id, orgId: ctx.org?.id });
+    const c = createClientAccount({ name, email, tel }, { actor: ctx.user.name, role: ctx.role, userId: ctx.user.id, orgId: ctx.org?.id! });
     notify.success(t('picker.popup.created', { name: c.name, email: c.email }));
     onDone(c.id);
   };

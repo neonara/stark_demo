@@ -1,9 +1,23 @@
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Icon from './Icon';
 import { cx } from './cx';
 
+type KPIProps = {
+  icon?: string;
+  d?: string;
+  color?: string;
+  soft?: string;
+  label?: ReactNode;
+  tag?: ReactNode;
+  value?: ReactNode;
+  sub?: ReactNode;
+  href?: string;
+  tone?: string;
+  className?: string;
+};
 /** KPI tile (design: round tinted icon + label/tag + big value + sub). Link when `href` is given. */
-export default function KPI({ icon, d, color = '#3f65ae', soft = '#edf3ff', label, tag, value, sub, href, tone = 'glass', className = '' }) {
+export default function KPI({ icon, d, color = '#3f65ae', soft = '#edf3ff', label, tag, value, sub, href, tone = 'glass', className = '' }: KPIProps) {
   const body = (
     <>
       <span className="w-[46px] h-[46px] rounded-full flex items-center justify-center flex-none" style={{ background: soft, color }}>

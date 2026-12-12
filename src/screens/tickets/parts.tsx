@@ -1,17 +1,21 @@
 'use client';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui';
 import { cx } from '@/components/ui/cx';
 import { SEV_TONE, STATUS_TONE } from './common';
+import type { Severity, TicketStatus } from '@/types/tickets';
 
 /** severity pill (dot + bold label), same look as the design */
-export function SevBadge({ severity }) {
+type SevBadgeProps = { severity: Severity };
+export function SevBadge({ severity }: SevBadgeProps) {
   const { t } = useTranslation('tickets');
   return <Badge tone={SEV_TONE[severity]} dot className="font-bold">{t(`severity.${severity}`)}</Badge>;
 }
 
 /** status pill. `view="office"` (admin / installer) or `view="exploitant"` (neutral pill, feminine wording) */
-export function StatusPill({ status, view = 'office' }) {
+type StatusPillProps = { status: TicketStatus; view?: 'office' | 'exploitant' };
+export function StatusPill({ status, view = 'office' }: StatusPillProps) {
   const { t } = useTranslation('tickets');
   if (view === 'exploitant') {
     return <span className="inline-block text-[12px] font-semibold px-2.5 py-[3px] rounded-chip bg-white/50 border border-line whitespace-nowrap">{t(`statusEx.${status}`)}</span>;
@@ -23,7 +27,17 @@ export function StatusPill({ status, view = 'office' }) {
  * Chip tabs of the design: the active chip has a 2 px brand border on a light-blue background.
  * tabs: [{ value, label, count? }] — `countInline` renders « Label (n) », otherwise « Label n » (dimmed count).
  */
-export function ChipTabs({ tabs, value, onChange, label, countInline = true, className = '' }) {
+/** one chip of ChipTabs */
+export type ChipTab<V extends string = string> = { value: V; label: ReactNode; count?: number };
+type ChipTabsProps<V extends string = string> = {
+  tabs: ChipTab<V>[];
+  value: V | null;
+  onChange: (value: V) => void;
+  label: string;
+  countInline?: boolean;
+  className?: string;
+};
+export function ChipTabs<V extends string = string>({ tabs, value, onChange, label, countInline = true, className = '' }: ChipTabsProps<V>) {
   return (
     <div role="tablist" aria-label={label} className={cx('flex flex-wrap gap-2', className)}>
       {tabs.map((tb) => {
@@ -42,7 +56,8 @@ export function ChipTabs({ tabs, value, onChange, label, countInline = true, cla
 }
 
 /** KPI tile with a coloured 4 px top border (design: Tickets et alarmes) */
-export function TopKpi({ color, label, value, sub }) {
+type TopKpiProps = { color: string; label: ReactNode; value: ReactNode; sub: ReactNode };
+export function TopKpi({ color, label, value, sub }: TopKpiProps) {
   return (
     <div className="glass p-[18px] border-t-4" style={{ borderTopColor: color }}>
       <div className="text-[13px] font-semibold text-ink-2">{label}</div>

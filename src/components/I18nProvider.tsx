@@ -1,19 +1,20 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import { I18nextProvider } from 'react-i18next';
 import i18n, { LANGS, STORAGE_KEY, dirOf } from '@/lib/i18n';
 
-const LangCtx = createContext({ lng: 'fr', dir: 'ltr', setLanguage: () => {} });
+const LangCtx = createContext<{ lng: string; dir: string; setLanguage: (code: string) => void }>({ lng: 'fr', dir: 'ltr', setLanguage: () => {} });
 export const useLanguage = () => useContext(LangCtx);
 
-function apply(lng) {
+function apply(lng: string) {
   document.documentElement.lang = lng;
   document.documentElement.dir = dirOf(lng);
   document.body.classList.toggle('rtl', lng === 'ar');
 }
 
 /** the chosen language is remembered (localStorage) and can be forced with ?lang=ar (deep links) */
-export default function I18nProvider({ children }) {
+export default function I18nProvider({ children }: { children?: ReactNode }) {
   const [lng, setLng] = useState('fr'); // same as the server render → no hydration mismatch
 
   useEffect(() => {
@@ -24,7 +25,7 @@ export default function I18nProvider({ children }) {
     i18n.changeLanguage(next).then(() => { setLng(next); apply(next); });
   }, []);
 
-  const setLanguage = useCallback((code) => {
+  const setLanguage = useCallback((code: string) => {
     if (!LANGS.some((l) => l.code === code)) return;
     window.localStorage.setItem(STORAGE_KEY, code);
     i18n.changeLanguage(code).then(() => { setLng(code); apply(code); });

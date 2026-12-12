@@ -10,16 +10,28 @@ import { update, useSlice } from '@/mocks/store';
 import { logAudit } from '@/mocks/audit';
 import { ASSIGNABLE, nameOf } from '@/mocks/tickets';
 import { MES_TARGETS } from '@/mocks/planning';
+import type { RoleId } from '@/types/roles';
+import type { MesTarget, PlanEvent, PlanRequest } from '@/types/planning';
+import type { ColumnDef } from '@tanstack/react-table';
+import type { DragEvent } from 'react';
 import { L, TODAY, ddmm, dow, weekDays, weekRange, useLng } from './common';
 
 const TYPE_STYLE = {
   MES: { bg: '#edf3ff', border: '#3f65ae', fg: '#3f65ae' },
   MNT: { bg: '#e9f8f2', border: '#168760', fg: '#168760' },
 };
-const SLOTS = [['08:30', '08:30 – 12:00'], ['13:30', '13:30 – 17:00'], ['08:00', null]];
+const SLOTS: [string, string | null][] = [['08:30', '08:30 – 12:00'], ['13:30', '13:30 – 17:00'], ['08:00', null]];
+
+/** a calendar event as written by these screens (MES planned by an installer, request planned by the exploitant) */
+type ShownEvent = PlanEvent & { status?: 'pending' | 'planned' | string; createdBy?: string; techId?: string; note?: string; siteName?: string };
+/** a « À planifier » row: the request with its texts resolved */
+type RequestRow = PlanRequest & { siteName: string; motifText: string };
+/** what is being planned: the request and the day it was dropped on (null = « Planifier… » action) */
+type PlanFor = { request: RequestRow; date: string | null };
 
 /** Planning MES/MNT — admin (read) · exploitant (plans, drag & drop) · installateur (plans a MES) */
-export default function PlanningPage({ role }) {
+type PlanningPageProps = { role: RoleId };
+export default function PlanningPage({ role }: PlanningPageProps) {
   const { t } = useTranslation('planning');
   const lng = useLng();
   const ctx = useRoleCtx();
@@ -28,20 +40,20 @@ export default function PlanningPage({ role }) {
   const [sites] = useSlice('sites');
   const [offset, setOffset] = useState(0);
   const [selected, setSelected] = useState('2026-12-08');
-  const [detail, setDetail] = useState(null);
+  const [detail, setDetail] = useState<ShownEvent | null>(null);
   const [mesOpen, setMesOpen] = useState(false);
-  const [planFor, setPlanFor] = useState(null); // { request, date }
+  const [planFor, setPlanFor] = useState<PlanFor | null>(null); // { request, date }
 
   const perimeterIds = useMemo(() => new Set(ctx.perimeter.map((s) => s.id)), [ctx.perimeter]);
-  const siteName = (e) => sites.find((s) => s.id === e.siteId)?.name ?? e.siteName ?? '';
-  const inScope = (x) => !x.siteId || perimeterIds.has(x.siteId) || x.createdBy === ctx.user?.id;
+  const siteName = (e: { siteId: string | null; siteName?: string }) => sites.find((s) => s.id === e.siteId)?.name ?? e.siteName ?? '';
+  const inScope = (x: { siteId: string | null; createdBy?: string }) => !x.siteId || perimeterIds.has(x.siteId) || x.createdBy === ctx.user?.id;
   const days = weekDays(TODAY, offset);
   const range = weekRange(days, lng);
-  const dayNames = t('days.short', { returnObjects: true });
-  const visible = events.filter(inScope);
-  const reqs = requests.filter(inScope).map((r) => ({ ...r, siteName: siteName(r), motifText: L(t, r.motif) }));
+  const dayNames = t('days.short', { returnObjects: true }) as string[];
+  const visible: ShownEvent[] = events.filter(inScope);
+  const reqs: RequestRow[] = requests.filter(inScope).map((r) => ({ ...r, siteName: siteName(r), motifText: L(t, r.motif) }));
 
-  const columns = useMemo(() => [
+  const columns = useMemo((): ColumnDef<RequestRow, unknown>[] => [
     { id: 'site', header: t('col.site'), accessorFn: (r) => r.siteName, cell: ({ row: { original: r } }) => (
       role === 'exploitant'
         ? <span draggable onDragStart={(e) => { e.dataTransfer.setData('text/plain', r.id); e.dataTransfer.effectAllowed = 'move'; }} className="cursor-grab" title={t('dragHint')}>{r.siteName}</span>
@@ -50,10 +62,10 @@ export default function PlanningPage({ role }) {
     { id: 'motif', header: t('col.reason'), accessorFn: (r) => r.motifText },
     { id: 'before', header: t('col.before'), accessorFn: (r) => r.before, cell: ({ row }) => ddmm(row.original.before) },
   ], [t, role]);
-  const rowActions = useCallback((r) => [{ label: t('plan.action'), write: true, onClick: () => setPlanFor({ request: r, date: null }) }], [t]);
-  const rowName = useCallback((r) => r.siteName, []);
+  const rowActions = useCallback((r: RequestRow) => [{ label: t('plan.action'), write: true, onClick: () => setPlanFor({ request: r, date: null }) }], [t]);
+  const rowName = useCallback((r: RequestRow) => r.siteName, []);
 
-  const drop = (e, date) => {
+  const drop = (e: DragEvent<HTMLDivElement>, date: string) => {
     e.preventDefault();
     const id = e.dataTransfer.getData('text/plain');
     const r = reqs.find((x) => x.id === id);
@@ -119,7 +131,8 @@ export default function PlanningPage({ role }) {
   );
 }
 
-function WeekNav({ onPrev, onToday, onNext, className = '' }) {
+type WeekNavProps = { onPrev: () => void; onToday: () => void; onNext: () => void; className?: string };
+function WeekNav({ onPrev, onToday, onNext, className = '' }: WeekNavProps) {
   const { t } = useTranslation('planning');
   return (
     <div className={cx('flex gap-2', className)}>
@@ -130,7 +143,8 @@ function WeekNav({ onPrev, onToday, onNext, className = '' }) {
   );
 }
 
-function EventDetail({ event: e, onClose, siteName, role }) {
+type EventDetailProps = { event: ShownEvent | null; onClose: () => void; siteName: string; role: RoleId };
+function EventDetail({ event: e, onClose, siteName, role }: EventDetailProps) {
   const { t } = useTranslation('planning');
   const { t: tc } = useTranslation('common');
   const ctx = useRoleCtx();
@@ -158,20 +172,22 @@ function EventDetail({ event: e, onClose, siteName, role }) {
 }
 
 /** installateur — « Planifier une mise en service » */
-function MesModal({ open, onClose }) {
+type MesValues = { target: string; date: string; slot: string; team: string; notified: string; note: string };
+type MesModalProps = { open: boolean; onClose: () => void };
+function MesModal({ open, onClose }: MesModalProps) {
   const { t } = useTranslation('planning');
   const { t: tc } = useTranslation('common');
   const ctx = useRoleCtx();
-  const { register, handleSubmit, reset, formState: { errors } } = useForm({ defaultValues: { target: MES_TARGETS[0].value, date: '2026-12-10', slot: SLOTS[0][0], team: 'aide', notified: 'yes', note: '' } });
-  const onSubmit = (v) => {
-    const tg = MES_TARGETS.find((x) => x.value === v.target);
+  const { register, handleSubmit, reset, formState: { errors } } = useForm<MesValues>({ defaultValues: { target: MES_TARGETS[0].value, date: '2026-12-10', slot: SLOTS[0][0], team: 'aide', notified: 'yes', note: '' } });
+  const onSubmit = (v: MesValues) => {
+    const tg = MES_TARGETS.find((x) => x.value === v.target)!;
     update('planEvents', (list) => [...list, { id: `ev-${list.length + 1}-${v.date}`, date: v.date, time: v.slot, type: 'MES', siteId: tg.siteId, siteName: tg.name, label: '@fx.mes', status: 'pending', createdBy: ctx.user?.id, note: v.note.trim() }]);
     logAudit({ actor: ctx.user?.name, role: ctx.role, action: 'MES planifiée', target: tg.name, detail: `${v.date} ${v.slot}` });
     notify.success(t('mes.done', { site: tg.name }));
     reset();
     onClose();
   };
-  const optLabel = (x) => (x.ext ? t('mes.targetExt', { name: x.name, ext: x.ext }) : t('mes.targetNew', { name: x.name, kwc: x.kwc, phase: t(`phase.${x.phase}`) }));
+  const optLabel = (x: MesTarget) => (x.ext ? t('mes.targetExt', { name: x.name, ext: x.ext }) : t('mes.targetNew', { name: x.name, kwc: x.kwc, phase: t(`phase.${x.phase}`) }));
   return (
     <Modal open={open} onClose={onClose} title={t('mes.title')} subtitle={t('mes.sub', { org: ctx.org?.name })} size="md"
       footer={<><Button variant="secondary" onClick={onClose}>{tc('actions.cancel')}</Button><Button write type="submit" form="mes-form">{t('mes.submit')}</Button></>}>
@@ -211,14 +227,16 @@ function MesModal({ open, onClose }) {
 }
 
 /** exploitant — drop / « Planifier… » a request: choose date, time and technician */
-function PlanRequestModal({ ctx: pf, defaultDate, onClose, onPlanned }) {
+type PlanRequestValues = { date: string; time: string; tech: string };
+type PlanRequestModalProps = { ctx: PlanFor | null; defaultDate: string; onClose: () => void; onPlanned: (date: string) => void };
+function PlanRequestModal({ ctx: pf, defaultDate, onClose, onPlanned }: PlanRequestModalProps) {
   const { t } = useTranslation('planning');
   const { t: tc } = useTranslation('common');
   const actx = useRoleCtx();
-  const { register, handleSubmit, formState: { errors } } = useForm({ values: pf ? { date: pf.date || defaultDate, time: '09:00', tech: ASSIGNABLE[0].id } : undefined });
+  const { register, handleSubmit, formState: { errors } } = useForm<PlanRequestValues>({ values: pf ? { date: pf.date || defaultDate, time: '09:00', tech: ASSIGNABLE[0].id } : undefined });
   if (!pf) return <Modal open={false} onClose={onClose} title="" />;
   const r = pf.request;
-  const submit = (v) => {
+  const submit = (v: PlanRequestValues) => {
     update('planEvents', (list) => [...list, { id: `ev-${list.length + 1}-${v.date}`, date: v.date, time: v.time, type: r.type, siteId: r.siteId, label: r.motif, techId: v.tech, status: 'planned' }]);
     update('planRequests', (list) => list.filter((x) => x.id !== r.id));
     logAudit({ actor: actx.user?.name, role: actx.role, action: 'Demande planifiée', target: r.siteName, detail: `${v.date} ${v.time} · ${nameOf(v.tech)}` });

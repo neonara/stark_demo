@@ -4,27 +4,30 @@
 // Texts that must follow the language are i18n KEYS prefixed with « @ » (namespace `tickets`),
 // resolved by `L(t, value)` in src/screens/tickets/common.js. Free text typed by a user stays as typed.
 import { defineSlice } from './store';
+import type { Assignable, Intervention, Job, JobCheckItem, PartRef, TeamMember, Ticket } from '@/types/tickets';
+
+type TicketBase = Omit<Ticket, 'comments' | 'source'>;
 
 /** people that can be assigned (ids of mocks/data.js PEOPLE + the field technician Rami Jlassi) */
-export const TEAM = {
+export const TEAM: Record<string, TeamMember> = {
   'u-karim': { name: 'Karim Jebali', role: 'technicien' },
   'u-sami': { name: 'Sami Bouaziz', role: 'technicien' },
   'u-rami': { name: 'Rami Jlassi', role: 'technicien' },
   'u-anis': { name: 'Anis Bouzid', role: 'installateur' },
 };
-export const nameOf = (id) => TEAM[id]?.name ?? null;
+export const nameOf = (id: string) => TEAM[id]?.name ?? null;
 /** technicians a ticket can be assigned to (with their availability for the assign select) */
-export const ASSIGNABLE = [
+export const ASSIGNABLE: Assignable[] = [
   { id: 'u-karim', avail: 'busy', freeAt: '15:30' },
   { id: 'u-sami', avail: 'free' },
   { id: 'u-rami', avail: 'free' },
 ];
 
-const D = (day, hm) => `2026-12-${day}T${hm}:00+01:00`;
-const N = (day, hm) => `2026-11-${day}T${hm}:00+01:00`;
+const D = (day: string, hm: string) => `2026-12-${day}T${hm}:00+01:00`;
+const N = (day: string, hm: string) => `2026-11-${day}T${hm}:00+01:00`;
 
 /** severity: critical | major | minor | info — status: new | assigned | in_progress | waiting | planned | closed */
-const OPEN = [
+const OPEN: TicketBase[] = [
   { id: 'tk-1042', ref: 'TK-2026-1042', title: '@fx.isolation', kind: 'autoAlarm', severity: 'critical', siteId: 'maison-korba', status: 'new', assignee: null, openedAt: D('07', '12:33'), alarm: true, warranty: true,
     device: 'Growatt MOD 10KTL3-X', info: 'code 202', note: '@fx.megohmmeter', events: [{ k: 'alarm', at: D('07', '12:33'), sub: '@fx.safetyStop' }, { k: 'opened', at: D('07', '12:33') }] },
   { id: 'tk-1043', ref: 'TK-2026-1043', title: '@fx.offline', kind: 'noData', severity: 'major', siteId: 'villa-hammamet', status: 'new', assignee: null, openedAt: D('07', '11:35'), alarm: true,
@@ -42,7 +45,7 @@ const OPEN = [
 ];
 
 // 12 resolved tickets of the last 30 days; durations (h) average 30 h = « délai moyen 1 j 6 h »; 4 closed in the last 7 days
-const RESOLVED_SPEC = [
+const RESOLVED_SPEC: [string, string, Ticket['severity'], string, string, number][] = [
   // [n, siteId, severity, title key, openedAt, hoursToClose]
   ['1027', 'maison-korba', 'major', '@fx.lowProduction', D('06', '08:47'), 30],
   ['1026', 'dar-kelibia', 'minor', '@fx.meterOffline', D('05', '08:47'), 36],
@@ -57,15 +60,15 @@ const RESOLVED_SPEC = [
   ['1010', 'kiosque-soliman', 'minor', '@fx.commissioning', N('14', '08:47'), 36],
   ['1008', 'ferme-grombalia', 'major', '@fx.inverterRestart', N('12', '08:47'), 30],
 ];
-const addH = (iso, h) => new Date(new Date(iso).getTime() + h * 3600000).toISOString().replace('.000Z', '+00:00');
-const RESOLVED = RESOLVED_SPEC.map(([n, siteId, severity, title, openedAt, h], i) => ({
+const addH = (iso: string, h: number) => new Date(new Date(iso).getTime() + h * 3600000).toISOString().replace('.000Z', '+00:00');
+const RESOLVED = RESOLVED_SPEC.map(([n, siteId, severity, title, openedAt, h]: [string, string, Ticket['severity'], string, string, number], i): TicketBase => ({
   id: `tk-${n}`, ref: `TK-2026-${n}`, title, kind: severity === 'info' ? 'client' : 'autoAlarm', severity, siteId, status: 'closed', assignee: ['u-karim', 'u-sami', 'u-rami'][i % 3],
   openedAt, closedAt: addH(openedAt, h), alarm: false, device: null, info: null,
   events: [{ k: 'opened', at: openedAt }, { k: 'closed', at: addH(openedAt, h), sub: '@fx.resolved' }],
 }));
 // the 4 most recent are the « Résolus 7 j » of the exploitant tab (opened ≥ 30/11 → closed 03–07/12)
 
-export const TICKETS_SEED = [...OPEN, ...RESOLVED].map((x) => ({ comments: [], source: x.kind === 'client' ? 'client' : x.alarm ? 'alarm' : 'manual', ...x }));
+export const TICKETS_SEED: Ticket[] = [...OPEN, ...RESOLVED].map((x): Ticket => ({ comments: [], source: x.kind === 'client' ? 'client' : x.alarm ? 'alarm' : 'manual', ...x }));
 
 /** interventions listed by the office roles. status: enroute | planned | toPlan | done */
 const FINISHED_TXT = [
@@ -76,7 +79,7 @@ const FINISHED_TXT = [
 ];
 const FIN_SITES = ['ferme-grombalia', 'residence-nabeul-centre', 'dar-kelibia', 'maison-korba', 'villa-hammamet', 'atelier-menzel-temime'];
 const FIN_TECH = ['Sami Ben Salem', 'Karim Jebali', 'Rami Jlassi', 'Sami Bouaziz'];
-const FINISHED = Array.from({ length: 18 }, (_, i) => {
+const FINISHED: Intervention[] = Array.from({ length: 18 }, (_, i): Intervention => {
   const n = 318 - i;
   const t = FINISHED_TXT[i % 4];
   const day = 4 - Math.floor(i / 2); // 04/12 … then earlier days (some in November)
@@ -88,7 +91,7 @@ const FINISHED = Array.from({ length: 18 }, (_, i) => {
   };
 });
 
-export const INTERVENTIONS_SEED = [
+export const INTERVENTIONS_SEED: Intervention[] = [
   { id: 'INT-2026-0322', ref: 'INT-2026-0322', date: '2026-12-07', from: '14:00', to: '16:00', siteId: 'villa-hammamet', motif: '@fx.offlineGateway', tech: 'u-rami', status: 'enroute' },
   { id: 'INT-2026-0323', ref: 'INT-2026-0323', date: '2026-12-09', from: '09:00', to: '11:00', siteId: 'villa-hammamet', motif: '@fx.phase3', tech: 'u-rami', status: 'planned' },
   { id: 'INT-2026-0324', ref: 'INT-2026-0324', date: '2026-12-10', from: '08:30', to: '12:00', siteId: 'kiosque-soliman', motif: '@fx.endCommissioning', tech: 'u-anis', status: 'planned' },
@@ -97,8 +100,8 @@ export const INTERVENTIONS_SEED = [
 ];
 
 /** technician work sheets (ids = tasks of the Technicien app: int-2041 · 2042 · 2043) */
-const CHECK = (rows) => rows.map(([label, done, sub], i) => ({ id: `c${i + 1}`, label, done, sub: sub || null }));
-export const JOBS_SEED = [
+const CHECK = (rows: [string, boolean, string?][]): JobCheckItem[] => rows.map(([label, done, sub], i) => ({ id: `c${i + 1}`, label, done, sub: sub || null }));
+export const JOBS_SEED: Job[] = [
   { id: 'int-2041', ticketId: 'tk-1042', siteId: 'maison-korba', client: 'Famille Mabrouk', device: 'Growatt MOD 10KTL3-X', sn: 'GRT3A20977', status: 'in_progress', startedAt: D('07', '14:05'),
     checklist: CHECK([['@fx.c.cutInverter', true, '@job.doneAt|14:41'], ['@fx.c.measureIso', true, '@fx.c.chain2'], ['@fx.c.inspect', true, '@fx.c.defectFound'], ['@fx.c.replace', true, '@fx.c.mc4'], ['@fx.c.remeasure', false], ['@fx.c.restart', false]]),
     photos: [{ id: 'p1', pos: '60% 40%', label: '@fx.photoPanels' }, { id: 'p2', pos: '90% 80%', label: '@fx.photoInverter' }], minPhotos: 3,
@@ -118,7 +121,7 @@ defineSlice('interventions', INTERVENTIONS_SEED);
 defineSlice('jobs', JOBS_SEED);
 
 /** parts a technician can add */
-export const PARTS = [
+export const PARTS: PartRef[] = [
   { id: 'mc4', label: '@fx.p.mc4' },
   { id: 'fuse', label: '@fx.p.fuse' },
   { id: 'cable', label: '@fx.p.cable' },

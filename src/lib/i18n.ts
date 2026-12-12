@@ -3,14 +3,23 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { resources, namespaces } from '@/locales';
+import type { Lang, TextDir } from '@/types/common';
 
-export const LANGS = [
+/** A UI language of the language menus. */
+export interface LangOption {
+  code: Lang;
+  label: string;
+  short: string;
+  dir: TextDir;
+}
+
+export const LANGS: LangOption[] = [
   { code: 'fr', label: 'Français', short: 'FR', dir: 'ltr' },
   { code: 'en', label: 'English', short: 'EN', dir: 'ltr' },
   { code: 'ar', label: 'العربية', short: 'AR', dir: 'rtl' },
 ];
 export const STORAGE_KEY = 'stark.lang';
-export const dirOf = (lng) => (lng === 'ar' ? 'rtl' : 'ltr');
+export const dirOf = (lng: string): TextDir => (lng === 'ar' ? 'rtl' : 'ltr');
 
 if (!i18n.isInitialized) {
   i18n.use(initReactI18next).init({

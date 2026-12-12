@@ -1,6 +1,17 @@
+import type { ReactNode } from 'react';
 import { cx } from './cx';
+
+type PageHeaderProps = {
+  title?: ReactNode;
+  count?: ReactNode;
+  tag?: ReactNode;
+  sub?: ReactNode;
+  actions?: ReactNode;
+  className?: string;
+  tone?: string;
+};
 /** Page title row: <h1> (+ count) and actions on the other side. */
-export default function PageHeader({ title, count, tag, sub, actions, className = '', tone = 'light' }) {
+export default function PageHeader({ title, count, tag, sub, actions, className = '', tone = 'light' }: PageHeaderProps) {
   return (
     <div className={cx('flex flex-wrap justify-between items-center gap-4', className)}>
       <div>

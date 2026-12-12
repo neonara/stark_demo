@@ -1,5 +1,8 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { ChangeEvent, ReactNode } from 'react';
+import type { TFunction } from 'i18next';
+import type { BillActor, BillEstimate, ReportGroup } from '@/types/bills';
 import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -19,8 +22,14 @@ const glass = 'glass-dark';
 const FACTURE = hrefFor('client', 'facture');
 const REPORT_URL = hrefFor('client', 'facture/report');
 
+type T = TFunction<'bills'>;
+/** priced estimate (null when a measure is missing) */
+type Estimate = NonNullable<ReturnType<typeof computeEstimate>>;
+/** an estimate row of the client, with the REPORT used and the priced estimate */
+type BillRow = BillEstimate & { rep: number; est: Estimate | null };
+
 /** Assistant bubble (design: floating, bottom-right above the tab bar) */
-function AssistantFab({ label }) {
+function AssistantFab({ label }: { label: string }) {
   return (
     <div className="sticky bottom-[98px] h-0 z-30 flex justify-end pointer-events-none">
       <Link href={hrefFor('client', 'assistant')} aria-label={label}
@@ -33,7 +42,14 @@ function AssistantFab({ label }) {
 }
 
 /** write control as a link/button of the phone app: locked (tooltip « Compte en lecture seule ») in a read-only account */
-function WriteLink({ href, className, lockedClassName, children, lockedChildren }) {
+type WriteLinkProps = {
+  href: string;
+  className?: string;
+  lockedClassName?: string;
+  children?: ReactNode;
+  lockedChildren?: ReactNode;
+};
+function WriteLink({ href, className, lockedClassName, children, lockedChildren }: WriteLinkProps) {
   const ctx = useRoleCtx();
   const { t } = useTranslation();
   if (ctx?.readOnly) {
@@ -47,7 +63,8 @@ function WriteLink({ href, className, lockedClassName, children, lockedChildren 
   return <Link href={href} className={className}>{children}</Link>;
 }
 
-function Header({ t, site, lead = true }) {
+type HeaderProps = { t: T; site: string; lead?: boolean };
+function Header({ t, site, lead = true }: HeaderProps) {
   return (
     <div className="px-1 pt-2 pb-1">
       <div className="text-[13px] text-white/[.78]">{t('client.siteTag', { site })}</div>
@@ -58,8 +75,8 @@ function Header({ t, site, lead = true }) {
 }
 
 /* ───────────── states: loading / error / first time ───────────── */
-function Loading({ t, site }) {
-  const bar = (cls) => <Skeleton tone="dark" className={cls} />;
+function Loading({ t, site }: { t: T; site: string }) {
+  const bar = (cls: string) => <Skeleton tone="dark" className={cls} />;
   return (
     <div role="status" aria-busy="true" aria-label={t('client.loadingLabel')} className="contents">
       <Header t={t} site={site} lead={false} />
@@ -74,7 +91,7 @@ function Loading({ t, site }) {
     </div>
   );
 }
-function ErrorView({ t, site, onRetry }) {
+function ErrorView({ t, site, onRetry }: { t: T; site: string; onRetry: () => void }) {
   return (
     <>
       <Header t={t} site={site} lead={false} />
@@ -89,7 +106,7 @@ function ErrorView({ t, site, onRetry }) {
     </>
   );
 }
-function FirstTime({ t, lng }) {
+function FirstTime({ t, lng }: { t: T; lng: string }) {
   const f = FIRST_TIME;
   const pct = Math.ceil((f.measuredDays / f.totalDays) * 100);
   return (
@@ -132,23 +149,24 @@ function FirstTime({ t, lng }) {
 }
 
 /* ───────────── real invoice: comparison or entry form ───────────── */
-function RealForm({ t, row, who, lng }) {
+type RealFormProps = { t: T; row: BillRow; who: BillActor; lng: string };
+function RealForm({ t, row, who, lng }: RealFormProps) {
   const ctx = useRoleCtx();
   const guard = useWriteProps(true);
   const readOnly = !!ctx?.readOnly;
   const { register, handleSubmit, formState: { errors }, reset } = useForm({ defaultValues: { amount: '' } });
-  const [file, setFile] = useState(null);
+  const [file, setFile] = useState<string | null>(null);
   const [fileErr, setFileErr] = useState('');
-  const inputRef = useRef(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   useEffect(() => { reset({ amount: '' }); setFile(null); setFileErr(''); }, [row.id, reset]);
-  const onFile = (e) => {
+  const onFile = (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     if (!f) return;
     if (f.size > 50 * 1024 * 1024) { setFile(null); setFileErr(t('form.fileSize')); return; }
     if (!/^(image|video)\//.test(f.type) && f.type !== 'application/pdf') { setFile(null); setFileErr(t('form.fileType')); return; }
     setFileErr(''); setFile(f.name);
   };
-  const submit = ({ amount }) => {
+  const submit = ({ amount }: { amount: string }) => {
     if (readOnly) return;
     if (!row.complete) { notify.error(t('client.real.cannotCompare')); return; }
     if (saveRealInvoice(row.id, parseNum(amount), file, who)) notify.success(t('client.real.saved'));
@@ -187,19 +205,20 @@ function RealForm({ t, row, who, lng }) {
   );
 }
 
-function RealCompare({ t, row, est, lng }) {
-  const diff = row.real - est.total;
-  const pct = (diff / row.real) * 100;
-  const hi = Math.max(row.real, est.total);
-  const sign = (n) => (n > 0 ? '+' : n < 0 ? '−' : '');
-  const abs = (n) => Math.abs(n);
+type RealCompareProps = { t: T; row: BillRow; est: Estimate; lng: string };
+function RealCompare({ t, row, est, lng }: RealCompareProps) {
+  const diff = row.real! - est.total;
+  const pct = (diff / row.real!) * 100;
+  const hi = Math.max(row.real!, est.total);
+  const sign = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '');
+  const abs = (n: number) => Math.abs(n);
   return (
     <>
       <div className={`${glass} !p-4`}>
         <div className="font-extrabold text-[14px]">{t('client.real.compareTitle')}</div>
         <div className="mt-2.5 flex flex-col gap-2 text-[12px]">
           <div className="flex items-center gap-2"><span className="w-[84px]">{t('client.real.estimation')}</span><span className="flex-1 flex items-center gap-1.5"><span className="h-[22px] bg-brand rounded-e-lg border border-white/40" style={{ width: `${(est.total / hi) * 92}%` }} /><strong className="whitespace-nowrap"><bdi>{fmtDT(est.total, lng)}</bdi></strong></span></div>
-          <div className="flex items-center gap-2"><span className="w-[84px]">{t('client.real.invoice')}</span><span className="flex-1 flex items-center gap-1.5"><span className="h-[22px] bg-navy rounded-e-lg border border-white/55" style={{ width: `${(row.real / hi) * 92}%` }} /><strong className="whitespace-nowrap"><bdi>{fmtDT(row.real, lng)}</bdi></strong></span></div>
+          <div className="flex items-center gap-2"><span className="w-[84px]">{t('client.real.invoice')}</span><span className="flex-1 flex items-center gap-1.5"><span className="h-[22px] bg-navy rounded-e-lg border border-white/55" style={{ width: `${(row.real! / hi) * 92}%` }} /><strong className="whitespace-nowrap"><bdi>{fmtDT(row.real, lng)}</bdi></strong></span></div>
         </div>
         <div className="mt-2.5 text-[13px]">{t('client.real.gap')} <strong><bdi>{sign(diff)}{fmtDT(abs(diff), lng)}</bdi></strong> <bdi>({sign(pct)}{fmtNum(abs(pct), 1, lng)} %)</bdi></div>
         {row.proof ? <div className="text-[11px] text-white/60">{t('client.real.proof', { file: row.proof })}</div> : null}
@@ -222,14 +241,15 @@ function RealCompare({ t, row, est, lng }) {
 }
 
 /* ───────────── REPORT timeline ───────────── */
-function ReportCards({ t, groups, etat, lng }) {
+type ReportCardsProps = { t: T; groups: ReportGroup[]; etat: string; lng: string };
+function ReportCards({ t, groups, etat, lng }: ReportCardsProps) {
   const sub = 'text-[11px] text-white/65';
   const card = `${glass} !p-3 !rounded-2xl mt-1.5`;
-  const fmtSent = (iso) => (iso.slice(0, 10) === BILL_DAY ? t('client.rv.sentToday', { time: fmtHour(iso, lng) }) : t('client.rv.sentOn', { date: fmtDay(iso.slice(0, 10), lng), time: fmtHour(iso, lng) }));
+  const fmtSent = (iso: string) => (iso.slice(0, 10) === BILL_DAY ? t('client.rv.sentToday', { time: fmtHour(iso, lng) }) : t('client.rv.sentOn', { date: fmtDay(iso.slice(0, 10), lng), time: fmtHour(iso, lng) }));
   return (
     <ol className="list-none m-0 p-0 ps-4 border-s-2 border-white/20 flex flex-col gap-3.5">
       {groups.map((g, gi) => {
-        const items = g.items.filter((r) => r.status !== 'todo' && (r.status !== 'pending' || etat === 'report-en-attente' || r.sessionNew)).sort((a, b) => b.version - a.version);
+        const items = g.items.filter((r) => r.status !== 'todo' && (r.status !== 'pending' || etat === 'report-en-attente' || r.sessionNew)).sort((a, b) => b.version! - a.version!);
         if (!items.length) return null;
         const hasPending = items.some((r) => r.status === 'pending');
         const current = items.find((r) => r.status === 'validated');
@@ -238,12 +258,12 @@ function ReportCards({ t, groups, etat, lng }) {
             <div className="font-bold text-[14px]">{t('rep.bill', { from: fmtDay(g.billStart, lng), to: fmtDay(g.billEnd, lng) })}</div>
             {items.map((r, ri) => {
               const main = ri === 0 || r.status === 'pending';
-              const head = (st) => <div className="text-[11px] font-extrabold">{t('client.rv.version', { n: r.version }).toUpperCase()} · {st}</div>;
+              const head = (st: ReactNode) => <div className="text-[11px] font-extrabold">{t('client.rv.version', { n: r.version }).toUpperCase()} · {st}</div>;
               if (r.status === 'pending') return (
                 <div key={r.id} className={`${card} !border-2 !border-sun`}>
                   {head(<span className="text-[#ffd979]">{t('client.rv.pending')}</span>)}
                   <div className="text-[20px] font-extrabold"><bdi>{kwh(r.kwh, lng)}</bdi></div>
-                  <div className="text-[11px] text-white/75">{fmtSent(r.at)}{r.proof ? ` · ${t('client.rv.proof', { file: r.proof })}` : ''}</div>
+                  <div className="text-[11px] text-white/75">{fmtSent(r.at!)}{r.proof ? ` · ${t('client.rv.proof', { file: r.proof })}` : ''}</div>
                   <div className="mt-1.5 text-[12px] bg-sun/[.18] rounded-lg px-2 py-1.5">{current ? t('client.rv.notCounted', { v: current.version, kwh: kwh(current.kwh, lng) }) : t('client.rv.notCountedFirst')}</div>
                 </div>
               );
@@ -259,10 +279,10 @@ function ReportCards({ t, groups, etat, lng }) {
                 <div key={r.id} className="border border-dashed border-white/30 rounded-2xl px-3 py-2.5 mt-1.5 text-white/75">
                   <div className="text-[11px] font-extrabold">{t('client.rv.version', { n: r.version }).toUpperCase()} · {r.status === 'replaced' ? t('client.rv.replaced', { n: r.replacedByVersion }) : t('client.rv.usedForCalc')}</div>
                   <div className={`text-[18px] font-extrabold ${r.status === 'replaced' ? 'line-through' : ''}`}><bdi>{kwh(r.kwh, lng)}</bdi></div>
-                  <div className="text-[11px]">{r.status === 'replaced' ? t('client.rv.keptHistory', { date: fmtDay(r.at.slice(0, 10), lng) }) : t('client.rv.willBeReplaced', { date: fmtDay(r.at.slice(0, 10), lng), n: items[0].version })}</div>
+                  <div className="text-[11px]">{r.status === 'replaced' ? t('client.rv.keptHistory', { date: fmtDay(r.at!.slice(0, 10), lng) }) : t('client.rv.willBeReplaced', { date: fmtDay(r.at!.slice(0, 10), lng), n: items[0].version })}</div>
                 </div>
               );
-              const exp = r.enteredBy.kind === 'exploitant';
+              const exp = r.enteredBy!.kind === 'exploitant';
               return (
                 <div key={r.id}>
                   <div className={card}>
@@ -270,9 +290,9 @@ function ReportCards({ t, groups, etat, lng }) {
                     <div className="text-[20px] font-extrabold"><bdi>{kwh(r.kwh, lng)}</bdi></div>
                     {r.invoiceNo ? <div className={sub}>{t('client.rv.invoice', { no: r.invoiceNo, date: fmtDay(r.issuedAt, lng) })} · {t('client.rv.proof', { file: r.proof })}</div> : null}
                     {exp ? <div className="text-[11px] bg-violet/25 rounded-lg px-2 py-1.5 mt-1">« {r.note} »</div> : null}
-                    {exp ? <div className={`${sub} mt-1`}>{t('client.rv.enteredBy', { name: r.enteredBy.name, date: fmtDay(r.at.slice(0, 10), lng) })}</div> : null}
-                    {r.reason ? <div className={sub}>{r.reason} · {fmtDay(r.at.slice(0, 10), lng)}</div> : null}
-                    {!r.invoiceNo && !exp && !r.reason ? <div className={sub}>{t('client.rv.enteredOn', { date: fmtDay(r.at.slice(0, 10), lng) })}</div> : null}
+                    {exp ? <div className={`${sub} mt-1`}>{t('client.rv.enteredBy', { name: r.enteredBy!.name, date: fmtDay(r.at!.slice(0, 10), lng) })}</div> : null}
+                    {r.reason ? <div className={sub}>{r.reason} · {fmtDay(r.at!.slice(0, 10), lng)}</div> : null}
+                    {!r.invoiceNo && !exp && !r.reason ? <div className={sub}>{t('client.rv.enteredOn', { date: fmtDay(r.at!.slice(0, 10), lng) })}</div> : null}
                     {gi === 0 && !hasPending && !exp ? (
                       <WriteLink href={`${REPORT_URL}?corriger=${r.id}`} className="text-[12px] font-bold inline-flex items-center min-h-[44px]"
                         lockedClassName="text-[12px] font-bold text-white/45 inline-flex gap-1 items-center min-h-[44px] cursor-not-allowed">{t('client.rv.correct')}</WriteLink>
@@ -289,16 +309,16 @@ function ReportCards({ t, groups, etat, lng }) {
 }
 
 /* ───────────── main screen ───────────── */
-function Loaded({ lng, etat }) {
+function Loaded({ lng, etat }: { lng: string; etat: string }) {
   const { t } = useTranslation('bills');
   const ctx = useRoleCtx();
   const [bills] = useSlice('bills');
   const [toastOpen, setToastOpen] = useState(etat === 'report-en-attente');
-  const [idx, setIdx] = useState(null);
+  const [idx, setIdx] = useState<number | null>(null);
   useEffect(() => { setToastOpen(etat === 'report-en-attente'); setIdx(null); }, [etat]);
   const perimeter = ctx?.perimeter;
   const site = perimeter?.[0];
-  const rows = useMemo(() => {
+  const rows = useMemo((): BillRow[] => {
     const ids = (perimeter || []).map((s) => s.id);
     return bills.estimates.filter((e) => ids.includes(e.siteId)).sort((a, b) => a.start.localeCompare(b.start))
       .map((e) => { const rep = reportUsed(e, bills.reports); return { ...e, rep, est: computeEstimate(e, rep) }; });
@@ -309,7 +329,7 @@ function Loaded({ lng, etat }) {
   const row = rows[i];
   const est = row.est;
   const groups = groupReports(bills.reports, row.siteId);
-  const who = { name: ctx.user.name, role: 'client' };
+  const who: BillActor = { name: ctx.user.name, role: 'client' };
   const current = row.start <= BILL_DAY && BILL_DAY <= row.end;
   const part = row.complete ? null : t('drawer.kpi.partial', { cov: t('drawer.cov', { measured: row.measured, total: row.total }) });
   const kpis = [
@@ -318,7 +338,7 @@ function Loaded({ lng, etat }) {
     { icon: '◎', tone: '#9fe3c4', label: t('drawer.kpi.credit'), value: est ? kwh(est.credit, lng) : t('drawer.kpi.notComputed'), sub: est ? t('drawer.kpi.creditSub', { rep: kwh(row.rep, lng) }) : t('drawer.kpi.missingSub'), warn: !est },
     { icon: '≡', tone: '#c9d8f5', label: t('client.kpi.net'), value: est ? kwh(est.net, lng) : t('drawer.kpi.notComputed'), sub: est ? t('client.kpi.netSub') : t('drawer.kpi.missingSub'), warn: !est },
   ];
-  const line = (label, value, { sub, w = 400 } = {}) => (
+  const line = (label: string, value: string, { sub, w = 400 }: { sub?: string; w?: number } = {}) => (
     <div key={label + value} className="flex justify-between gap-2.5 py-[7px] border-b border-white/[.08]" style={{ fontWeight: w }}>
       <span>{label}{sub ? <span className="block text-[11px] font-normal text-white/60">{sub}</span> : null}</span><span className="whitespace-nowrap"><bdi>{value}</bdi></span>
     </div>

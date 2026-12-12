@@ -1,6 +1,7 @@
 'use client';
 // Modals shared by the two phone apps: language, password, profile, sessions. tone = 'dark' (Client) | 'light' (Technicien).
 import { useId } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Modal, Button, notify, useWriteProps } from '@/components/ui';
@@ -8,11 +9,21 @@ import { cx } from '@/components/ui/cx';
 import { useLanguage } from '@/components/I18nProvider';
 import { LANGS } from '@/lib/i18n';
 import { fmtDateTime } from '@/lib/format';
+import type { DeviceSession } from '@/types/technicien';
+
+/** 'dark' (Client) | 'light' (Technicien). */
+type PhoneTone = 'dark' | 'light';
+/** ARIA attributes PField hands to its control. */
+export type PFieldAria = { id: string; 'aria-invalid'?: boolean; 'aria-describedby'?: string };
+/** Editable fields of ProfileModal. */
+export type PhoneProfileValues = { name: string; email: string; phone: string };
+type PhoneModalProps = { open: boolean; onClose: () => void; tone?: PhoneTone };
 
 /** labelled input for both tones */
-export function PField({ label, error, tone = 'light', children }) {
+type PFieldProps = { label: ReactNode; error?: ReactNode; tone?: PhoneTone; children: (aria: PFieldAria) => ReactNode };
+export function PField({ label, error, tone = 'light', children }: PFieldProps) {
   const id = useId();
-  const aria = { id, 'aria-invalid': error ? true : undefined, 'aria-describedby': error ? `${id}-e` : undefined };
+  const aria: PFieldAria = { id, 'aria-invalid': error ? true : undefined, 'aria-describedby': error ? `${id}-e` : undefined };
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className={cx('text-[13px] font-semibold', tone === 'dark' ? 'text-white' : 'text-ink')}>{label}</label>
@@ -23,7 +34,8 @@ export function PField({ label, error, tone = 'light', children }) {
 }
 
 /** footer button: sun (primary) / outline on dark, kit Button on light */
-export function PBtn({ tone = 'light', primary = false, write = false, children, ...rest }) {
+type PBtnProps = { tone?: PhoneTone; primary?: boolean; write?: boolean; children?: ReactNode } & Omit<ComponentProps<'button'>, 'children'>;
+export function PBtn({ tone = 'light', primary = false, write = false, children, ...rest }: PBtnProps) {
   const guard = useWriteProps(write);
   if (tone === 'light') return <Button variant={primary ? 'primary' : 'secondary'} write={write} {...rest}>{children}</Button>;
   return (
@@ -32,7 +44,7 @@ export function PBtn({ tone = 'light', primary = false, write = false, children,
   );
 }
 
-export function LanguageModal({ open, onClose, tone = 'light' }) {
+export function LanguageModal({ open, onClose, tone = 'light' }: PhoneModalProps) {
   const { t } = useTranslation('phone');
   const { lng, setLanguage } = useLanguage();
   const dark = tone === 'dark';
@@ -55,7 +67,7 @@ export function LanguageModal({ open, onClose, tone = 'light' }) {
   );
 }
 
-export function PasswordModal({ open, onClose, tone = 'light' }) {
+export function PasswordModal({ open, onClose, tone = 'light' }: PhoneModalProps) {
   const { t } = useTranslation('phone');
   const { t: tc } = useTranslation('common');
   const { register, handleSubmit, reset, getValues, formState: { errors } } = useForm({ defaultValues: { current: '', next: '', confirm: '' } });
@@ -81,12 +93,13 @@ export function PasswordModal({ open, onClose, tone = 'light' }) {
 }
 
 /** « Mes informations » / « Mon compte » : name, e-mail, phone */
-export function ProfileModal({ open, onClose, tone = 'light', profile, onSave, title, onPassword }) {
+type ProfileModalProps = PhoneModalProps & { profile: PhoneProfileValues; onSave: (v: PhoneProfileValues) => void; title?: ReactNode; onPassword?: () => void };
+export function ProfileModal({ open, onClose, tone = 'light', profile, onSave, title, onPassword }: ProfileModalProps) {
   const { t } = useTranslation('phone');
   const { t: tc } = useTranslation('common');
-  const { register, handleSubmit, reset, formState: { errors } } = useForm({ defaultValues: { name: profile.name, email: profile.email, phone: profile.phone } });
+  const { register, handleSubmit, reset, formState: { errors } } = useForm<PhoneProfileValues>({ defaultValues: { name: profile.name, email: profile.email, phone: profile.phone } });
   const close = () => { reset({ name: profile.name, email: profile.email, phone: profile.phone }); onClose(); };
-  const submit = (v) => { onSave({ ...v, name: v.name.trim() }); notify.success(tc('actions.saved')); onClose(); };
+  const submit = (v: PhoneProfileValues) => { onSave({ ...v, name: v.name.trim() }); notify.success(tc('actions.saved')); onClose(); };
   return (
     <Modal open={open} onClose={close} tone={tone} size="sm" title={title || t('profile.title')}
       footer={<><PBtn tone={tone} onClick={close}>{tc('actions.cancel')}</PBtn><PBtn tone={tone} primary write onClick={handleSubmit(submit)}>{tc('actions.save')}</PBtn></>}>
@@ -107,7 +120,8 @@ export function ProfileModal({ open, onClose, tone = 'light', profile, onSave, t
 }
 
 /** « Mes sessions » : devices signed in; each other session can be signed out */
-export function SessionsModal({ open, onClose, tone = 'light', sessions, onRevoke, onRevokeOthers }) {
+type SessionsModalProps = PhoneModalProps & { sessions: DeviceSession[]; onRevoke: (id: string) => void; onRevokeOthers: () => void };
+export function SessionsModal({ open, onClose, tone = 'light', sessions, onRevoke, onRevokeOthers }: SessionsModalProps) {
   const { t } = useTranslation('phone');
   const { t: tx } = useTranslation(tone === 'dark' ? 'client' : 'technicien');
   const dark = tone === 'dark';

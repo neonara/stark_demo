@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
+import type { RoleId } from '@/types/roles';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { useTranslation } from 'react-i18next';
 import { useSlice } from '@/mocks/store';
@@ -12,14 +13,15 @@ import { TONES } from '@/components/ui/Badge';
 import { cx } from '@/components/ui/cx';
 
 // A target the role does not have (e.g. « tickets » for the Client) falls back to the closest page it does have.
-const ALT = { tickets: ['alarmes', 'alerte', 'demandes'], planning: ['plus'], factures: ['facture'], 'sites/villa-hammamet': ['sites'], support: ['demandes', 'plus'] };
-function target(role, to) {
+const ALT: Record<string, string[]> = { tickets: ['alarmes', 'alerte', 'demandes'], planning: ['plus'], factures: ['facture'], 'sites/villa-hammamet': ['sites'], support: ['demandes', 'plus'] };
+function target(role: RoleId, to: string) {
   for (const c of [to, ...(ALT[to] || [])]) if (matchRoute(role, c ? c.split('/') : [])) return hrefFor(role, c);
   return hrefFor(role, '');
 }
 
 /** Bell + notification panel (all / unread tabs, mark all as read, links). tone="dark" for the Client app. */
-export default function NotificationBell({ role: roleProp, tone = 'light', className = '', ariaLabel }) {
+type NotificationBellProps = { role?: RoleId; tone?: string; className?: string; ariaLabel?: string };
+export default function NotificationBell({ role: roleProp, tone = 'light', className = '', ariaLabel }: NotificationBellProps) {
   const { t } = useTranslation();
   const ctx = useRoleCtx();
   const role = roleProp || ctx?.role;
@@ -28,7 +30,7 @@ export default function NotificationBell({ role: roleProp, tone = 'light', class
   const unread = items.filter((n) => n.unread).length;
   const [tab, setTab] = useState('all');
   const shown = useMemo(() => (tab === 'unread' ? items.filter((n) => n.unread) : items), [items, tab]);
-  const mark = (id) => setAll((a) => ({ ...a, [role]: (a[role] || []).map((n) => (n.id === id ? { ...n, unread: false } : n)) }));
+  const mark = (id: string) => setAll((a) => ({ ...a, [role]: (a[role] || []).map((n) => (n.id === id ? { ...n, unread: false } : n)) }));
   const markAll = () => setAll((a) => ({ ...a, [role]: (a[role] || []).map((n) => ({ ...n, unread: false })) }));
   const label = ariaLabel && unread ? ariaLabel : unread ? t('header.notificationsUnread', { count: unread }) : t('header.notificationsNone');
   const dark = tone === 'dark';

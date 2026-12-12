@@ -6,15 +6,19 @@ import { Button, StatusBadge } from '@/components/ui';
 import { cx } from '@/components/ui/cx';
 import { fmtNum } from '@/lib/format';
 import { MAP_PINS, QUALITY_COLOR, STATUS_COLOR } from '@/mocks/sites-data';
+import type { SiteStatus } from '@/types/core';
+import type { RoleId } from '@/types/roles';
 import { CapBonArt } from './mapArt';
 import { prodOf, roleHref, siteHref } from './siteModel';
+import type { SiteRow } from './siteModel';
 
 const ZMIN = 1;
 const ZMAX = 3;
-export const pinPos = (id, i = 0) => MAP_PINS[id] || [30 + ((i * 17) % 40), 30 + ((i * 23) % 40)];
+export const pinPos = (id: string, i = 0): [number, number] => MAP_PINS[id] || [30 + ((i * 17) % 40), 30 + ((i * 23) % 40)];
 
 /** « Carte » view of the sites list: illustrative Cap Bon drawing (no tiles), pins, legend, selected-site card and list. */
-export default function SitesMap({ rows, role }) {
+type SitesMapProps = { rows: SiteRow[]; role: RoleId };
+export default function SitesMap({ rows, role }: SitesMapProps) {
   const { t, i18n } = useTranslation('sites');
   const lng = i18n.language?.slice(0, 2) || 'fr';
   const [selId, setSelId] = useState('maison-korba');
@@ -23,8 +27,8 @@ export default function SitesMap({ rows, role }) {
   const [cx0, cy0] = sel ? pinPos(sel.id, rows.indexOf(sel)) : [50, 50];
   const [ox, oy] = zoom > 1 ? [cx0, cy0] : [50, 50];
   // a point at (x, y) % is drawn at 50 + zoom × (x − origin) %
-  const at = (x, y) => [50 + zoom * (x - ox), 50 + zoom * (y - oy)];
-  const legend = ['ok', 'fault', 'offline', 'commissioning', 'disabled'].map((k) => ({ k, n: rows.filter((r) => r.status === k).length })).filter((l) => l.n > 0 || l.k !== 'disabled');
+  const at = (x: number, y: number) => [50 + zoom * (x - ox), 50 + zoom * (y - oy)];
+  const legend = (['ok', 'fault', 'offline', 'commissioning', 'disabled'] satisfies SiteStatus[]).map((k) => ({ k, n: rows.filter((r) => r.status === k).length })).filter((l) => l.n > 0 || l.k !== 'disabled');
 
   if (!sel) return null;
   return (

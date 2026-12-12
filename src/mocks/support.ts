@@ -6,8 +6,10 @@
 import { defineSlice, read, update } from './store';
 import { logAudit } from './audit';
 import { NOW_ISO } from '@/lib/clock';
+import type { CreateSupportInput, L2Status, ReplyL2Input, SupportMessage, SupportRequest, SupportStatus } from '@/types/support';
+import type { ActorCtx } from '@/types/exploitant';
 
-const T = (k, from, extra = {}) => ({ k, from, ...extra });
+const T = (k: string, from: SupportMessage['from'], extra: Partial<SupportMessage> = {}): SupportMessage => ({ k, from, ...extra });
 
 // status: waitStark | answered | inProgress | resolved · category: account | data | reports | bills | other
 defineSlice('supportRequests', [
@@ -47,17 +49,17 @@ defineSlice('supportL2', [
 ]);
 defineSlice('supportL2Stats', { open: 9, high: 2, waiting: 3, firstReply: '2 h 40', resolved30: 41, resolvedDelta: 6 });
 
-const num = (id) => parseInt(id.replace(/\D/g, '').slice(-4), 10) || 0;
+const num = (id: string) => parseInt(id.replace(/\D/g, '').slice(-4), 10) || 0;
 export const nextRequestId = () => `SUP-2026-${String(Math.max(0, ...read('supportRequests').map((r) => num(r.id))) + 1).padStart(4, '0')}`;
 const nextL2Id = () => `SUP-${String(Math.max(0, ...read('supportL2').map((r) => num(r.id))) + 1).padStart(4, '0')}`;
 
 /** a member writes a new request: it is listed in « Mes demandes » AND escalated to STARK (level 2) */
-export function createRequest({ role, org, user, category, siteName, subject, description, attachment, escalate = false }) {
+export function createRequest({ role, org, user, category, siteName, subject, description, attachment, escalate = false }: CreateSupportInput) {
   const id = nextRequestId();
   const l2 = nextL2Id();
   // RGPD: STARK (level 2) only receives what an Admin client chooses to escalate
   const toL2 = role === 'admin' && !!escalate;
-  const base = { id, scope: role, subject, category, status: toL2 ? 'waitStark' : 'inProgress', openedAt: NOW_ISO, lastAt: NOW_ISO, site: siteName || '', l2: toL2 ? l2 : undefined,
+  const base: SupportRequest = { id, scope: role, subject, category, status: toL2 ? 'waitStark' : 'inProgress', openedAt: NOW_ISO, lastAt: NOW_ISO, site: siteName || '', l2: toL2 ? l2 : undefined,
     messages: [{ from: 'me', text: description, attachment: attachment || '' }] };
   update('supportRequests', (list) => [base, ...list]);
   if (toL2) update('supportL2', (list) => [{
@@ -71,7 +73,7 @@ export function createRequest({ role, org, user, category, siteName, subject, de
 }
 
 /** a member replies in his thread */
-export function replyRequest(id, text) {
+export function replyRequest(id: string, text: string) {
   update('supportRequests', (list) => list.map((r) => (r.id !== id ? r : {
     ...r, lastAt: NOW_ISO, status: r.status === 'answered' ? 'waitStark' : r.status, messages: [...r.messages, { from: 'me', text }],
   })));
@@ -79,9 +81,9 @@ export function replyRequest(id, text) {
   if (ref) update('supportL2', (list) => list.map((x) => (x.id !== ref.id ? x : { ...x, messages: [...x.messages, { from: 'org', who: '', at: '07/12 14:47', text }] })));
 }
 
-const TO_MEMBER = { new: 'waitStark', inProgress: 'inProgress', waiting: 'answered', escalated: 'inProgress', resolved: 'resolved' };
+const TO_MEMBER: Record<L2Status, SupportStatus> = { new: 'waitStark', inProgress: 'inProgress', waiting: 'answered', escalated: 'inProgress', resolved: 'resolved' };
 /** Super Admin answers (or writes an internal note) on a level-2 request */
-export function replyL2(id, { text, internal, actor, role }) {
+export function replyL2(id: string, { text, internal, actor, role }: ReplyL2Input) {
   const entry = read('supportL2').find((x) => x.id === id);
   if (!entry) return;
   update('supportL2', (list) => list.map((x) => (x.id !== id ? x : {
@@ -93,7 +95,7 @@ export function replyL2(id, { text, internal, actor, role }) {
   }
   logAudit({ actor, role, action: internal ? 'Note interne support' : 'Réponse support niveau 2', target: id });
 }
-export function setL2Status(id, status, { actor, role } = {}) {
+export function setL2Status(id: string, status: L2Status, { actor, role }: ActorCtx = {}) {
   const entry = read('supportL2').find((x) => x.id === id);
   if (!entry) return;
   update('supportL2', (list) => list.map((x) => (x.id !== id ? x : { ...x, status, assignee: x.assignee || 'Yassine B.' })));

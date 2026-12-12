@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // i18n completeness: every namespace/key present in fr must exist in en and ar (same {{variables}}),
 // no empty values, and no `t('key')` literal in src/ that is missing from fr.
-// Run: node scripts/i18n-check.mjs   (exit 1 on any problem)
+// Run: npx tsx scripts/i18n-check.ts   (exit 1 on any problem)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,17 +11,18 @@ const LOC = path.join(ROOT, 'src/locales');
 const LNGS = ['fr', 'en', 'ar'];
 const PLURAL = /_(zero|one|two|few|many|other)$/;
 
-const flat = (o, p = '', out = {}) => {
+type Flat = Record<string, unknown>;
+const flat = (o: object, p = '', out: Flat = {}): Flat => {
   for (const [k, v] of Object.entries(o)) {
     const key = p ? `${p}.${k}` : k;
     if (v && typeof v === 'object') flat(v, key, out); else out[key] = v;
   }
   return out;
 };
-const base = (k) => k.replace(PLURAL, '');
-const vars = (s) => [...String(s).matchAll(/\{\{\s*([\w.]+)\s*\}\}/g)].map((m) => m[1]).sort().join(',');
+const base = (k: string) => k.replace(PLURAL, '');
+const vars = (s: unknown) => [...String(s).matchAll(/\{\{\s*([\w.]+)\s*\}\}/g)].map((m) => m[1]).sort().join(',');
 
-const data = {};
+const data: Record<string, Record<string, Flat>> = {};
 for (const l of LNGS) {
   data[l] = {};
   const dir = path.join(LOC, l);
@@ -29,7 +30,7 @@ for (const l of LNGS) {
   for (const f of fs.readdirSync(dir)) if (f.endsWith('.json')) data[l][f.slice(0, -5)] = flat(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
 }
 
-const problems = [];
+const problems: string[] = [];
 const nss = Object.keys(data.fr).sort();
 let total = 0;
 for (const ns of nss) {
@@ -51,21 +52,21 @@ for (const ns of nss) {
 }
 
 // literal t('ns:key') / t('key') used in source → must exist in fr (common is the fallback namespace)
-const used = new Set();
-const walk = (d) => {
+const used = new Set<string>();
+const walk = (d: string) => {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
     const p = path.join(d, e.name);
     if (e.isDirectory()) walk(p);
-    else if (/\.(jsx?|mjs)$/.test(e.name) && !p.includes('/locales/')) scan(p);
+    else if (/\.(tsx?|jsx?|mjs)$/.test(e.name) && !p.includes('/locales/')) scan(p);
   }
 };
-function scan(file) {
+function scan(file: string) {
   const src = fs.readFileSync(file, 'utf8');
   const nsDefault = [...src.matchAll(/useTranslation\(\s*(?:\[([^\]]+)\]|['"]([\w-]+)['"])/g)].flatMap((m) => (m[1] ? [...m[1].matchAll(/['"]([\w-]+)['"]/g)].map((x) => x[1]) : [m[2]]));
   const hasHook = /useTranslation\(/.test(src);
   const nsOpt = [...src.matchAll(/\bns:\s*['"]([\w-]+)['"]/g)].map((m) => m[1]);
   for (const m of src.matchAll(/\bt\(\s*['"]([\w.:-]+)['"]/g)) {
-    let key = m[1], ns = null;
+    let key = m[1], ns: string | null = null;
     if (key.includes(':')) [ns, key] = key.split(':');
     // helper files receive `t` from a component (namespace unknown) → accept any namespace
     const cands = ns ? [ns] : hasHook ? [...nsDefault, ...nsOpt, 'common'] : Object.keys(data.fr);

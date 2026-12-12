@@ -5,7 +5,7 @@ import { useRoleCtx } from '@/lib/session';
 import { useSlice } from '@/mocks/store';
 import { ORG_DETAILS } from '@/mocks/admin';
 
-const dmy = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
+const dmy = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
 
 /**
  * Admin client › Mon organisation. Status logic: 15-day free trial, then READ-ONLY.

@@ -1,10 +1,39 @@
 'use client';
 import { useMemo, useState } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
+import type { ColumnDef, SortingState } from '@tanstack/react-table';
 import { flexRender, getCoreRowModel, getFilteredRowModel, getPaginationRowModel, getSortedRowModel, useReactTable } from '@tanstack/react-table';
 import { useTranslation } from 'react-i18next';
 import { cx } from './cx';
 import EmptyState from './EmptyState';
 import { RowMenu } from './DropMenu';
+
+declare module '@tanstack/react-table' {
+  // `meta: { num: true }` right-aligns a numeric column
+  interface ColumnMeta<TData, TValue> { num?: boolean }
+}
+
+// rows are arbitrary shapes (sites, tickets, users…), typed by each caller's own columns
+type Row = any;
+type DataTableProps = {
+  columns: ColumnDef<Row, any>[];
+  data: Row[];
+  pageSize?: number;
+  globalFilter?: string;
+  initialSort?: SortingState[number];
+  rowActions?: (row: Row) => Parameters<typeof RowMenu>[0]['items'];
+  rowName?: (row: Row) => string;
+  caption?: string;
+  empty?: ReactNode;
+  onRowClick?: (row: Row) => void;
+  getRowId?: (row: Row, index: number) => string;
+  footerExtra?: ReactNode;
+  className?: string;
+  dense?: boolean;
+  rowClassName?: (row: Row) => string | false | null | undefined;
+  rowLabel?: (row: Row) => string;
+  actionsHeader?: string;
+};
 
 /**
  * Sortable, paginated table (TanStack Table v8) with the design's glass look.
@@ -18,9 +47,9 @@ import { RowMenu } from './DropMenu';
  */
 export default function DataTable({
   columns, data, pageSize = 10, globalFilter = '', initialSort, rowActions, rowName, caption, empty, onRowClick, getRowId, footerExtra, className = '', dense = false, rowClassName, rowLabel, actionsHeader,
-}) {
+}: DataTableProps) {
   const { t } = useTranslation();
-  const [sorting, setSorting] = useState(initialSort ? [initialSort] : []);
+  const [sorting, setSorting] = useState<SortingState>(initialSort ? [initialSort] : []);
   const [pageIndex, setPageIndex] = useState(0);
   const cols = useMemo(() => {
     if (!rowActions) return columns;
@@ -68,7 +97,7 @@ export default function DataTable({
           </thead>
           <tbody>
             {table.getRowModel().rows.map((row) => (
-              <tr key={row.id} onClick={onRowClick ? () => onRowClick(row.original) : undefined} {...(onRowClick && rowLabel ? { tabIndex: 0, 'aria-label': rowLabel(row.original), onKeyDown: (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onRowClick(row.original); } } } : {})} className={cx(onRowClick && 'cursor-pointer', rowClassName?.(row.original)) || undefined}>
+              <tr key={row.id} onClick={onRowClick ? () => onRowClick(row.original) : undefined} {...(onRowClick && rowLabel ? { tabIndex: 0, 'aria-label': rowLabel(row.original), onKeyDown: (e: KeyboardEvent<HTMLTableRowElement>) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onRowClick(row.original); } } } : {})} className={cx(onRowClick && 'cursor-pointer', rowClassName?.(row.original)) || undefined}>
                 {row.getVisibleCells().map((cell) => {
                   const v = cell.getValue();
                   const custom = cell.column.columnDef.cell;

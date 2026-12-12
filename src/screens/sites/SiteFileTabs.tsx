@@ -1,26 +1,35 @@
 'use client';
 import { useMemo, useState } from 'react';
+import type { ColumnDef } from '@tanstack/react-table';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Badge, Button, Card, CardHeader, DataTable, EmptyState, ExportMenu, Icon, Modal, notify } from '@/components/ui';
+import type { CsvData } from '@/lib/csv';
+import type { SiteExt } from '@/types/sites';
 import { whatLabel } from './siteChecks';
+import type { SiteRow } from './siteModel';
 
 // state of a measurement source → [background, text, bar colour] (design: Hors ligne #eef1f6/#5b6880, En retard #fff7dc/#7a5a00)
-export const SRC_TONE = {
+export const SRC_TONE: Record<string, string[]> = {
   offline: ['#eef1f6', '#5b6880', '#71809b'], late: ['#fff7dc', '#7a5a00', '#f6c344'], ok: ['#e9f8f2', '#168760', '#168760'],
   fault: ['#fff0f1', '#c3454e', '#c3454e'], pending: ['#fff7dc', '#7a5a00', '#f6c344'],
 };
-const stateBadge = (t, s) => <span className="inline-flex items-center px-2.5 py-1 rounded-pill text-[12px] font-semibold" style={{ background: SRC_TONE[s][0], color: SRC_TONE[s][1] }}>{t(`file.src.${s}`)}</span>;
+const stateBadge = (t: TFunction<'sites'>, s: string) => <span className="inline-flex items-center px-2.5 py-1 rounded-pill text-[12px] font-semibold" style={{ background: SRC_TONE[s][0], color: SRC_TONE[s][1] }}>{t(`file.src.${s}`)}</span>;
 
 /** rows of the measurement sources of a site: device + its state */
-export function sourceRows(ext) {
+export function sourceRows(ext: SiteExt) {
   return ext.devices.map((d, i) => ({ i, ...d, state: ext.srcState[i]?.[0] || 'pending', pct: ext.srcState[i]?.[1] ?? null, last: ext.srcState[i]?.[2] ?? null }));
 }
 
+/** one row of sourceRows() */
+type SourceRow = ReturnType<typeof sourceRows>[number];
+
 /** « Sources de mesure » table (Aperçu and tab) — « Vérifier » opens the check drawer for that source. */
-export function SourcesTable({ site, onCheck, withExport = false }) {
+type SourcesTableProps = { site: SiteRow; onCheck: (sourceIndex: number) => void; withExport?: boolean };
+export function SourcesTable({ site, onCheck, withExport = false }: SourcesTableProps) {
   const { t } = useTranslation('sites');
   const rows = useMemo(() => sourceRows(site.ext), [site.ext]);
-  const columns = useMemo(() => [
+  const columns = useMemo((): ColumnDef<SourceRow, unknown>[] => [
     { id: 'eq', header: t('file.cols.equipment'), accessorFn: (r) => r.name, cell: ({ row: { original: r } }) => <strong>{r.name}</strong> },
     { id: 'sn', header: t('file.cols.serial'), accessorFn: (r) => r.sn },
     { id: 'what', header: t('file.cols.measure'), accessorFn: (r) => whatLabel(t, r) },
@@ -36,7 +45,7 @@ export function SourcesTable({ site, onCheck, withExport = false }) {
     { id: 'check', header: () => <span className="sr-only-abs">{t('file.cols.actions')}</span>, enableSorting: false,
       cell: ({ row: { original: r } }) => <button type="button" onClick={() => onCheck(r.i)} className="h-8 px-3 rounded-chip border border-brand bg-white text-brand font-semibold cursor-pointer hover:bg-brand-soft">{t('file.check')}</button> },
   ], [t, onCheck]);
-  const getCsv = () => ({
+  const getCsv = (): CsvData<SourceRow> => ({
     columns: [
       { label: t('file.cols.equipment'), value: (r) => r.name }, { label: t('file.cols.serial'), value: (r) => r.sn }, { label: t('file.cols.measure'), value: (r) => whatLabel(t, r) },
       { label: t('file.cols.last'), value: (r) => r.last }, { label: t('file.cols.completeness'), value: (r) => r.pct }, { label: t('file.cols.state'), value: (r) => t(`file.src.${r.state}`) },
@@ -53,17 +62,18 @@ export function SourcesTable({ site, onCheck, withExport = false }) {
 }
 
 /** « Équipements » tab */
-export function EquipmentPanel({ site }) {
+type SitePanelProps = { site: SiteRow };
+export function EquipmentPanel({ site }: SitePanelProps) {
   const { t } = useTranslation('sites');
   const rows = useMemo(() => sourceRows(site.ext), [site.ext]);
-  const columns = useMemo(() => [
+  const columns = useMemo((): ColumnDef<SourceRow, unknown>[] => [
     { id: 'name', header: t('file.cols.equipment'), accessorFn: (r) => r.name, cell: ({ row: { original: r } }) => <strong>{r.name}</strong> },
     { id: 'sn', header: t('file.cols.serial'), accessorFn: (r) => r.sn },
     { id: 'role', header: t('file.cols.role'), accessorFn: (r) => (r.role === 'inverter' ? t('file.role.inverter') : r.phase ? t('file.role.meterPhase', { n: r.phase }) : t('file.role.meter')) },
     { id: 'installed', header: t('file.cols.installed'), accessorFn: (r) => r.installed, cell: ({ row: { original: r } }) => <bdi>{r.installed}</bdi> },
     { id: 'state', header: t('file.cols.state'), accessorFn: (r) => t(`file.src.${r.state}`), cell: ({ row: { original: r } }) => stateBadge(t, r.state) },
   ], [t]);
-  const getCsv = () => ({
+  const getCsv = (): CsvData<SourceRow> => ({
     columns: [{ label: t('file.cols.equipment'), value: (r) => r.name }, { label: t('file.cols.serial'), value: (r) => r.sn }, { label: t('file.cols.role'), value: (r) => (r.role === 'inverter' ? t('file.role.inverter') : t('file.role.meter')) }, { label: t('file.cols.installed'), value: (r) => r.installed }],
     rows,
   });
@@ -77,9 +87,9 @@ export function EquipmentPanel({ site }) {
 }
 
 /** « Photos et documents » tab — « Ouvrir » shows a preview card (no real file in the demo) */
-export function DocsPanel({ site }) {
+export function DocsPanel({ site }: SitePanelProps) {
   const { t } = useTranslation('sites');
-  const [open, setOpen] = useState(null);
+  const [open, setOpen] = useState<{ key: string; type: string; date: string; size: string } | null>(null);
   const docs = site.ext.docs.map(([key, type, date, size]) => ({ key, type, date, size }));
   if (!docs.length) return <Card><EmptyState icon="report" title={t('file.noDocs')}>{t('file.noDocsHint')}</EmptyState></Card>;
   return (
@@ -110,7 +120,7 @@ export function DocsPanel({ site }) {
 }
 
 /** « Historique MES » tab — commissioning timeline */
-export function MesPanel({ site }) {
+export function MesPanel({ site }: SitePanelProps) {
   const { t } = useTranslation('sites');
   const items = site.ext.mes;
   if (!items.length) return <Card><EmptyState icon="check" title={t('file.noMes')}>{t('file.noMesHint')}</EmptyState></Card>;

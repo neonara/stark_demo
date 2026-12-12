@@ -29,17 +29,17 @@ export default function TechPlanningPage() {
   const [agenda] = useSlice('techAgenda');
   const [sites] = useSlice('sites');
   const [selected, setSelected] = useState(TODAY);
-  const [filterDay, setFilterDay] = useState(null);
+  const [filterDay, setFilterDay] = useState<string | null>(null);
   const [unavail, setUnavail] = useState(false);
 
   const days = weekDays(TODAY, 0);
   const range = weekRange(days, lng, false);
-  const dayShort = t('days.short', { returnObjects: true });
-  const dayLong = t('days.long', { returnObjects: true });
+  const dayShort = t('days.short', { returnObjects: true }) as string[];
+  const dayLong = t('days.long', { returnObjects: true }) as string[];
   const mine = useMemo(() => agenda.filter((a) => a.techId === me).sort((a, b) => (a.date + a.time < b.date + b.time ? -1 : 1)), [agenda, me]);
   const shownDays = days.filter((d) => (filterDay ? d === filterDay : mine.some((a) => a.date === d)));
-  const siteOf = (id) => sites.find((s) => s.id === id);
-  const pick = (d) => { setSelected(d); setFilterDay((cur) => (cur === d ? null : d)); };
+  const siteOf = (id: string | null) => sites.find((s) => s.id === id);
+  const pick = (d: string) => { setSelected(d); setFilterDay((cur) => (cur === d ? null : d)); };
 
   return (
     <>
@@ -92,12 +92,14 @@ export default function TechPlanningPage() {
   );
 }
 
-function UnavailModal({ open, onClose, me, onAdded }) {
+type UnavailValues = { date: string; from: string; to: string; reason: string };
+type UnavailModalProps = { open: boolean; onClose: () => void; me: string; onAdded: (date: string) => void };
+function UnavailModal({ open, onClose, me, onAdded }: UnavailModalProps) {
   const { t } = useTranslation('planning');
   const { t: tc } = useTranslation('common');
   const ctx = useRoleCtx();
-  const { register, handleSubmit, reset, getValues, formState: { errors } } = useForm({ defaultValues: { date: TODAY, from: '12:00', to: '14:00', reason: '' } });
-  const submit = (v) => {
+  const { register, handleSubmit, reset, getValues, formState: { errors } } = useForm<UnavailValues>({ defaultValues: { date: TODAY, from: '12:00', to: '14:00', reason: '' } });
+  const submit = (v: UnavailValues) => {
     const [fh, fm] = v.from.split(':').map(Number); const [th, tm] = v.to.split(':').map(Number);
     update('techAgenda', (list) => [...list, { id: `ag-${list.length + 1}`, techId: me, date: v.date, time: v.from, durMin: (th * 60 + tm) - (fh * 60 + fm), type: 'unavail', title: v.reason.trim(), siteId: null, jobId: null }]);
     logAudit({ actor: ctx.user?.name, role: ctx.role, action: 'Indisponibilité déclarée', target: v.date, detail: `${v.from}–${v.to}` });

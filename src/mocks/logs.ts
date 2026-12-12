@@ -4,51 +4,56 @@
 // Pure functions + static rows live here (no slice of its own except the selected rows state kept in components).
 import { useSlice } from './store';
 import './core';
+import type { AccessEntry, AccessResult, AdminAuditEntry, AuthorKind, LiveAuditEntry, LogPeriod, SaAuditEntry } from '@/types/logs';
+import type { AuditEntry } from '@/types/core';
+import type { RoleId } from '@/types/roles';
+
+type AccessSeed = Omit<AccessEntry, 'id'>;
 
 /** 'YYYY-MM-DDTHH:mm' (Africa/Tunis wall clock) → '07/12/2026 21:12' */
-export const fmtLocal = (ts) => `${ts.slice(8, 10)}/${ts.slice(5, 7)}/${ts.slice(0, 4)} ${ts.slice(11, 16)}`;
-export const dayOf = (ts) => `${ts.slice(8, 10)}/${ts.slice(5, 7)}/${ts.slice(0, 4)}`;
+export const fmtLocal = (ts: string) => `${ts.slice(8, 10)}/${ts.slice(5, 7)}/${ts.slice(0, 4)} ${ts.slice(11, 16)}`;
+export const dayOf = (ts: string) => `${ts.slice(8, 10)}/${ts.slice(5, 7)}/${ts.slice(0, 4)}`;
 const MIN = 60000;
-export const toMs = (ts) => Date.parse(`${ts}:00Z`);
-const iso = (ms) => new Date(ms).toISOString().slice(0, 16);
+export const toMs = (ts: string) => Date.parse(`${ts}:00Z`);
+const iso = (ms: number) => new Date(ms).toISOString().slice(0, 16);
 
 // deterministic pseudo-random: the demo must look identical on every load
-const lcg = (seed) => { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; };
-const pick = (r, list) => list[Math.floor(r() * list.length)];
+const lcg = (seed: number) => { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; };
+const pick = <T>(r: () => number, list: T[]): T => list[Math.floor(r() * list.length)];
 
 /* ───────────────────────── Historique d’accès ───────────────────────── */
 // dev: [browser|'@app', os] — '@app' is translated (« Application »).
 // result: success | failed | blocked | refused
 
 // RGPD: the Super Admin only sees the accesses of STARK staff (never the login history of an organisation's users).
-const SA_STAFF = [
+const SA_STAFF: [string, string, string, string][] = [
   ['Yassine Belhaj', 'yassine.belhaj@exemple.tn', 'Tunis', '197.15.1.'],
   ['Amira Khelifi', 'amira.khelifi@exemple.tn', 'Tunis', '197.15.1.'],
   ['Walid Chaabane', 'walid.chaabane@exemple.tn', 'Sfax', '41.226.30.'],
 ];
-const SA_DESIGN = [
+const SA_DESIGN: AccessSeed[] = [
   { ts: '2026-12-07T21:12', name: 'Yassine Belhaj', email: 'yassine.belhaj@exemple.tn', role: 'super-admin', result: 'success', ip: '197.15.1.4', dev: ['Chrome', 'Windows'], loc: 'Tunis' },
   { ts: '2026-12-07T20:58', name: null, email: 'w.chaabane@exemple.tn', role: 'super-admin', result: 'failed', repeated: true, ip: '41.226.30.7', dev: ['Firefox', 'Linux'], loc: 'Sfax' },
   { ts: '2026-12-07T20:57', name: null, email: 'w.chaabane@exemple.tn', role: 'super-admin', result: 'blocked', ip: '41.226.30.7', dev: ['Firefox', 'Linux'], loc: 'Sfax' },
   { ts: '2026-12-07T18:02', name: 'Amira Khelifi', email: 'amira.khelifi@exemple.tn', role: 'super-admin', result: 'success', ip: '197.15.1.9', dev: ['Chrome', 'Android'], loc: 'Tunis' },
 ];
-const BROWSERS = [['Chrome', 'Windows'], ['Chrome', 'Android'], ['Firefox', 'Linux'], ['Safari', 'iOS'], ['Safari', 'macOS'], ['Edge', 'Windows']];
+const BROWSERS: [string, string][] = [['Chrome', 'Windows'], ['Chrome', 'Android'], ['Firefox', 'Linux'], ['Safari', 'iOS'], ['Safari', 'macOS'], ['Edge', 'Windows']];
 
-function genSaAccess(n) {
-  const r = lcg(11); const out = [];
+function genSaAccess(n: number) {
+  const r = lcg(11); const out: AccessSeed[] = [];
   let ms = toMs('2026-12-06T20:40');
   for (let i = 0; i < n; i++) {
     ms -= (60 + Math.floor(r() * 600)) * MIN;
     const [name, email, loc, ipp] = pick(r, SA_STAFF);
     const roll = r();
-    const result = roll < 0.85 ? 'success' : roll < 0.95 ? 'failed' : 'blocked';
+    const result: AccessResult = roll < 0.85 ? 'success' : roll < 0.95 ? 'failed' : 'blocked';
     out.push({ ts: iso(ms), name: result === 'failed' && r() < 0.5 ? null : name, email, role: 'super-admin', result, repeated: result === 'failed' && r() < 0.3, ip: ipp + (1 + Math.floor(r() * 250)), dev: pick(r, BROWSERS), loc });
   }
   return out;
 }
 export const ACCESS_SA = [...SA_DESIGN, ...genSaAccess(20)].map((x, i) => ({ id: `as-${i + 1}`, ...x }));
 
-const ADMIN_DESIGN = [
+const ADMIN_DESIGN: AccessSeed[] = [
   { ts: '2026-12-08T08:41', name: 'Sana Ferchichi', email: 's.ferchichi@exemple.tn', role: 'admin', dev: ['Chrome', 'Windows'], ip: '196.203.•••.12', result: 'success' },
   { ts: '2026-12-08T07:58', name: 'Rami Jlassi', email: 'r.jlassi@exemple.tn', role: 'technicien', dev: ['@app', 'Android'], ip: '41.226.•••.87', result: 'success' },
   { ts: '2026-12-07T22:13', name: null, email: 'k.ayed@exemple.tn', role: null, dev: ['Firefox', 'Linux'], ip: '102.157.•••.4', result: 'failed' },
@@ -58,7 +63,7 @@ const ADMIN_DESIGN = [
   { ts: '2026-12-07T09:30', name: 'Anis Bouzid', email: 'a.bouzid@exemple.tn', role: 'installateur', dev: ['Chrome', 'Android'], ip: '197.14.•••.221', result: 'success' },
   { ts: '2026-12-06T19:47', name: 'Famille Gharbi', email: 'gharbi@exemple.tn', role: 'client', dev: ['@app', 'iOS'], ip: '41.62.•••.9', result: 'success', clientOnly: true },
 ];
-const ADMIN_POOL = [
+const ADMIN_POOL: [string, string, RoleId, string, boolean][] = [
   ['Sana Ferchichi', 's.ferchichi@exemple.tn', 'admin', '196.203.•••.', true],
   ['Rami Jlassi', 'r.jlassi@exemple.tn', 'technicien', '41.226.•••.', true],
   ['Karim Jebali', 'k.jebali@exemple.tn', 'technicien', '41.229.•••.', true],
@@ -68,14 +73,14 @@ const ADMIN_POOL = [
   ['Famille Gharbi', 'gharbi@exemple.tn', 'client', '41.62.•••.', false],
   ['Famille Mabrouk', 'mabrouk.h@exemple.tn', 'client', '41.62.•••.', false],
 ];
-function genAdminAccess(n) {
-  const r = lcg(23); const out = [];
+function genAdminAccess(n: number) {
+  const r = lcg(23); const out: AccessSeed[] = [];
   let ms = toMs('2026-12-01T08:10');
   for (let i = 0; i < n; i++) {
     ms -= (60 + Math.floor(r() * 1000)) * MIN;
     const [name, email, role, ipp, team] = pick(r, ADMIN_POOL);
     const roll = r();
-    const result = roll < 0.88 ? 'success' : roll < 0.97 ? 'failed' : 'blocked';
+    const result: AccessResult = roll < 0.88 ? 'success' : roll < 0.97 ? 'failed' : 'blocked';
     out.push({ ts: iso(ms), name: result === 'failed' && r() < 0.4 ? null : name, email, role: result === 'failed' && !name ? role : role, dev: pick(r, BROWSERS).map((v, k) => (k === 0 && r() < 0.25 ? '@app' : v)), ip: ipp + (1 + Math.floor(r() * 250)), result, clientOnly: !team });
   }
   return out;
@@ -88,7 +93,7 @@ export const ACCESS_KPIS_SA = { ok: ACCESS_SA.filter((x) => x.result === 'succes
 
 /* ───────────────────────── Journal d’audit ───────────────────────── */
 // Super Admin view. action = key under logs:audit.act ; reason = key under logs:audit.reasons (or null)
-const SAD = [
+const SAD: Omit<SaAuditEntry, 'id'>[] = [
   { ts: '2026-12-07T21:20', author: 'Yassine B.', authorKind: 'sa', org: 'Cap Bon Énergie', cat: 'organisation', action: 'extendTrial', obj: 'Cap Bon Énergie', reason: 'awaitingPo', ip: '197.15.1.4', sentence: 'extend', before: [{ k: 'endTrial', date: '08/12/2026' }, { k: 'statusTrial' }], after: [{ k: 'endTrial', date: '12/12/2026' }, { k: 'statusTrial' }], req: 'req-7f3a21' },
   { ts: '2026-12-07T19:40', author: 'Yassine B.', authorKind: 'sa', org: 'Cap Bon Énergie', cat: 'source', action: 'verifySource', obj: 'PZ-0194', reason: null, ip: '197.15.1.4', sentence: 'verify', req: 'req-7f3a1c' },
   { ts: '2026-12-07T16:12', author: 'Sana Ferchichi', authorKind: 'admin', org: 'Cap Bon Énergie', cat: 'user', action: 'invited', obj: 'Karim Jebali', reason: null, ip: '197.15.42.10', sentence: 'invite', req: 'req-7f39d8' },
@@ -97,8 +102,8 @@ const SAD = [
   { ts: '2026-11-28T00:00', author: null, authorKind: 'system', org: 'Kairouan PV Services', cat: 'organisation', action: 'readOnly', obj: 'Kairouan PV Services', reason: 'trialEnded', ip: null, sentence: 'readonly', before: [{ k: 'statusTrial' }], after: [{ k: 'statusReadOnly' }], req: null },
 ];
 function genSaAudit() {
-  const out = [];
-  const T = [
+  const out: Omit<SaAuditEntry, 'id'>[] = [];
+  const T: [string, string | null, AuthorKind, string, string, string, string, string | null, string][] = [
     ['2026-11-26T15:20', 'Yassine B.', 'sa', 'Djerba Sun Install', 'organisation', 'activated', 'Djerba Sun Install', 'customerCall', 'readonly'],
     ['2026-11-24T09:48', 'Amira K.', 'sa', 'Sahel Solaire Services', 'organisation', 'extendTrial', 'Sahel Solaire Services', 'awaitingPo', 'extend'],
     ['2026-11-21T17:02', 'Sana Ferchichi', 'admin', 'Cap Bon Énergie', 'user', 'invited', 'Sami Bouaziz', null, 'invite'],
@@ -118,7 +123,7 @@ export const AUDIT_SA = [...SAD, ...genSaAudit()].map((x, i) => ({ id: `sa-${i +
 export const AUDIT_SA_DESIGN_COUNT = SAD.length;
 
 // Admin client view. type = key under logs:audit.type ; objKind = logs:audit.obj ; detail = { k:'change', label, from, to } | { k:'text', key, ... }
-const AD = [
+const AD: Omit<AdminAuditEntry, 'id'>[] = [
   { ts: '2026-12-08T08:52', user: 'Sana Ferchichi', type: 'modification', objKind: 'site', objName: 'Dar Kélibia', detail: { k: 'change', label: 'power', from: '5 kWc', to: '6 kWc' } },
   { ts: '2026-12-07T16:20', user: 'Med Trabelsi', type: 'affectation', objKind: 'ticket', objName: 'TK-2026-1043', detail: { k: 'change', label: 'technician', from: '—', to: 'Rami Jlassi' } },
   { ts: '2026-12-07T15:02', user: 'Sana Ferchichi', type: 'invitation', objKind: 'user', objName: null, detail: { k: 'text', key: 'inviteSent', email: 'k.ayed@exemple.tn', roleKey: 'technicien' } },
@@ -140,12 +145,12 @@ export const AUDIT_ADMIN_DESIGN_COUNT = 8;
 
 /* ───────── live entries (logAudit → slice « audit ») merged with the design rows ───────── */
 /** « 07/12/2026 14:47 » (fmtDateTime of NOW) → 'YYYY-MM-DDTHH:mm' */
-export function atToTs(at) {
+export function atToTs(at?: string): string {
   const m = /^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})/.exec(at || '');
   return m ? `${m[3]}-${m[2]}-${m[1]}T${m[4]}:${m[5]}` : '2026-12-07T14:47';
 }
 /** normalised live entry: { id, ts, sortKey, actor, role, action, target, detail, live:true, type } */
-export function liveEntries(audit) {
+export function liveEntries(audit: AuditEntry[] | null | undefined): LiveAuditEntry[] {
   return (audit || []).map((e, i, arr) => {
     const raw = String(e.action || '');
     const type = raw.startsWith('#') ? raw.slice(1) : /^export/i.test(raw) ? 'export' : 'autre';
@@ -159,9 +164,9 @@ export function useLiveAudit() {
 }
 
 /* ───────── period windows ───────── */
-const WINDOW_MS = { h24: 24 * 60 * MIN, d7: 7 * 24 * 60 * MIN, d30: 30 * 24 * 60 * MIN, d90: 90 * 24 * 60 * MIN, y1: 365 * 24 * 60 * MIN };
+const WINDOW_MS: Record<string, number> = { h24: 24 * 60 * MIN, d7: 7 * 24 * 60 * MIN, d30: 30 * 24 * 60 * MIN, d90: 90 * 24 * 60 * MIN, y1: 365 * 24 * 60 * MIN } satisfies Record<LogPeriod, number>;
 /** keeps rows within `period` before the newest row (the demo data is frozen around 07–08/12/2026) */
-export function inPeriod(ts, period, refTs) {
+export function inPeriod(ts: string, period: LogPeriod | string | null | undefined, refTs: string) {
   if (!period || !WINDOW_MS[period]) return true;
   return toMs(refTs) - toMs(ts) <= WINDOW_MS[period];
 }

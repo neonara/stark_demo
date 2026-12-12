@@ -2,6 +2,20 @@
 import { Area, Bar, CartesianGrid, ComposedChart, Legend, Line, ReferenceArea, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useTranslation } from 'react-i18next';
 
+type ChartSeries = { key: string; name?: string; color?: string; type?: 'line' | 'area' | 'bar' | string; stackId?: string; yAxisId?: string | number };
+type ChartBand = { x1: string | number; x2: string | number; label?: string };
+type TimeChartProps = {
+  data: Record<string, unknown>[];
+  xKey?: string;
+  series: ChartSeries[];
+  height?: number;
+  unit?: string;
+  ariaLabel?: string;
+  legend?: boolean;
+  bands?: ChartBand[];
+  className?: string;
+};
+
 /**
  * recharts wrapper — « missing data is NEVER zero »:
  *   • lines/areas break at a missing point (null) — connectNulls is false
@@ -10,9 +24,9 @@ import { useTranslation } from 'react-i18next';
  * series: [{ key, name, color, type: 'line'|'area'|'bar', stackId?, yAxisId? }]  (use the fixed SERIES colours)
  * bands (optional): [{ x1, x2, label }] — shaded « missing data » zones on the x axis (x1/x2 are values of xKey)
  */
-export default function TimeChart({ data, xKey = 'x', series, height = 260, unit = '', ariaLabel, legend = true, bands = [], className = '' }) {
+export default function TimeChart({ data, xKey = 'x', series, height = 260, unit = '', ariaLabel, legend = true, bands = [], className = '' }: TimeChartProps) {
   const { t } = useTranslation();
-  const fmt = (v) => (v === null || v === undefined ? t('table.missing') : `${v}${unit ? ' ' + unit : ''}`);
+  const fmt = (v: unknown) => (v === null || v === undefined ? t('table.missing') : `${v}${unit ? ' ' + unit : ''}`);
   return (
     <div role="img" aria-label={ariaLabel} className={className} style={{ width: '100%', height, minWidth: 0 }} dir="ltr">
       <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 640, height }}>

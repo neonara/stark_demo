@@ -11,14 +11,18 @@ import { useSlice } from '@/mocks/store';
 import { ROLES } from '@/config/roles';
 import { useQueryParam } from './query';
 import { NOW_ISO } from './clock';
+import type { Org, Person, Site } from '@/types/core';
+import type { RoleId } from '@/types/roles';
+import type { Session } from '@/types/session';
 
 export const READ_ONLY_TITLE = 'Compte en lecture seule'; // overridden by i18n at the call site (common:readOnly)
 
-const Ctx = createContext(null);
+const Ctx = createContext<Session | null>(null);
 export const SessionProvider = Ctx.Provider;
-export const useRoleCtx = () => useContext(Ctx);
+/** The session of the enclosing <RoleShell>: every /v2/<role> screen renders inside one (shared UI that may render outside keeps `ctx?.`). */
+export const useRoleCtx = (): Session => useContext(Ctx)!;
 
-export function trialDaysLeft(org) {
+export function trialDaysLeft(org: Org | null | undefined) {
   if (!org || org.status !== 'trial' || !org.trialEndsAt) return null;
   // Calendar days between "today" (Africa/Tunis) and the trial end date: 0 = last day.
   const today = NOW_ISO.slice(0, 10);
@@ -26,7 +30,7 @@ export function trialDaysLeft(org) {
   return Math.max(0, Math.round(diff));
 }
 
-export function sitesInPerimeter(role, sites, people, userId, orgId) {
+export function sitesInPerimeter(role: RoleId, sites: Site[], people: Person[], userId: string, orgId: string | null | undefined): Site[] {
   const me = people.find((p) => p.id === userId);
   switch (role) {
     case 'super-admin': return []; // RGPD: no company data in the Super Admin perimeter
@@ -39,16 +43,16 @@ export function sitesInPerimeter(role, sites, people, userId, orgId) {
   }
 }
 
-const USER_ID = { 'super-admin': 'u-yassine', admin: 'u-sana', exploitant: 'u-med', installateur: 'u-anis', technicien: 'u-karim', client: 'u-rania' };
+const USER_ID: Record<RoleId, string> = { 'super-admin': 'u-yassine', admin: 'u-sana', exploitant: 'u-med', installateur: 'u-anis', technicien: 'u-karim', client: 'u-rania' };
 
-export function useSession(role) {
+export function useSession(role: RoleId): Session {
   const [orgs] = useSlice('orgs');
   const [people] = useSlice('people');
   const [sites] = useSlice('sites');
   const [etat] = useQueryParam('etat');
   return useMemo(() => {
     const userId = USER_ID[role];
-    const me = people.find((p) => p.id === userId);
+    const me = people.find((p) => p.id === userId)!; // every role's demo user is in the people seed (never removed)
     const cfg = ROLES[role];
     const org = orgs.find((o) => o.id === me?.orgId) || null;
     // ?etat=lecture-seule forces the read-only scenario (design variants must stay reachable)

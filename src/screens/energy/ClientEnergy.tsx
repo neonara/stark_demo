@@ -2,8 +2,11 @@
 // « Mon énergie » of the client (phone, dark glass): 3 steps — what to see → which period → (phase) then chart + 4 tiles.
 // Missing data is never zero: a missing day has no bar (hatched placeholder), estimated days are dashed.
 import { useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
+import type { Measure } from '@/types/common';
+import type { EnergyMetric, PhaseFilter } from '@/types/energy';
 import { Button, Card, EmptyState, Notice, Skeleton, cx } from '@/components/ui';
 import { useLanguage } from '@/components/I18nProvider';
 import { useRoleCtx } from '@/lib/session';
@@ -13,8 +16,15 @@ import { TODAY, ddmm, deltas, qualityFor, seriesFor } from '@/mocks/energy-data'
 import { StepBadge } from './shared';
 import { DEFAULT_WEEK, canGoNext, periodContaining, rate, stepOfPeriod, stepPeriod, totalsOf } from './model';
 
-const C = { production: '#6f93dc', consumption: '#f6c344', selfConsumption: '#2fb985', injection: '#9b84e0', stegSupplement: '#e0646d', bill: '#ffe39a', quality: '#c8d3ea', bilan: '#ffffff' };
-const ACTIONS = ['production', 'consumption', 'selfConsumption', 'injection', 'stegSupplement', 'bilan', 'bill', 'quality'];
+/** what the client may look at: one metric, the balance, the bill or the data quality */
+type ClientAction = EnergyMetric | 'bilan' | 'bill' | 'quality';
+/** one stack of a bar: segment values (null = missing) and colours */
+type BarStack = { v: Measure; color: string }[];
+/** one bar of the client chart */
+type ClientBar = { label?: string; missing?: boolean; estimated?: boolean; none?: boolean; left: BarStack | null; right?: BarStack | null; title: string };
+
+const C: Record<ClientAction, string> = { production: '#6f93dc', consumption: '#f6c344', selfConsumption: '#2fb985', injection: '#9b84e0', stegSupplement: '#e0646d', bill: '#ffe39a', quality: '#c8d3ea', bilan: '#ffffff' };
+const ACTIONS: ClientAction[] = ['production', 'consumption', 'selfConsumption', 'injection', 'stegSupplement', 'bilan', 'bill', 'quality'];
 const KINDS = ['day', 'week', 'month', 'year', 'custom'];
 const GLASS = 'glass-dark !p-3.5 flex flex-col gap-2.5';
 
@@ -24,9 +34,9 @@ export default function ClientEnergy() {
   const ctx = useRoleCtx();
   const [etat, setEtat] = useQueryParam('etat');
   const site = ctx.perimeter[0];
-  const [action, setAction] = useState('bilan');
+  const [action, setAction] = useState<ClientAction>('bilan');
   const [period, setPeriod] = useState(DEFAULT_WEEK);
-  const [phase, setPhase] = useState('all');
+  const [phase, setPhase] = useState<PhaseFilter>('all');
   const [custom, setCustom] = useState({ from: '2026-12-01', to: '2026-12-06' });
   const siteIds = useMemo(() => (site ? [site.id] : []), [site]);
   const step = stepOfPeriod(period.kind);
@@ -37,12 +47,12 @@ export default function ClientEnergy() {
   const { totals } = useMemo(() => totalsOf(rows), [rows]);
   const dl = useMemo(() => deltas({ siteIds, period, phase, profile: 'client' }), [siteIds, period, phase]);
 
-  const pickKind = (k) => {
+  const pickKind = (k: string) => {
     if (k === 'custom') { setPeriod({ kind: 'custom', ...custom }); return; }
     setPeriod(periodContaining(k, period.kind === 'week' && k === 'day' ? TODAY : period.to > TODAY ? TODAY : period.to));
   };
   const label = () => {
-    const f = (d) => `${ddmm(d)}`;
+    const f = (d: string) => `${ddmm(d)}`;
     if (period.kind === 'week' || period.kind === 'custom') return `${f(period.from)} – ${ddmm(period.to)}/${period.to.slice(0, 4)}`;
     if (period.kind === 'day') return `${ddmm(period.from)}/${period.from.slice(0, 4)}`;
     if (period.kind === 'month') return t(`period.month${period.from.slice(5, 7)}`, { year: period.from.slice(0, 4) });
@@ -52,28 +62,28 @@ export default function ClientEnergy() {
   const estimated = rows.filter((r) => r.estimated && !r.noData).map((r) => r.label);
 
   // bars: [{ label, left: [{v,color}], right?: [...] , missing, estimated, title }]
-  const fmt = (v) => (v === null || v === undefined ? t('chart.missingShort') : `${fmtNum(v, step === 'month' ? 0 : 1, lng)} kWh`);
-  const bars = useMemo(() => {
+  const fmt = (v: Measure | undefined) => (v === null || v === undefined ? t('chart.missingShort') : `${fmtNum(v, step === 'month' ? 0 : 1, lng)} kWh`);
+  const bars = useMemo((): ClientBar[] => {
     if (action === 'quality') return qRows.map((r) => ({ label: r.shortLabel, missing: r.missing, estimated: r.estimated, none: r.noData, left: r.quality === null ? null : [{ v: r.quality, color: C.quality }], title: `${r.label} · ${r.quality === null ? t('chart.missingShort') : `${fmtNum(r.quality, 0, lng)} %`}${r.estimated ? ` · ${t('client.estimated')}` : ''}` }));
     return rows.map((r) => {
       const none = r.noData; const miss = r.missing;
-      let left = null; let right = null;
+      let left: BarStack | null = null; let right: BarStack | null = null;
       if (!none && !miss) {
         if (action === 'bilan') {
           left = [{ v: r.selfConsumption, color: C.selfConsumption }, { v: r.injection, color: C.injection }];
           right = [{ v: r.selfConsumption, color: C.selfConsumption }, { v: r.stegSupplement, color: C.stegSupplement }];
-        } else if (r[action] !== null && r[action] !== undefined) left = [{ v: r[action], color: C[action] }];
+        } else if (action !== 'bill' && r[action] !== null && r[action] !== undefined) left = [{ v: r[action], color: C[action] }];
       }
       return { label: r.shortLabel, missing: miss, estimated: r.estimated, none, left, right, title: miss ? `${r.label} · ${t('chart.missingShort')}` : `${r.label} · ${t('client.produced')} ${fmt(r.production)} · ${t('client.consumed')} ${fmt(r.consumption)}${r.estimated ? ` · ${t('client.estimated')}` : ''}` };
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rows, qRows, action, lng, step]);
-  const stackSum = (s) => (s ? s.reduce((a, x) => a + (x.v ?? 0), 0) : 0);
+  const stackSum = (s: { v: Measure }[] | null | undefined) => (s ? s.reduce((a, x) => a + (x.v ?? 0), 0) : 0);
   const max = Math.max(1, ...bars.map((b) => Math.max(stackSum(b.left), stackSum(b.right))));
   const dense = bars.length > 12;
 
-  const legend = action === 'bilan' ? ['selfConsumption', 'injection', 'stegSupplement'] : action === 'bill' ? [] : [action];
-  const tile = (key, labelKey, extra) => (
+  const legend: ClientAction[] = action === 'bilan' ? ['selfConsumption', 'injection', 'stegSupplement'] : action === 'bill' ? [] : [action];
+  const tile = (key: EnergyMetric, labelKey: string, extra?: ReactNode) => (
     <div className="glass-dark !rounded-[20px] p-3.5 min-h-[104px]" style={{ borderTop: `3px solid ${C[key]}` }}>
       <div className="text-[13px] text-white/85">{t(labelKey)}</div>
       <div className="text-[26px] leading-8 font-extrabold"><bdi>{totals[key] === null || totals[key] === undefined ? '—' : fmtNum(totals[key], 1, lng)}{totals[key] === null ? null : <span className="text-[14px] font-bold text-white/80"> kWh</span>}</bdi></div>
@@ -95,9 +105,9 @@ export default function ClientEnergy() {
               {b.missing || b.none || !b.left ? (
                 <div className="w-full h-full rounded-md" style={b.none ? undefined : { background: 'repeating-linear-gradient(45deg,rgba(255,255,255,.28) 0 2px,transparent 2px 6px)', outline: b.estimated ? '2px dashed #ffe39a' : undefined }} aria-label={b.none ? undefined : t('chart.missingShort')} />
               ) : (
-                [b.left, b.right].filter(Boolean).map((stack, k) => (
+                [b.left, b.right].filter((x): x is BarStack => Boolean(x)).map((stack, k) => (
                   <div key={k} className="flex flex-col-reverse rounded-t-[5px] overflow-hidden justify-start" style={{ width: b.right ? '42%' : '60%', height: `${(stackSum(stack) / max) * 100}%`, outline: b.estimated ? '2px dashed #ffe39a' : undefined, outlineOffset: b.estimated ? 1 : undefined }}>
-                    {stack.map((s, j) => <div key={j} style={{ height: `${(s.v / stackSum(stack)) * 100}%`, background: s.color, opacity: action === 'bilan' && k === 1 && j === 0 ? 0.85 : 1 }} />)}
+                    {stack.map((s, j) => <div key={j} style={{ height: `${((s.v ?? 0) / stackSum(stack)) * 100}%`, background: s.color, opacity: action === 'bilan' && k === 1 && j === 0 ? 0.85 : 1 }} />)}
                   </div>
                 ))
               )}
@@ -148,7 +158,7 @@ export default function ClientEnergy() {
         </div>
         {period.kind === 'custom' ? (
           <div className="flex gap-2">
-            {['from', 'to'].map((k) => (
+            {(['from', 'to'] satisfies ('from' | 'to')[]).map((k) => (
               <label key={k} className="flex-1 flex flex-col gap-1 text-[12px] font-semibold">{t(`client.${k}`)}
                 <input type="date" value={custom[k]} max={TODAY} min={k === 'to' ? custom.from : undefined} className="h-11 rounded-field px-3 bg-white/10 border border-white/25 text-white [color-scheme:dark]"
                   onChange={(e) => { const c = { ...custom, [k]: e.target.value }; setCustom(c); if (c.from && c.to && c.from <= c.to) setPeriod({ kind: 'custom', ...c }); }} />
@@ -159,7 +169,7 @@ export default function ClientEnergy() {
         {tri ? (
           <div role="group" aria-label={t('client.step3')} className="flex items-center gap-2.5 flex-wrap text-[12px] text-white/80">
             <StepBadge n={3} tone="dark" soft />
-            {['all', 1, 2, 3].map((p) => (
+            {(['all', 1, 2, 3] satisfies PhaseFilter[]).map((p) => (
               <button key={p} type="button" aria-pressed={phase === p} onClick={() => setPhase(p)} className={cx('min-h-[44px] px-3 rounded-pill border text-[13px] font-semibold', phase === p ? 'bg-white text-navy-2 border-white' : 'border-white/25 text-white')}>{p === 'all' ? t('sa.total') : t('analysis.phase', { n: p })}</button>
             ))}
           </div>

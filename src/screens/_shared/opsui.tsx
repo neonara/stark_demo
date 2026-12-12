@@ -2,11 +2,13 @@
 // Small presentational helpers shared by the Exploitant / Installateur / Support screens
 // (page title as in the design, top-bordered stat tile, 11 px status pill, section heading with link).
 import Link from 'next/link';
+import type { KeyboardEvent, ReactNode } from 'react';
 import { cx } from '@/components/ui';
 import { TONES } from '@/components/ui/Badge';
 
 /** <h1> + optional phase tag + sub line + actions (design sizes: lg = 34/42, md = 30/38) */
-export function Title({ title, tag, sub, actions, size = 'md' }) {
+type TitleProps = { title: ReactNode; tag?: ReactNode; sub?: ReactNode; actions?: ReactNode; size?: 'md' | 'lg' };
+export function Title({ title, tag, sub, actions, size = 'md' }: TitleProps) {
   return (
     <div className="flex flex-wrap justify-between items-end gap-4">
       <div>
@@ -24,7 +26,8 @@ export function Title({ title, tag, sub, actions, size = 'md' }) {
 export const primaryLinkCls = 'h-11 px-[18px] rounded-field bg-brand hover:bg-brand-dark text-white font-semibold no-underline inline-flex items-center';
 
 /** glass tile with a coloured top border: label, big value, sub */
-export function StatTile({ label, value, sub, color }) {
+type StatTileProps = { label: ReactNode; value: ReactNode; sub?: ReactNode; color: string };
+export function StatTile({ label, value, sub, color }: StatTileProps) {
   return (
     <div className="glass p-[18px] !rounded-[20px]" style={{ borderTop: `4px solid ${color}` }}>
       <div className="text-[13px] font-semibold text-ink-2">{label}</div>
@@ -35,13 +38,15 @@ export function StatTile({ label, value, sub, color }) {
 }
 
 /** 11 px bold pill used on cards (technician state…) */
-export function Pill({ tone = 'muted', children, className = '' }) {
+type PillProps = { tone?: string; children?: ReactNode; className?: string };
+export function Pill({ tone = 'muted', children, className = '' }: PillProps) {
   const [bg, fg] = TONES[tone] || TONES.muted;
   return <span className={cx('text-[11px] font-bold px-2.5 py-[3px] rounded-chip whitespace-nowrap', className)} style={{ background: bg, color: fg }}>{children}</span>;
 }
 
 /** section heading with a « → » link on the other side */
-export function SectionHead({ title, tag, href, link }) {
+type SectionHeadProps = { title: ReactNode; tag?: ReactNode; href?: string; link?: ReactNode };
+export function SectionHead({ title, tag, href, link }: SectionHeadProps) {
   return (
     <div className="flex justify-between items-center gap-3">
       <h2 className="m-0 text-[17px] font-bold">{title}{tag ? <> <span className="text-[11px] text-muted font-normal">{tag}</span></> : null}</h2>
@@ -51,21 +56,24 @@ export function SectionHead({ title, tag, href, link }) {
 }
 
 /** avatar bubble with initials */
-export function Avatar({ initials, size = 36, solid = false, className = '' }) {
+type AvatarProps = { initials: ReactNode; size?: number; solid?: boolean; className?: string };
+export function Avatar({ initials, size = 36, solid = false, className = '' }: AvatarProps) {
   return (
     <span aria-hidden="true" className={cx('rounded-full flex items-center justify-center font-bold flex-none', solid ? 'bg-brand text-white' : 'bg-brand-soft text-brand', className)} style={{ width: size, height: size, fontSize: size >= 44 ? 15 : 12 }}>{initials}</span>
   );
 }
 
 /** pill tabs of the design (selected: 2 px brand border on a soft background) — role=tablist with roving arrow keys */
-export function PillTabs({ value, onChange, tabs, label, className = '' }) {
-  const onKey = (e, i) => {
+type PillTab<V extends string = string> = { value: V; label: ReactNode; count?: ReactNode };
+type PillTabsProps<V extends string = string> = { value: V; onChange: (value: V) => void; tabs: PillTab<V>[]; label?: string; className?: string };
+export function PillTabs<V extends string = string>({ value, onChange, tabs, label, className = '' }: PillTabsProps<V>) {
+  const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     const rtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
     const n = tabs.length;
     let j = null;
     if (e.key === 'ArrowRight') j = (i + (rtl ? -1 : 1) + n) % n;
     if (e.key === 'ArrowLeft') j = (i + (rtl ? 1 : -1) + n) % n;
-    if (j !== null) { e.preventDefault(); onChange(tabs[j].value); e.currentTarget.parentElement.children[j]?.focus(); }
+    if (j !== null) { e.preventDefault(); onChange(tabs[j].value); (e.currentTarget.parentElement!.children[j] as HTMLElement | undefined)?.focus(); }
   };
   return (
     <div role="tablist" aria-label={label} className={cx('flex flex-wrap gap-2', className)}>

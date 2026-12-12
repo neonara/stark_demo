@@ -6,24 +6,30 @@ import { LogoMark } from './Brand';
 
 const KEY = 'stark.install.dismissed';
 
+// Chromium's install prompt event (not in lib.dom)
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+}
+
 /**
  * « Installer l’application » prompt — only in the two phone apps (Technicien, Client).
  * Android/Chrome: uses the captured beforeinstallprompt. iOS Safari: shows the Share → Add to Home Screen hint.
  * Hidden when already installed (display-mode: standalone) or dismissed.
  */
-export default function InstallPrompt({ tone = 'light' }) {
+export default function InstallPrompt({ tone = 'light' }: { tone?: string }) {
   const { t } = useTranslation();
-  const [evt, setEvt] = useState(null);
+  const [evt, setEvt] = useState<BeforeInstallPromptEvent | null>(null);
   const [ios, setIos] = useState(false);
   const [hidden, setHidden] = useState(true);
 
   useEffect(() => {
-    const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || (window.navigator as Navigator & { standalone?: boolean }).standalone;
     const dismissed = window.localStorage.getItem(KEY) === '1';
-    const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) && !(window as Window & { MSStream?: unknown }).MSStream;
     setIos(isIos);
     setHidden(!!standalone || dismissed);
-    const onPrompt = (e) => { e.preventDefault(); setEvt(e); if (!standalone && !dismissed) setHidden(false); };
+    const onPrompt = (e: Event) => { e.preventDefault(); setEvt(e as BeforeInstallPromptEvent); if (!standalone && !dismissed) setHidden(false); };
     const onInstalled = () => setHidden(true);
     window.addEventListener('beforeinstallprompt', onPrompt);
     window.addEventListener('appinstalled', onInstalled);

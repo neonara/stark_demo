@@ -2,9 +2,11 @@
 // Extends the core SITES of mocks/data.js — same ids, never changed. Texts that must follow the
 // language are i18n KEYS of the `sites` namespace (data.*); names, serial numbers and dates stay data.
 // A missing measurement is `null` (never 0).
+import type { DataQuality, SiteStatus } from '@/types/core';
+import type { Assignee, SiteDevice, SiteExt } from '@/types/sites';
 
 /** pin positions of the illustrative Cap Bon map, in % of the 900×716 drawing: [x, y] */
-export const MAP_PINS = {
+export const MAP_PINS: Record<string, [number, number]> = {
   'villa-hammamet': [37.91, 82.14],
   'maison-korba': [59.82, 57.43],
   'residence-nabeul-centre': [48.64, 74.86],
@@ -14,20 +16,20 @@ export const MAP_PINS = {
   'kiosque-soliman': [26.36, 40.29],
 };
 /** where the technician stands on the Cap Bon map (the « Vous » dot) */
-export const MAP_ME = [37.78, 78.21];
+export const MAP_ME: [number, number] = [37.78, 78.21];
 
 /** display order of the data-quality values */
-export const QUALITY_TONE = { complete: 'ok', estimated: 'yellow', missing: 'warn' };
+export const QUALITY_TONE: Record<DataQuality, string> = { complete: 'ok', estimated: 'yellow', missing: 'warn' };
 /** the colour of the quality label in the list (design: #168760 / #7a5a00 / #a8661a) */
-export const QUALITY_COLOR = { complete: '#168760', estimated: '#7a5a00', missing: '#a8661a' };
+export const QUALITY_COLOR: Record<DataQuality, string> = { complete: '#168760', estimated: '#7a5a00', missing: '#a8661a' };
 /** pin / dot colour per site status (design) */
-export const STATUS_COLOR = { ok: '#168760', fault: '#c3454e', offline: '#71809b', commissioning: '#d78a24', disabled: '#8a96ac' };
-export const STATUS_ORDER = ['ok', 'fault', 'offline', 'commissioning'];
+export const STATUS_COLOR: Record<SiteStatus, string> = { ok: '#168760', fault: '#c3454e', offline: '#71809b', commissioning: '#d78a24', disabled: '#8a96ac' };
+export const STATUS_ORDER: SiteStatus[] = ['ok', 'fault', 'offline', 'commissioning'];
 
-const dev = (name, sn, role, phase, installed) => ({ name, sn, role, phase, installed });
+const dev = (name: string, sn: string, role: string, phase: number | null, installed: string): SiteDevice => ({ name, sn, role, phase, installed });
 
 /** per-site extension. `today.cut` = time of the last measurement (null = no measurement at all) */
-export const EXT = {
+export const EXT: Record<string, SiteExt> = {
   'villa-hammamet': {
     quality: 'missing', since: '3 h 12', coords: [36.4002, 10.6167], gov: 'Nabeul', street: 'villa', access: 'villa', orient: ['south', 30], km: 12, min: 20,
     commissioning: { date: '14/10/2026', by: 'Med Trabelsi' }, nextMaintenance: '14/04/2027', clientAccess: true, sea: 'hammamet', seaM: 300,
@@ -108,42 +110,42 @@ export const EXT = {
 };
 
 /** defaults for a site created from the UI (no measurement yet) */
-export const DEFAULT_EXT = {
+export const DEFAULT_EXT: SiteExt = {
   quality: 'missing', since: null, coords: [36.45, 10.73], gov: 'Nabeul', street: null, access: null, orient: null, km: null, min: null, commissioning: null, nextMaintenance: null,
   clientAccess: false, sea: 'hammamet', today: { cut: null, totals: { prod: null, auto: null, inj: null, steg: null } }, devices: [], srcState: [], gaps: [{ k: 'none' }], gapsEstimated: false, docs: [], mes: [], tech: { km: null, intervention: null },
 };
-export const extOf = (siteOrId) => EXT[typeof siteOrId === 'string' ? siteOrId : siteOrId?.id] || DEFAULT_EXT;
+export const extOf = (siteOrId: string | { id: string } | null | undefined): SiteExt => EXT[typeof siteOrId === 'string' ? siteOrId : siteOrId?.id as string] || DEFAULT_EXT; // no id → undefined → DEFAULT_EXT
 
 /** people who can be assigned to a site. `id` of a person already in PEOPLE is reused */
-export const EXPLOITANTS = [
+export const EXPLOITANTS: Assignee[] = [
   { id: 'u-med', name: 'Med Trabelsi', kind: 'exploitant', fem: false, base: 0 },
   { id: 'u-ines', name: 'Ines Gharsalli', kind: 'exploitant', fem: true, base: 2 },
   { id: 'ext-sahel-maintenance', name: 'Sahel Maintenance', kind: 'subcontractor', until: '31/12/2026' },
 ];
-export const TECHNICIANS = [
+export const TECHNICIANS: Assignee[] = [
   { id: 'tech-rami', name: 'Rami Jlassi', kind: 'technician', week: 3, current: true },
   { id: 'tech-sami', name: 'Sami Ben Salem', kind: 'technician', week: 1 },
   { id: 'ext-sahel-maintenance', name: 'Sahel Maintenance', kind: 'subcontractor', until: '31/12/2026' },
 ];
-export const exploitantName = (id) => EXPLOITANTS.find((e) => e.id === id)?.name || '—';
+export const exploitantName = (id: string) => EXPLOITANTS.find((e) => e.id === id)?.name || '—';
 
 // ───────────────────────── today's curve (every 30 minutes, kW) ─────────────────────────
-const toMin = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
+const toMin = (hhmm: string) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
 const NOW_MIN = 14 * 60 + 47;
-const hh = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-const sun = (h) => (h < 6.5 || h > 18.5 ? 0 : Math.sin((Math.PI * (h - 6.5)) / 12));
-const load = (h) => 0.35 + 0.25 * Math.sin((Math.PI * (h - 4)) / 10) ** 2 + (h > 6.5 && h < 8.5 ? 0.35 : 0) + (h > 18.5 && h < 22.5 ? 0.7 : 0);
+const hh = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+const sun = (h: number) => (h < 6.5 || h > 18.5 ? 0 : Math.sin((Math.PI * (h - 6.5)) / 12));
+const load = (h: number) => 0.35 + 0.25 * Math.sin((Math.PI * (h - 4)) / 10) ** 2 + (h > 6.5 && h < 8.5 ? 0.35 : 0) + (h > 18.5 && h < 22.5 ? 0.7 : 0);
 
 /**
  * Points { x:'HH:MM', production, consumption } for the whole day. A point after the last measurement,
  * or in the future, is `null` — never 0. The curve is scaled so that its energy matches the day totals.
  */
-export function todaySeries(siteId) {
+export function todaySeries(siteId: string | { id: string }) {
   const e = extOf(siteId);
   const cut = e.today.cut ? toMin(e.today.cut) : null;
   const pts = [];
   for (let m = 0; m < 24 * 60; m += 30) pts.push({ x: hh(m), m, p: sun(m / 60), c: load(m / 60) });
-  const present = (m) => cut !== null && m <= cut && m <= NOW_MIN;
+  const present = (m: number) => cut !== null && m <= cut && m <= NOW_MIN;
   const sp = pts.filter((p) => present(p.m)).reduce((s, p) => s + p.p * 0.5, 0);
   const sc = pts.filter((p) => present(p.m)).reduce((s, p) => s + p.c * 0.5, 0);
   const { prod, auto, steg } = e.today.totals;
@@ -156,7 +158,7 @@ export function todaySeries(siteId) {
   }));
 }
 /** the shaded « missing data » zone: from the first missing slot (after the last measurement) to the current slot */
-export function missingBand(siteId) {
+export function missingBand(siteId: string | { id: string }) {
   const e = extOf(siteId);
   if (!e.today.cut) return null;
   const cut = toMin(e.today.cut);

@@ -2,24 +2,33 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import type { ColumnDef } from '@tanstack/react-table';
 import { useTranslation } from 'react-i18next';
 import { Button, DataTable, EmptyState, ExportMenu, FilterSelect, Notice, PageHeader, SearchInput, Segmented, Skeleton, StatusBadge, notify } from '@/components/ui';
 import { useLanguage } from '@/components/I18nProvider';
 import { useQueryParam } from '@/lib/query';
 import { useRoleCtx } from '@/lib/session';
 import { fmtNum } from '@/lib/format';
+import type { CsvData } from '@/lib/csv';
 import { QUALITY_COLOR, EXPLOITANTS } from '@/mocks/sites-data';
 import { reactivateSite } from '@/mocks/sites';
 import { useSlice } from '@/mocks/store';
+import type { RowMenu } from '@/components/ui/DropMenu';
+import type { RoleId } from '@/types/roles';
 import { AssignModal, DisableModal, EditSiteModal } from './SiteModals';
 import SitesMap from './SitesMap';
 import { filterRows, phaseKey, prodOf, roleHref, rowsOf, siteHref } from './siteModel';
+import type { SiteRow } from './siteModel';
+
+/** one entry of the « ⋯ » row menu */
+type RowMenuItem = Parameters<typeof RowMenu>[0]['items'][number];
 
 /**
  * « Sites » — ONE page for admin, exploitant and installateur (the role changes the actions, never the layout).
  * ?vue=carte → map view · ?etat=vide|chargement|erreur → empty / loading / error states.
  */
-export default function SitesPage({ role }) {
+type SitesPageProps = { role: RoleId };
+export default function SitesPage({ role }: SitesPageProps) {
   const { t } = useTranslation('sites');
   const { t: tc } = useTranslation('common');
   const { lng } = useLanguage();
@@ -40,15 +49,15 @@ export default function SitesPage({ role }) {
   const isMap = vue === 'carte';
   const target = modal ? all.find((s) => s.id === modal.id) : null;
 
-  const set = (k) => (v) => setF((x) => ({ ...x, [k]: v }));
-  const opt = (v, label) => ({ value: v, label });
+  const set = (k: keyof typeof f) => (v: string) => setF((x) => ({ ...x, [k]: v }));
+  const opt = (v: string, label: string) => ({ value: v, label });
   const statusOptions = [opt('all', t('filters.all')), ...['ok', 'fault', 'offline', 'commissioning', 'disabled'].map((k) => opt(k, t(`status.${k}`)))];
   const clientOptions = [opt('all', t('filters.all')), ...[...new Set(rows.map((r) => r.client))].map((c) => opt(c, c))];
   const phaseOptions = [opt('all', t('filters.all')), ...['Monophasé', 'Triphasé'].map((p) => opt(p, t(`phase.${phaseKey(p)}`)))];
   const exploitantOptions = [opt('all', t('filters.all')), ...EXPLOITANTS.filter((e) => rows.some((r) => r.exploitantId === e.id)).map((e) => opt(e.id, e.name))];
 
-  const rowActions = (r) => {
-    const items = [
+  const rowActions = (r: SiteRow) => {
+    const items: RowMenuItem[] = [
       { label: t('menu.open'), href: siteHref(role, r.id) },
       { label: t('menu.energy'), href: roleHref(role, 'energie', `?site=${r.id}`) },
       { label: t('menu.tickets'), href: roleHref(role, 'tickets', `?site=${r.id}`) },
@@ -67,7 +76,7 @@ export default function SitesPage({ role }) {
     return items;
   };
 
-  const columns = useMemo(() => [
+  const columns = useMemo((): ColumnDef<SiteRow, unknown>[] => [
     { id: 'name', header: t('list.cols.site'), accessorFn: (r) => r.name,
       cell: ({ row: { original: r } }) => (<><Link href={siteHref(role, r.id)} className="font-semibold text-ink no-underline hover:underline">{r.name}</Link><div className="text-[12px] text-muted">{r.city}</div></>) },
     { id: 'client', header: t('list.cols.client'), accessorFn: (r) => r.client },
@@ -82,7 +91,7 @@ export default function SitesPage({ role }) {
       cell: ({ row: { original: r } }) => <span className="text-[12px] font-semibold" style={{ color: QUALITY_COLOR[r.quality] }}>{t(`quality.${r.quality}`)}</span> },
   ], [t, role, lng]);
 
-  const getCsv = () => ({
+  const getCsv = (): CsvData<SiteRow> => ({
     columns: [
       { label: t('list.cols.site'), value: (r) => r.name }, { label: t('csv.city'), value: (r) => r.city }, { label: t('list.cols.client'), value: (r) => r.client },
       { label: t('csv.kwc'), value: (r) => r.kwc }, { label: t('list.cols.phase'), value: (r) => t(`phase.${phaseKey(r.phase)}`) }, { label: t('list.cols.status'), value: (r) => t(`status.${r.status}`) },

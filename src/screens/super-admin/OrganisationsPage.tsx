@@ -10,8 +10,11 @@ import { useSlice } from '@/mocks/store';
 import { GOVERNORATES, trialLeft } from '@/mocks/sa';
 import { BASE, OrgStatus, PageSize, PillTabs, SaHeader, TypeTag, useTrialLabel } from './shared';
 import { useOrgFlow } from './OrgFlow';
+import type { ColumnDef } from '@tanstack/react-table';
+import type { CsvData } from '@/lib/csv';
+import type { SaOrg } from '@/types/sa';
 
-const STATUSES = ['trial', 'active', 'read-only', 'suspended'];
+const STATUSES: string[] = ['trial', 'active', 'read-only', 'suspended'];
 
 export default function OrganisationsPage() {
   const { t } = useTranslation('sa');
@@ -41,11 +44,11 @@ export default function OrganisationsPage() {
     return !s || o.name.toLowerCase().includes(s) || o.adminEmail.toLowerCase().includes(s) || o.adminName.toLowerCase().includes(s);
   }), [orgs, tab, type, gov, end, q]);
 
-  const count = (s) => orgs.filter((o) => o.status === s).length;
+  const count = (s: string) => orgs.filter((o) => o.status === s).length;
   const tabs = [{ value: 'all', label: t('orgs.tabAll'), count: orgs.length }, ...STATUSES.map((s) => ({ value: s, label: t(`status.${s}`), count: count(s) }))];
-  const sortKey = (o) => (o.status === 'trial' ? trialLeft(o) : o.status === 'read-only' ? 1000 : 2000);
+  const sortKey = (o: SaOrg) => (o.status === 'trial' ? trialLeft(o) : o.status === 'read-only' ? 1000 : 2000);
 
-  const columns = useMemo(() => [
+  const columns = useMemo((): ColumnDef<SaOrg, unknown>[] => [
     { id: 'name', accessorFn: (o) => o.name, header: t('orgs.cols.org'), cell: ({ row: { original: o } }) => (
       <span className="inline-block max-w-[200px] whitespace-normal"><Link href={`${BASE}/organisations/${o.id}`} className="font-semibold text-ink no-underline hover:underline">{o.name}</Link> <TypeTag type={o.type} /></span>
     ) },
@@ -59,12 +62,12 @@ export default function OrganisationsPage() {
     ) },
     { id: 'sites', accessorFn: (o) => o.sites, header: t('orgs.cols.sites') },
     { id: 'users', accessorFn: (o) => o.users, header: t('orgs.cols.users') },
-    { id: 'ai', accessorFn: (o) => o.aiCalls, header: t('orgs.cols.aiCalls'), meta: { num: true }, cell: ({ getValue }) => <bdi>{fmtNum(getValue(), 0, lng)}</bdi> },
-    { id: 'created', accessorFn: (o) => o.createdAt, header: t('orgs.cols.created'), cell: ({ getValue }) => fmtDate(getValue(), 'DD/MM/YYYY', lng) },
+    { id: 'ai', accessorFn: (o) => o.aiCalls, header: t('orgs.cols.aiCalls'), meta: { num: true }, cell: ({ getValue }) => <bdi>{fmtNum(getValue<number>(), 0, lng)}</bdi> },
+    { id: 'created', accessorFn: (o) => o.createdAt, header: t('orgs.cols.created'), cell: ({ getValue }) => fmtDate(getValue<string>(), 'DD/MM/YYYY', lng) },
     { id: 'actions', header: t('orgs.cols.actions'), enableSorting: false, cell: ({ row: { original: o } }) => <div className="text-end"><RowMenu name={o.name} items={flow.items(o)} /></div> },
   ], [t, lng, trialLabel, flow]);
 
-  const csv = () => ({
+  const csv = (): CsvData<SaOrg> => ({
     columns: [
       { label: t('orgs.cols.org'), key: 'name' }, { label: t('orgs.cols.type'), key: 'type' }, { label: t('orgs.cols.status'), value: (o) => t(`status.${o.status}`) },
       { label: t('orgs.cols.admin'), key: 'adminName' }, { label: t('orgs.csvEmail'), key: 'adminEmail' }, { label: t('orgs.cols.sites'), key: 'sites' }, { label: t('orgs.cols.users'), key: 'users' },

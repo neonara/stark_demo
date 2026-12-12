@@ -20,7 +20,8 @@ export function CapBonArt() {
 }
 
 /** Street-level « Plan » view of the fiche site (viewBox 0 0 900 340). `street`, `city`, `sea` are place names. */
-export function PlanArt({ street, city, sea }) {
+type PlanArtProps = { street: string; city: string; sea: string };
+export function PlanArt({ street, city, sea }: PlanArtProps) {
   const { t } = useTranslation('sites');
   return (
     <>

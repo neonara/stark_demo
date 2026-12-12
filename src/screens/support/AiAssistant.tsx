@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import type { FormEvent } from 'react';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { AiAnswer, Button, HumanButton, Modal } from '@/components/ui';
@@ -12,11 +13,11 @@ const TOPICS = [
 ];
 
 /** Support assistant: every answer is wrapped in <AiAnswer>; it explains and links, it never acts. */
-export default function AiAssistant({ open, onClose, onHuman, ticketsHref }) {
+export default function AiAssistant({ open, onClose, onHuman, ticketsHref }: { open: boolean; onClose: () => void; onHuman: () => void; ticketsHref: string }) {
   const { t } = useTranslation('support');
   const [q, setQ] = useState('');
-  const [thread, setThread] = useState([]);
-  const ask = (e) => {
+  const [thread, setThread] = useState<{ q: string; topic: string }[]>([]);
+  const ask = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const v = q.trim();
     if (!v) return;

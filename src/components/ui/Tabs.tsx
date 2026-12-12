@@ -1,12 +1,22 @@
 'use client';
 import { useId, useRef } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import { cx } from './cx';
 
+type TabItem = { value: string; label?: ReactNode; count?: number | string | null };
+type TabsProps = {
+  value?: string;
+  onChange: (value: string) => void;
+  tabs: TabItem[];
+  label?: string;
+  className?: string;
+  children?: ReactNode;
+};
 /** Tabs with roving focus (←/→/Home/End). panels are rendered by the caller via `renderPanel` or children keyed on value. */
-export function Tabs({ value, onChange, tabs, label, className = '', children }) {
+export function Tabs({ value, onChange, tabs, label, className = '', children }: TabsProps) {
   const id = useId();
-  const refs = useRef([]);
-  const onKey = (e, i) => {
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     const n = tabs.length;
     const rtl = document.documentElement.dir === 'rtl';
     let j = null;
@@ -22,7 +32,7 @@ export function Tabs({ value, onChange, tabs, label, className = '', children })
         {tabs.map((t, i) => {
           const on = t.value === value;
           return (
-            <button key={t.value} ref={(el) => (refs.current[i] = el)} role="tab" type="button" id={`${id}-t-${t.value}`} aria-selected={on}
+            <button key={t.value} ref={(el) => { refs.current[i] = el; }} role="tab" type="button" id={`${id}-t-${t.value}`} aria-selected={on}
               aria-controls={`${id}-p-${t.value}`} tabIndex={on ? 0 : -1} onClick={() => onChange(t.value)} onKeyDown={(e) => onKey(e, i)}
               className={cx('min-h-[44px] px-4 text-[14px] font-semibold whitespace-nowrap border-b-[3px] -mb-px', on ? 'border-brand text-brand' : 'border-transparent text-ink-2 hover:text-ink')}>
               {t.label}{t.count != null ? <span className="ms-1.5 text-[12px] opacity-70">{t.count}</span> : null}
@@ -35,8 +45,15 @@ export function Tabs({ value, onChange, tabs, label, className = '', children })
   );
 }
 
+type SegmentedProps = {
+  value?: string;
+  onChange: (value: string) => void;
+  options: { value: string; label?: ReactNode }[];
+  label?: string;
+  className?: string;
+};
 /** Segmented control (Liste / Carte…) — toggle buttons with aria-pressed, as in the design. */
-export function Segmented({ value, onChange, options, label, className = '' }) {
+export function Segmented({ value, onChange, options, label, className = '' }: SegmentedProps) {
   return (
     <div role="group" aria-label={label} className={cx('flex bg-white border border-line rounded-field p-1 text-[13px]', className)}>
       {options.map((o) => {

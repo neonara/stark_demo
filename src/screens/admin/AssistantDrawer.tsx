@@ -17,6 +17,9 @@ import { useSlice } from '@/mocks/store';
 import { logAudit } from '@/mocks/audit';
 import { SEED_MESSAGES, SUGGESTIONS, intentOf } from '@/mocks/sites-ai';
 import '@/mocks/sites';
+import type { ReactNode } from 'react';
+import type { Site, SiteStatus } from '@/types/core';
+import type { AssistantMessage } from '@/types/sites';
 
 const BASE = '/v2/admin';
 
@@ -25,14 +28,14 @@ function Mascot({ size = 30 }) {
   return <img src="/img/assistant-mascot.svg" alt="" width={size} height={size} style={{ width: size }} />;
 }
 
-function Lnk({ href, children, className, onClose }) {
+function Lnk({ href, children, className, onClose }: { href: string; children: ReactNode; className?: string; onClose: () => void }) {
   return <Link href={href} onClick={onClose} className={className}>{children}</Link>;
 }
 
 /** one canned answer, by kind. Links close the drawer (it lives in the header and survives navigation). */
-function AnswerBody({ kind, onClose, sites, onWarnExploitant }) {
+function AnswerBody({ kind, onClose, sites, onWarnExploitant }: { kind?: string; onClose: () => void; sites: Site[]; onWarnExploitant: () => void }) {
   const { t } = useTranslation('assistant');
-  const count = (s) => sites.filter((x) => x.status === s).length;
+  const count = (s: SiteStatus) => sites.filter((x) => x.status === s).length;
   switch (kind) {
     case 'underproduction':
       return (
@@ -74,7 +77,7 @@ function AnswerBody({ kind, onClose, sites, onWarnExploitant }) {
   }
 }
 
-export default function AssistantDrawer({ open = true, onClose }) {
+export default function AssistantDrawer({ open = true, onClose }: { open?: boolean; onClose: () => void }) {
   const { t } = useTranslation('assistant');
   const { t: tc } = useTranslation('common');
   const router = useRouter();
@@ -83,16 +86,16 @@ export default function AssistantDrawer({ open = true, onClose }) {
   const [sites] = useSlice('sites');
   const [draft, setDraft] = useState('');
   const [typing, setTyping] = useState(false);
-  const timer = useRef(null);
-  const end = useRef(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const end = useRef<HTMLDivElement>(null);
   const messages = st.messages || SEED_MESSAGES;
   const orgSites = sites.filter((s) => s.orgId === ctx.org?.id);
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => () => clearTimeout(timer.current ?? undefined), []);
   useEffect(() => { end.current?.scrollIntoView?.({ block: 'end' }); }, [messages.length, typing]);
 
-  const push = (m) => setSt((s) => ({ ...s, messages: [...(s.messages || SEED_MESSAGES), { id: `m${(s.messages || SEED_MESSAGES).length + 1}`, ...m }] }));
-  const ask = (text, kind) => {
+  const push = (m: Pick<AssistantMessage, 'from' | 'text' | 'kind'>) => setSt((s) => ({ ...s, messages: [...(s.messages || SEED_MESSAGES), { id: `m${(s.messages || SEED_MESSAGES).length + 1}`, ...m }] }));
+  const ask = (text: string, kind?: string) => {
     const q = text.trim();
     if (!q || typing) return;
     const k = kind || intentOf(q);
@@ -102,7 +105,7 @@ export default function AssistantDrawer({ open = true, onClose }) {
     timer.current = setTimeout(() => { push({ from: 'ai', kind: k }); setTyping(false); }, 500);
   };
   const human = () => { notify.success(tc('ai.humanDone')); onClose?.(); router.push(`${BASE}/support`); };
-  const refuse = (v) => {
+  const refuse = (v: boolean) => {
     setSt((s) => ({ ...s, refused: v }));
     logAudit({ actor: ctx.user?.name, role: ctx.role, action: v ? 'assistant refused' : 'assistant re-enabled', target: ctx.org?.name || '' });
     notify.info(t(v ? 'refusedToast' : 'enabledToast'));
@@ -153,7 +156,7 @@ export default function AssistantDrawer({ open = true, onClose }) {
         <div className="flex flex-col gap-3 px-4 py-3.5" aria-live="polite" aria-label={t('conversation')} role="log">
           <div className="text-center text-[11px] text-muted">{t('day')}</div>
           {messages.map((m) => (m.from === 'user' ? (
-            <div key={m.id} className="self-end max-w-[80%] rounded-[18px_18px_6px_18px] bg-brand text-white text-[14px] px-3.5 py-2.5 rtl:rounded-[18px_18px_18px_6px]">{m.text.startsWith('seed.') ? t(m.text) : m.text}</div>
+            <div key={m.id} className="self-end max-w-[80%] rounded-[18px_18px_6px_18px] bg-brand text-white text-[14px] px-3.5 py-2.5 rtl:rounded-[18px_18px_18px_6px]">{m.text!.startsWith('seed.') ? t(m.text!) : m.text}</div>
           ) : (
             <div key={m.id} className="flex gap-2 max-w-[94%]">
               <span className="w-8 h-8 rounded-full bg-brand-soft flex-none flex items-center justify-center overflow-hidden"><Mascot size={30} /></span>

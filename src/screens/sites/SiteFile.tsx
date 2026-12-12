@@ -16,18 +16,22 @@ import FicheMap from './FicheMap';
 import VerifyDrawer from './VerifyDrawer';
 import { DocsPanel, EquipmentPanel, MesPanel, SourcesTable } from './SiteFileTabs';
 import { phaseKey, rowOf, roleHref } from './siteModel';
+import type { SiteRow } from './siteModel';
+import type { CheckTarget } from './VerifyDrawer';
+import type { RoleId } from '@/types/roles';
 
 const TABS = ['apercu', 'equipements', 'sources', 'documents', 'mes'];
 
 /** « Fiche site » — ONE page for admin, exploitant and installateur (?onglet=…, ?verification=ouvert opens the check drawer). */
-export default function SiteFile({ role, params }) {
+type SiteFileProps = { role: RoleId; params?: Record<string, string> };
+export default function SiteFile({ role, params }: SiteFileProps) {
   const { t } = useTranslation('sites');
   const { lng } = useLanguage();
   const ctx = useRoleCtx();
   const [all] = useSlice('sites');
   const [tab, setTab] = useQueryParam('onglet', 'apercu');
   const [verif, setVerif] = useQueryParam('verification');
-  const [chk, setChk] = useState(null); // { kind:'all' } | { kind:'source', i }
+  const [chk, setChk] = useState<CheckTarget | null>(null); // { kind:'all' } | { kind:'source', i }
   const [run, setRun] = useState(0);
   const [edit, setEdit] = useState(false);
   const core = ctx.perimeter.find((s) => s.id === params?.siteId);
@@ -86,12 +90,13 @@ export default function SiteFile({ role, params }) {
       </Tabs>
 
       {target ? <VerifyDrawer site={site} role={role} target={target} run={run} onRerun={() => setRun((n) => n + 1)} onClose={closeCheck} /> : null}
-      {edit ? <EditSiteModal site={core} onClose={() => setEdit(false)} /> : null}
+      {edit ? <EditSiteModal site={core!} onClose={() => setEdit(false)} /> : null}
     </>
   );
 }
 
-function Tile({ label, color, value, lng }) {
+type TileProps = { label: string; color: string; value: number | null; lng: string };
+function Tile({ label, color, value, lng }: TileProps) {
   return (
     <div className="rounded-field p-3 bg-white/60 border border-white/70" style={{ borderTop: `3px solid ${color}` }}>
       <div className="text-[12px] text-muted">{label}</div>
@@ -100,7 +105,8 @@ function Tile({ label, color, value, lng }) {
   );
 }
 
-function Overview({ site, role, street, lng, onCheck }) {
+type OverviewProps = { site: SiteRow; role: RoleId; street: string; lng: string; onCheck: (sourceIndex: number) => void };
+function Overview({ site, role, street, lng, onCheck }: OverviewProps) {
   const { t } = useTranslation('sites');
   const ext = site.ext;
   const data = useMemo(() => todaySeries(site.id), [site.id]);
@@ -127,7 +133,7 @@ function Overview({ site, role, street, lng, onCheck }) {
           {noData ? (
             <EmptyState icon="data" title={t('file.noMeasureTitle')}>{t('file.noMeasureHint')}</EmptyState>
           ) : (
-            <TimeChart data={data} xKey="x" unit="kW" height={220} ariaLabel={band ? t('file.chartAriaGap', { time: lng === 'fr' ? ext.today.cut.replace(':', ' h ') : ext.today.cut }) : t('file.chartAria')} bands={band ? [{ ...band, label: t('file.missing') }] : []}
+            <TimeChart data={data} xKey="x" unit="kW" height={220} ariaLabel={band ? t('file.chartAriaGap', { time: lng === 'fr' ? ext.today.cut!.replace(':', ' h ') : ext.today.cut }) : t('file.chartAria')} bands={band ? [{ ...band, label: t('file.missing') }] : []}
               series={[
                 { key: 'production', name: t('file.prod'), color: SERIES.production.color, type: 'area' },
                 { key: 'consumption', name: t('file.cons'), color: SERIES.consommation.color, type: 'line' },

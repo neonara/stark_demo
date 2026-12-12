@@ -1,9 +1,10 @@
 'use client';
+import type { ReactNode } from 'react';
 import { Toaster } from 'react-hot-toast';
 import I18nProvider from './I18nProvider';
 import '@/mocks';
 
-export default function Providers({ children }) {
+export default function Providers({ children }: { children?: ReactNode }) {
   return (
     <I18nProvider>
       {children}

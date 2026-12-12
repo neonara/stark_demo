@@ -1,11 +1,23 @@
 'use client';
+import type { ReactNode } from 'react';
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react';
 import { useTranslation } from 'react-i18next';
 import Icon from './Icon';
 import { cx } from './cx';
 
 /** Side drawer (inline-end: right in LTR, left in RTL). Esc closes, focus trapped. */
-export default function Drawer({ open, onClose, title, subtitle, header, footer, width = 460, tone = 'light', children }) {
+type DrawerProps = {
+  open?: boolean;
+  onClose: () => void;
+  title?: ReactNode;
+  subtitle?: ReactNode;
+  header?: ReactNode;
+  footer?: ReactNode;
+  width?: number | string;
+  tone?: string;
+  children?: ReactNode;
+};
+export default function Drawer({ open, onClose, title, subtitle, header, footer, width = 460, tone = 'light', children }: DrawerProps) {
   const { t } = useTranslation();
   return (
     <Dialog open={open} onClose={onClose} className="relative z-[70]">

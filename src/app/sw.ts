@@ -6,22 +6,26 @@
 //   • NEVER cache API responses or anything private / no-store (personal data)
 //   • disabled in `next dev` (the provider is disabled and these rules are NetworkOnly)
 import { CacheFirst, ExpirationPlugin, NetworkFirst, NetworkOnly, Serwist, StaleWhileRevalidate } from 'serwist';
+import type { PrecacheEntry, RouteMatchCallbackOptions, RuntimeCaching, SerwistPlugin } from 'serwist';
+
+// `self` is the service worker scope; __SW_MANIFEST is injected by the Serwist build
+declare const self: ServiceWorkerGlobalScope & { __SW_MANIFEST: (PrecacheEntry | string)[] | undefined };
 
 const DEV = process.env.NODE_ENV !== 'production';
 
 // refuse to store responses that say they are private (personal data) or no-store
-const noPrivate = {
+const noPrivate: SerwistPlugin = {
   cacheWillUpdate: async ({ response }) => {
     const cc = response.headers.get('cache-control') || '';
     return /no-store|private/i.test(cc) || response.status !== 200 ? null : response;
   },
 };
-const exp = (maxEntries, maxAgeSeconds) => new ExpirationPlugin({ maxEntries, maxAgeSeconds, maxAgeFrom: 'last-used' });
+const exp = (maxEntries: number, maxAgeSeconds: number) => new ExpirationPlugin({ maxEntries, maxAgeSeconds, maxAgeFrom: 'last-used' });
 
-const isApi = ({ url, sameOrigin, request }) =>
+const isApi = ({ url, sameOrigin, request }: RouteMatchCallbackOptions) =>
   (sameOrigin && (url.pathname.startsWith('/api/') || url.pathname.startsWith('/serwist/'))) || request.headers.has('Authorization');
 
-const runtimeCaching = DEV
+const runtimeCaching: RuntimeCaching[] = DEV
   ? [{ matcher: /.*/i, handler: new NetworkOnly() }]
   : [
       // 1. API / authenticated requests: network only, never stored

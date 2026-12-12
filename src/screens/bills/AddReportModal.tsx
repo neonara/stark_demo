@@ -1,13 +1,15 @@
 'use client';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
+import type { BillActor, BillEstimate } from '@/types/bills';
 import { useTranslation } from 'react-i18next';
 import { Button, Modal, TextField, TextareaField, notify } from '@/components/ui';
 import { addReport } from '@/mocks/bills';
 import { fmtDay, kwh, parseFrDate, parseNum, prevPeriod } from './calc';
 
 /** Exploitant: « + Saisir un REPORT pour le client » — validated at once, with a reason the client will see. */
-export default function AddReportModal({ open, onClose, row, who }) {
+type AddReportModalProps = { open: boolean; onClose: () => void; row: BillEstimate; who: BillActor };
+export default function AddReportModal({ open, onClose, row, who }: AddReportModalProps) {
   const { t, i18n } = useTranslation('bills');
   const { t: tc } = useTranslation();
   const lng = i18n.language;
@@ -18,10 +20,10 @@ export default function AddReportModal({ open, onClose, row, who }) {
     reset({ kwh: '', start: fmtDay(p.start, lng), end: fmtDay(p.end, lng), note: '' });
   }, [open, row, lng, reset]);
 
-  const dateRule = { required: t('form.required'), validate: (v) => !!parseFrDate(v) || t('form.date') };
-  const submit = (v) => {
+  const dateRule = { required: t('form.required'), validate: (v: string) => !!parseFrDate(v) || t('form.date') };
+  const submit = (v: { kwh: string; start: string; end: string; note: string }) => {
     const start = parseFrDate(v.start); const end = parseFrDate(v.end);
-    const rec = addReport({ siteId: row.siteId, billStart: start, billEnd: end, kwh: parseNum(v.kwh), kind: 'exploitant', name: who.name, note: v.note.trim(), role: who.role });
+    const rec = addReport({ siteId: row.siteId, billStart: start!, billEnd: end!, kwh: parseNum(v.kwh), kind: 'exploitant', name: who.name, note: v.note.trim(), role: who.role });
     notify.success(t('toast.reportAdded', { client: row.client, kwh: kwh(rec.kwh, lng) }));
     onClose();
   };

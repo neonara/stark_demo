@@ -1,27 +1,43 @@
 'use client';
 import { useMemo, useState } from 'react';
+import type { ColumnDef } from '@tanstack/react-table';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Badge, Button, Chips, DataTable, EmptyState, ExportMenu, FilterSelect, KPI, Modal, Notice, PageHeader, SearchInput, SelectField, TextField, TextareaField, notify } from '@/components/ui';
 import { useLanguage } from '@/components/I18nProvider';
 import { fmtDate } from '@/lib/format';
 import { NOW_ISO } from '@/lib/clock';
+import type { CsvData } from '@/lib/csv';
 import { useRoleCtx } from '@/lib/session';
 import { useSlice } from '@/mocks/store';
 import { BRANDS, SEVERITIES, codeExists, deleteAlarmCode, saveAlarmCode } from '@/mocks/alarmCodes';
+import type { TFunction } from 'i18next';
+import type { AlarmCode, AlarmCodeValues } from '@/types/alarm';
+import type { RoleId } from '@/types/roles';
+import type { Severity } from '@/types/tickets';
 
-const SEV_TONE = { critical: 'danger', major: 'warn', minor: 'yellow', info: 'info' };
+type CodeModalProps = {
+  code?: AlarmCode;
+  orgId: string;
+  types: string[];
+  onClose: () => void;
+  onSaved: (v: AlarmCodeValues, id?: string) => void;
+  tc: TFunction;
+  t: TFunction<'alarmcodes'>;
+};
+
+const SEV_TONE: Record<Severity, string> = { critical: 'danger', major: 'warn', minor: 'yellow', info: 'info' };
 const FORM_ID = 'alarm-code-form';
 
 /** Add / edit form (react-hook-form, French errors). Mounted only while open → state resets each time. */
-function CodeModal({ code, orgId, types, onClose, onSaved, tc, t }) {
+function CodeModal({ code, orgId, types, onClose, onSaved, tc, t }: CodeModalProps) {
   const editing = !!code;
-  const { register, handleSubmit, getValues, formState: { errors } } = useForm({
+  const { register, handleSubmit, getValues, formState: { errors } } = useForm<AlarmCodeValues>({
     defaultValues: code
       ? { brand: code.brand, alarmType: code.alarmType, manufacturerCode: code.manufacturerCode, severity: code.severity, description: code.description }
       : { brand: BRANDS[0], alarmType: '', manufacturerCode: '', severity: 'minor', description: '' },
   });
-  const req = { required: tc('form.required'), validate: (v) => v.trim() !== '' || tc('form.required') };
+  const req = { required: tc('form.required'), validate: (v: string) => v.trim() !== '' || tc('form.required') };
   return (
     <Modal open onClose={onClose} size="md" title={editing ? t('form.editTitle') : t('form.addTitle')} subtitle={t('form.subtitle')}
       footer={(<>
@@ -45,13 +61,13 @@ function CodeModal({ code, orgId, types, onClose, onSaved, tc, t }) {
  * Codes alarme — the manufacturer alarm codes of the organisation.
  * Admin client + Installateur manage them (add / edit / delete); the Exploitant reads them only.
  */
-export default function AlarmCodesPage({ role }) {
+export default function AlarmCodesPage({ role }: { role: RoleId }) {
   const { t } = useTranslation('alarmcodes');
   const { t: tc } = useTranslation();
   const { lng } = useLanguage();
   const ctx = useRoleCtx();
   const canManage = role !== 'exploitant';
-  const orgId = ctx?.org?.id;
+  const orgId = ctx?.org?.id!;
   const [all] = useSlice('alarmCodes');
   const codes = useMemo(() => all.filter((c) => c.orgId === orgId), [all, orgId]);
 
@@ -59,43 +75,43 @@ export default function AlarmCodesPage({ role }) {
   const [brand, setBrand] = useState('all');
   const [type, setType] = useState('all');
   const [sev, setSev] = useState('all');
-  const [modal, setModal] = useState(null); // { code?: row }
-  const [confirm, setConfirm] = useState(null);
+  const [modal, setModal] = useState<{ code?: AlarmCode } | null>(null); // { code?: row }
+  const [confirm, setConfirm] = useState<AlarmCode | null>(null);
 
   const types = useMemo(() => [...new Set(codes.map((c) => c.alarmType))].sort((a, b) => a.localeCompare(b, 'fr')), [codes]);
-  const matches = (c, ignoreSev) => (brand === 'all' || c.brand === brand) && (type === 'all' || c.alarmType === type) && (ignoreSev || sev === 'all' || c.severity === sev);
+  const matches = (c: AlarmCode, ignoreSev: boolean) => (brand === 'all' || c.brand === brand) && (type === 'all' || c.alarmType === type) && (ignoreSev || sev === 'all' || c.severity === sev);
   const rows = useMemo(() => codes.filter((c) => matches(c, false)), [codes, brand, type, sev]); // eslint-disable-line react-hooks/exhaustive-deps
-  const sevCount = (s) => codes.filter((c) => matches(c, true) && (s === 'all' || c.severity === s)).length;
+  const sevCount = (s: string) => codes.filter((c) => matches(c, true) && (s === 'all' || c.severity === s)).length;
 
   const actor = ctx?.user?.name || '—';
   const act = { actor, role, orgId, today: NOW_ISO.slice(0, 10) };
-  const onSaved = (v, id) => {
+  const onSaved = (v: AlarmCodeValues, id?: string) => {
     const saved = saveAlarmCode(v, act, id);
     notify.success(t(id ? 'toast.saved' : 'toast.added', { brand: saved.brand, code: saved.manufacturerCode }));
     setModal(null);
   };
   const onDelete = () => {
-    const c = deleteAlarmCode(confirm.id, act);
+    const c = deleteAlarmCode(confirm!.id, act)!;
     notify.success(t('toast.deleted', { brand: c.brand, code: c.manufacturerCode }));
     setConfirm(null);
   };
 
-  const columns = useMemo(() => [
-    { id: 'brand', header: t('col.brand'), accessorFn: (c) => c.brand, cell: ({ getValue }) => <strong>{getValue()}</strong> },
+  const columns = useMemo((): ColumnDef<AlarmCode, unknown>[] => [
+    { id: 'brand', header: t('col.brand'), accessorFn: (c) => c.brand, cell: ({ getValue }) => <strong>{getValue<string>()}</strong> },
     { id: 'type', header: t('col.type'), accessorFn: (c) => c.alarmType },
-    { id: 'code', header: t('col.code'), accessorFn: (c) => c.manufacturerCode, cell: ({ getValue }) => <bdi dir="ltr" className="font-mono text-[13px]">{getValue()}</bdi> },
+    { id: 'code', header: t('col.code'), accessorFn: (c) => c.manufacturerCode, cell: ({ getValue }) => <bdi dir="ltr" className="font-mono text-[13px]">{getValue<string>()}</bdi> },
     { id: 'severity', header: t('col.severity'), accessorFn: (c) => SEVERITIES.indexOf(c.severity), cell: ({ row: { original: c } }) => <Badge tone={SEV_TONE[c.severity]} dot>{t(`sev.${c.severity}`)}</Badge> },
-    { id: 'description', header: t('col.description'), accessorFn: (c) => c.description, cell: ({ getValue }) => <span className="inline-block max-w-[360px] whitespace-normal">{getValue()}</span> },
-    { id: 'createdAt', header: t('col.createdAt'), accessorFn: (c) => c.createdAt, cell: ({ getValue }) => <bdi>{fmtDate(getValue(), 'DD/MM/YYYY', lng)}</bdi> },
+    { id: 'description', header: t('col.description'), accessorFn: (c) => c.description, cell: ({ getValue }) => <span className="inline-block max-w-[360px] whitespace-normal">{getValue<string>()}</span> },
+    { id: 'createdAt', header: t('col.createdAt'), accessorFn: (c) => c.createdAt, cell: ({ getValue }) => <bdi>{fmtDate(getValue<string>(), 'DD/MM/YYYY', lng)}</bdi> },
   ], [t, lng]);
 
-  const rowActions = canManage ? (c) => [
+  const rowActions = canManage ? (c: AlarmCode) => [
     { label: t('act.edit'), write: true, onClick: () => setModal({ code: c }) },
     { separator: true },
     { label: t('act.delete'), write: true, danger: true, onClick: () => setConfirm(c) },
   ] : undefined;
 
-  const getCsv = () => ({
+  const getCsv = (): CsvData<AlarmCode> => ({
     columns: [
       { label: t('col.brand'), key: 'brand' }, { label: t('col.type'), key: 'alarmType' }, { label: t('col.code'), key: 'manufacturerCode' },
       { label: t('col.severity'), value: (c) => t(`sev.${c.severity}`) }, { label: t('col.description'), key: 'description' }, { label: t('col.createdAt'), value: (c) => fmtDate(c.createdAt, 'DD/MM/YYYY', lng) },

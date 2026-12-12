@@ -1,10 +1,18 @@
 'use client';
+import type { ComponentProps } from 'react';
 import { Switch } from '@headlessui/react';
 import { useWriteProps } from './Button';
 import { cx } from './cx';
 
 /** Switch (role="switch"). 44×26 as in the design. `write` → disabled in read-only accounts. */
-export default function Toggle({ checked, onChange, label, write = false, className = '', ...rest }) {
+type ToggleProps = {
+  checked?: boolean;
+  onChange?: (checked: boolean) => void;
+  label?: string;
+  write?: boolean;
+  className?: string;
+} & Omit<ComponentProps<typeof Switch>, 'checked' | 'onChange' | 'className' | 'children'>;
+export default function Toggle({ checked, onChange, label, write = false, className = '', ...rest }: ToggleProps) {
   const guard = useWriteProps(write);
   return (
     <Switch checked={checked} onChange={onChange} aria-label={label} {...guard}

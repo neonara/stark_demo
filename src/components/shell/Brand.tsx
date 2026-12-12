@@ -1,5 +1,5 @@
 /** STARK logo (sun over horizon) + wordmark — copied from the design. */
-export function LogoMark({ width = 44, height = 34, className = '' }) {
+export function LogoMark({ width = 44, height = 34, className = '' }: { width?: number; height?: number; className?: string }) {
   return (
     <svg aria-hidden="true" width={width} height={height} viewBox="0 0 44 34" className={className}>
       <path d="M8 30a14 14 0 0 1 28 0" fill="#f6c344" />
@@ -7,7 +7,7 @@ export function LogoMark({ width = 44, height = 34, className = '' }) {
     </svg>
   );
 }
-export default function Brand({ tagline = 'RENEWABLE ENERGY', dark = true }) {
+export default function Brand({ tagline = 'RENEWABLE ENERGY', dark = true }: { tagline?: string; dark?: boolean }) {
   return (
     <div className="flex items-center gap-2.5">
       <LogoMark />

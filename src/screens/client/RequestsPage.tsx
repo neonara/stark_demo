@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import type { ClientRequest } from '@/types/client';
 import { EmptyState, Modal, notify } from '@/components/ui';
 import { cx } from '@/components/ui/cx';
 import { NOW_ISO } from '@/lib/clock';
@@ -13,10 +14,10 @@ import { AssistantFab, DarkButton, DarkField, HOME, PageHead, Pill, txt, useClie
 
 const glass = 'bg-white/10 border border-white/[.18] backdrop-blur-[18px]';
 const CATEGORIES = ['production', 'inverter', 'bill', 'other'];
-const isClosed = (r) => r.status === 'resolved' || r.status === 'closed';
+const isClosed = (r: ClientRequest) => r.status === 'resolved' || r.status === 'closed';
 
 /** vertical timeline of a request (Nouvelle → Guide envoyé → Affectée → En cours → Résolue → Clôturée) */
-function Timeline({ req }) {
+function Timeline({ req }: { req: ClientRequest }) {
   const { t } = useTranslation('client');
   return (
     <ol className="list-none m-0 p-0 flex flex-col">
@@ -50,14 +51,14 @@ export default function RequestsPage() {
   const { c, active } = useClient();
   const [creating, setCreating] = useState(false);
   const [reporting, setReporting] = useState(false);
-  const [detail, setDetail] = useState(null);
+  const [detail, setDetail] = useState<ClientRequest | null>(null);
   const { register, handleSubmit, reset, formState: { errors } } = useForm({ defaultValues: { category: 'production', description: '' } });
   const mine = c.requests.filter((r) => r.installationId === active.id);
   const open = mine.filter((r) => !isClosed(r));
   const previous = mine.filter(isClosed);
-  const when = (r) => (r.openedOn === NOW_ISO.slice(0, 10) ? t('requests.today') : dmy(r.openedOn));
+  const when = (r: ClientRequest) => (r.openedOn === NOW_ISO.slice(0, 10) ? t('requests.today') : dmy(r.openedOn));
 
-  const submit = ({ category, description }) => {
+  const submit = ({ category, description }: { category: string; description: string }) => {
     const id = createRequest({ installationId: active.id, category, title: t(`requests.categories.${category}`), description: description.trim() });
     setCreating(false);
     reset({ category: 'production', description: '' });

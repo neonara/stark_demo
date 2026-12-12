@@ -4,12 +4,13 @@ import { useTranslation } from 'react-i18next';
 import { DropMenu, Icon, Num, notify } from '@/components/ui';
 import NotificationBell from '@/components/shell/NotificationBell';
 import { cx } from '@/components/ui/cx';
+import type { ClientLive } from '@/types/client';
 import { fmtTime } from '@/lib/format';
 import { NOW } from '@/lib/clock';
 import { fmtDayDate, fmtMoney, fmtDec } from '../_shared/phoneFormat';
 import { AssistantFab, Chev, HOME, useClient } from './ui';
 
-const TILES = [
+const TILES: { key: keyof ClientLive; color: string; d: string }[] = [
   { key: 'produced', color: '#3f65ae', d: 'M12 3v2M5 6l1.5 1.5M19 6l-1.5 1.5M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8' },
   { key: 'direct', color: '#168760', d: 'M3 11l9-8 9 8v10H3z' },
   { key: 'injected', color: '#7f64c5', d: 'M12 20V5M6 11l6-6 6 6' },

@@ -1,4 +1,5 @@
 'use client';
+import type { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { useRoleCtx } from '@/lib/session';
 import { ROLES } from '@/config/roles';
@@ -10,7 +11,7 @@ import { cx } from '@/components/ui/cx';
  * Phone shell (Technicien: light glass · Client: dark glass). max-width 440 px, bottom tabs,
  * install prompt. Pages provide their own hero/header (see PhoneHeader) inside <children>.
  */
-export default function PhoneShell({ children }) {
+export default function PhoneShell({ children }: { children?: ReactNode }) {
   const ctx = useRoleCtx();
   const pathname = usePathname() || '';
   // the full-screen intervention page has its own header and close bar, no bottom tabs (design)

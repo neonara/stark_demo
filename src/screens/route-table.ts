@@ -6,13 +6,27 @@
 //   states : values accepted by ?etat= (variant screens are STATES of this route)
 //   views  : values accepted by ?vue=, tabs: values accepted by ?onglet=
 //   params : () => [{ param: 'value' }, …] to enumerate dynamic segments for static generation
+import type { RoleId } from '@/types/roles';
 import { SITES } from '@/mocks/data';
 import { ORG_IDS } from '@/mocks/saOrgIds';
 
-const R = (role, path, family, title, extra = {}) => ({ role, path, family, title, ...extra });
+/** One app route. `params` enumerates the values of its ':param' segments (static generation + validation). */
+export interface RouteEntry {
+  role: RoleId;
+  path: string;
+  family: string;
+  title: string;
+  states?: string[];
+  views?: string[];
+  tabs?: string[];
+  drawers?: string[];
+  params?: () => Record<string, string>[];
+}
+
+const R = (role: RoleId, path: string, family: string, title: string, extra: Partial<RouteEntry> = {}): RouteEntry => ({ role, path, family, title, ...extra });
 const siteIds = () => SITES.map((s) => ({ siteId: s.id }));
 
-export const ROUTE_TABLE = [
+export const ROUTE_TABLE: RouteEntry[] = [
   // Super Admin
   R('super-admin', '', 'super-admin', 'nav.super-admin.dashboard'),
   R('super-admin', 'organisations', 'super-admin', 'nav.super-admin.organisations'),

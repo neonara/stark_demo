@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -10,16 +11,18 @@ import { NOW, NOW_ISO } from '@/lib/clock';
 import { update, useSlice } from '@/mocks/store';
 import { logAudit } from '@/mocks/audit';
 import { PARTS } from '@/mocks/tickets';
+import type { Job, JobCheckItem, Severity, Ticket } from '@/types/tickets';
 import TechHead from './TechHead';
 import { useTicketActions } from './actions';
 import { L, fmtHM, useLng } from './common';
 
-const SEV = { critical: ['#fff0f1', '#c3454e'], major: ['#fff5e6', '#a8661a'], minor: ['#fff7dc', '#7a5a00'], info: ['#edf3ff', '#315493'], maintenance: ['#e9f8f2', '#168760'] };
+const SEV: Record<Severity | 'maintenance', [string, string]> = { critical: ['#fff0f1', '#c3454e'], major: ['#fff5e6', '#a8661a'], minor: ['#fff7dc', '#7a5a00'], info: ['#edf3ff', '#315493'], maintenance: ['#e9f8f2', '#168760'] };
 const PHOTO_POS = ['60% 40%', '90% 80%', '20% 30%', '50% 70%', '10% 60%'];
-const patchJob = (id, fn) => update('jobs', (list) => list.map((j) => (j.id === id ? fn(j) : j)));
-const pad = (n) => String(n).padStart(2, '0');
+const patchJob = (id: string, fn: (j: Job) => Job) => update('jobs', (list) => list.map((j) => (j.id === id ? fn(j) : j)));
+const pad = (n: number) => String(n).padStart(2, '0');
 
-function Section({ title, aside, children, className = '' }) {
+type SectionProps = { title: ReactNode; aside?: ReactNode; children?: ReactNode; className?: string };
+function Section({ title, aside, children, className = '' }: SectionProps) {
   return (
     <section className={cx('glass !rounded-[20px] p-4 flex flex-col gap-3', className)}>
       <div className="flex justify-between items-center"><h2 className="m-0 text-[16px] font-bold">{title}</h2>{aside}</div>
@@ -29,7 +32,8 @@ function Section({ title, aside, children, className = '' }) {
 }
 
 /** Technician — intervention full screen: checklist, photos, parts, report, close */
-export default function TechInterventionPage({ params }) {
+type TechInterventionPageProps = { params?: Record<string, string> };
+export default function TechInterventionPage({ params }: TechInterventionPageProps) {
   const { t } = useTranslation('tickets');
   const { t: tc } = useTranslation('common');
   const lng = useLng();
@@ -46,7 +50,7 @@ export default function TechInterventionPage({ params }) {
   const [adding, setAdding] = useState(false);
   const [reassigning, setReassigning] = useState(false);
   useEffect(() => { const id = setInterval(() => setExtra((e) => e + 30), 30000); return () => clearInterval(id); }, []);
-  const { register, handleSubmit, formState: { errors } } = useForm({ values: { report: job?.report || '' } });
+  const { register, handleSubmit, formState: { errors } } = useForm<{ report: string }>({ values: { report: job?.report || '' } });
 
   if (!job) return <div className="p-4"><EmptyState icon="wrench" title={t('job.notFound')} action={<Button href="/v2/technicien" variant="secondary">{t('job.back')}</Button>} /></div>;
 
@@ -59,16 +63,16 @@ export default function TechInterventionPage({ params }) {
   const sevKey = tk?.severity || 'maintenance';
   const [sevBg, sevFg] = SEV[sevKey];
   const startMs = job.startedAt ? new Date(job.startedAt).getTime() : null;
-  const endMs = closed ? new Date(job.closedAt).getTime() : NOW.getTime() + extra * 1000;
+  const endMs = closed ? new Date(job.closedAt!).getTime() : NOW.getTime() + extra * 1000;
   const mins = startMs ? Math.max(0, Math.floor((endMs - startMs) / 60000)) : 0;
   const timer = `${pad(Math.floor(mins / 60))}:${pad(mins % 60)}`;
   const nowHM = fmtHM(NOW_ISO, lng);
 
-  const toggle = (c) => patchJob(job.id, (j) => ({ ...j, checklist: j.checklist.map((x) => (x.id === c.id ? { ...x, done: !x.done, sub: !x.done ? t('job.doneAt', { time: nowHM }) : x.originalSub ?? null } : x)) }));
+  const toggle = (c: JobCheckItem) => patchJob(job.id, (j) => ({ ...j, checklist: j.checklist.map((x) => (x.id === c.id ? { ...x, done: !x.done, sub: !x.done ? t('job.doneAt', { time: nowHM }) : (x as JobCheckItem & { originalSub?: string | null }).originalSub ?? null } : x)) }));
   const addPhoto = () => patchJob(job.id, (j) => ({ ...j, photos: [...j.photos, { id: `p${j.photos.length + 1}`, pos: PHOTO_POS[j.photos.length % PHOTO_POS.length], label: '@fx.photoNew' }] }));
-  const setQty = (pid, d) => patchJob(job.id, (j) => ({ ...j, parts: j.parts.map((p) => (p.id === pid ? { ...p, qty: p.qty + d } : p)).filter((p) => p.qty > 0) }));
-  const addPart = (pid) => {
-    const def = PARTS.find((p) => p.id === pid);
+  const setQty = (pid: string, d: number) => patchJob(job.id, (j) => ({ ...j, parts: j.parts.map((p) => (p.id === pid ? { ...p, qty: p.qty + d } : p)).filter((p) => p.qty > 0) }));
+  const addPart = (pid: string) => {
+    const def = PARTS.find((p) => p.id === pid)!;
     patchJob(job.id, (j) => (j.parts.some((p) => p.id === pid) ? { ...j, parts: j.parts.map((p) => (p.id === pid ? { ...p, qty: p.qty + 1 } : p)) } : { ...j, parts: [...j.parts, { id: pid, label: def.label, qty: 1 }] }));
     setAdding(false);
     notify.success(t('job.partAdded', { part: L(t, def.label) }));
@@ -78,7 +82,7 @@ export default function TechInterventionPage({ params }) {
     if (tk) actions.take(tk.id, me);
     notify.success(t('job.started'));
   };
-  const close = ({ report }) => {
+  const close = ({ report }: { report: string }) => {
     const minsTotal = mins;
     patchJob(job.id, (j) => ({ ...j, status: 'closed', closedAt: NOW_ISO, report }));
     if (tk) actions.close(tk.id, report);
@@ -186,13 +190,14 @@ export default function TechInterventionPage({ params }) {
   );
 }
 
-function ReassignModal({ open, onClose, job, tk }) {
+type ReassignModalProps = { open: boolean; onClose: () => void; job: Job; tk: Ticket | null | undefined };
+function ReassignModal({ open, onClose, job, tk }: ReassignModalProps) {
   const { t } = useTranslation('tickets');
   const { t: tc } = useTranslation('common');
   const ctx = useRoleCtx();
-  const { register, handleSubmit, reset, formState: { errors } } = useForm({ defaultValues: { reason: '' } });
+  const { register, handleSubmit, reset, formState: { errors } } = useForm<{ reason: string }>({ defaultValues: { reason: '' } });
   useEffect(() => { if (open) reset({ reason: '' }); }, [open, reset]);
-  const submit = ({ reason }) => {
+  const submit = ({ reason }: { reason: string }) => {
     patchJob(job.id, (j) => ({ ...j, reassign: { reason, at: NOW_ISO } }));
     logAudit({ actor: ctx.user?.name, role: ctx.role, action: 'Réaffectation demandée', target: tk?.ref || job.id, detail: reason });
     notify.success(t('job.reassignDone'));

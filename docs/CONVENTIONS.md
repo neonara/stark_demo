@@ -9,7 +9,7 @@ Ne jamais supprimer ni simplifier un contrôle pour « faire passer » une véri
 |---|---|
 | Fichiers de conception (HTML « bundler ») | `design-export/STARK — Conception design - <stem>.html` |
 | Inventaire détaillé de chaque écran (éléments, tableaux, graphiques, états, chaînes) | `docs/inventory.json` (`screens[]`, clé `stem`) et `docs/INVENTORY.md` |
-| Carte écran → route/état | `scripts/route-map.mjs` (`ROUTE_MAP`, `urlOf`) |
+| Carte écran → route/état | `scripts/route-map.ts` (`ROUTE_MAP`, `urlOf`) |
 | Table des routes de l'app | `src/screens/route-table.js` |
 | Écrans convertis d'une famille | `src/screens/<famille>/…` + `src/screens/<famille>/index.js` (`export const screens = { '<role>:<path>': dynamic(() => import('./X')) }`) |
 | Kit UI | `src/components/ui` (import `@/components/ui`) |
@@ -17,7 +17,7 @@ Ne jamais supprimer ni simplifier un contrôle pour « faire passer » une véri
 | Données fictives | `src/mocks/<domaine>.js` (+ `src/mocks/data.js` : ORGS, PEOPLE, SITES) |
 | Traductions | `src/locales/{fr,en,ar}/<namespace>.json` |
 
-Pour **voir** un écran du design : rendre le fichier avec Playwright (voir `scripts/lib/extract.mjs`, ou ouvrir le HTML dans Chromium ; attendre `#dc-root *` > 8 éléments).
+Pour **voir** un écran du design : rendre le fichier avec Playwright (voir `scripts/lib/extract.ts`, ou ouvrir le HTML dans Chromium ; attendre `#dc-root *` > 8 éléments).
 Pour **lire** son contenu exact : `docs/inventory.json` → `screens.find(s => s.stem === '…')` (`strings`, `elements`, `tables`, `charts`, `stateHits`, `interactions`). Les états cachés (`sc-if`) sont dans `static` / `stateHits` — chacun doit exister dans l'app (état `?etat=…`, onglet, modale, tiroir, toast…).
 Le texte des libellés doit être **identique** au design (français, accents, ponctuation, espaces insécables).
 
@@ -77,7 +77,7 @@ Lire l'en-tête de chaque fichier pour son API exacte. Points clés :
 * **Toute** chaîne visible passe par i18next : `const { t } = useTranslation('<ns>')`. Un namespace par famille/écran important (`sites`, `bills`, `tickets`, …) dans `src/locales/{fr,en,ar}/<ns>.json` ; le français = le texte exact du design. **N'éditez pas `common.json`** (partagé) : tout nouveau texte va dans votre namespace. Le namespace `common` (déjà rempli : nav, en-tête, kit, actions, export, table, form, ai, états) sert de repli ; réutiliser ses clés (`t('actions.save', { ns: 'common' })`) plutôt que de dupliquer.
 * Écrire les **trois** langues pour chaque clé. Arabe : vraie traduction (pas de FR recopié) ; les unités et sigles techniques (kWh, kWc, MES, MNT, STEG, REPORT…) restent tels quels. Variables `{{x}}` identiques dans les 3 langues ; pluriels via `_one` / `_other` (`_zero` / `_two` / `_few` / `_many` pour l'arabe si utile).
 * Après avoir ajouté un fichier de namespace : `npm run locales` (régénère `src/locales/index.js`, idempotent).
-* Pas de clé brute à l'écran : le repli français garantit un texte, mais `scripts/i18n-check.mjs` échoue si une clé manque en en/ar.
+* Pas de clé brute à l'écran : le repli français garantit un texte, mais `scripts/i18n-check.ts` échoue si une clé manque en en/ar.
 * Arabe : `dir="rtl"` est posé par l'app ; vos composants doivent rester corrects (propriétés logiques, icônes miroir).
 * Tooltips, `aria-label`, `placeholder`, messages d'erreur et toasts passent aussi par i18n.
 
@@ -103,7 +103,7 @@ Rapport final (court) : écrans convertis (liste route/état), contrôles non tr
 ## 9. Parité (à lancer avant de rendre votre rapport)
 
 ```bash
-node scripts/parity.mjs --base=http://localhost:<votre-port> --only="Sites|Fiche site" --out=PARITY-<flux> --concurrency=2
+npx tsx scripts/parity.ts --base=http://localhost:<votre-port> --only="Sites|Fiche site" --out=PARITY-<flux> --concurrency=2
 ```
 
 `--only` accepte plusieurs sous-chaînes de nom d'écran séparées par `|` (voir `docs/INVENTORY.md`). Le rapport est écrit dans `docs/PARITY-<flux>.md` (jamais dans `docs/PARITY.md`, réservé à l'exécution globale). Corrigez **chaque** ligne `MISSING` / `BROKEN` et chaque colonne de tableau absente, puis relancez. Libellés : le nom accessible d'un contrôle (aria-label sinon texte) doit être **identique** au design (chiffres ignorés). Chaînes absentes : le texte du design doit exister dans l'app (états cachés inclus : visitez l'état par `?etat=`/onglet/clic). Si un écart est volontaire (ex. donnée réelle remplacée par un exemple fictif), notez-le dans `docs/DECISIONS.d/<flux>.md`. Éléments du header (cloche, langue, compte), de la sidebar et du pied de page : propriété de la coquille, ne pas les modifier.

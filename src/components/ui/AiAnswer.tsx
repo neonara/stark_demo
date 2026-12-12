@@ -1,4 +1,5 @@
 'use client';
+import type { MouseEventHandler, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import Icon from './Icon';
 import { cx } from './cx';
@@ -7,7 +8,7 @@ import { cx } from './cx';
  * Every AI answer MUST be wrapped in this: shows « Généré par IA » + « À vérifier avant toute décision ».
  * The AI takes no technical action. « Parler à un humain » (<HumanButton/>) must always be visible next to the chat.
  */
-export function AiBadge({ className = '' }) {
+export function AiBadge({ className = '' }: { className?: string }) {
   const { t } = useTranslation();
   return (
     <span className={cx('inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-brand-soft text-brand-dark text-[11px] font-bold', className)}>
@@ -15,7 +16,8 @@ export function AiBadge({ className = '' }) {
     </span>
   );
 }
-export default function AiAnswer({ children, tone = 'light', className = '' }) {
+type AiAnswerProps = { children?: ReactNode; tone?: string; className?: string };
+export default function AiAnswer({ children, tone = 'light', className = '' }: AiAnswerProps) {
   const { t } = useTranslation();
   return (
     <div className={cx('rounded-2xl p-3.5 flex flex-col gap-2', tone === 'dark' ? 'bg-white/10 border border-white/20 text-white' : 'bg-white border border-line', className)}>
@@ -25,7 +27,8 @@ export default function AiAnswer({ children, tone = 'light', className = '' }) {
     </div>
   );
 }
-export function HumanButton({ onClick, tone = 'light', className = '' }) {
+type HumanButtonProps = { onClick?: MouseEventHandler<HTMLButtonElement>; tone?: string; className?: string };
+export function HumanButton({ onClick, tone = 'light', className = '' }: HumanButtonProps) {
   const { t } = useTranslation();
   return (
     <button type="button" onClick={onClick} className={cx('w-full min-h-[44px] rounded-field font-bold text-[14px] border', tone === 'dark' ? 'bg-white/10 text-white border-white/25' : 'bg-white text-ink border-line', className)}>

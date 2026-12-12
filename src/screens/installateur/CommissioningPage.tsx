@@ -1,6 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import type { MesCard } from '@/types/installateur';
+import type { Session } from '@/types/session';
 import { useTranslation } from 'react-i18next';
 import { Button, Drawer, Field, Modal, Notice, notify, cx } from '@/components/ui';
 import { Title } from '../_shared/opsui';
@@ -19,20 +21,23 @@ const COLS = [
 ];
 const SECTIONS = ['equipment', 'link', 'proof', 'client'];
 
-function PlanModal({ open, onClose, ctx }) {
+/** values of the « Planifier une mise en service » form */
+type PlanForm = { option: string; date: string; slot: string; team: string; notify: string; remarks: string };
+type PlanModalProps = { open: boolean; onClose: () => void; ctx: Session };
+function PlanModal({ open, onClose, ctx }: PlanModalProps) {
   const { t } = useTranslation('installateur');
   const { t: tc } = useTranslation('common');
-  const { register, handleSubmit, reset, setFocus, formState: { errors } } = useForm({ defaultValues: { option: PLANNABLE[0].id, date: '2026-12-10', slot: '08:30 – 12:00', team: 'aide', notify: 'yes', remarks: '' } });
+  const { register, handleSubmit, reset, setFocus, formState: { errors } } = useForm<PlanForm>({ defaultValues: { option: PLANNABLE[0].id, date: '2026-12-10', slot: '08:30 – 12:00', team: 'aide', notify: 'yes', remarks: '' } });
   useEffect(() => { if (open) reset({ option: PLANNABLE[0].id, date: '2026-12-10', slot: '08:30 – 12:00', team: 'aide', notify: 'yes', remarks: '' }); }, [open, reset]);
-  const onSubmit = (v) => {
+  const onSubmit = (v: PlanForm) => {
     const card = planMes({ ...v, actor: ctx.user.name, role: ctx.role });
-    notify.success(t('plan.done', { site: card.site, date: fmtDate(v.date, 'DD/MM/YYYY') }));
+    notify.success(t('plan.done', { site: card!.site, date: fmtDate(v.date, 'DD/MM/YYYY') }));
     onClose();
   };
   return (
     <Modal open={open} onClose={onClose} title={t('plan.title')} subtitle={t('plan.sub', { org: ctx.org?.name })}
       footer={<><Button variant="secondary" onClick={onClose}>{tc('actions.cancel')}</Button><Button write type="submit" form="plan-form">{t('plan.submit')}</Button></>}>
-      <form id="plan-form" noValidate onSubmit={handleSubmit(onSubmit, (e) => { const k = Object.keys(e)[0]; if (k) setFocus(k); })} className="flex flex-col gap-3.5">
+      <form id="plan-form" noValidate onSubmit={handleSubmit(onSubmit, (e) => { const k = Object.keys(e)[0] as keyof PlanForm; if (k) setFocus(k); })} className="flex flex-col gap-3.5">
         <Field label={t('plan.site')} required>
           <select className="field" {...register('option')}>{PLANNABLE.map((p) => <option key={p.id} value={p.id}>{p.ext ? t('plan.ext', { site: p.site, kwc: p.kwc }) : `${p.site} · ${p.kwc} kWc · ${t(`phase.${p.phase}`)}`}</option>)}</select>
         </Field>
@@ -51,7 +56,8 @@ function PlanModal({ open, onClose, ctx }) {
   );
 }
 
-function ChecklistDrawer({ card, onClose, ctx }) {
+type ChecklistDrawerProps = { card: MesCard | null; onClose: () => void; ctx: Session };
+function ChecklistDrawer({ card, onClose, ctx }: ChecklistDrawerProps) {
   const { t } = useTranslation('installateur');
   const [board] = useSlice('mesBoard');
   const cur = board.find((c) => c.id === card?.id) || card;
@@ -110,11 +116,11 @@ export default function CommissioningPage() {
   const lng = i18n.language;
   const [board] = useSlice('mesBoard');
   const [etat, setEtat] = useQueryParam('etat');
-  const [openId, setOpenId] = useState(null);
+  const [openId, setOpenId] = useState<string | null>(null);
   const open = board.find((c) => c.id === openId) || null;
 
-  const whenLabel = (c) => t(`card.when.${c.status}`, { date: fmtDate(c.whenDate, 'DD/MM/YYYY', lng) });
-  const act = (c, kind) => {
+  const whenLabel = (c: MesCard) => t(`card.when.${c.status}`, { date: fmtDate(c.whenDate, 'DD/MM/YYYY', lng) });
+  const act = (c: MesCard, kind: string) => {
     if (kind === 'start') { startMes(c.id, { actor: ctx.user.name, role: ctx.role }); notify.success(t('card.started', { site: c.site })); setOpenId(c.id); return; }
     setOpenId(c.id);
   };

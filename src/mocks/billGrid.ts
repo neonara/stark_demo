@@ -1,7 +1,9 @@
 // Example tariff grid « EX-2026.1 » (fictitious figures, NOT the official STEG tariffs).
 // Pure data (no store): safe to import anywhere. Used only to price the « énergie nette facturable »
 // that estimateBill() (@/lib/bill) returns — the credit / net / REPORT rule itself is never redone here.
-export const GRID = {
+import type { BillGrid } from '@/types/bills';
+
+export const GRID: BillGrid = {
   id: 'EX-2026.1',
   since: '2026-01-01',
   tranches: [

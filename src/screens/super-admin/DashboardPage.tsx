@@ -1,27 +1,30 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/components/I18nProvider';
 import { Button, Card, DropMenu, Icon } from '@/components/ui';
 import { fmtNum } from '@/lib/format';
 import { useSlice } from '@/mocks/store';
 import { DASH_ACTIVITY, DASH_COLLECT, orgInitials, trialLeft } from '@/mocks/sa';
+import type { OrgStatus as OrgStatusId } from '@/types/core';
+import type { SaActivity, SaOrg } from '@/types/sa';
 import { Avatar, BASE, Dot, OrgStatus, SaHeader, STATUS_DOT, nowLabel, triggerBtn, useTrialLabel } from './shared';
 
-const ICON = {
+const ICON: Record<string, string> = {
   check: 'M5 12l5 5 9-10',
   clock: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2',
   user: 'M12 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8M4 21a8 8 0 0 1 16 0',
   src: 'M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4M6 6a9 9 0 0 0 0 12M18 6a9 9 0 0 1 0 12',
 };
-const ACT_STYLE = {
+const ACT_STYLE: Record<string, [string, string, string]> = {
   created: ['#e9f8f2', '#168760', 'check'], extended: ['#edf3ff', '#3f65ae', 'clock'], invited: ['#f1edfb', '#7f64c5', 'user'],
   offline: ['#fff0f1', '#c3454e', 'src'], activated: ['#e9f8f2', '#168760', 'check'], statusChanged: ['#edf3ff', '#3f65ae', 'clock'],
 };
 const DASH_ORGS = ['cap-bon-energie', 'djerba-sun-install', 'sfax-energie-solaire', 'kairouan-pv-services', 'gabes-energie-verte'];
 
-function Spark({ values, color }) {
+function Spark({ values, color }: { values: number[]; color: string }) {
   const max = Math.max(...values); const min = Math.min(...values);
   const pts = values.map((v, i) => `${(i / (values.length - 1)) * 100},${32 - 4 - ((v - min) / (max - min || 1)) * 24}`);
   return (
@@ -32,7 +35,20 @@ function Spark({ values, color }) {
   );
 }
 
-function StatCard({ icon, d, bg, fg, label, value, delta, deltaColor = '#168760', sub, spark, sparkColor }) {
+type StatCardProps = {
+  icon: string;
+  d?: string;
+  bg: string;
+  fg: string;
+  label: ReactNode;
+  value: ReactNode;
+  delta?: ReactNode;
+  deltaColor?: string;
+  sub?: ReactNode;
+  spark: number[];
+  sparkColor: string;
+};
+function StatCard({ icon, d, bg, fg, label, value, delta, deltaColor = '#168760', sub, spark, sparkColor }: StatCardProps) {
   return (
     <div className="glass p-5 flex gap-3.5 items-start">
       <span className="w-12 h-12 rounded-full flex items-center justify-center flex-none" style={{ background: bg, color: fg }}><Icon name={icon} d={d} size={22} /></span>
@@ -59,26 +75,26 @@ export default function DashboardPage() {
   const trialLabel = useTrialLabel();
   const [days, setDays] = useState(30);
 
-  const count = (s) => orgs.filter((o) => o.status === s).length;
-  const counts = { trial: count('trial'), active: count('active'), 'read-only': count('read-only'), suspended: count('suspended') };
+  const count = (s: OrgStatusId) => orgs.filter((o) => o.status === s).length;
+  const counts: Record<OrgStatusId, number> = { trial: count('trial'), active: count('active'), 'read-only': count('read-only'), suspended: count('suspended') };
   const total = orgs.length;
   const sitesTotal = orgs.reduce((n, o) => n + o.sites, 0);
   const usersTotal = orgs.reduce((n, o) => n + o.users, 0);
   const aiTotal = orgs.reduce((n, o) => n + (o.aiCalls || 0), 0);
-  const soon = orgs.filter((o) => o.status === 'trial' && trialLeft(o) <= 5);
+  const soon = orgs.filter((o) => o.status === 'trial' && (trialLeft(o) ?? 0) <= 5);
   const tomorrow = soon.filter((o) => trialLeft(o) === 1);
 
   // donut: conic-gradient, same colours as the design
   let acc = 0;
-  const stops = Object.keys(counts).map((k) => { const from = acc; acc += (counts[k] / total) * 100; return `${STATUS_DOT[k]} ${from}% ${acc}%`; }).join(', ');
+  const stops = (Object.keys(counts) as OrgStatusId[]).map((k) => { const from = acc; acc += (counts[k] / total) * 100; return `${STATUS_DOT[k]} ${from}% ${acc}%`; }).join(', ');
 
   const periodItems = [7, 30, 90].map((d) => ({ label: t('dash.lastDays', { count: d }), onClick: () => setDays(d) }));
 
-  const activity = [
+  const activity: SaActivity[] = [
     ...logs.slice(0, 3).map((l) => ({ id: l.id, kind: 'statusChanged', title: 'statusChanged', who: `${l.orgName} · ${t(`status.${l.from}`)} → ${t(`status.${l.to}`)}`, when: { key: 'justNow' } })),
     ...DASH_ACTIVITY,
   ].slice(0, 5);
-  const whenText = (w) => (w.key === 'hoursAgo' ? t('dash.hoursAgo', { n: w.n }) : w.key === 'hoursMinAgo' ? t('dash.hoursMinAgo', { h: w.h, m: w.m }) : w.key === 'yesterday' ? t('dash.yesterdayAt', { at: w.at }) : t('dash.justNow'));
+  const whenText = (w: SaActivity['when']) => (w.key === 'hoursAgo' ? t('dash.hoursAgo', { n: w.n }) : w.key === 'hoursMinAgo' ? t('dash.hoursMinAgo', { h: w.h, m: w.m }) : w.key === 'yesterday' ? t('dash.yesterdayAt', { at: w.at }) : t('dash.justNow'));
 
   return (
     <>
@@ -106,7 +122,7 @@ export default function DashboardPage() {
               <div className="w-[100px] h-[100px] rounded-full bg-white flex flex-col items-center justify-center"><span className="text-[28px] font-extrabold">{total}</span><span className="text-[11px] text-muted">{t('dash.orgsWord')}</span></div>
             </div>
             <div className="flex flex-col gap-2.5 flex-1 min-w-[120px]">
-              {['trial', 'active', 'read-only', 'suspended'].map((k) => (
+              {(['trial', 'active', 'read-only', 'suspended'] as const).map((k) => (
                 <Link key={k} href={`${BASE}/organisations?statut=${k}`} className="flex items-center gap-2 no-underline text-ink text-[13px] hover:text-ink">
                   <span className="w-2.5 h-2.5 rounded-full" style={{ background: STATUS_DOT[k] }} aria-hidden="true" /><span className="flex-1">{t(`status.${k}`)}</span><span className="font-bold">{counts[k]}</span>
                 </Link>
@@ -145,7 +161,7 @@ export default function DashboardPage() {
                 <th scope="col">{t('orgs.cols.org')}</th><th scope="col">{t('orgs.cols.status')}</th><th scope="col">{t('orgs.cols.trial')}</th><th scope="col">{t('orgs.cols.sites')}</th><th scope="col">{t('orgs.cols.users')}</th><th scope="col">{t('dash.actions')}</th>
               </tr></thead>
               <tbody>
-                {DASH_ORGS.map((id) => orgs.find((o) => o.id === id)).filter(Boolean).map((o) => (
+                {DASH_ORGS.map((id) => orgs.find((o) => o.id === id)).filter((o): o is SaOrg => Boolean(o)).map((o) => (
                   <tr key={o.id}>
                     <td><span className="inline-flex items-center gap-2.5"><Avatar initials={orgInitials(o.name)} /><span className="font-semibold">{o.name}</span></span></td>
                     <td><OrgStatus status={o.status} /></td>

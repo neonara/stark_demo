@@ -1,11 +1,12 @@
 'use client';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import Sidebar from './Sidebar';
 import Header from './Header';
 import OrgBanner from './OrgBanner';
 
 /** Desktop shell: sidebar + (header, organisation banner, main). Same flex layout as the design. */
-export default function DesktopShell({ children }) {
+export default function DesktopShell({ children }: { children?: ReactNode }) {
   const { t } = useTranslation();
   return (
     <div className="relative flex flex-wrap min-h-screen">

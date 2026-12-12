@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 // Side-by-side screenshots design | app for every screen/state → docs/screens/NN-<slug>.jpg
 // Desktop screens at 1440×900, phone screens at 390×844 (same viewport rules as the inventory).
-//   node scripts/screenshots.mjs [--base=http://localhost:3100] [--only=<substring|substring>] [--concurrency=3]
+//   npx tsx scripts/screenshots.ts [--base=http://localhost:3100] [--only=<substring|substring>] [--concurrency=3]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { urlOf, REMOVED } from './route-map.mjs';
+import type { Page } from 'playwright';
+import type { Screen } from './inventory.ts';
+import { urlOf, REMOVED } from './route-map.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
@@ -14,18 +16,18 @@ const BASE = (args.base || 'http://localhost:3100').replace(/\/$/, '');
 const CONC = +(args.concurrency || 3);
 const OUT = path.join(ROOT, 'docs/screens');
 fs.mkdirSync(OUT, { recursive: true });
-const inv = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/inventory.json'), 'utf8'));
+const inv: { screens: Screen[] } = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/inventory.json'), 'utf8'));
 const only = args.only ? String(args.only).toLowerCase().split('|') : null;
-const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase().slice(0, 70);
-const viewportOf = (s) => { const w = s.canvas && s.canvas[0] ? s.canvas[0] : 1440; return w <= 440 ? { width: 390, height: 844 } : w <= 900 ? { width: w, height: 900 } : { width: 1440, height: 900 }; };
+const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase().slice(0, 70);
+const viewportOf = (s: Screen) => { const w = s.canvas && s.canvas[0] ? s.canvas[0] : 1440; return w <= 440 ? { width: 390, height: 844 } : w <= 900 ? { width: w, height: 900 } : { width: 1440, height: 900 }; };
 
 const browser = await chromium.launch();
 const screens = inv.screens.map((s, i) => ({ s, i })).filter(({ s }) => !REMOVED.includes(s.stem)).filter(({ s }) => !only || only.some((o) => s.stem.toLowerCase().includes(o)));
 let done = 0;
-async function one({ s, i }) {
+async function one({ s, i }: { s: Screen; i: number }) {
   const vp = viewportOf(s);
   const ctx = await browser.newContext({ viewport: vp, locale: 'fr-FR', timezoneId: 'Africa/Tunis' });
-  const shot = async (open) => { const p = await ctx.newPage(); await open(p); const b = await p.screenshot({ type: 'jpeg', quality: 82 }); await p.close(); return b.toString('base64'); };
+  const shot = async (open: (p: Page) => Promise<void>) => { const p = await ctx.newPage(); await open(p); const b = await p.screenshot({ type: 'jpeg', quality: 82 }); await p.close(); return b.toString('base64'); };
   const design = await shot(async (p) => {
     await p.goto('file://' + path.join(ROOT, 'design-export', `STARK — Conception design - ${s.stem}.html`));
     await p.waitForFunction(() => document.querySelectorAll('#dc-root *').length > 8, null, { timeout: 25000 });
@@ -47,6 +49,6 @@ async function one({ s, i }) {
   console.log(`  [${++done}/${screens.length}] ${name}`);
 }
 const queue = [...screens];
-await Promise.all(Array.from({ length: CONC }, async () => { for (let it = queue.shift(); it; it = queue.shift()) { try { await one(it); } catch (e) { console.log('  FAILED', it.s.stem, String(e.message).split('\n')[0]); } } }));
+await Promise.all(Array.from({ length: CONC }, async () => { for (let it = queue.shift(); it; it = queue.shift()) { try { await one(it); } catch (e) { console.log('  FAILED', it.s.stem, String((e as Error).message).split('\n')[0]); } } }));
 await browser.close();
 console.log(`screenshots: ${done}/${screens.length} → docs/screens/`);

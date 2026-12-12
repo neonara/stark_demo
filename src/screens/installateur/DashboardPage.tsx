@@ -9,8 +9,8 @@ import { useSlice } from '@/mocks/store';
 import '@/mocks/installateur';
 import { fmtDate, fmtKwh } from '@/lib/format';
 
-const link = (slug) => hrefFor('installateur', slug);
-const STATUS = { ok: ['ok', 'inService'], fault: ['danger', 'fault'], offline: ['muted', 'offline'], commissioning: ['yellow', 'mes'] };
+const link = (slug: string) => hrefFor('installateur', slug);
+const STATUS: Record<string, string[]> = { ok: ['ok', 'inService'], fault: ['danger', 'fault'], offline: ['muted', 'offline'], commissioning: ['yellow', 'mes'] };
 const DONE = '#168760';
 
 /** installateur:/ — « Bonjour Anis, » : KPI, MES in progress with its timeline, quick actions, my sites */
@@ -21,12 +21,12 @@ export default function DashboardPage() {
   const [clients] = useSlice('instClients');
   const [board] = useSlice('mesBoard');
   const sites = ctx.perimeter;
-  const count = (st) => sites.filter((s) => s.status === st).length;
+  const count = (st: string) => sites.filter((s) => s.status === st).length;
   const waiting = board.filter((c) => c.status === 'toValidate');
   const mes = waiting[0];
   const inactive = clients.filter((c) => c.access === 'invited').length;
   const first = (ctx.user.name || '').split(' ')[0];
-  const d = (iso) => (iso ? fmtDate(iso, 'DD/MM', lng) : '—');
+  const d = (iso: string | undefined) => (iso ? fmtDate(iso, 'DD/MM', lng) : '—');
   const tl = mes?.timeline || {};
   const steps = mes ? [
     { k: 'created', when: d(tl.created), done: true },
@@ -39,7 +39,7 @@ export default function DashboardPage() {
   // 6 tiles as in the design — the most recently created sites come first
   // design order: alerts first, then the commissioning site; other seeded sites follow; newly created sites come first
   const ORDER = ['villa-hammamet', 'maison-korba', 'dar-kelibia', 'atelier-menzel-temime', 'kiosque-soliman', 'ferme-grombalia'];
-  const rank = (x) => { const i = ORDER.indexOf(x.id); return i < 0 ? 99 : i; };
+  const rank = (x: { id: string }) => { const i = ORDER.indexOf(x.id); return i < 0 ? 99 : i; };
   const mySites = [...sites.filter((x) => x.createdAt).reverse(), ...sites.filter((x) => !x.createdAt).sort((a, b) => rank(a) - rank(b))].slice(0, 6);
 
   return (

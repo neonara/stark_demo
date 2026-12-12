@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import type { ChangeEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle, Description } from '@headlessui/react';
@@ -34,9 +35,9 @@ export default function ClientReport() {
   const [fix] = useQueryParam('corriger');
   const target = bills.reports.find((r) => r.id === fix);
   const siteId = ctx?.perimeter?.[0]?.id;
-  const [file, setFile] = useState({ name: 'facture-nov-dec.pdf', kind: 'PDF', size: '412 Ko' });
+  const [file, setFile] = useState<{ name: string; kind: string; size: string } | null>({ name: 'facture-nov-dec.pdf', kind: 'PDF', size: '412 Ko' });
   const [fileErr, setFileErr] = useState('');
-  const fileRef = useRef(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   const { register, handleSubmit, reset, trigger, formState: { errors } } = useForm({
     defaultValues: { kwh: '77', start: '01/11/2026', end: '', invoiceNo: '', issuedAt: '' }, mode: 'onSubmit',
   });
@@ -49,16 +50,16 @@ export default function ClientReport() {
   useEffect(() => { if (!fix) trigger(undefined, { shouldFocus: false }); }, [fix, trigger]);
 
   const close = () => router.push(FACTURE);
-  const dateRule = { required: t('form.requiredDot'), validate: (v) => !!parseFrDate(v) || t('form.date') };
-  const submit = (v) => {
+  const dateRule = { required: t('form.requiredDot'), validate: (v: string) => !!parseFrDate(v) || t('form.date') };
+  const submit = (v: { kwh: string; start: string; end: string; invoiceNo: string; issuedAt: string }) => {
     addReport({
-      siteId, billStart: parseFrDate(v.start), billEnd: parseFrDate(v.end), kwh: parseNum(v.kwh),
+      siteId, billStart: parseFrDate(v.start)!, billEnd: parseFrDate(v.end)!, kwh: parseNum(v.kwh),
       invoiceNo: v.invoiceNo.trim() || null, issuedAt: v.issuedAt.trim() ? parseFrDate(v.issuedAt) : null, proof: file?.name || null,
       kind: 'client', name: ctx.user.name, role: 'client',
     });
     router.push(`${FACTURE}?etat=report-en-attente`);
   };
-  const onFile = (e) => {
+  const onFile = (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     if (!f) return;
     if (f.size > 50 * 1024 * 1024) { setFileErr(t('form.fileSize')); return; }

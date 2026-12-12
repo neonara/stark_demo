@@ -1,6 +1,6 @@
 # STARK — Routes, langues et 404
 
-Généré par `scripts/route-check.mjs` contre http://localhost:3100 : 85 URL × fr/en/ar = 255 chargements.
+Généré par `scripts/route-check.ts` contre http://localhost:3100 : 85 URL × fr/en/ar = 255 chargements.
 Contrôles : HTTP 200, aucune erreur console / requête échouée, aucune clé i18n brute visible, `lang`/`dir` (ar → rtl), pas de débordement horizontal, pas d'écran « placeholder ».
 
 **Résultat : 255/255 OK.**

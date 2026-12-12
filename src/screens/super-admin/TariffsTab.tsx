@@ -9,23 +9,27 @@ import { fmtDT, fmtDate, fmtKwh } from '@/lib/format';
 import { estimateBill, r3 } from '@/lib/bill';
 import { useSlice } from '@/mocks/store';
 import { duplicateTariff, saveTariff } from '@/mocks/saRef';
+import type { SaTariff, TariffStatus } from '@/types/sa';
 
-const ST_TONE = { upcoming: 'info', active: 'ok', archived: 'muted' };
-const num = (s) => { const t = String(s ?? '').trim().replace(',', '.'); const n = Number(t); return t !== '' && Number.isFinite(n) ? n : null; };
-const isToken = (s) => /^\[.*\]$/.test(String(s).trim());
+type GridFormValues = Pick<SaTariff, 'tranches' | 'fixed' | 'contributions' | 'vat' | 'injection'>;
+type SimKey = 'cons' | 'imp' | 'inj';
 
-function GridForm({ grid, setGridId }) {
+const ST_TONE: Record<TariffStatus, string> = { upcoming: 'info', active: 'ok', archived: 'muted' };
+const num = (s: unknown): number | null => { const t = String(s ?? '').trim().replace(',', '.'); const n = Number(t); return t !== '' && Number.isFinite(n) ? n : null; };
+const isToken = (s: unknown) => /^\[.*\]$/.test(String(s).trim());
+
+function GridForm({ grid, setGridId }: { grid: SaTariff; setGridId: (id: string) => void }) {
   const { t } = useTranslation('sa');
   const { lng } = useLanguage();
   const editable = grid.status === 'upcoming';
-  const { register, control, handleSubmit, formState: { errors } } = useForm({
+  const { register, control, handleSubmit, formState: { errors } } = useForm<GridFormValues>({
     defaultValues: { tranches: grid.tranches.map((x) => ({ ...x })), fixed: grid.fixed, contributions: grid.contributions, vat: grid.vat, injection: grid.injection },
   });
   const w = useWatch({ control });
-  const [sim, setSim] = useState({ cons: '690', imp: '318', inj: '815' });
+  const [sim, setSim] = useState<Record<SimKey, string>>({ cons: '690', imp: '318', inj: '815' });
 
-  const numRule = { validate: (v) => num(v) !== null || t('ref.tariffs.numberExpected') };
-  const submit = (f) => {
+  const numRule = { validate: (v: unknown) => num(v) !== null || t('ref.tariffs.numberExpected') };
+  const submit = (f: GridFormValues) => {
     saveTariff({ ...grid, ...f, tranches: grid.tranches.map((tr, i) => ({ ...tr, price: f.tranches[i].price })) });
     notify.success(t('ref.tariffs.saved'));
   };
@@ -41,16 +45,16 @@ function GridForm({ grid, setGridId }) {
     const ready = prices.length === grid.tranches.length && prices.every((p) => p !== null) && [w.fixed, w.contributions, w.vat].every((x) => num(x) !== null);
     const self = Math.max(cons - imp, 0);
     if (!ready) return { bill, lines: null, self };
-    let left = bill.net; let energy = 0;
+    let left = bill.net!; let energy = 0;
     const lines = grid.tranches.map((x, i) => {
       const size = x.to == null ? Infinity : x.from === 0 ? x.to : x.to - x.from + 1;
       const take = Math.min(left, size); left -= take;
       const amount = r3((take * prices[i]) / 1000); energy += amount;
       return { n: i + 1, kwh: take, amount };
     });
-    const fixed = num(w.fixed), contrib = num(w.contributions);
+    const fixed = num(w.fixed)!, contrib = num(w.contributions)!;
     const base = r3(energy + fixed + contrib);
-    const vat = r3((base * num(w.vat)) / 100);
+    const vat = r3((base * num(w.vat)!) / 100);
     return { bill, lines, fixed, contrib, vat, total: r3(base + vat), self };
   }, [sim, w, grid]);
   const name = t(`ref.tariffs.names.${grid.name}`);
@@ -99,7 +103,7 @@ function GridForm({ grid, setGridId }) {
       <Card as="section" aria-labelledby="sim-h" className="flex flex-col gap-3.5">
         <h2 id="sim-h" className="m-0 text-[18px] font-bold">{t('ref.tariffs.simulate')}</h2>
         <div className="flex flex-wrap gap-3">
-          {[['cons', 'consumption'], ['imp', 'import'], ['inj', 'injection']].map(([k, l]) => (
+          {([['cons', 'consumption'], ['imp', 'import'], ['inj', 'injection']] as [SimKey, string][]).map(([k, l]) => (
             <SaField key={k} label={t(`ref.tariffs.sim.${l}`)} required error={num(sim[k]) === null ? t('ref.tariffs.numberExpected') : undefined} className="flex-[1_1_180px]">
               <input inputMode="decimal" className="field" value={sim[k]} onChange={(e) => setSim({ ...sim, [k]: e.target.value })} />
             </SaField>
@@ -126,7 +130,7 @@ function GridForm({ grid, setGridId }) {
   );
 }
 
-export default function TariffsTab({ gridId, setGridId }) {
+export default function TariffsTab({ gridId, setGridId }: { gridId: string; setGridId: (id: string) => void }) {
   const { t } = useTranslation('sa');
   const { lng } = useLanguage();
   const [grids] = useSlice('saTariffs');

@@ -3,8 +3,9 @@
 import { defineSlice, read, update } from './store';
 import { logAudit } from './audit';
 import { SA_ACTOR, TODAY } from './sa';
+import type { AiFeature, SaAiState, SaSub } from '@/types/sa';
 
-export const AI_FEATURES = ['chat', 'alertGuide', 'billExplain', 'reportSummary'];
+export const AI_FEATURES: AiFeature[] = ['chat', 'alertGuide', 'billExplain', 'reportSummary'];
 defineSlice('saAi', {
   platform: true,
   features: { chat: true, alertGuide: true, billExplain: true, reportSummary: false },
@@ -21,20 +22,20 @@ defineSlice('saAi', {
   novemberMessages: 3412, humanRate: 6.2,
 });
 
-const audit = (action, target, detail = '') => logAudit({ actor: SA_ACTOR, role: 'super-admin', action, target, detail });
-export function patchAi(patch, auditAction, target, detail) {
+const audit = (action: string, target?: string, detail = '') => logAudit({ actor: SA_ACTOR, role: 'super-admin', action, target, detail });
+export function patchAi(patch: Partial<SaAiState>, auditAction?: string, target?: string, detail?: string) {
   update('saAi', (s) => ({ ...s, ...patch }));
   if (auditAction) audit(auditAction, target, detail);
 }
-export const setAiFeature = (key, on) => { update('saAi', (s) => ({ ...s, features: { ...s.features, [key]: on } })); audit('Fonction IA modifiée', key, on ? 'on' : 'off'); };
-export function setAiOrg(id, allowed) {
+export const setAiFeature = (key: AiFeature, on: boolean) => { update('saAi', (s) => ({ ...s, features: { ...s.features, [key]: on } })); audit('Fonction IA modifiée', key, on ? 'on' : 'off'); };
+export function setAiOrg(id: string, allowed: boolean) {
   update('saAi', (s) => ({ ...s, orgs: s.orgs.map((o) => (o.id === id ? { ...o, allowed, active: allowed ? (o.active ?? 3) : null, refused: allowed ? (o.refused ?? 0) : null } : o)) }));
   audit('IA organisation modifiée', id, allowed ? 'on' : 'off');
 }
 
 // sub-processors (« registre des tiers qui traitent les données de la plateforme »)
 // data: identity | energy | conversations · status: active | review | withdrawn · agreement: { date, file } | null
-const SUBS = [
+const SUBS: SaSub[] = [
   { id: 's-atlas', name: 'Atlas Cloud SA', service: 'Hébergement', data: ['identity', 'energy'], country: 'Tunisie', transfer: false, safeguards: '', authorityRef: '', agreement: { date: '2026-12-01', file: 'accord-atlas-cloud.pdf' }, status: 'active', reviewedAt: '2026-12-01', reviewDue: '2027-12-01' },
   { id: 's-ai', name: '[FOURNISSEUR IA]', service: 'Assistant IA', data: ['conversations'], country: '[PAYS]', transfer: true, safeguards: '', authorityRef: '', agreement: null, status: 'review', reviewedAt: null, reviewDue: '2026-12-15' },
   { id: 's-mail', name: 'Courrier Plus SARL', service: 'Envoi des e-mails', data: ['identity'], country: 'Tunisie', transfer: false, safeguards: '', authorityRef: '', agreement: { date: '2026-11-15', file: 'accord-courrier-plus.pdf' }, status: 'active', reviewedAt: '2026-11-15', reviewDue: '2027-11-15' },
@@ -42,7 +43,7 @@ const SUBS = [
 ];
 defineSlice('saSubs', SUBS);
 
-export function saveSub(s) {
+export function saveSub(s: SaSub) {
   const list = read('saSubs');
   const exists = list.some((x) => x.id === s.id);
   const next = { ...s };
@@ -51,7 +52,7 @@ export function saveSub(s) {
   audit(exists ? 'Sous-traitant modifié' : 'Sous-traitant ajouté', next.name);
   return next;
 }
-export function withdrawSub(id, reason) {
+export function withdrawSub(id: string, reason: string) {
   const s = read('saSubs').find((x) => x.id === id);
   update('saSubs', (l) => l.map((x) => (x.id === id ? { ...x, status: 'withdrawn', reviewedAt: TODAY, reviewDue: null, withdrawReason: reason.trim() } : x)));
   audit('Sous-traitant retiré', s?.name || id, reason.trim());

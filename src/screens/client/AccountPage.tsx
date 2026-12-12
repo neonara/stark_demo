@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import type { ClientState } from '@/types/client';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 import { Modal, notify } from '@/components/ui';
@@ -13,8 +14,10 @@ import { downloadText } from '../_shared/phone/download';
 import { AssistantFab, Chev, DarkButton, DarkSwitch, useClient } from './ui';
 
 const glass = 'bg-white/10 border border-white/[.18] backdrop-blur-[18px]';
-const NOTIFS = [['alerts', 'account.notifAlerts'], ['bill', 'account.notifBill'], ['monthly', 'account.notifMonthly']];
-const EXPORTS = ['measures', 'requests', 'profile'];
+const NOTIFS: [keyof ClientState['notifPrefs'], string][] = [['alerts', 'account.notifAlerts'], ['bill', 'account.notifBill'], ['monthly', 'account.notifMonthly']];
+/** a part of the personal data export */
+type ExportPart = 'measures' | 'requests' | 'profile';
+const EXPORTS: ExportPart[] = ['measures', 'requests', 'profile'];
 
 /** Client — Mon compte et mes données (W7): AI refusal, notification consents, data export, sessions, password, language. */
 export default function AccountPage() {
@@ -24,25 +27,25 @@ export default function AccountPage() {
   const { lng } = useLanguage();
   const { c, setC, active } = useClient();
   const { profile } = c;
-  const [modal, setModal] = useState(null); // 'lang' | 'profile' | 'password' | 'sessions' | 'data' | 'ai'
-  const [picked, setPicked] = useState({ measures: true, requests: true, profile: true });
+  const [modal, setModal] = useState<string | null>(null); // 'lang' | 'profile' | 'password' | 'sessions' | 'data' | 'ai'
+  const [picked, setPicked] = useState<Record<ExportPart, boolean>>({ measures: true, requests: true, profile: true });
   const close = () => setModal(null);
   const langName = LANGS.find((l) => l.code === lng)?.label;
 
-  const setAi = (on) => {
+  const setAi = (on: boolean) => {
     setC((s) => ({ ...s, aiEnabled: on }));
     logAudit({ actor: profile.name, role: 'client', action: on ? 'Assistant IA activé' : 'Assistant IA refusé', target: active.name, detail: 'Consentement' });
     notify.success(t(on ? 'account.aiOnToast' : 'account.aiOffToast'));
   };
-  const setNotif = (k, on) => { setC((s) => ({ ...s, notifPrefs: { ...s.notifPrefs, [k]: on } })); notify.success(tc('actions.saved')); };
+  const setNotif = (k: string, on: boolean) => { setC((s) => ({ ...s, notifPrefs: { ...s.notifPrefs, [k]: on } })); notify.success(tc('actions.saved')); };
 
   const exportData = () => {
-    const out = { exportedAt: NOW_ISO, account: picked.profile ? profile : undefined };
+    const out: { exportedAt: string; account?: ClientState['profile']; measures?: unknown[]; requests?: unknown[] } = { exportedAt: NOW_ISO, account: picked.profile ? profile : undefined };
     if (picked.measures) out.measures = c.installations.map((i) => ({ installation: i.name, today: { ...i.live }, estimatedBill: i.bill }));
     if (picked.requests) out.requests = c.requests.map((r) => ({ id: r.id, installation: r.installationId, status: r.status, opened: r.openedOn, title: r.titleKey ? t(r.titleKey) : r.title }));
     downloadText('mes-donnees-stark.json', JSON.stringify(out, null, 2), 'application/json;charset=utf-8');
-    logAudit({ actor: profile.name, role: 'client', action: 'Export de données personnelles', target: active.name, detail: Object.keys(picked).filter((k) => picked[k]).join(', ') });
-    setC((s) => ({ ...s, exports: [...s.exports, { at: NOW_ISO, parts: Object.keys(picked).filter((k) => picked[k]) }] }));
+    logAudit({ actor: profile.name, role: 'client', action: 'Export de données personnelles', target: active.name, detail: (Object.keys(picked) as ExportPart[]).filter((k) => picked[k]).join(', ') });
+    setC((s) => ({ ...s, exports: [...s.exports, { at: NOW_ISO, parts: (Object.keys(picked) as ExportPart[]).filter((k) => picked[k]) }] }));
     notify.success(t('account.exportDone'));
     close();
   };
@@ -55,7 +58,7 @@ export default function AccountPage() {
     { key: 'data', label: t('account.download') },
     { key: 'logout', label: t('account.logout'), danger: true },
   ];
-  const act = (k) => {
+  const act = (k: string) => {
     if (k === 'logout') { notify.success(tc('header.signedOut')); router.push('/login'); return; }
     setModal(k);
   };

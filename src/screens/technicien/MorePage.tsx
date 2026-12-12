@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { Trans, useTranslation } from 'react-i18next';
@@ -17,6 +18,7 @@ import AssistantChat from '../_shared/phone/AssistantChat';
 import { LanguageModal, PBtn, PField, PasswordModal, ProfileModal, SessionsModal } from '../_shared/phone/PhoneModals';
 import { downloadText } from '../_shared/phone/download';
 import { dmy } from '../_shared/phoneFormat';
+import type { TechInvitation, TechnicienState } from '@/types/technicien';
 import TechHeader from './TechHeader';
 
 const P = {
@@ -25,10 +27,24 @@ const P = {
   down: 'M12 3v12M7 10l5 5 5-5M5 20h14', chat: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z', shield: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z', out: 'M15 3h4v18h-4M10 17l5-5-5-5M15 12H3',
 };
 const card = 'bg-white/[.62] border border-white/75 rounded-[18px] shadow-[0_8px_24px_rgba(22,42,82,.07)]';
-const ddmm = (iso) => dmy(iso).slice(0, 5);
+const ddmm = (iso: string) => dmy(iso).slice(0, 5);
 
 /* eslint-disable @next/next/no-img-element */
-function Row({ icon, d, img, title, sub, trailing, onClick, danger = false, chevron = true, pressed }) {
+type RowProps = {
+  icon?: string;
+  /** SVG path of the icon */
+  d?: string;
+  /** image shown instead of the icon */
+  img?: string;
+  title: ReactNode;
+  sub?: ReactNode;
+  trailing?: ReactNode;
+  onClick?: () => void;
+  danger?: boolean;
+  chevron?: boolean;
+  pressed?: boolean;
+};
+function Row({ icon, d, img, title, sub, trailing, onClick, danger = false, chevron = true, pressed }: RowProps) {
   return (
     <button type="button" onClick={onClick} aria-pressed={pressed} className={cx('w-full flex items-center gap-3 px-3.5 py-[13px] min-h-[44px] text-start border-b border-ink/[.07] last:border-b-0', danger ? 'text-danger' : 'text-ink')}>
       <span className="w-9 h-9 rounded-[11px] bg-brand-soft flex items-center justify-center flex-none text-brand">
@@ -43,7 +59,7 @@ function Row({ icon, d, img, title, sub, trailing, onClick, danger = false, chev
     </button>
   );
 }
-const Group = ({ title, children }) => (
+const Group = ({ title, children }: { title: ReactNode; children?: ReactNode }) => (
   <div>
     <div className="text-[12px] font-bold text-muted uppercase tracking-[.05em] mx-1 mb-1.5">{title}</div>
     <div className={cx(card, 'overflow-hidden')}>{children}</div>
@@ -61,19 +77,19 @@ export default function MorePage() {
   const [data, setData] = useSlice('technicien');
   const [people] = useSlice('people');
   const [sites] = useSlice('sites');
-  const me = people.find((p) => p.id === TECH_ID);
-  const orgIds = me.orgIds || [me.orgId];
-  const [modal, setModal] = useState(null); // profile | done | avail | docs | notif | lang | assistant | privacy | sessions | password
+  const me = people.find((p) => p.id === TECH_ID)!;
+  const orgIds = me.orgIds || [me.orgId!];
+  const [modal, setModal] = useState<string | null>(null); // profile | done | avail | docs | notif | lang | assistant | privacy | sessions | password
   const [pending, setPending] = useState(false);
-  const timer = useRef(null);
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => clearTimeout(timer.current ?? undefined), []);
   const close = () => setModal(null);
   const langName = LANGS.find((l) => l.code === lng);
-  const orgName = (id) => ctx.orgs.find((o) => o.id === id)?.name || id;
+  const orgName = (id: string) => ctx.orgs.find((o) => o.id === id)?.name || id;
   const nextAbsence = [...data.absences].sort((a, b) => a.date.localeCompare(b.date)).find((a) => a.date >= NOW_ISO.slice(0, 10));
   const logout = () => { notify.success(tc('header.signedOut')); router.push('/login'); };
   const human = () => notify.success(tc('ai.humanDone'));
-  const setPref = (k, v) => { setData((s) => ({ ...s, prefs: { ...s.prefs, [k]: v } })); notify.success(tc('actions.saved')); };
+  const setPref = (k: string, v: boolean) => { setData((s) => ({ ...s, prefs: { ...s.prefs, [k]: v } })); notify.success(tc('actions.saved')); };
 
   /* ───────────── ?etat=organisation : « Changer d'organisation » ───────────── */
   if (etat === 'organisation') {
@@ -82,10 +98,10 @@ export default function MorePage() {
       const tasks = data.tasks.filter((x) => x.orgId === id && mine.includes(x.siteId));
       return { id, pending: tasks.filter((x) => x.status !== 'done').length, critical: tasks.filter((x) => x.severity === 'critical' && x.status !== 'done').length };
     });
-    const choose = (id) => { if (id === ctx.org?.id) return; switchOrg(id); notify.success(t('org.switched', { name: orgName(id) })); };
+    const choose = (id: string) => { if (id === ctx.org?.id) return; switchOrg(id); notify.success(t('org.switched', { name: orgName(id) })); };
     const join = () => { const o = acceptInvitation(); if (o) notify.success(t('org.joined', { name: o.name })); };
-    const refuse = () => { const o = declineInvitation(); if (o) notify.info(t('org.declined', { name: o.name })); };
-    const rows = [
+    const refuse = () => { const o = declineInvitation() as TechInvitation | null; if (o) notify.info(t('org.declined', { name: o.name })); };
+    const rows: [key: string, label: string, danger?: boolean][] = [
       ['lang', `${t('more.language')} · ${langName?.label}`], ['profile', t('org.account')], ['notif', t('more.notifications')], ['sessions', t('org.sessions')], ['logout', t('org.logout'), true],
     ];
     return (
@@ -230,7 +246,7 @@ export default function MorePage() {
 
         <Modal open={modal === 'notif'} onClose={close} size="sm" title={t('more.notifications')} footer={<PBtn onClick={close}>{tc('actions.close')}</PBtn>}>
           <div className="flex flex-col">
-            {[['notifCritical', 'notif.critical'], ['notifTasks', 'notif.tasks']].map(([k, key]) => (
+            {([['notifCritical', 'notif.critical'], ['notifTasks', 'notif.tasks']] satisfies [keyof TechnicienState['prefs'], string][]).map(([k, key]) => (
               <div key={k} className="flex items-center justify-between gap-3 min-h-[52px] border-b border-line last:border-b-0">
                 <span className="leading-[1.35]"><span className="block font-semibold text-[14px]">{t(`${key}.title`)}</span><span className="text-[12px] text-muted">{t(`${key}.sub`)}</span></span>
                 <Toggle checked={data.prefs[k]} onChange={(v) => setPref(k, v)} label={t(`${key}.title`)} />
@@ -244,7 +260,7 @@ export default function MorePage() {
             <p className="m-0 text-[13px] text-muted">{tc('ai.noAction')}</p>
             <PBtn onClick={human}>{tc('ai.human')}</PBtn>
             <AssistantChat tone="light" pending={pending} onSend={sendChat} suggestions={[t('assistant.suggest1'), t('assistant.suggest2')]}
-              messages={data.chat.map((m) => ({ id: m.id, from: m.from, node: m.key ? t(m.key) : m.text }))}
+              messages={data.chat.map((m) => ({ id: m.id!, from: m.from, node: m.key ? t(m.key) : m.text }))}
               labels={{ question: t('assistant.question'), placeholder: t('assistant.placeholder'), send: t('assistant.send'), typing: t('assistant.typing'), log: t('assistant.log'), suggestions: t('assistant.suggestions') }} />
           </div>
         </Modal>
@@ -258,7 +274,7 @@ export default function MorePage() {
     );
   }
 
-  function sendChat(text) {
+  function sendChat(text: string) {
     const id = `tm${Date.now()}`;
     update('technicien', (s) => ({ ...s, chat: [...s.chat, { id, from: 'user', text }] }));
     setPending(true);
@@ -270,14 +286,14 @@ export default function MorePage() {
 }
 
 /** « Mes disponibilités » : planned absences, add / remove */
-function AvailabilityModal({ open, onClose }) {
+function AvailabilityModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useTranslation('technicien');
   const { t: tc } = useTranslation('common');
   const [data, setData] = useSlice('technicien');
   const { register, handleSubmit, reset, formState: { errors } } = useForm({ defaultValues: { date: '', reason: 'leave' } });
   const today = NOW_ISO.slice(0, 10);
   const list = [...data.absences].sort((a, b) => a.date.localeCompare(b.date));
-  const add = ({ date, reason }) => {
+  const add = ({ date, reason }: { date: string; reason: string }) => {
     setData((s) => ({ ...s, absences: [...s.absences, { id: `a${Date.now()}`, date, reasonKey: `availability.reasons.${reason}` }] }));
     notify.success(t('availability.added', { date: ddmm(date) }));
     reset({ date: '', reason });

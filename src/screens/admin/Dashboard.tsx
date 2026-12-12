@@ -11,11 +11,13 @@ import { fmtNum } from '@/lib/format';
 import { SERIES } from '@/lib/energy';
 import { SITES } from '@/mocks/data';
 import { DAILY_RANGE_MAX, DAILY_RANGE_MIN, DASH, daySeries, monthSeries, rangeSeries, weekSeries, yearSeries } from '@/mocks/admin';
+import type { Site, SiteStatus } from '@/types/core';
+import type { DashKpi } from '@/types/admin';
 
 const PERIODS = ['day', 'week', 'month', 'year', 'custom'];
-const SITE_TONE = { ok: '#168760', fault: '#c3454e', offline: '#71809b', commissioning: '#d78a24' };
+const SITE_TONE: Partial<Record<SiteStatus, string>> = { ok: '#168760', fault: '#c3454e', offline: '#71809b', commissioning: '#d78a24' };
 
-function Spark({ values, color }) {
+function Spark({ values, color }: { values: number[]; color: string }) {
   const pts = values.map((y, i) => `${(i * 100 / (values.length - 1)).toFixed(1)},${y}`).join(' ');
   return (
     <svg aria-hidden="true" width="80" height="30" viewBox="0 0 100 32" preserveAspectRatio="none" className="flex-none" dir="ltr">
@@ -33,22 +35,22 @@ export default function Dashboard() {
   const [period, setPeriod] = useState('day');
   const [from, setFrom] = useState('2026-12-01');
   const [to, setTo] = useState('2026-12-07');
-  const n = (v, d = 1) => fmtNum(v, d, lng);
+  const n = (v: number | null | undefined, d = 1) => fmtNum(v, d, lng);
   const first = (ctx?.user?.name || '').split(' ')[0];
 
   const data = useMemo(() => (period === 'day' ? daySeries() : period === 'week' ? weekSeries() : period === 'month' ? monthSeries() : period === 'year' ? yearSeries() : rangeSeries(from, to)), [period, from, to]);
   const isDay = period === 'day';
   const note = isDay ? t('dash.chartNote.day') : period === 'year' ? t('dash.chartNote.months') : t('dash.chartNote.days');
   const ticks = isDay ? ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '23:45'] : undefined;
-  const tickFmt = (v) => (isDay ? (v === '23:45' ? '24h' : `${v.slice(0, 2)}h`) : v);
+  const tickFmt = (v: string) => (isDay ? (v === '23:45' ? '24h' : `${v.slice(0, 2)}h`) : v);
   const series = [
     { key: 'production', name: t('dash.seriesProd'), color: SERIES.production.color, op: 0.12 },
     { key: 'consumption', name: t('dash.seriesCons'), color: SERIES.consommation.color, op: 0.16 },
     { key: 'selfConsumption', name: t('dash.seriesAuto'), color: SERIES.autoconsommation.color, op: 0.18 },
   ];
   const cover = DASH.coverPct;
-  const subText = (s) => (s.k === 'atTime' ? t('dash.atTime', { time: s.time }) : s.k === 'autoRate' ? t('dash.autoRate', { pct: s.pct }) : s.k === 'surplus' ? t('dash.surplus') : t('dash.coverRate', { pct: s.pct }));
-  const sites = DASH.siteIds.map((id) => SITES.find((s) => s.id === id)).filter(Boolean);
+  const subText = (s: DashKpi['sub']) => (s.k === 'atTime' ? t('dash.atTime', { time: s.time }) : s.k === 'autoRate' ? t('dash.autoRate', { pct: s.pct }) : s.k === 'surplus' ? t('dash.surplus') : t('dash.coverRate', { pct: s.pct }));
+  const sites = DASH.siteIds.map((id) => SITES.find((s) => s.id === id)).filter((s): s is Site => Boolean(s));
 
   return (
     <>
@@ -104,7 +106,7 @@ export default function Dashboard() {
                 <CartesianGrid stroke="#e3e8f1" vertical={false} />
                 <XAxis dataKey="x" ticks={ticks} tickFormatter={tickFmt} tick={{ fontSize: 11, fill: '#71809b' }} tickLine={false} axisLine={false} interval={isDay ? 0 : 'preserveStartEnd'} />
                 <YAxis tick={{ fontSize: 11, fill: '#71809b' }} tickLine={false} axisLine={false} width={34} domain={isDay ? [0, 15] : [0, 'auto']} ticks={isDay ? [0, 5, 10, 15] : undefined} />
-                <Tooltip formatter={(v, name) => [v === null || v === undefined ? t('table.missing', { ns: 'common' }) : `${n(v)} kWh`, name]} />
+                <Tooltip formatter={(v, name) => [v === null || v === undefined ? t('table.missing', { ns: 'common' }) : `${n(v as number)} kWh`, name]} />
                 {isDay ? <ReferenceLine x="14:45" stroke="#71809b" strokeDasharray="4 4" /> : null}
                 {series.map((s) => <Area key={s.key} dataKey={s.key} name={s.name} type="monotone" stroke={s.color} fill={s.color} fillOpacity={s.op} strokeWidth={2.5} connectNulls={false} dot={false} isAnimationActive={false} />)}
               </AreaChart>
@@ -121,7 +123,7 @@ export default function Dashboard() {
               <div className="w-[104px] h-[104px] rounded-full bg-white flex flex-col items-center justify-center"><span className="text-[24px] font-extrabold"><bdi>{n(cover)} %</bdi></span><span className="text-[11px] text-muted-design">{t('dash.cover.center')}</span></div>
             </div>
             <div className="flex flex-col gap-3 text-[12px] flex-1 min-w-[120px]">
-              {[['#168760', 'auto', 84.6], ['#c3454e', 'steg', 54.6], ['#7f64c5', 'inj', 126.4]].map(([c, k, v]) => (
+              {([['#168760', 'auto', 84.6], ['#c3454e', 'steg', 54.6], ['#7f64c5', 'inj', 126.4]] satisfies [string, string, number][]).map(([c, k, v]) => (
                 <span key={k} className="flex gap-2"><span className="w-2.5 h-2.5 rounded-full mt-[3px] flex-none" style={{ background: c }} /><span>{t(`dash.kpi.${k}`)}<br /><strong className="text-[13px]"><bdi>{n(v)} kWh</bdi></strong></span></span>
               ))}
             </div>

@@ -1,17 +1,19 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import type { FormEvent } from 'react';
+import type { SupportMessage } from '@/types/support';
 import { useTranslation } from 'react-i18next';
 import { Button, Modal } from '@/components/ui';
 import { cx } from '@/components/ui/cx';
 
 /** « Parler à un humain » — live chat with a STARK adviser (mock: the adviser joins, then answers). */
-export default function HumanChat({ open, onClose }) {
+export default function HumanChat({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useTranslation('support');
   const [phase, setPhase] = useState('connecting'); // connecting | live
-  const [msgs, setMsgs] = useState([]);
+  const [msgs, setMsgs] = useState<Pick<SupportMessage, 'from' | 'text'>[]>([]);
   const [text, setText] = useState('');
-  const end = useRef(null);
-  const timers = useRef([]);
+  const end = useRef<HTMLDivElement>(null);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   useEffect(() => {
     if (!open) return undefined;
     setPhase('connecting'); setMsgs([]); setText('');
@@ -20,7 +22,7 @@ export default function HumanChat({ open, onClose }) {
     return () => timers.current.forEach(clearTimeout);
   }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { end.current?.scrollIntoView?.({ block: 'nearest' }); }, [msgs]);
-  const send = (e) => {
+  const send = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const v = text.trim();
     if (!v || phase !== 'live') return;

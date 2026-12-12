@@ -7,13 +7,16 @@ import { useRoleCtx } from '@/lib/session';
 import { useSlice } from '@/mocks/store';
 import { replyL2, setL2Status } from '@/mocks/support';
 import '@/mocks/support';
+import type { FormEvent } from 'react';
+import type { TFunction } from 'i18next';
+import type { L2Message, L2Priority, L2Request, L2Status } from '@/types/support';
 
-const PRIORITY_TONE = { high: 'warn', normal: 'muted', low: 'muted' };
-const STATUS_TONE = { new: 'info', inProgress: 'info', waiting: 'yellow', escalated: 'violet', resolved: 'muted' };
-const FILTERS = { all: null, new: ['new'], inProgress: ['inProgress', 'escalated'], waiting: ['waiting'], resolved: ['resolved'] };
-const STATUSES = ['new', 'inProgress', 'waiting', 'escalated', 'resolved'];
+const PRIORITY_TONE: Record<L2Priority, string> = { high: 'warn', normal: 'muted', low: 'muted' };
+const STATUS_TONE: Record<L2Status, string> = { new: 'info', inProgress: 'info', waiting: 'yellow', escalated: 'violet', resolved: 'muted' };
+const FILTERS: Record<string, L2Status[] | null> = { all: null, new: ['new'], inProgress: ['inProgress', 'escalated'], waiting: ['waiting'], resolved: ['resolved'] };
+const STATUSES: L2Status[] = ['new', 'inProgress', 'waiting', 'escalated', 'resolved'];
 
-const age = (h, t) => (h < 1 ? t('l2.ageNow') : h < 24 ? t('l2.ageH', { count: h }) : t('l2.ageD', { count: Math.round(h / 24) }));
+const age = (h: number, t: TFunction<'support'>) => (h < 1 ? t('l2.ageNow') : h < 24 ? t('l2.ageH', { count: h }) : t('l2.ageD', { count: Math.round(h / 24) }));
 
 /** super-admin:support — « Support niveau 2 » : requests escalated by the organisations; reply, internal note, change status */
 export default function Level2View() {
@@ -22,19 +25,19 @@ export default function Level2View() {
   const [list] = useSlice('supportL2');
   const [stats] = useSlice('supportL2Stats');
   const [filter, setFilter] = useState('all');
-  const [selId, setSelId] = useState(null);
+  const [selId, setSelId] = useState<string | null>(null);
   const [text, setText] = useState('');
   const [internal, setInternal] = useState(false);
   const [error, setError] = useState('');
 
   const rows = useMemo(() => list.filter((r) => !FILTERS[filter] || FILTERS[filter].includes(r.status)), [list, filter]);
   const sel = list.find((r) => r.id === selId) || rows[0] || null;
-  const count = (f) => list.filter((r) => !FILTERS[f] || FILTERS[f].includes(r.status)).length;
-  const subj = (r) => (r.k ? t(`l2seed.${r.k}.subject`) : r.subject);
-  const msg = (r, m) => (m.k ? t(`l2seed.${r.k}.${m.k}`) : m.text);
+  const count = (f: string) => list.filter((r) => !FILTERS[f] || FILTERS[f].includes(r.status)).length;
+  const subj = (r: L2Request) => (r.k ? t(`l2seed.${r.k}.subject`) : r.subject);
+  const msg = (r: L2Request, m: L2Message) => (m.k ? t(`l2seed.${r.k}.${m.k}`) : m.text);
 
   const tabs = Object.keys(FILTERS).map((f) => ({ value: f, label: t(`l2.filter.${f}`), count: undefined }));
-  const submit = (e) => {
+  const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!sel) return;
     if (!text.trim()) { setError(t('l2.replyRequired')); document.getElementById('l2-reply')?.focus(); return; }
@@ -42,9 +45,9 @@ export default function Level2View() {
     notify.success(internal ? t('l2.noteSaved') : t('l2.replySent', { org: sel.org }));
     setText(''); setInternal(false); setError('');
   };
-  const changeStatus = (st) => {
-    setL2Status(sel.id, st, { actor: ctx.user.name, role: ctx.role });
-    notify.success(t('l2.statusChanged', { id: sel.id, status: t(`l2.status.${st}`) }));
+  const changeStatus = (st: L2Status) => {
+    setL2Status(sel!.id, st, { actor: ctx.user.name, role: ctx.role });
+    notify.success(t('l2.statusChanged', { id: sel!.id, status: t(`l2.status.${st}`) }));
   };
 
   return (

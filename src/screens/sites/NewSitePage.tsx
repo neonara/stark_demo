@@ -1,8 +1,10 @@
 'use client';
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Controller, useFieldArray, useForm } from 'react-hook-form';
+import type { FieldPath } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Button, Card, Field, Icon, Notice, notify, cx } from '@/components/ui';
 import { Title } from '../_shared/opsui';
@@ -13,32 +15,50 @@ import { useQueryParam } from '@/lib/query';
 import { createSite } from '@/mocks/installateur';
 import { linkClientToSite } from '@/mocks/clients';
 import '@/mocks/installateur';
+import type { IconName } from '@/config/icons';
+import type { RoleId } from '@/types/roles';
 
 const BRANDS = ['Growatt', 'Huawei', 'SMA', 'Fronius', 'Victron'];
 const METER_MODELS = ['PZEM-004T'];
 const EXTRA_TYPES = ['inverter', 'meterProd', 'meterCons', 'gateway'];
 const STEPS = ['client', 'install', 'equipment', 'sources', 'recap'];
-const STEP_FIELDS = {
+/** an extra piece of equipment added on step 3 */
+type ExtraEquipment = { type: string; model: string; serial: string };
+/** values of the « Créer un site » form */
+type SiteFormValues = {
+  clientId: string;
+  siteName: string;
+  address: string;
+  city: string;
+  kwc: string;
+  phase: 'mono' | 'tri';
+  inverter: { brand: string; model: string; serial: string; powerKw: string };
+  meters: { model: string; serial: string; phaseName?: string }[];
+  extras: ExtraEquipment[];
+  gateway: string;
+};
+const STEP_FIELDS: Record<number, FieldPath<SiteFormValues>[]> = {
   1: ['clientId', 'siteName', 'address', 'city'],
   2: ['kwc', 'phase'],
   3: ['inverter.brand', 'inverter.model', 'inverter.serial', 'inverter.powerKw', 'meters', 'extras'],
   4: ['gateway'],
 };
-const blank = () => ({
+const blank = (): SiteFormValues => ({
   clientId: '', siteName: '', address: '', city: '', kwc: '', phase: 'tri',
   inverter: { brand: 'Growatt', model: '', serial: '', powerKw: '' },
   meters: [{ model: 'PZEM-004T', serial: '' }, { model: 'PZEM-004T', serial: '' }, { model: 'PZEM-004T', serial: '' }],
   extras: [], gateway: '',
 });
 // the design's step-3 render: client Mounir Khelifi · Maison Khelifi, L3 meter serial missing
-const demo = (clientId) => ({
+const demo = (clientId: string): SiteFormValues => ({
   clientId, siteName: 'Maison Khelifi', address: 'Cité El Wafa', city: 'Nabeul', kwc: '10', phase: 'tri',
   inverter: { brand: 'Growatt', model: 'MOD 10KTL3-X', serial: 'GRT3B30871', powerKw: '10' },
   meters: [{ model: 'PZEM-004T', serial: 'PZ-0311' }, { model: 'PZEM-004T', serial: 'PZ-0312' }, { model: 'PZEM-004T', serial: '' }],
   extras: [], gateway: '',
 });
 
-function StepBar({ step, labels }) {
+type StepBarProps = { step: number; labels: string[] };
+function StepBar({ step, labels }: StepBarProps) {
   return (
     <ol className="list-none m-0 p-0 grid gap-3.5 grid-cols-[repeat(auto-fit,minmax(170px,1fr))]">
       {labels.map((l, i) => {
@@ -54,7 +74,18 @@ function StepBar({ step, labels }) {
   );
 }
 
-function EquipCard({ icon, mark, title, complete, invalid, children, onRemove, removeLabel }) {
+type EquipCardProps = {
+  /** icon of the bubble; without it the bubble shows `mark` */
+  icon?: IconName;
+  mark?: string;
+  title: string;
+  complete: boolean;
+  invalid: boolean;
+  children?: ReactNode;
+  onRemove?: () => void;
+  removeLabel?: string;
+};
+function EquipCard({ icon, mark, title, complete, invalid, children, onRemove, removeLabel }: EquipCardProps) {
   const { t } = useTranslation('installateur');
   return (
     <article className={cx('rounded-[18px] border bg-white/55 p-4 flex flex-col gap-3', invalid ? 'border-danger' : 'border-line')}>
@@ -73,7 +104,8 @@ function EquipCard({ icon, mark, title, complete, invalid, children, onRemove, r
  * « Créer un site » in 5 steps — ONE form for admin · exploitant · installateur (`sites/nouveau`, prop `role`).
  * The equipment step is the design's screen (?etape=3 shows it prefilled). The Client field is a search box over the user's own clients.
  */
-export default function NewSitePage({ role = 'installateur' }) {
+type NewSitePageProps = { role?: RoleId };
+export default function NewSitePage({ role = 'installateur' }: NewSitePageProps) {
   const { t } = useTranslation('installateur');
   const { t: tc } = useTranslation('common');
   const ctx = useRoleCtx();
@@ -85,7 +117,7 @@ export default function NewSitePage({ role = 'installateur' }) {
   const [step, setStep] = useState(1);
   // the design's example client is not one of the five real ones: it is offered only in the ?etape=3 demo
   const clients = useMemo(() => (etape === '3' ? [{ id: 'demo-khelifi', name: 'Mounir Khelifi', email: '' }, ...realClients] : realClients), [etape, realClients]);
-  const form = useForm({ defaultValues: blank(), shouldFocusError: true });
+  const form = useForm<SiteFormValues>({ defaultValues: blank(), shouldFocusError: true });
   const { register, control, watch, trigger, getValues, setValue, handleSubmit, reset, setFocus, formState: { errors } } = form;
   const backHref = hrefFor(role, role === 'installateur' ? '' : 'sites');
   const exploitantName = role === 'exploitant' ? ctx.user.name : 'Med Trabelsi';
@@ -101,22 +133,22 @@ export default function NewSitePage({ role = 'installateur' }) {
     if (init.current || (!q.get('etape') && !q.get('client'))) return;
     init.current = true;
     if (q.get('etape') === '3') { reset(demo('demo-khelifi')); setStep(3); setTimeout(() => trigger(['meters']), 0); }
-    else if (q.get('client')) setValue('clientId', q.get('client'));
+    else if (q.get('client')) setValue('clientId', q.get('client')!);
   }, [etape, clientQ]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const client = clients.find((c) => c.id === v.clientId);
   const req = { required: tc('form.required') };
-  const num = { required: tc('form.required'), validate: (x) => (Number(String(x).replace(',', '.')) > 0 ? true : tc('form.positive')) };
-  const meterRule = (i) => ({ validate: (x) => (i === 0 || getValues('phase') === 'tri' ? (String(x || '').trim() ? true : t('site.meterSerialRequired')) : true) });
+  const num = { required: tc('form.required'), validate: (x: string) => (Number(String(x).replace(',', '.')) > 0 ? true : tc('form.positive')) };
+  const meterRule = (i: number) => ({ validate: (x: string) => (i === 0 || getValues('phase') === 'tri' ? (String(x || '').trim() ? true : t('site.meterSerialRequired')) : true) });
 
-  const stepOk = async (n) => {
+  const stepOk = async (n: number) => {
     const fields = STEP_FIELDS[n];
     if (!fields) return true;
     const ok = await trigger(fields);
     if (!ok) {
       const errs = form.formState.errors;
-      const key = fields.find((f) => (f === 'meters' ? errs.meters : f === 'extras' ? errs.extras : f.includes('.') ? errs.inverter?.[f.split('.')[1]] : errs[f]));
-      if (key === 'meters') { const i = (errs.meters || []).findIndex((m) => m?.serial); if (i >= 0) setFocus(`meters.${i}.serial`); }
+      const key = fields.find((f) => (f === 'meters' ? errs.meters : f === 'extras' ? errs.extras : f.includes('.') ? errs.inverter?.[f.split('.')[1] as keyof SiteFormValues['inverter']] : errs[f as keyof SiteFormValues]));
+      if (key === 'meters') { const i = (errs.meters || []).findIndex!((m) => m?.serial); if (i >= 0) setFocus(`meters.${i}.serial`); }
       else if (key && key !== 'extras') setFocus(key);
     }
     return ok;
@@ -128,13 +160,13 @@ export default function NewSitePage({ role = 'installateur' }) {
     const site = createSite({
       ...vals, clientName: client?.name || '', meters: (vals.phase === 'tri' ? vals.meters : vals.meters.slice(0, 1)).map((m, i) => ({ ...m, phase: `L${i + 1}` })),
     }, { actor: ctx.user.name, role: ctx.role, userId: ctx.user.id, orgId: ctx.org?.id });
-    linkClientToSite(vals.clientId, client?.name || '', site.id, { orgId: ctx.org?.id, userId: ctx.user.id });
+    linkClientToSite(vals.clientId, client?.name || '', site.id, { orgId: ctx.org?.id!, userId: ctx.user.id });
     notify.success(t('site.created', { name: site.name }));
     router.push(hrefFor(role, 'sites'));
   });
 
   const labels = STEPS.map((k) => t(`site.steps.${k}`));
-  const meterErr = (i) => errors.meters?.[i]?.serial?.message;
+  const meterErr = (i: number) => errors.meters?.[i]?.serial?.message;
   const invComplete = v.inverter.brand && v.inverter.model && v.inverter.serial && v.inverter.powerKw;
   const phaseLabel = t(`phase.${v.phase}`);
   const sourcesList = [
@@ -207,7 +239,7 @@ export default function NewSitePage({ role = 'installateur' }) {
               })}
 
               {extras.fields.map((f, i) => {
-                const x = v.extras?.[i] || {}; const err = errors.extras?.[i];
+                const x: Partial<ExtraEquipment> = v.extras?.[i] || {}; const err = errors.extras?.[i];
                 return (
                   <EquipCard key={f.id} icon="plus" title={t(`site.extra.${x.type || f.type}`)} complete={!!(x.model && x.serial)} invalid={!!err} onRemove={() => extras.remove(i)} removeLabel={t('site.s3.remove')}>
                     <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(150px,1fr))]">

@@ -11,9 +11,10 @@ import '@/mocks/sites';
 import TechHeader from '../technicien/TechHeader';
 import { CapBonArt } from './mapArt';
 import { phaseKey, prodOf, rowsOf } from './siteModel';
+import type { SiteRow } from './siteModel';
 
-const BADGE = { danger: ['#fff0f1', '#c3454e'], warn: ['#fff5e6', '#a8661a'], info: ['#edf3ff', '#3f65ae'] };
-const px = (p) => [(p[0] / 100) * 900, (p[1] / 100) * 716];
+const BADGE: Record<string, string[]> = { danger: ['#fff0f1', '#c3454e'], warn: ['#fff5e6', '#a8661a'], info: ['#edf3ff', '#3f65ae'] };
+const px = (p: number[]) => [(p[0] / 100) * 900, (p[1] / 100) * 716];
 
 /**
  * « Mes sites » of the technician app (390 px, light glass): the sites of the chosen organisation I am assigned to,
@@ -27,7 +28,7 @@ export default function TechSitesPage() {
   const ctx = useRoleCtx();
   const [all] = useSlice('sites');
   const [q, setQ] = useState('');
-  const [sheet, setSheet] = useState(null);
+  const [sheet, setSheet] = useState<SiteRow | null>(null);
   const orgId = ctx.org?.id;
   const orgSites = useMemo(() => all.filter((s) => s.orgId === orgId), [all, orgId]);
   const mine = useMemo(() => rowsOf(ctx.perimeter).sort((a, b) => {
@@ -37,8 +38,8 @@ export default function TechSitesPage() {
   }), [ctx.perimeter]);
   const shown = mine.filter((r) => !q.trim() || `${r.name} ${r.city}`.toLowerCase().includes(q.trim().toLowerCase()));
   const next = mine.find((r) => r.ext.tech.intervention);
-  const route = (r) => notify.info(t('tech.routeToast', { name: r.name }));
-  const timeOf = (r) => String(r.last).slice(-5);
+  const route = (r: SiteRow) => notify.info(t('tech.routeToast', { name: r.name }));
+  const timeOf = (r: SiteRow) => String(r.last).slice(-5);
 
   return (
     <>

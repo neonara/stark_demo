@@ -1,4 +1,5 @@
 'use client';
+import type { ComponentProps, ReactNode } from 'react';
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle, Description } from '@headlessui/react';
 import { useTranslation } from 'react-i18next';
 import Icon from './Icon';
@@ -8,7 +9,19 @@ import { cx } from './cx';
  * Modal dialog — Esc closes, focus is trapped and restored (Headless UI Dialog), scroll locked.
  * footer: node (buttons). Use <Modal open onClose title subtitle footer>…</Modal>
  */
-export default function Modal({ open, onClose, title, subtitle, description, footer, size = 'md', tone = 'light', children, initialFocus }) {
+type ModalProps = {
+  open?: boolean;
+  onClose: () => void;
+  title?: ReactNode;
+  subtitle?: ReactNode;
+  description?: ReactNode;
+  footer?: ReactNode;
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  tone?: string;
+  children?: ReactNode;
+  initialFocus?: ComponentProps<typeof Dialog>['initialFocus'];
+};
+export default function Modal({ open, onClose, title, subtitle, description, footer, size = 'md', tone = 'light', children, initialFocus }: ModalProps) {
   const { t } = useTranslation();
   const w = { sm: 'max-w-[420px]', md: 'max-w-[520px]', lg: 'max-w-[720px]', xl: 'max-w-[920px]' }[size];
   return (

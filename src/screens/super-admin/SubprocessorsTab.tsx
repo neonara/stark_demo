@@ -9,12 +9,16 @@ import { fmtDate } from '@/lib/format';
 import { useSlice } from '@/mocks/store';
 import { TODAY } from '@/mocks/sa';
 import { saveSub, withdrawSub } from '@/mocks/saAi';
+import type { ChangeEvent } from 'react';
+import type { SaSub, SubStatus } from '@/types/sa';
 
-const ST_TONE = { active: 'ok', review: 'yellow', withdrawn: 'muted' };
-const BLANK = { id: 'new', name: '', service: '', data: ['identity'], country: '', transfer: false, safeguards: '', authorityRef: '', agreement: null, status: 'review', reviewedAt: null, reviewDue: TODAY };
-const isToken = (s) => /^\[.*\]$/.test(String(s).trim());
+type SubFormValues = Pick<SaSub, 'name' | 'service' | 'country' | 'transfer' | 'safeguards' | 'authorityRef'> & { reviewDue: string };
 
-function WithdrawModal({ sub, onClose }) {
+const ST_TONE: Record<SubStatus, string> = { active: 'ok', review: 'yellow', withdrawn: 'muted' };
+const BLANK: SaSub = { id: 'new', name: '', service: '', data: ['identity'], country: '', transfer: false, safeguards: '', authorityRef: '', agreement: null, status: 'review', reviewedAt: null, reviewDue: TODAY };
+const isToken = (s: unknown) => /^\[.*\]$/.test(String(s).trim());
+
+function WithdrawModal({ sub, onClose }: { sub: SaSub; onClose: () => void }) {
   const { t } = useTranslation('sa');
   const id = useId();
   const { register, handleSubmit, formState: { errors } } = useForm({ defaultValues: { reason: '' } });
@@ -30,28 +34,28 @@ function WithdrawModal({ sub, onClose }) {
   );
 }
 
-function SubForm({ sub, isNew, onSaved }) {
+function SubForm({ sub, isNew, onSaved }: { sub: SaSub; isNew: boolean; onSaved: (id: string) => void }) {
   const { t } = useTranslation('sa');
   const { t: tc } = useTranslation();
-  const { register, control, handleSubmit, watch, trigger, formState: { errors } } = useForm({
+  const { register, control, handleSubmit, watch, trigger, formState: { errors } } = useForm<SubFormValues>({
     defaultValues: { name: sub.name, service: sub.service, country: sub.country, transfer: sub.transfer, safeguards: sub.safeguards, authorityRef: sub.authorityRef, reviewDue: sub.reviewDue || '' },
   });
   const [agreement, setAgreement] = useState(sub.agreement);
   const [withdrawing, setWithdrawing] = useState(false);
-  const fileRef = useRef(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   const transfer = watch('transfer');
   const locked = sub.status === 'withdrawn';
   // the design shows the missing-guarantees error right away on the sub-processor under review
   useEffect(() => { if (!isNew && sub.transfer && !sub.safeguards && sub.status === 'review') trigger('safeguards'); }, [isNew, sub, trigger]);
 
-  const noToken = (v) => !isToken(v) || t('ai.subs.replaceToken');
+  const noToken = (v: string) => !isToken(v) || t('ai.subs.replaceToken');
   const req = { required: tc('form.required') };
-  const submit = (f) => {
+  const submit = (f: SubFormValues) => {
     const saved = saveSub({ ...sub, ...f, agreement, id: isNew ? `s-${Date.now()}` : sub.id });
     notify.success(t(saved.status === 'active' ? 'ai.subs.savedActive' : 'ai.subs.saved', { name: saved.name }));
     onSaved(saved.id);
   };
-  const onFile = (e) => {
+  const onFile = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]; e.target.value = '';
     if (!file) return;
     if (!/\.pdf$/i.test(file.name)) { notify.error(t('ai.subs.pdfOnly')); return; }
@@ -91,13 +95,13 @@ function SubForm({ sub, isNew, onSaved }) {
   );
 }
 
-export default function SubprocessorsTab({ selected, setSelected }) {
+export default function SubprocessorsTab({ selected, setSelected }: { selected: string; setSelected: (id: string) => void }) {
   const { t } = useTranslation('sa');
   const { lng } = useLanguage();
   const [subs] = useSlice('saSubs');
   const sub = selected === 'new' ? BLANK : subs.find((s) => s.id === selected) || subs[0];
   const isNew = selected === 'new';
-  const d = (x) => (x ? fmtDate(x, 'DD/MM/YYYY', lng) : '—');
+  const d = (x: string | null | undefined) => (x ? fmtDate(x, 'DD/MM/YYYY', lng) : '—');
   return (
     <div className="flex flex-col gap-5">
       <div className="min-w-0 flex flex-col gap-2">

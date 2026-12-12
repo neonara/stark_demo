@@ -10,15 +10,20 @@ import { fmtDate } from '@/lib/format';
 import { useQueryParam } from '@/lib/query';
 import { GOVERNORATES, TODAY, addDays, createOrg } from '@/mocks/sa';
 import { BASE, OrgStatus, SaHeader, SaField } from './shared';
+import type { ReactNode } from 'react';
+import type { CreateOrgForm, SaOrgType } from '@/types/sa';
 
-const EXAMPLE = {
+/** Form values: the organisation fields plus « same as the contact » for the admin. */
+type CreateOrgValues = CreateOrgForm & { same: boolean };
+
+const EXAMPLE: CreateOrgValues = {
   name: 'Tozeur Sun SARL', type: 'B2B', taxId: '1532478B', gov: 'Tozeur', city: 'Tozeur', contactName: 'Hédi Laabidi', contactEmail: 'h.laabidi@exemple.tn', phone: '+216 76 000 000',
   adminFirst: 'Hédi', adminLast: 'Laabidi', adminEmail: 'h.laabidi@exemple.tn', same: true, trialDays: 15, note: 'Contact obtenu au salon ENR Tunis.',
 };
-const EMPTY = { name: '', type: 'B2B', taxId: '', gov: '', city: '', contactName: '', contactEmail: '', phone: '', adminFirst: '', adminLast: '', adminEmail: '', same: true, trialDays: 15, note: '' };
+const EMPTY: CreateOrgValues = { name: '', type: 'B2B', taxId: '', gov: '', city: '', contactName: '', contactEmail: '', phone: '', adminFirst: '', adminLast: '', adminEmail: '', same: true, trialDays: 15, note: '' };
 const EMAIL = /^\S+@\S+\.\S+$/;
 
-function Section({ n, title, children }) {
+function Section({ n, title, children }: { n: number; title: string; children: ReactNode }) {
   return (
     <Card as="section">
       <h2 className="m-0 mb-3.5 text-[16px] font-bold flex items-center gap-2.5">
@@ -56,13 +61,13 @@ export default function CreateOrganisationPage() {
   const editAdmin = { onChange: () => setValue('same', false) };
 
   const req = { required: tc('form.required') };
-  const onSubmit = (f) => {
+  const onSubmit = (f: CreateOrgValues) => {
     const org = createOrg(f);
     notify.success(t('create.done', { name: org.name, email: org.adminEmail }));
     router.push(`${BASE}/organisations/${org.id}`);
   };
 
-  const typeCard = (val, selected) => (
+  const typeCard = (val: SaOrgType, selected: boolean) => (
     <label key={val} className={cx('flex-[1_1_240px] flex gap-2.5 items-start rounded-field p-3 cursor-pointer', selected ? 'border-2 border-brand bg-brand-soft' : 'border border-line bg-white')}>
       <input type="radio" value={val} className="mt-[3px]" {...register('type')} />
       <span><strong>{val}</strong><br /><span className="text-[12px] text-th">{t(`create.type${val}`)}</span></span>

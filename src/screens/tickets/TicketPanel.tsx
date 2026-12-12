@@ -4,6 +4,8 @@ import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Button, Field, notify } from '@/components/ui';
 import { useSlice } from '@/mocks/store';
+import type { RoleId } from '@/types/roles';
+import type { Ticket, TicketEvent } from '@/types/tickets';
 import { ASSIGNABLE, nameOf } from '@/mocks/tickets';
 import { SevBadge, StatusPill } from './parts';
 import { CloseTicketModal } from './TicketModals';
@@ -11,14 +13,18 @@ import { useTicketActions } from './actions';
 import { L, minutesSince, useAge, useLng, fmtHM, fmtDM, isOpen } from './common';
 
 /** one line of the timeline: « Alarme reçue · 12:33 » + optional grey sub-line */
-function TimelineItem({ ev, tk, lng }) {
+/** a ticket as shown in the panel (tickets created from the app also carry the typed description) */
+type PanelTicket = Ticket & { description?: string };
+
+type TimelineItemProps = { ev: TicketEvent & { by?: string }; tk: PanelTicket; lng: string };
+function TimelineItem({ ev, tk, lng }: TimelineItemProps) {
   const { t } = useTranslation('tickets');
   const hm = fmtHM(ev.at, lng);
   const label = {
     alarm: t('tl.alarm'),
     opened: tk.source === 'alarm' ? t('tl.openedAuto') : ev.by ? t('tl.openedBy', { name: ev.by }) : t('tl.opened'),
-    assigned: t('tl.assigned', { name: nameOf(ev.who) || '—' }),
-    started: t('tl.started', { name: nameOf(ev.who) || '—' }),
+    assigned: t('tl.assigned', { name: (ev.who ? nameOf(ev.who) : null) || '—' }),
+    started: t('tl.started', { name: (ev.who ? nameOf(ev.who) : null) || '—' }),
     planned: t('tl.planned'),
     waiting: t('tl.waiting'),
     closed: t('tl.closed'),
@@ -32,11 +38,12 @@ function TimelineItem({ ev, tk, lng }) {
 }
 
 
-function AssignForm({ tk }) {
+type AssignValues = { tech: string; note: string };
+function AssignForm({ tk }: { tk: PanelTicket }) {
   const { t } = useTranslation('tickets');
   const actions = useTicketActions();
-  const { register, handleSubmit, formState: { errors } } = useForm({ defaultValues: { tech: tk.assignee && ASSIGNABLE.some((a) => a.id === tk.assignee) ? tk.assignee : ASSIGNABLE[0].id, note: L(t, tk.note) || '' } });
-  const onAssign = ({ tech, note }) => {
+  const { register, handleSubmit, formState: { errors } } = useForm<AssignValues>({ defaultValues: { tech: tk.assignee && ASSIGNABLE.some((a) => a.id === tk.assignee) ? tk.assignee : ASSIGNABLE[0].id, note: L(t, tk.note) || '' } });
+  const onAssign = ({ tech, note }: AssignValues) => {
     actions.assign(tk.id, tech, note);
     notify.success(t('assign.done', { ref: tk.ref, name: nameOf(tech) }));
   };
@@ -58,11 +65,11 @@ function AssignForm({ tk }) {
   );
 }
 
-function CommentForm({ tk }) {
+function CommentForm({ tk }: { tk: PanelTicket }) {
   const { t } = useTranslation('tickets');
   const actions = useTicketActions();
-  const { register, handleSubmit, reset, formState: { errors } } = useForm({ defaultValues: { text: '' } });
-  const onComment = ({ text }) => {
+  const { register, handleSubmit, reset, formState: { errors } } = useForm<{ text: string }>({ defaultValues: { text: '' } });
+  const onComment = ({ text }: { text: string }) => {
     actions.comment(tk.id, text.trim());
     reset({ text: '' });
     notify.success(t('comment.done'));
@@ -81,7 +88,8 @@ function CommentForm({ tk }) {
  * Ticket detail: header, description, timeline, [assignment form for the exploitant], comments, close.
  * Used as the right-hand panel (exploitant) and inside the drawer (admin / installateur).
  */
-export default function TicketPanel({ ticket: tk, role, onClosed }) {
+type TicketPanelProps = { ticket: PanelTicket; role: RoleId; onClosed?: () => void };
+export default function TicketPanel({ ticket: tk, role, onClosed }: TicketPanelProps) {
   const { t } = useTranslation('tickets');
   const lng = useLng();
   const age = useAge();

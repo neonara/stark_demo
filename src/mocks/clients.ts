@@ -7,12 +7,14 @@ import { logAudit } from './audit';
 import { NOW_ISO } from '@/lib/clock';
 import './core';
 import './installateur';
+import type { Person, Site } from '@/types/core';
+import type { ClientCreator, ClientDirectoryInput, ClientEntry, InstClient, NewClientForm } from '@/types/installateur';
 
-const norm = (s) => String(s || '').trim().toLowerCase();
-const slugify = (s) => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const norm = (s: unknown) => String(s || '').trim().toLowerCase();
+const slugify = (s: string) => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** every client record known to the platform (used to detect an e-mail that already exists) */
-function allRecords(people, instClients) {
+function allRecords(people: Person[], instClients: InstClient[]) {
   return [
     ...people.filter((p) => p.role === 'client').map((p) => ({ id: p.id, name: p.name, email: p.email || '', tel: p.tel || '', orgId: p.orgId, createdBy: p.createdBy, siteIds: p.siteIds || [] })),
     ...instClients.map((c) => ({ id: c.id, name: c.name, email: c.mail || '', tel: c.tel || '', orgId: 'cap-bon-energie', createdBy: c.createdBy, siteIds: [] })),
@@ -25,19 +27,19 @@ function allRecords(people, instClients) {
  *   exploitant   → clients of his sites + clients he created
  *   installateur → his own clients list + clients of the sites he installed + clients he created
  */
-export function clientDirectory({ role, userId, orgId, perimeter, people, instClients, sites }) {
+export function clientDirectory({ role, userId, orgId, perimeter, people, instClients, sites }: ClientDirectoryInput): ClientEntry[] {
   const perimeterIds = new Set((perimeter || []).map((s) => s.id));
   const perimeterNames = new Set((perimeter || []).map((s) => norm(s.client)));
   const orgSites = sites.filter((s) => s.orgId === orgId);
-  const out = [];
+  const out: ClientEntry[] = [];
   const seen = { id: new Set(), email: new Set(), name: new Set() };
-  const add = (c) => {
+  const add = (c: ClientEntry) => {
     if (seen.id.has(c.id) || (c.email && seen.email.has(norm(c.email))) || seen.name.has(norm(c.name))) return;
     seen.id.add(c.id); seen.name.add(norm(c.name)); if (c.email) seen.email.add(norm(c.email));
     out.push(c);
   };
-  const mine = (c) => c.createdBy === userId;
-  const record = (c) => ({ id: c.id, name: c.name, email: c.email || '', tel: c.tel || '' });
+  const mine = (c: { createdBy?: string }) => c.createdBy === userId;
+  const record = (c: Pick<ClientEntry, 'id' | 'name'> & Partial<ClientEntry>): ClientEntry => ({ id: c.id, name: c.name, email: c.email || '', tel: c.tel || '' });
 
   // the installer's own list first: it is the richer record of a client (name, e-mail, phone)
   instClients.forEach((c) => {
@@ -46,7 +48,7 @@ export function clientDirectory({ role, userId, orgId, perimeter, people, instCl
   });
   // people of role client
   people.filter((p) => p.role === 'client' && p.orgId === orgId).forEach((p) => {
-    const linked = (p.siteIds || []).map((id) => orgSites.find((s) => s.id === id)).filter(Boolean);
+    const linked = (p.siteIds || []).map((id) => orgSites.find((s) => s.id === id)).filter(Boolean) as Site[];
     // « Rania Toumi » is the user of the site « Famille Toumi »: do not list the same household twice
     if (linked.some((s) => seen.name.has(norm(s.client)) && norm(s.client) !== norm(p.name))) return;
     const inPerimeter = linked.some((s) => perimeterIds.has(s.id));
@@ -58,14 +60,14 @@ export function clientDirectory({ role, userId, orgId, perimeter, people, instCl
 }
 
 /** an existing client with this e-mail (case-insensitive), anywhere on the platform */
-export function findClientByEmail(email, people, instClients) {
+export function findClientByEmail(email: string, people: Person[], instClients: InstClient[]) {
   const e = norm(email);
   if (!e) return null;
   return allRecords(people, instClients).find((c) => norm(c.email) === e) || null;
 }
 
 /** creates the client account (invited, no password yet), records the audit entry and "sends" the invitation e-mail */
-export function createClientAccount({ name, email, tel }, { actor, role, userId, orgId }) {
+export function createClientAccount({ name, email, tel }: NewClientForm, { actor, role, userId, orgId }: ClientCreator) {
   const base = `cl-${slugify(name) || 'client'}`;
   const ids = new Set([...read('people').map((p) => p.id), ...read('instClients').map((c) => c.id)]);
   let id = base; let n = 2;
@@ -78,7 +80,7 @@ export function createClientAccount({ name, email, tel }, { actor, role, userId,
 }
 
 /** after the site exists: the client is linked to it (people.siteIds + sites.clientId), whatever the client came from */
-export function linkClientToSite(clientId, clientName, siteId, { orgId, userId }) {
+export function linkClientToSite(clientId: string | null | undefined, clientName: string, siteId: string, { orgId, userId }: Pick<ClientCreator, 'orgId' | 'userId'>) {
   if (!clientId) return;
   const inst = read('instClients').find((c) => c.id === clientId);
   update('people', (list) => {

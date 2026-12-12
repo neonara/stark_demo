@@ -8,12 +8,13 @@ import { logAudit } from '@/mocks/audit';
 import { AI_CONVERSATIONS, AI_STATS } from '@/mocks/admin';
 import { fmtNum } from '@/lib/format';
 import { PageHead, TopTile } from '@/screens/logs/parts';
+import type { RoleId } from '@/types/roles';
 
-const ROLE_ROWS = ['admin', 'exploitant', 'technicien', 'installateur', 'client'];
-const LANGS = [['fr', 'Français'], ['ar', 'العربية'], ['en', 'English']];
+const ROLE_ROWS: RoleId[] = ['admin', 'exploitant', 'technicien', 'installateur', 'client'];
+const LANGS: [string, string][] = [['fr', 'Français'], ['ar', 'العربية'], ['en', 'English']];
 const FIXED = ['generated', 'verify', 'human', 'noAction'];
 
-function LangPill({ code, label, on, onPick }) {
+function LangPill({ code, label, on, onPick }: { code: string; label: string; on: boolean; onPick: (code: string, label: string) => void }) {
   const w = useWriteProps(true);
   return (
     <button type="button" lang={code} aria-pressed={on} onClick={() => onPick(code, label)} {...w}
@@ -29,20 +30,20 @@ export default function AiSettings() {
   const [s, setS] = useSlice('aiSettings');
   const [recent, setRecent] = useState(false);
   const actor = ctx?.user?.name || 'Sana Ferchichi';
-  const log = (detail) => logAudit({ actor, role: 'admin', action: '#parametre', target: t('ai.audit.object'), detail });
-  const onOff = (v) => t(v ? 'ai.audit.on' : 'ai.audit.off');
+  const log = (detail: string) => logAudit({ actor, role: 'admin', action: '#parametre', target: t('ai.audit.object'), detail });
+  const onOff = (v: boolean) => t(v ? 'ai.audit.on' : 'ai.audit.off');
 
-  const setMain = (v) => {
+  const setMain = (v: boolean) => {
     setS({ ...s, enabled: v });
     notify.success(t(v ? 'ai.toast.on' : 'ai.toast.off', { label: t('ai.access.enabled') }));
     log(t('ai.audit.toggle', { label: t('ai.access.enabled'), from: onOff(!v), to: onOff(v) }));
   };
-  const setRole = (r, v) => {
+  const setRole = (r: RoleId, v: boolean) => {
     setS({ ...s, roles: { ...s.roles, [r]: v } });
     notify.success(t(v ? 'ai.toast.on' : 'ai.toast.off', { label: t(`ai.access.${r}`) }));
     log(t('ai.audit.toggle', { label: t(`ai.access.${r}`), from: onOff(!v), to: onOff(v) }));
   };
-  const setLang = (code, label) => {
+  const setLang = (code: string, label: string) => {
     if (code === s.lang) return;
     setS({ ...s, lang: code });
     notify.success(t('ai.toast.lang', { lang: label }));

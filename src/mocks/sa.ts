@@ -9,15 +9,17 @@ import { logAudit } from './audit';
 import { NOW, NOW_ISO } from '@/lib/clock';
 import { fmtDateTime } from '@/lib/format';
 import dayjs from 'dayjs';
+import type { OrgStatus, OrgStatusLogEntry } from '@/types/core';
+import type { ChangeOrgStatusInput, ChangeOrgStatusResult, CreateOrgForm, SaActivity, SaChartPeriod, SaCollect, SaOrg, SaOrgType, SaPeriodFigure } from '@/types/sa';
 
 export const GOVERNORATES = ['Ariana', 'Béja', 'Ben Arous', 'Bizerte', 'Gabès', 'Gafsa', 'Jendouba', 'Kairouan', 'Kasserine', 'Kébili', 'Le Kef', 'Mahdia', 'La Manouba', 'Médenine', 'Monastir', 'Nabeul', 'Sfax', 'Sidi Bouzid', 'Siliana', 'Sousse', 'Tataouine', 'Tozeur', 'Tunis', 'Zaghouan'];
 export const TODAY = NOW_ISO.slice(0, 10); // 2026-12-07 (Africa/Tunis)
-export const addDays = (iso, n) => dayjs(iso).add(n, 'day').format('YYYY-MM-DD');
-export const daysBetween = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
+export const addDays = (iso: string, n: number) => dayjs(iso).add(n, 'day').format('YYYY-MM-DD');
+export const daysBetween = (a: string, b: string) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
 export const SA_ACTOR = 'Yassine Belhaj';
 
 // [id, name, type, status, createdAt, trialEndsAt|expiredAt, adminName, sites, users, prod30, governorate, offline]
-const T = [
+const T: [string, string, SaOrgType, OrgStatus, string, string | null, string, number, number, number | null, string, number][] = [
   ['cap-bon-energie', 'Cap Bon Énergie', 'B2B', 'trial', '2026-11-23', '2026-12-08', 'Sana Ferchichi', 7, 12, 4210.5, 'Nabeul', 1],
   ['sahel-solaire-services', 'Sahel Solaire Services', 'B2B', 'trial', '2026-11-26', '2026-12-11', 'Walid Mejri', 3, 4, 1102.8, 'Sousse', 0],
   ['bizerte-photovolt', 'Bizerte Photovolt', 'B2C', 'trial', '2026-11-27', '2026-12-12', 'Rim Chaabane', 2, 3, 640.2, 'Bizerte', 0],
@@ -48,11 +50,11 @@ const T = [
   ['manouba-energie-propre', 'Manouba Énergie Propre', 'B2C', 'read-only', '2026-11-17', '2026-12-02', 'Rym Haddad', 10, 15, 602.5, 'La Manouba', 0],
 ];
 
-const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]+/g, '.').replace(/^\.|\.$/g, '');
-const initials = (name) => name.split(/\s+/).filter((w) => w.length > 1 || /[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
-export const orgInitials = (name) => initials(name);
+const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]+/g, '.').replace(/^\.|\.$/g, '');
+const initials = (name: string) => name.split(/\s+/).filter((w) => w.length > 1 || /[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+export const orgInitials = (name: string) => initials(name);
 
-const CAP_BON = {
+const CAP_BON: Partial<SaOrg> = {
   adminEmail: 's.ferchichi@capbon-energie.tn',
   taxId: '1532478/B/M/000', address: 'Rue Habib Bourguiba, Nabeul', city: 'Nabeul', phone: '+216 72 000 000', techs: 3, clients: 5, adminPending: false, commissioning: 1,
   history: [
@@ -64,10 +66,10 @@ const CAP_BON = {
   ai: 'off',
 };
 
-export const ORG_SEED = T.map(([id, name, type, status, createdAt, end, adminName, sites, users, prod30, gov, offline]) => {
+export const ORG_SEED: SaOrg[] = T.map(([id, name, type, status, createdAt, end, adminName, sites, users, prod30, gov, offline]): SaOrg => {
   const isCore = id === 'cap-bon-energie';
-  const trialDays = status === 'trial' || status === 'read-only' ? Math.max(15, daysBetween(createdAt, end)) : null;
-  const base = {
+  const trialDays = status === 'trial' || status === 'read-only' ? Math.max(15, daysBetween(createdAt, end!)) : null; // trial / read-only rows always have an end date
+  const base: SaOrg = {
     id, name, type, status, createdAt, adminName,
     adminEmail: `${slug(adminName).split('.').map((p, i, a) => (i === 0 ? p[0] : p)).join('.')}@exemple.tn`,
     adminPending: id === 'sahel-solaire-services',
@@ -94,18 +96,18 @@ for (const o of ORG_SEED) o.aiCalls = o.ai === 'on' ? 140 + ((o.sites * 37 + o.u
 // sites of the platform (dashboard « 214 sites surveillés ») – sum of org.sites
 defineSlice('saOrgs', ORG_SEED);
 
-export const CORE_STATUS = { trial: 'trial', active: 'active', 'read-only': 'read-only', suspended: 'suspended' };
+export const CORE_STATUS: Record<OrgStatus, OrgStatus> = { trial: 'trial', active: 'active', 'read-only': 'read-only', suspended: 'suspended' };
 
 /** days left of a trial (calendar days, Africa/Tunis); null if the org is not in trial */
-export function trialLeft(o) {
+export function trialLeft(o: Pick<SaOrg, 'status' | 'trialEndsAt'> | null | undefined): number | null {
   if (!o || o.status !== 'trial' || !o.trialEndsAt) return null;
   return Math.max(0, daysBetween(TODAY, o.trialEndsAt));
 }
 
-export function findOrg(orgs, id) { return orgs.find((o) => o.id === id) || null; }
+export function findOrg(orgs: SaOrg[], id: string) { return orgs.find((o) => o.id === id) || null; }
 
 /** the status change: always with a reason. to ∈ trial|active|read-only|suspended. */
-export function changeOrgStatus({ orgId, to, reason, days, informAdmin = true, actor = SA_ACTOR }) {
+export function changeOrgStatus({ orgId, to, reason, days, informAdmin = true, actor = SA_ACTOR }: ChangeOrgStatusInput): ChangeOrgStatusResult {
   const trimmed = String(reason || '').trim();
   if (trimmed.length < 10) return { ok: false, error: 'reason' };
   const org = findOrg(read('saOrgs'), orgId);
@@ -128,39 +130,39 @@ export function changeOrgStatus({ orgId, to, reason, days, informAdmin = true, a
   // keep the core session slice in step: it is what makes the other roles read-only / suspended
   update('orgs', (list) => list.map((o) => (o.id === orgId ? { ...o, status: CORE_STATUS[to], trialEndsAt } : o)));
   const kind = to === 'trial' && from === 'trial' ? 'extend' : to;
-  const entry = { id: `log-${(read('orgStatusLog') || []).length + 1}`, orgId, orgName: org.name, from, to, kind, reason: trimmed, days: to === 'trial' ? Number(days) || 0 : null, trialEndsAt, informAdmin, actor, at: NOW_ISO, ts: Date.now() };
+  const entry: OrgStatusLogEntry = { id: `log-${(read('orgStatusLog') || []).length + 1}`, orgId, orgName: org.name, from, to, kind, reason: trimmed, days: to === 'trial' ? Number(days) || 0 : null, trialEndsAt, informAdmin, actor, at: NOW_ISO, ts: Date.now() };
   update('orgStatusLog', (list) => [entry, ...list]);
   logAudit({ actor, role: 'super-admin', action: `Changement de statut : ${from} → ${to}`, target: org.name, detail: trimmed });
   return { ok: true, entry, trialEndsAt };
 }
 
-export function resendInvitation(orgId) {
+export function resendInvitation(orgId: string) {
   const org = findOrg(read('saOrgs'), orgId);
   if (!org) return null;
   logAudit({ actor: SA_ACTOR, role: 'super-admin', action: 'Invitation renvoyée', target: org.name, detail: org.adminEmail });
   return org;
 }
 
-export function updateOrgInfo(orgId, patch) {
+export function updateOrgInfo(orgId: string, patch: Partial<SaOrg>) {
   const org = findOrg(read('saOrgs'), orgId);
   update('saOrgs', (list) => list.map((o) => (o.id === orgId ? { ...o, ...patch } : o)));
   if (org) logAudit({ actor: SA_ACTOR, role: 'super-admin', action: 'Fiche organisation modifiée', target: org.name });
 }
 
-export function addOrgNote(orgId, text) {
+export function addOrgNote(orgId: string, text: string) {
   const note = { id: `n-${Date.now()}`, text: text.trim(), by: 'Yassine B. (STARK)', ts: NOW_ISO };
   update('saOrgs', (list) => list.map((o) => (o.id === orgId ? { ...o, notes: [...(o.notes || []), note] } : o)));
 }
 
-const slugId = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const slugId = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** create an organisation in trial (admin invited by e-mail). Returns the new org. */
-export function createOrg(f) {
+export function createOrg(f: CreateOrgForm) {
   const list = read('saOrgs');
   let id = slugId(f.name) || 'organisation';
   if (list.some((o) => o.id === id)) id = `${id}-${list.length + 1}`;
   const days = Number(f.trialDays) || 15;
-  const org = {
+  const org: SaOrg = {
     id, name: f.name.trim(), type: f.type, status: 'trial', createdAt: TODAY, adminName: `${f.adminFirst} ${f.adminLast}`.trim(),
     adminEmail: f.adminEmail.trim(), adminPending: true, trialEndsAt: addDays(TODAY, days), expiredAt: null, trialDays: days,
     sites: 0, users: 1, prod30: null, aiCalls: 0, gov: f.gov, city: f.city || f.gov, offline: 0, techs: 0, clients: 0,
@@ -174,24 +176,24 @@ export function createOrg(f) {
   return org;
 }
 
-export const fmtLogAt = (iso, lng = 'fr') => fmtDateTime(new Date(iso), lng);
+export const fmtLogAt = (iso: string, lng = 'fr') => fmtDateTime(new Date(iso), lng);
 export { NOW };
 
 // ───────────────────────── dashboard (platform-wide aggregates) ─────────────────────────
-export const PERIODS = {
+export const PERIODS: Record<number, SaPeriodFigure> = {
   7: { prod: 66874, delta: 3.1 },
   30: { prod: 286412, delta: 4.8 },
   90: { prod: 842960, delta: 6.2 },
 };
-export const DASH_COLLECT = { growatt: 'ok', pzemConnected: 631, pzemTotal: 642, calc: 'ok', last: '14:45' };
-export const DASH_ACTIVITY = [
+export const DASH_COLLECT: SaCollect = { growatt: 'ok', pzemConnected: 631, pzemTotal: 642, calc: 'ok', last: '14:45' };
+export const DASH_ACTIVITY: SaActivity[] = [
   { id: 'a1', kind: 'created', title: 'orgCreated', who: 'Tozeur Sun SARL', extra: { days: 15 }, when: { key: 'hoursAgo', n: 2 } },
   { id: 'a2', kind: 'extended', title: 'trialExtended', who: 'Sahel Solaire Services', extra: { days: 4 }, when: { key: 'hoursAgo', n: 3 } },
   { id: 'a5', kind: 'activated', title: 'orgActivated', who: 'Sfax Énergie Solaire', when: { key: 'yesterday', at: '16:20' } },
 ];
 
 // deterministic generators for the charts (kWh, all organisations)
-const bell = (h, peak, w) => Math.max(0, peak * Math.exp(-(((h - 12.6) / w) ** 2)));
+const bell = (h: number, peak: number, w: number) => Math.max(0, peak * Math.exp(-(((h - 12.6) / w) ** 2)));
 export function dayCurve() {
   const out = [];
   const nowIdx = 14 * 4 + 3; // 14:45
@@ -205,8 +207,8 @@ export function dayCurve() {
   }
   return out;
 }
-const wiggle = (i, a) => Math.sin(i * 1.7) * a + Math.cos(i * 0.6) * a * 0.6;
-export function seriesFor(period) {
+const wiggle = (i: number, a: number) => Math.sin(i * 1.7) * a + Math.cos(i * 0.6) * a * 0.6;
+export function seriesFor(period: SaChartPeriod) {
   if (period === 'jour') return { kind: 'day', rows: dayCurve() };
   if (period === 'semaine') {
     const labels = ['01/12', '02/12', '03/12', '04/12', '05/12', '06/12', '07/12'];

@@ -3,24 +3,41 @@
 //   • ONLY the Super Admin changes a status, and ALWAYS with a reason (10 characters minimum)
 //   • writes orgStatusLog + audit and syncs the core « orgs » slice (drives the read-only mode of the other roles)
 import { useEffect, useId, useState } from 'react';
+import type { ComponentProps } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/components/I18nProvider';
 import {Button, Modal, notify } from '@/components/ui';
+import type { DropMenu } from '@/components/ui';
 import { fmtDate } from '@/lib/format';
 import { useSlice } from '@/mocks/store';
 import { TODAY, addDays, changeOrgStatus, resendInvitation } from '@/mocks/sa';
 import { BASE, SaField } from './shared';
+import type { OrgStatus } from '@/types/core';
+import type { SaOrg } from '@/types/sa';
+
+/** Status actions the Super Admin can apply to an organisation. */
+export type OrgAction = 'extend' | 'activate' | 'readOnly' | 'suspend' | 'reactivate';
+/** Prefilled values of the status modal. */
+export type OrgActionDefaults = { days?: number | string; reason?: string };
+type OrgStatusFormValues = { days: number | string; reason: string; inform: boolean };
+type MenuItem = ComponentProps<typeof DropMenu>['items'][number];
 
 // action → target status
-export const ACTION_TO = { extend: 'trial', activate: 'active', readOnly: 'read-only', suspend: 'suspended', reactivate: 'active' };
+export const ACTION_TO: Record<OrgAction, OrgStatus> = { extend: 'trial', activate: 'active', readOnly: 'read-only', suspend: 'suspended', reactivate: 'active' };
 
-export function OrgStatusModal({ org, action, onClose, defaults }) {
+type OrgStatusModalProps = {
+  org: SaOrg;
+  action: OrgAction;
+  onClose: () => void;
+  defaults?: OrgActionDefaults;
+};
+export function OrgStatusModal({ org, action, onClose, defaults }: OrgStatusModalProps) {
   const { t } = useTranslation('sa');
   const { lng } = useLanguage();
   const formId = useId();
   const extend = action === 'extend';
-  const { register, handleSubmit, watch, trigger, formState: { errors } } = useForm({
+  const { register, handleSubmit, watch, trigger, formState: { errors } } = useForm<OrgStatusFormValues>({
     mode: 'onChange',
     defaultValues: { days: defaults?.days ?? 7, reason: defaults?.reason ?? '', inform: true },
   });
@@ -30,7 +47,7 @@ export function OrgStatusModal({ org, action, onClose, defaults }) {
   const base = org.trialEndsAt && org.trialEndsAt > TODAY ? org.trialEndsAt : TODAY;
   const newEnd = fmtDate(addDays(base, days), 'DD/MM/YYYY', lng);
 
-  const onSubmit = ({ days: d, reason, inform }) => {
+  const onSubmit = ({ days: d, reason, inform }: OrgStatusFormValues) => {
     const r = changeOrgStatus({ orgId: org.id, to: ACTION_TO[action], reason, days: d, informAdmin: inform });
     if (!r.ok) return;
     notify.success(t(`modal.done.${action}`, { name: org.name, date: r.trialEndsAt ? fmtDate(r.trialEndsAt, 'DD/MM/YYYY', lng) : '' }));
@@ -72,11 +89,11 @@ export function OrgStatusModal({ org, action, onClose, defaults }) {
 export function useOrgFlow() {
   const { t } = useTranslation('sa');
   const [orgs] = useSlice('saOrgs');
-  const [pending, setPending] = useState(null); // { orgId, action, defaults }
-  const open = (org, action, defaults) => setPending({ orgId: org.id, action, defaults });
+  const [pending, setPending] = useState<{ orgId: string; action: OrgAction; defaults?: OrgActionDefaults } | null>(null); // { orgId, action, defaults }
+  const open = (org: Pick<SaOrg, 'id'>, action: OrgAction, defaults?: OrgActionDefaults) => setPending({ orgId: org.id, action, defaults });
 
-  const items = (org, { withOpen = true } = {}) => {
-    const out = [];
+  const items = (org: SaOrg, { withOpen = true }: { withOpen?: boolean } = {}) => {
+    const out: MenuItem[] = [];
     if (withOpen) out.push({ label: t('orgMenu.open'), href: `${BASE}/organisations/${org.id}` });
     if (org.status === 'trial' || org.status === 'read-only') out.push({ label: t('orgMenu.extend'), onClick: () => open(org, 'extend'), write: true });
     if (org.status === 'read-only') out.push({ label: t('orgMenu.activate'), onClick: () => open(org, 'activate'), write: true });
@@ -89,6 +106,6 @@ export function useOrgFlow() {
   };
 
   const target = pending ? orgs.find((o) => o.id === pending.orgId) : null;
-  const modal = target ? <OrgStatusModal key={`${pending.orgId}-${pending.action}`} org={target} action={pending.action} defaults={pending.defaults} onClose={() => setPending(null)} /> : null;
+  const modal = pending && target ? <OrgStatusModal key={`${pending.orgId}-${pending.action}`} org={target} action={pending.action} defaults={pending.defaults} onClose={() => setPending(null)} /> : null;
   return { items, open, modal };
 }

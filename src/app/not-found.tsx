@@ -1,4 +1,5 @@
+import type { Metadata } from 'next';
 import NotFoundView from '@/components/NotFoundView';
 
-export const metadata = { title: 'Page introuvable' };
+export const metadata: Metadata = { title: 'Page introuvable' };
 export default function NotFound() { return <NotFoundView />; }

@@ -1,5 +1,8 @@
 'use client';
 import { useMemo, useState } from 'react';
+import type { ColumnDef } from '@tanstack/react-table';
+import type { BillEstimate } from '@/types/bills';
+import type { RoleId } from '@/types/roles';
 import { useTranslation } from 'react-i18next';
 import { DataTable, EmptyState, PageHeader } from '@/components/ui';
 import { useRoleCtx } from '@/lib/session';
@@ -13,7 +16,7 @@ import EstimateDrawer from './EstimateDrawer';
 
 // status badge colours copied from the design (provisional / validated / compared)
 const ST = { provisional: ['#fff4d6', '#5b4a12'], validated: ['#e9f8f2', '#11724f'], compared: ['#edf3ff', '#315493'] };
-const FILTERS = {
+const FILTERS: Record<string, (r: BillEstimate) => boolean> = {
   all: () => true,
   todo: (r) => r.status === 'provisional' && r.complete,
   missing: (r) => !r.complete,
@@ -25,7 +28,10 @@ const FILTERS = {
  * Perimeter: admin = organisation, exploitant = assigned sites, super-admin = whole platform (+ « Organisation » column).
  * Row → drawer (detail of the calculation, REPORT history, validate / reject with a reason). Drawer is deep-linkable: ?estimation=<id>.
  */
-export default function EstimatedBills({ role }) {
+/** an estimate with the REPORT used and its priced estimate (null when a measure is missing) */
+type EstRow = BillEstimate & { rep: number; est: ReturnType<typeof computeEstimate> };
+
+export default function EstimatedBills({ role }: { role: RoleId }) {
   const { t, i18n } = useTranslation('bills');
   const lng = i18n.language;
   const ctx = useRoleCtx();
@@ -34,7 +40,7 @@ export default function EstimatedBills({ role }) {
   const [selId, setSelId] = useQueryParam('estimation');
   const platform = false; // RGPD: the Super Admin has no access to invoices (route removed); kept false so nothing platform-wide is aggregated
 
-  const rows = useMemo(() => {
+  const rows = useMemo((): EstRow[] => {
     const ids = new Set((ctx?.perimeter || []).map((s) => s.id));
     return bills.estimates
       .filter((e) => platform || ids.has(e.siteId))
@@ -45,7 +51,7 @@ export default function EstimatedBills({ role }) {
   const sel = rows.find((r) => r.id === selId) || null;
 
   const columns = useMemo(() => {
-    const cols = [
+    const cols: ColumnDef<EstRow, unknown>[] = [
       { id: 'client', accessorKey: 'client', header: t('table.client'), enableSorting: false, cell: ({ row: { original: r } }) => <span className="font-bold text-ink">{r.client}</span> },
       { id: 'site', accessorKey: 'site', header: t('table.site'), enableSorting: false, cell: ({ row: { original: r } }) => <><span>{r.site}</span><div className="text-[12px] text-muted">{r.city}</div></> },
     ];

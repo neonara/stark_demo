@@ -10,7 +10,8 @@ import notify from '@/components/ui/notify';
 import { cx } from '@/components/ui/cx';
 
 /** « FR ▾ » language menu (fr · en · ar). The choice is remembered; Arabic switches the page to RTL. */
-export default function LangMenu({ role, tone = 'light', className = '' }) {
+type LangMenuProps = { role?: string; tone?: string; className?: string };
+export default function LangMenu({ role, tone = 'light', className = '' }: LangMenuProps) {
   const { t } = useTranslation();
   const { lng, setLanguage } = useLanguage();
   const cur = LANGS.find((l) => l.code === lng) || LANGS[0];

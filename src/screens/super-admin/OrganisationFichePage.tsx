@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/components/I18nProvider';
@@ -10,17 +11,22 @@ import { useSlice } from '@/mocks/store';
 import { addOrgNote, trialLeft, updateOrgInfo } from '@/mocks/sa';
 import { BASE, OrgStatus, TypeTag, SaField } from './shared';
 import { useOrgFlow } from './OrgFlow';
+import type { SaOrg } from '@/types/sa';
 
-const TONE_DOT = { brand: '#3f65ae', sun: '#f6c344', warn: '#d78a24', ok: '#168760', danger: '#c3454e' };
-const KIND_TONE = { create: 'brand', reminder: 'sun', extend: 'brand', trial: 'brand', active: 'ok', 'read-only': 'warn', suspended: 'danger' };
+type OrgInfoForm = Pick<SaOrg, 'taxId' | 'address' | 'contactName' | 'phone'>;
+/** One line of the merged history (org events + status changes). */
+type FicheHistoryRow = { id: string; ts: number; kind: string; text: string; by: string; tone?: string; reason?: string };
 
-function InfoModal({ org, onClose }) {
+const TONE_DOT: Record<string, string> = { brand: '#3f65ae', sun: '#f6c344', warn: '#d78a24', ok: '#168760', danger: '#c3454e' };
+const KIND_TONE: Record<string, string> = { create: 'brand', reminder: 'sun', extend: 'brand', trial: 'brand', active: 'ok', 'read-only': 'warn', suspended: 'danger' };
+
+function InfoModal({ org, onClose }: { org: SaOrg; onClose: () => void }) {
   const { t } = useTranslation('sa');
   const { t: tc } = useTranslation();
-  const { register, handleSubmit, formState: { errors } } = useForm({
+  const { register, handleSubmit, formState: { errors } } = useForm<OrgInfoForm>({
     defaultValues: { taxId: org.taxId || '', address: org.address || '', contactName: org.contactName || org.adminName, phone: org.phone || '' },
   });
-  const save = (f) => { updateOrgInfo(org.id, f); notify.success(t('fiche.infoSaved')); onClose(); };
+  const save = (f: OrgInfoForm) => { updateOrgInfo(org.id, f); notify.success(t('fiche.infoSaved')); onClose(); };
   return (
     <Modal open onClose={onClose} title={t('fiche.editInfo', { name: org.name })}
       footer={<><Button variant="secondary" onClick={onClose}>{t('modal.cancel')}</Button><Button type="submit" form="org-info-form" write>{tc('actions.save')}</Button></>}>
@@ -38,11 +44,11 @@ function InfoModal({ org, onClose }) {
   );
 }
 
-function NotesTab({ org }) {
+function NotesTab({ org }: { org: SaOrg }) {
   const { t } = useTranslation('sa');
   const { lng } = useLanguage();
   const { register, handleSubmit, reset, formState: { errors } } = useForm({ defaultValues: { text: '' } });
-  const add = ({ text }) => { addOrgNote(org.id, text); reset({ text: '' }); notify.success(t('fiche.noteAdded')); };
+  const add = ({ text }: { text: string }) => { addOrgNote(org.id, text); reset({ text: '' }); notify.success(t('fiche.noteAdded')); };
   const notes = [...(org.notes || [])].reverse();
   return (
     <div className="flex flex-wrap gap-6 items-start">
@@ -66,7 +72,7 @@ function NotesTab({ org }) {
   );
 }
 
-export default function OrganisationFichePage({ params }) {
+export default function OrganisationFichePage({ params }: { params?: Record<string, string> }) {
   const { t } = useTranslation('sa');
   const { lng } = useLanguage();
   const [orgs] = useSlice('saOrgs');
@@ -91,14 +97,14 @@ export default function OrganisationFichePage({ params }) {
   }
 
   const left = trialLeft(org);
-  const history = [
+  const history: FicheHistoryRow[] = [
     ...(org.history || []).map((h) => ({ id: h.id, ts: new Date(h.ts).getTime(), kind: h.key, text: t(`fiche.hist.${h.key}`, { days: h.days, n: h.n }), by: h.by === 'system' ? t('fiche.system') : h.by, tone: h.tone || KIND_TONE[h.key] })),
     ...logs.filter((l) => l.orgId === org.id).map((l) => {
       const key = l.from === 'suspended' && l.to === 'active' ? 'reactivate' : l.kind;
       return { id: l.id, ts: l.ts, kind: key, text: t(`fiche.hist.${key}`, { days: l.days }), by: 'Yassine B. (STARK)', reason: l.reason, tone: KIND_TONE[l.to === 'trial' ? 'extend' : l.to] };
     }),
   ].sort((a, b) => a.ts - b.ts);
-  const when = (ts) => fmtDate(new Date(ts), 'DD/MM/YYYY HH:mm', lng);
+  const when = (ts: number) => fmtDate(new Date(ts), 'DD/MM/YYYY HH:mm', lng);
 
   const elapsed = org.trialDays ? Math.min(100, Math.round(((org.trialDays - (left ?? 0)) / org.trialDays) * 100)) : 0;
   const hero = (
@@ -115,7 +121,7 @@ export default function OrganisationFichePage({ params }) {
       <div className="flex-[1_1_220px] flex items-center gap-4">
         {org.status === 'trial' ? (
           <>
-            <div role="img" aria-label={t('fiche.elapsedAria', { done: org.trialDays - left, total: org.trialDays })} className="w-[84px] h-[84px] rounded-full flex items-center justify-center flex-none"
+            <div role="img" aria-label={t('fiche.elapsedAria', { done: org.trialDays! - left!, total: org.trialDays })} className="w-[84px] h-[84px] rounded-full flex items-center justify-center flex-none"
               style={{ background: `conic-gradient(#d78a24 0% ${elapsed}%, #2b3d63 ${elapsed}% 100%)` }}>
               <div className="w-16 h-16 rounded-full bg-[#15264a] flex flex-col items-center justify-center leading-none"><span className="text-[22px] font-bold">{left}</span><span className="text-[10px] text-[#c8d3ea]">{t('dayUnit', { count: left })}</span></div>
             </div>
@@ -136,7 +142,7 @@ export default function OrganisationFichePage({ params }) {
     </section>
   );
 
-  const dl = (label, val) => (<><dt className="text-[12px] text-muted mt-3 first:mt-0">{label}</dt><dd className="m-0 text-[14px] font-medium">{val}</dd></>);
+  const dl = (label: string, val: ReactNode) => (<><dt className="text-[12px] text-muted mt-3 first:mt-0">{label}</dt><dd className="m-0 text-[14px] font-medium">{val}</dd></>);
   const lastThree = history.slice(-5);
 
   const overview = (
@@ -165,7 +171,7 @@ export default function OrganisationFichePage({ params }) {
         <ol className="list-none m-0 p-0 flex flex-col gap-4">
           {lastThree.map((h) => (
             <li key={h.id} className="flex gap-3">
-              <span className="w-2.5 h-2.5 rounded-full mt-[5px] flex-none" style={{ background: TONE_DOT[h.tone] || TONE_DOT.brand }} aria-hidden="true" />
+              <span className="w-2.5 h-2.5 rounded-full mt-[5px] flex-none" style={{ background: TONE_DOT[h.tone ?? 'brand'] || TONE_DOT.brand }} aria-hidden="true" />
               <div><div className="font-semibold">{h.text}</div><div className="text-[12px] text-muted">{when(h.ts)} · {h.by}</div></div>
             </li>
           ))}
@@ -191,7 +197,7 @@ export default function OrganisationFichePage({ params }) {
             <ol className="list-none m-0 p-0 flex flex-col gap-4">
               {[...history].reverse().map((h) => (
                 <li key={h.id} className="flex gap-3">
-                  <span className="w-2.5 h-2.5 rounded-full mt-[5px] flex-none" style={{ background: TONE_DOT[h.tone] || TONE_DOT.brand }} aria-hidden="true" />
+                  <span className="w-2.5 h-2.5 rounded-full mt-[5px] flex-none" style={{ background: TONE_DOT[h.tone ?? 'brand'] || TONE_DOT.brand }} aria-hidden="true" />
                   <div>
                     <div className="font-semibold">{h.text}</div>
                     <div className="text-[12px] text-muted">{when(h.ts)} · {h.by}</div>

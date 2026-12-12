@@ -1,7 +1,9 @@
 'use client';
+import type { ReactNode } from 'react';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { useTranslation } from 'react-i18next';
 import { downloadCsv } from '@/lib/csv';
+import type { CsvData } from '@/lib/csv';
 import { useRoleCtx } from '@/lib/session';
 import { logAudit } from '@/mocks/audit';
 import Icon from './Icon';
@@ -14,16 +16,29 @@ const FORMATS = {
   pdf: { badge: 'PDF', bg: '#c3454e', title: 'export.pdf', hint: 'export.pdfHint' },
 };
 
+type ExportFormat = keyof typeof FORMATS;
+type ExportMenuProps<R extends object> = {
+  filename?: string;
+  formats?: ExportFormat[];
+  getCsv?: () => CsvData<R>;
+  entity?: string;
+  excelHint?: string;
+  pdfHint?: string;
+  hideNote?: boolean;
+  className?: string;
+  label?: ReactNode;
+  size?: string;
+};
 /**
  * Export button + menu. CSV is generated and downloaded for real (« ; » separator, missing values
  * stay EMPTY); Excel and PDF show the « prepared by the server » toast. Every export is audited.
  *   <ExportMenu filename="sites" formats={['xlsx','csv']} getCsv={() => ({ columns, rows })} entity="Sites" />
  * `excelHint` / `pdfHint` override the sub-title under a format (design wording differs per page).
  */
-export default function ExportMenu({ filename = 'export', formats = ['xlsx', 'csv'], getCsv, entity = '', excelHint, pdfHint, hideNote = false, className = '', label, size }) {
+export default function ExportMenu<R extends object>({ filename = 'export', formats = ['xlsx', 'csv'], getCsv, entity = '', excelHint, pdfHint, hideNote = false, className = '', label, size }: ExportMenuProps<R>) {
   const { t } = useTranslation();
   const ctx = useRoleCtx();
-  const run = (fmt) => {
+  const run = (fmt: ExportFormat) => {
     const who = ctx?.user?.name || '—';
     logAudit({ actor: who, role: ctx?.role, action: `export ${fmt.toUpperCase()}`, target: entity || filename });
     if (fmt === 'csv') {

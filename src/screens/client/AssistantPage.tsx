@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import type { ClientChatMessage } from '@/types/client';
 import { Icon, Notice, HumanButton, notify } from '@/components/ui';
 import { update } from '@/mocks/store';
 import { askHuman, assistantAnswer } from '@/mocks/client';
@@ -17,18 +18,18 @@ export default function AssistantPage() {
   const { t: tc } = useTranslation('common');
   const { c, active, lng } = useClient();
   const [pending, setPending] = useState(false);
-  const timer = useRef(null);
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => clearTimeout(timer.current ?? undefined), []);
 
-  const money = (v) => fmtMoney(v, lng);
-  const fmtValues = (v = {}) => ({
+  const money = (v: number) => fmtMoney(v, lng);
+  const fmtValues = (v: { kwh?: number; other?: string; bill?: number } = {}) => ({
     kwh: v.kwh != null ? `${fmtDec(v.kwh, lng)} kWh` : undefined,
     other: v.other,
     bill: v.bill != null ? money(v.bill) : money(active.bill.net),
     produced: `${fmtDec(active.live.produced, lng)} kWh`,
     date: fmtDayDate(active.maintenance.next.date, lng),
   });
-  const body = (m) => (m.key
+  const body = (m: ClientChatMessage) => (m.key
     ? <Trans t={t} i18nKey={m.key} values={fmtValues(m.values)} components={{ b: <strong /> }} />
     : m.text);
   const messages = c.chat.map((m) => ({
@@ -36,7 +37,7 @@ export default function AssistantPage() {
     extra: m.link ? <Link href={`${HOME}/${m.link}`} className="block mt-2 text-[13px] font-bold">{t(`assistant.links.${m.link}`)} <span aria-hidden="true" className="rtl-flip inline-block">›</span></Link> : null,
   }));
 
-  const send = (text) => {
+  const send = (text: string) => {
     const id = `m${Date.now()}`;
     update('client', (s) => ({ ...s, chat: [...s.chat, { id, from: 'user', text }] }));
     setPending(true);

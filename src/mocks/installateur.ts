@@ -4,6 +4,10 @@ import { defineSlice, read, update } from './store';
 import { logAudit } from './audit';
 import { NOW_ISO } from '@/lib/clock';
 import './exploitant';
+import type { ActorCtx, MesRecord } from '@/types/exploitant';
+import type { Site } from '@/types/core';
+import type { ChecklistItem, CreateInstClientInput, CreateSiteForm, InstClient, MesCard, Plannable } from '@/types/installateur';
+import type { RoleId } from '@/types/roles';
 
 // access: active | invited · ai: uses | refused | none
 defineSlice('instClients', [
@@ -14,7 +18,7 @@ defineSlice('instClients', [
   { id: 'cl-hamdi', name: 'Kiosque Hamdi', type: 'pro', mail: 'hamdi.k@exemple.tn', tel: '+216 50 999 000', city: 'Soliman', sites: 1, access: 'invited', ai: 'none', created: '2026-11-28' },
 ]);
 
-export function createClient({ type, first, last, mail, tel, city, actor, role }) {
+export function createClient({ type, first, last, mail, tel, city, actor, role }: CreateInstClientInput) {
   const name = `${first} ${last}`.trim();
   let id = '';
   update('instClients', (list) => {
@@ -27,7 +31,7 @@ export function createClient({ type, first, last, mail, tel, city, actor, role }
 
 // ───────────────────────── Commissioning (MES) ─────────────────────────
 // 18 checklist items on a three-phase site, 14 on a single-phase one (tri-only items are skipped).
-export const CHECKLIST = [
+export const CHECKLIST: ChecklistItem[] = [
   { k: 'inverterDeclared', section: 'equipment' }, { k: 'inverterSerial', section: 'equipment' }, { k: 'panelsDeclared', section: 'equipment' },
   { k: 'meterL1', section: 'equipment' }, { k: 'meterL2', section: 'equipment', tri: true }, { k: 'meterL3', section: 'equipment', tri: true },
   { k: 'gatewayInstalled', section: 'link' }, { k: 'sourcesLinked', section: 'link' }, { k: 'firstMeasure', section: 'link' },
@@ -36,8 +40,8 @@ export const CHECKLIST = [
   { k: 'photoDcBoard', section: 'proof', tri: true }, { k: 'pvSigned', section: 'proof' },
   { k: 'clientLinked', section: 'client' }, { k: 'clientBriefed', section: 'client' },
 ];
-export const checklistFor = (phase) => CHECKLIST.filter((c) => phase === 'tri' || !c.tri);
-const doneFirst = (phase, n, skip = []) => checklistFor(phase).filter((c) => !skip.includes(c.k)).slice(0, n).map((c) => c.k);
+export const checklistFor = (phase: 'mono' | 'tri') => CHECKLIST.filter((c) => phase === 'tri' || !c.tri);
+const doneFirst = (phase: 'mono' | 'tri', n: number, skip: string[] = []) => checklistFor(phase).filter((c) => !skip.includes(c.k)).slice(0, n).map((c) => c.k);
 
 // status: planned | inProgress | toValidate | toFix
 defineSlice('mesBoard', [
@@ -50,37 +54,37 @@ defineSlice('mesBoard', [
 ]);
 
 /** sites that can be planned for a MES (design list) */
-export const PLANNABLE = [
+export const PLANNABLE: Plannable[] = [
   { id: 'kiosque-soliman', site: 'Kiosque Soliman', client: 'Kiosque Hamdi', kwc: 3, phase: 'mono' },
   { id: 'residence-kelibia', site: 'Résidence Kélibia', client: 'Syndic Kélibia', kwc: 8, phase: 'tri' },
   { id: 'dar-kelibia-ext', site: 'Dar Kélibia', client: 'Famille Toumi', kwc: 2, phase: 'mono', ext: true },
 ];
 
-export function planMes({ option, date, remarks, actor, role }) {
+export function planMes({ option, date, remarks, actor, role }: { option: string; date: string; remarks?: string; actor?: string; role?: RoleId }) {
   const p = PLANNABLE.find((x) => x.id === option);
   if (!p) return null;
-  const card = { id: `b-${Date.now()}`, site: p.ext ? `${p.site}` : p.site, ext: !!p.ext, client: p.client, kwc: p.kwc, phase: p.phase, status: 'planned', whenDate: date, done: [], note: '', remarks: remarks || '' };
+  const card: MesCard = { id: `b-${Date.now()}`, site: p.ext ? `${p.site}` : p.site, ext: !!p.ext, client: p.client, kwc: p.kwc, phase: p.phase, status: 'planned', whenDate: date, done: [], note: '', remarks: remarks || '' };
   update('mesBoard', (cards) => [...cards, card]);
   logAudit({ actor, role, action: 'MES planifiée', target: p.site, detail: date });
   return card;
 }
-export function startMes(id, { actor, role }) {
+export function startMes(id: string, { actor, role }: ActorCtx) {
   let site = '';
   update('mesBoard', (cards) => cards.map((c) => { if (c.id !== id) return c; site = c.site; return { ...c, status: 'inProgress', whenDate: NOW_ISO.slice(0, 10) }; }));
   logAudit({ actor, role, action: 'MES démarrée', target: site });
 }
-export function toggleMesItem(id, key) {
+export function toggleMesItem(id: string, key: string) {
   update('mesBoard', (cards) => cards.map((c) => (c.id !== id ? c : { ...c, done: c.done.includes(key) ? c.done.filter((k) => k !== key) : [...c.done, key] })));
 }
 /** the installer sends the finished checklist: the card moves to « À valider » and the exploitant receives it */
-export function sendMes(id, { actor, role }) {
+export function sendMes(id: string, { actor, role }: ActorCtx) {
   const card = read('mesBoard').find((c) => c.id === id);
   if (!card) return;
   update('mesBoard', (cards) => cards.map((c) => (c.id === id ? { ...c, status: 'toValidate', whenDate: NOW_ISO.slice(0, 10), note: '' } : c)));
   if (read('mesValidation')) {
     const items = checklistFor(card.phase);
-    const ok = (k) => card.done.includes(k);
-    const rec = {
+    const ok = (k: string) => card.done.includes(k);
+    const rec: MesRecord = {
       id: `mes-${card.id}`, siteId: card.siteId || null, site: card.site, ext: !!card.ext, kwc: card.kwc, phase: card.phase, installer: actor || 'Anis Bouzid', declaredAt: NOW_ISO, status: 'toValidate', comment: '',
       items: [
         { k: 'equipment', ok: ok('inverterDeclared') && ok('inverterSerial'), d: 'equipmentDone', p: {} },
@@ -100,17 +104,17 @@ export function sendMes(id, { actor, role }) {
 // ───────────────────────── Site creation ─────────────────────────
 defineSlice('siteEquipment', {}); // siteId → { inverter, meters[], gateway }
 
-export const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /**
  * Shared by admin · exploitant · installateur (same form). Adds the new site to the `sites` slice:
  *   installateur → installerId = him (the site lives in his perimeter) · exploitant → exploitantId = him (his perimeter) · admin → default exploitant.
  */
-export function createSite(v, { actor, role, userId, orgId }) {
+export function createSite(v: CreateSiteForm, { actor, role, userId, orgId }: { actor?: string; role?: RoleId; userId?: string; orgId?: string }) {
   const id = (() => { const base = slug(v.siteName) || 'nouveau-site'; const ids = (read('sites') || []).map((s) => s.id); let n = base; let i = 2; while (ids.includes(n)) n = `${base}-${i++}`; return n; })();
-  const site = {
+  const site: Site = {
     id, name: v.siteName, city: v.city, client: v.clientName, kwc: Number(v.kwc), phase: v.phase === 'tri' ? 'Triphasé' : 'Monophasé', status: 'commissioning',
-    prod: null, last: '—', quality: 'missing', orgId: orgId || 'cap-bon-energie', exploitantId: role === 'exploitant' ? userId : 'u-med', installerId: role === 'installateur' ? userId || 'u-anis' : null, technicienIds: [],
+    prod: null, last: '—', quality: 'missing', orgId: orgId || 'cap-bon-energie', exploitantId: role === 'exploitant' ? userId! : 'u-med', installerId: role === 'installateur' ? userId || 'u-anis' : null, technicienIds: [],
     address: v.address, createdAt: NOW_ISO, clientId: v.clientId || null,
   };
   update('sites', (list) => [...list, site]);

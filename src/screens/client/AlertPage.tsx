@@ -16,7 +16,7 @@ const STEPS = [1, 2, 3, 4];
 export default function AlertPage() {
   const { t } = useTranslation('client');
   const { c, active, lng } = useClient();
-  const { alert } = c;
+  const alert = c.alert!;
   const req = c.requests.find((r) => r.id === alert.id);
   const critical = alert.severity === 'critical';
   const [reporting, setReporting] = useState(false);

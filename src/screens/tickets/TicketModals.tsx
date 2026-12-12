@@ -3,6 +3,9 @@ import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Modal, Button, Field, notify } from '@/components/ui';
+import type { RoleId } from '@/types/roles';
+import type { Site } from '@/types/core';
+import type { Severity, Ticket } from '@/types/tickets';
 import { SEVERITIES } from './common';
 import { useTicketActions } from './actions';
 
@@ -10,13 +13,21 @@ import { useTicketActions } from './actions';
 const firstErrorFocus = { shouldFocusError: true };
 
 /** « + Signaler un problème » (admin / installateur) · « + Ouvrir un ticket » (exploitant) */
-export function CreateTicketModal({ open, onClose, sites, role, onCreated }) {
+type CreateTicketValues = { siteId: string; severity: Severity; title: string; description: string };
+type CreateTicketModalProps = {
+  open: boolean;
+  onClose: () => void;
+  sites: Pick<Site, 'id' | 'name'>[];
+  role: RoleId;
+  onCreated?: (tk: Ticket) => void;
+};
+export function CreateTicketModal({ open, onClose, sites, role, onCreated }: CreateTicketModalProps) {
   const { t } = useTranslation('tickets');
   const { t: tc } = useTranslation('common');
   const actions = useTicketActions();
-  const { register, handleSubmit, reset, formState: { errors } } = useForm({ defaultValues: { siteId: '', severity: 'minor', title: '', description: '' }, ...firstErrorFocus });
+  const { register, handleSubmit, reset, formState: { errors } } = useForm<CreateTicketValues>({ defaultValues: { siteId: '', severity: 'minor', title: '', description: '' }, ...firstErrorFocus });
   useEffect(() => { if (open) reset({ siteId: '', severity: 'minor', title: '', description: '' }); }, [open, reset]);
-  const submit = (v) => {
+  const submit = (v: CreateTicketValues) => {
     const tk = actions.create(v);
     notify.success(t('create.done', { ref: tk.ref }));
     onCreated?.(tk);
@@ -53,14 +64,20 @@ export function CreateTicketModal({ open, onClose, sites, role, onCreated }) {
 }
 
 /** close a ticket: a resolution note is mandatory */
-export function CloseTicketModal({ open, onClose, ticket, onClosed }) {
+type CloseTicketModalProps = {
+  open: boolean;
+  onClose: () => void;
+  ticket: Pick<Ticket, 'id' | 'ref' | 'severity'> | null;
+  onClosed?: () => void;
+};
+export function CloseTicketModal({ open, onClose, ticket, onClosed }: CloseTicketModalProps) {
   const { t } = useTranslation('tickets');
   const { t: tc } = useTranslation('common');
   const actions = useTicketActions();
-  const { register, handleSubmit, reset, formState: { errors } } = useForm({ defaultValues: { resolution: '' } });
+  const { register, handleSubmit, reset, formState: { errors } } = useForm<{ resolution: string }>({ defaultValues: { resolution: '' } });
   useEffect(() => { if (open) reset({ resolution: '' }); }, [open, reset]);
   if (!ticket) return null;
-  const submit = ({ resolution }) => {
+  const submit = ({ resolution }: { resolution: string }) => {
     actions.close(ticket.id, resolution);
     notify.success(t('close.done', { ref: ticket.ref }));
     onClosed?.();

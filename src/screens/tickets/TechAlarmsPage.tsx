@@ -5,16 +5,17 @@ import { Button, EmptyState, Modal, notify } from '@/components/ui';
 import { cx } from '@/components/ui/cx';
 import { useRoleCtx } from '@/lib/session';
 import { useSlice } from '@/mocks/store';
+import type { Severity, Ticket, TicketStatus } from '@/types/tickets';
 import TechHead from './TechHead';
 import { useTicketActions } from './actions';
 import { L, SEV_RANK, minutesSince, useAge, useScopedTickets } from './common';
 
-const SEV_STYLE = {
+const SEV_STYLE: Partial<Record<Severity, { bg: string; fg: string }>> = {
   critical: { bg: '#fff0f1', fg: '#c3454e' },
   major: { bg: '#fff5e6', fg: '#a8661a' },
   minor: { bg: '#fff7dc', fg: '#7a5a00' },
 };
-const ACTIVE = ['new', 'assigned', 'in_progress', 'waiting'];
+const ACTIVE: TicketStatus[] = ['new', 'assigned', 'in_progress', 'waiting'];
 
 /** Technician — « Alarmes et tickets » (phone, light glass) */
 export default function TechAlarmsPage() {
@@ -28,20 +29,20 @@ export default function TechAlarmsPage() {
   const [sites] = useSlice('sites');
   const [jobs] = useSlice('jobs');
   const [filter, setFilter] = useState('all');
-  const [openId, setOpenId] = useState(null);
+  const [openId, setOpenId] = useState<string | null>(null);
 
   // to handle: still active, not an info ticket, sorted by severity then by age (oldest first)
   const list = useMemo(() => tickets.filter((tk) => ACTIVE.includes(tk.status) && tk.severity !== 'info')
     .sort((a, b) => SEV_RANK[a.severity] - SEV_RANK[b.severity] || minutesSince(b.openedAt) - minutesSince(a.openedAt)), [tickets]);
-  const count = (s) => list.filter((tk) => tk.severity === s).length;
+  const count = (s: Severity) => list.filter((tk) => tk.severity === s).length;
   const shown = filter === 'all' ? list : list.filter((tk) => tk.severity === filter);
-  const siteName = (id) => sites.find((s) => s.id === id)?.name ?? '';
+  const siteName = (id: string) => sites.find((s) => s.id === id)?.name ?? '';
   // a new / assigned ticket of one of his sites is « affectée à vous » (sites assigned to the technician)
-  const stateLabel = (tk) => (tk.status === 'new' || tk.status === 'assigned' ? t('techStatus.mine') : t(`techStatus.${tk.status}`));
+  const stateLabel = (tk: Ticket) => (tk.status === 'new' || tk.status === 'assigned' ? t('techStatus.mine') : t(`techStatus.${tk.status}`));
   const current = tickets.find((tk) => tk.id === openId);
   const job = current ? jobs.find((j) => j.ticketId === current.id) : null;
 
-  const chips = [{ v: 'all', label: t('tech.all'), n: list.length }, ...['critical', 'major', 'minor'].map((s) => ({ v: s, label: t(`tech.sev.${s}`), n: count(s) }))];
+  const chips = [{ v: 'all', label: t('tech.all'), n: list.length }, ...(['critical', 'major', 'minor'] satisfies Severity[]).map((s) => ({ v: s, label: t(`tech.sev.${s}`), n: count(s) }))];
 
   return (
     <>
@@ -59,7 +60,7 @@ export default function TechAlarmsPage() {
       <div className="p-4 flex flex-col gap-2.5">
         <div className="text-[12px] text-muted">{t('tech.sorted')}</div>
         {shown.length ? shown.map((tk) => {
-          const st = SEV_STYLE[tk.severity];
+          const st = SEV_STYLE[tk.severity]!;
           return (
             <a key={tk.id} href="#" onClick={(e) => { e.preventDefault(); setOpenId(tk.id); }}
               className="glass !rounded-[18px] p-3.5 flex gap-3 items-start text-start !text-ink no-underline w-full min-h-touch cursor-pointer">

@@ -1,11 +1,13 @@
 'use client';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { LogoMark } from '@/components/shell/Brand';
 import { useRoleCtx } from '@/lib/session';
 
 /** Technician hero header (logo · organisation picker · avatar) — « tech-head » of the design */
-export default function TechHead({ children, className = '' }) {
+type TechHeadProps = { children?: ReactNode; className?: string };
+export default function TechHead({ children, className = '' }: TechHeadProps) {
   const { t } = useTranslation('tickets');
   const ctx = useRoleCtx();
   return (

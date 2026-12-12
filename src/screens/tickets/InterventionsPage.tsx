@@ -7,34 +7,43 @@ import { useRoleCtx } from '@/lib/session';
 import { update, useSlice } from '@/mocks/store';
 import { logAudit } from '@/mocks/audit';
 import { ASSIGNABLE, nameOf } from '@/mocks/tickets';
+import type { RoleId } from '@/types/roles';
+import type { Intervention, InterventionStatus } from '@/types/tickets';
+import type { ColumnDef } from '@tanstack/react-table';
+import type { TFunction } from 'i18next';
 import { ChipTabs, FLAT_TABLE } from './parts';
+import type { ChipTab } from './parts';
 import { L, fmtDM, useLng, useScopedInterventions } from './common';
 
 const TODAY = '2026-12-07';
-const STATUS_TONE = { enroute: 'info', planned: 'violet', toPlan: 'warn', done: 'ok' };
-const dateLabel = (iso, lng, t) => (iso === TODAY ? t('today') : fmtDM(iso, lng));
+const STATUS_TONE: Record<InterventionStatus, string> = { enroute: 'info', planned: 'violet', toPlan: 'warn', done: 'ok' };
+const dateLabel = (iso: string, lng: string, t: TFunction) => (iso === TODAY ? t('today') : fmtDM(iso, lng));
 
-function IntStatus({ status }) {
+function IntStatus({ status }: { status: InterventionStatus }) {
   const { t } = useTranslation('tickets');
   return <Badge tone={STATUS_TONE[status]} dot className="font-bold">{t(`intStatus.${status}`)}</Badge>;
 }
 
+type IntTab = 'upcoming' | 'ongoing' | 'done';
+type IntRow = Intervention & { siteName: string; motifText: string; techText: string; sortKey: string };
+
 /** Interventions — admin client (read) and exploitant (plans and follows the team) */
-export default function InterventionsPage({ role }) {
+type InterventionsPageProps = { role: RoleId };
+export default function InterventionsPage({ role }: InterventionsPageProps) {
   const { t } = useTranslation('tickets');
   const { t: tc } = useTranslation('common');
   const lng = useLng();
   const ctx = useRoleCtx();
   const list = useScopedInterventions();
   const [sites] = useSlice('sites');
-  const [tab, setTab] = useState('upcoming');
-  const [selId, setSelId] = useState(null);
+  const [tab, setTab] = useState<IntTab>('upcoming');
+  const [selId, setSelId] = useState<string | null>(null);
   const [photos, setPhotos] = useState(false);
-  const [planning, setPlanning] = useState(null);
+  const [planning, setPlanning] = useState<IntRow | null>(null);
 
-  const siteName = (id) => sites.find((s) => s.id === id)?.name ?? '';
-  const techName = (x) => x.techName || nameOf(x.tech) || null;
-  const rows = useMemo(() => list.map((x) => ({ ...x, siteName: siteName(x.siteId), motifText: L(t, x.motif), techText: x.techName || nameOf(x.tech) || t('unassigned'), sortKey: `${x.date} ${x.from || '99:99'}` })),
+  const siteName = (id: string) => sites.find((s) => s.id === id)?.name ?? '';
+  const techName = (x: Intervention) => x.techName || (x.tech ? nameOf(x.tech) : null) || null;
+  const rows = useMemo(() => list.map((x): IntRow => ({ ...x, siteName: siteName(x.siteId), motifText: L(t, x.motif), techText: x.techName || (x.tech ? nameOf(x.tech) : null) || t('unassigned'), sortKey: `${x.date} ${x.from || '99:99'}` })),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [list, sites, t]);
   const groups = {
@@ -42,7 +51,7 @@ export default function InterventionsPage({ role }) {
     ongoing: rows.filter((r) => r.status === 'enroute'),
     done: rows.filter((r) => r.status === 'done'),
   };
-  const tabs = [
+  const tabs: ChipTab<IntTab>[] = [
     { value: 'upcoming', label: t('intTab.upcoming'), count: groups.upcoming.length },
     { value: 'ongoing', label: t('intTab.ongoing'), count: groups.ongoing.length },
     { value: 'done', label: t('intTab.done'), count: groups.done.length },
@@ -51,7 +60,7 @@ export default function InterventionsPage({ role }) {
   const lastReport = groups.done.slice().sort((a, b) => (a.date === b.date ? (a.ref < b.ref ? 1 : -1) : a.date < b.date ? 1 : -1))[0] || null;
   const sel = rows.find((r) => r.id === selId) || lastReport;
 
-  const columns = useMemo(() => [
+  const columns = useMemo((): ColumnDef<IntRow, unknown>[] => [
     { id: 'date', header: t('col.date'), accessorFn: (r) => r.sortKey, cell: ({ row: { original: r } }) => (
       <><strong>{dateLabel(r.date, lng, t)}</strong><br /><span className="text-[12px] text-muted">{r.from ? `${r.from} – ${r.to}` : t('toConfirm')}</span></>) },
     { id: 'site', header: t('col.site'), accessorFn: (r) => r.siteName },
@@ -60,13 +69,13 @@ export default function InterventionsPage({ role }) {
     { id: 'status', header: t('col.status'), accessorFn: (r) => r.status, cell: ({ row }) => <IntStatus status={row.original.status} /> },
   ], [t, lng]);
 
-  const rowActions = useCallback((r) => [
+  const rowActions = useCallback((r: IntRow) => [
     { label: r.status === 'planned' ? t('plan.replan') : t('plan.plan'), write: true, disabled: r.status === 'done' || r.status === 'enroute', onClick: () => setPlanning(r) },
     { label: t('plan.seeReport'), onClick: () => setSelId(r.id) },
   ], [t]);
-  const rowName = useCallback((r) => r.ref, []);
+  const rowName = useCallback((r: IntRow) => r.ref, []);
 
-  const downloadPdf = (r) => {
+  const downloadPdf = (r: IntRow) => {
     logAudit({ actor: ctx.user?.name, role: ctx.role, action: 'export PDF', target: r.ref });
     notify.info(tc('export.serverPrepared', { format: 'PDF' }));
   };
@@ -131,15 +140,17 @@ export default function InterventionsPage({ role }) {
 }
 
 /** exploitant plans / re-plans an intervention */
-function PlanModal({ intervention: it, onClose }) {
+type PlanValues = { date: string; from: string; to: string; tech: string };
+type PlanModalProps = { intervention: (Intervention & { siteName: string }) | null; onClose: () => void };
+function PlanModal({ intervention: it, onClose }: PlanModalProps) {
   const { t } = useTranslation('tickets');
   const { t: tc } = useTranslation('common');
   const ctx = useRoleCtx();
-  const { register, handleSubmit, getValues, formState: { errors } } = useForm({
+  const { register, handleSubmit, getValues, formState: { errors } } = useForm<PlanValues>({
     values: it ? { date: it.date, from: it.from || '09:00', to: it.to || '11:00', tech: it.tech || ASSIGNABLE[0].id } : undefined,
   });
   if (!it) return <Modal open={false} onClose={onClose} title="" />;
-  const submit = (v) => {
+  const submit = (v: PlanValues) => {
     update('interventions', (list) => list.map((x) => (x.id === it.id ? { ...x, date: v.date, from: v.from, to: v.to, tech: v.tech, techName: null, status: 'planned' } : x)));
     logAudit({ actor: ctx.user?.name, role: ctx.role, action: 'Intervention planifiée', target: it.ref, detail: `${v.date} ${v.from}–${v.to}` });
     notify.success(t('plan.done', { ref: it.ref }));

@@ -1,1 +1,1 @@
-export const cx = (...a) => a.flat().filter(Boolean).join(' ');
+export const cx = (...a: unknown[]): string => a.flat().filter(Boolean).join(' ');

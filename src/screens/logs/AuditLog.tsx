@@ -5,10 +5,48 @@ import { Button, Card, DataTable, EmptyState, ExportMenu, FilterSelect, Icon, Se
 import { useRoleCtx } from '@/lib/session';
 import { AUDIT_ADMIN, AUDIT_SA, fmtLocal, inPeriod, useLiveAudit } from '@/mocks/logs';
 import { PageHead, Pill } from './parts';
+import type { TFunction } from 'i18next';
+import type { RoleId } from '@/types/roles';
+import type { AdminAuditDetail, AuditChange, SaAuditEntry } from '@/types/logs';
+import type { ColumnDef } from '@tanstack/react-table';
+import type { CsvData } from '@/lib/csv';
+
+/**
+ * A normalised audit-table row. Super Admin rows fill author / org / cat / action / obj / reason / ip / src,
+ * admin rows fill user / type / objKind / objText / detail; both share id, ts, sortKey, live and detailText.
+ */
+type AuditRow = {
+  id: string;
+  ts: string;
+  sortKey: string;
+  live: boolean;
+  detailText?: string;
+  // Super Admin
+  author?: string;
+  authorSub?: string;
+  org?: string | null;
+  cat?: string;
+  catLabel?: string;
+  action?: string;
+  actionText?: string;
+  obj?: string;
+  reason?: string | null;
+  reasonText?: string | null;
+  ip?: string | null;
+  src?: SaAuditEntry | null;
+  tone?: string;
+  // admin
+  user?: string;
+  type?: string;
+  typeLabel?: string;
+  objKind?: string;
+  objText?: string;
+  detail?: AdminAuditDetail | null;
+};
 
 const ALL = 'all';
 const SA_CAT_TONE = 'info';
-const TYPE_TONE = { modification: 'info', affectation: 'violet', invitation: 'ok', validation: 'ok', parametre: 'yellow', statut: 'warn', creation: 'info', automatique: 'muted', export: 'info', autre: 'muted' };
+const TYPE_TONE: Record<string, string> = { modification: 'info', affectation: 'violet', invitation: 'ok', validation: 'ok', parametre: 'yellow', statut: 'warn', creation: 'info', automatique: 'muted', export: 'info', autre: 'muted' };
 const B = { b: <strong /> };
 
 /**
@@ -16,7 +54,7 @@ const B = { b: <strong /> };
  * and « admin » (his organisation: user, action type, object, detail).
  * Besides the design rows, every entry written by logAudit() (exports, invitations, AI settings…) shows up on top.
  */
-export default function AuditLog({ role }) {
+export default function AuditLog({ role }: { role: RoleId }) {
   const { t } = useTranslation('logs');
   const { t: tc } = useTranslation();
   const sa = role === 'super-admin';
@@ -30,11 +68,11 @@ export default function AuditLog({ role }) {
   const [f2, setF2] = useState(ALL); // SA: author · admin: action type
   const [f3, setF3] = useState(ALL); // SA: category · admin: object
   const [f4, setF4] = useState(ALL); // SA: action
-  const [sel, setSel] = useState(sa ? 'sa-1' : null);
+  const [sel, setSel] = useState<string | null>(sa ? 'sa-1' : null);
 
   /* ───────── normalised rows ───────── */
-  const roleName = (r) => (r === 'super-admin' ? tc('roles.superAdmin') : r ? tc(`roles.${r}`) : '');
-  const saRows = useMemo(() => {
+  const roleName = (r: RoleId | null | undefined) => (r === 'super-admin' ? tc('roles.superAdmin') : r ? tc(`roles.${r}`) : '');
+  const saRows = useMemo((): AuditRow[] => {
     if (!sa) return [];
     const design = AUDIT_SA.map((r) => ({
       id: r.id, ts: r.ts, sortKey: r.ts, live: false,
@@ -51,23 +89,23 @@ export default function AuditLog({ role }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sa, live, t, tc, orgName]);
 
-  const detailNode = (d) => {
+  const detailNode = (d: AdminAuditDetail) => {
     if (d.k === 'change') {
-      const tok = (v) => (typeof v === 'string' && v.startsWith('@') ? t(`audit.det.${v.slice(1)}`) : v);
+      const tok = (v: string) => (typeof v === 'string' && v.startsWith('@') ? t(`audit.det.${v.slice(1)}`) : v);
       return <>{t(`audit.det.${d.label === 'power' ? 'power' : d.label === 'technician' ? 'technician' : d.label === 'installers' ? 'installers' : 'trialEnd'}`)} <s className="text-[#9aa5ba]">{tok(d.from)}</s> <span className="rtl-flip inline-block" aria-hidden="true">→</span> <strong>{tok(d.to)}</strong></>;
     }
     return t(`audit.det.${d.key}`, { email: d.email, role: d.roleKey ? tc(`roles.${d.roleKey}`) : '' });
   };
-  const detailPlain = (d) => {
+  const detailPlain = (d: AdminAuditDetail) => {
     if (d.k === 'change') {
-      const tok = (v) => (typeof v === 'string' && v.startsWith('@') ? t(`audit.det.${v.slice(1)}`) : v);
+      const tok = (v: string) => (typeof v === 'string' && v.startsWith('@') ? t(`audit.det.${v.slice(1)}`) : v);
       return `${t(`audit.det.${d.label === 'power' ? 'power' : d.label === 'technician' ? 'technician' : d.label === 'installers' ? 'installers' : 'trialEnd'}`)} ${tok(d.from)} → ${tok(d.to)}`;
     }
     return t(`audit.det.${d.key}`, { email: d.email, role: d.roleKey ? tc(`roles.${d.roleKey}`) : '' });
   };
-  const adminRows = useMemo(() => {
+  const adminRows = useMemo((): AuditRow[] => {
     if (sa) return [];
-    const objText = (kind, name) => { const k = t(`audit.obj.${kind}`); return name ? (kind === 'ticket' ? `${k} ${name}` : `${k} · ${name}`) : k; };
+    const objText = (kind: string, name: string | null) => { const k = t(`audit.obj.${kind}`); return name ? (kind === 'ticket' ? `${k} ${name}` : `${k} · ${name}`) : k; };
     const design = AUDIT_ADMIN.map((r) => ({
       id: r.id, ts: r.ts, sortKey: r.ts, live: false, user: r.user === '@stark' ? 'STARK' : r.user === '@system' ? t('common.system') : r.user,
       type: r.type, typeLabel: t(`audit.type.${r.type}`), objKind: r.objKind, objText: objText(r.objKind, r.objName), detail: r.detail, detailText: detailPlain(r.detail),
@@ -93,13 +131,13 @@ export default function AuditLog({ role }) {
   const reset = () => { setQ(''); setF1(ALL); setF2(ALL); setF3(ALL); setF4(ALL); };
 
   /* ───────── columns ───────── */
-  const selectBtn = (r) => (
+  const selectBtn = (r: AuditRow) => (
     <button type="button" onClick={() => setSel(r.id)} aria-pressed={sel === r.id} className="bg-transparent border-0 p-0 text-inherit cursor-pointer text-start">
       {fmtLocal(r.ts)}{r.live ? <> <Pill tone="ok" compact>{t('audit.live')}</Pill></> : null}
     </button>
   );
-  const columns = useMemo(() => {
-    const at = { id: 'at', header: t('audit.col.at'), accessorFn: (r) => r.sortKey, cell: ({ row }) => (sa ? selectBtn(row.original) : <>{fmtLocal(row.original.ts)}{row.original.live ? <> <Pill tone="ok" compact>{t('audit.live')}</Pill></> : null}</>) };
+  const columns = useMemo((): ColumnDef<AuditRow, unknown>[] => {
+    const at: ColumnDef<AuditRow, unknown> = { id: 'at', header: t('audit.col.at'), accessorFn: (r) => r.sortKey, cell: ({ row }) => (sa ? selectBtn(row.original) : <>{fmtLocal(row.original.ts)}{row.original.live ? <> <Pill tone="ok" compact>{t('audit.live')}</Pill></> : null}</>) };
     if (sa) {
       return [at,
         { id: 'author', header: t('audit.col.author'), accessorFn: (r) => r.author, cell: ({ row }) => <><strong>{row.original.author}</strong>{row.original.authorSub ? <><br /><span className="text-muted-design text-[12px]">{row.original.authorSub}</span></> : null}</> },
@@ -113,14 +151,14 @@ export default function AuditLog({ role }) {
     }
     return [at,
       { id: 'user', header: t('audit.col.user'), accessorFn: (r) => r.user },
-      { id: 'type', header: t('audit.col.action'), accessorFn: (r) => r.typeLabel, cell: ({ row }) => <Pill tone={TYPE_TONE[row.original.type] || 'muted'}>{row.original.typeLabel}</Pill> },
+      { id: 'type', header: t('audit.col.action'), accessorFn: (r) => r.typeLabel, cell: ({ row }) => <Pill tone={TYPE_TONE[row.original.type!] || 'muted'}>{row.original.typeLabel}</Pill> },
       { id: 'obj', header: t('audit.col.object'), accessorFn: (r) => r.objText },
       { id: 'detail', header: t('audit.col.detail'), accessorFn: (r) => r.detailText, cell: ({ row }) => (row.original.detail ? detailNode(row.original.detail) : row.original.detailText || '—') },
     ];
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [t, tc, sa, sel]);
 
-  const getCsv = () => (sa
+  const getCsv = (): CsvData<AuditRow> => (sa
     ? { columns: [
       { label: t('audit.col.at'), value: (r) => fmtLocal(r.ts) }, { label: t('audit.col.author'), value: (r) => r.author }, { label: t('audit.col.org'), value: (r) => r.org },
       { label: t('audit.col.category'), value: (r) => r.catLabel }, { label: t('audit.col.action'), value: (r) => r.actionText }, { label: t('audit.col.object'), value: (r) => r.obj },
@@ -132,11 +170,11 @@ export default function AuditLog({ role }) {
     ], rows: filtered });
 
   /* ───────── filters ───────── */
-  const uniq = (arr) => [...new Set(arr.filter(Boolean))];
+  const uniq = (arr: (string | null | undefined)[]): string[] => [...new Set(arr.filter((x): x is string => Boolean(x)))];
   const allOpt = { value: ALL, label: t('common.allValue') };
   const periodOpts = (sa ? ['d7', 'd30', 'd90', 'y1'] : ['d7', 'd30', 'd90', 'y1']).map((p) => ({ value: p, label: sa ? t(`common.period.${p}`) : t(`common.last.${p}`) }));
   const periodLabel = periodOpts.find((o) => o.value === period)?.label;
-  const pickPeriod = (v) => { setPeriod(v); setTouched(true); };
+  const pickPeriod = (v: string) => { setPeriod(v); setTouched(true); };
 
   const filters = sa ? (
     <>
@@ -144,14 +182,14 @@ export default function AuditLog({ role }) {
       <FilterSelect label={t('audit.filter.org')} value={f1} onChange={setF1} allValue={ALL} options={[allOpt, ...uniq(rows.map((r) => r.org)).map((o) => ({ value: o, label: o }))]} />
       <FilterSelect label={t('audit.filter.author')} value={f2} onChange={setF2} allValue={ALL} options={[allOpt, ...uniq(rows.map((r) => r.author)).map((o) => ({ value: o, label: o }))]} />
       <FilterSelect label={t('audit.filter.category')} value={f3} onChange={setF3} allValue={ALL} options={[allOpt, ...uniq(rows.map((r) => r.cat)).map((o) => ({ value: o, label: t(`audit.cat.${o}`) }))]} />
-      <FilterSelect label={t('audit.filter.action')} value={f4} onChange={setF4} allValue={ALL} options={[allOpt, ...uniq(rows.map((r) => r.action)).map((o) => ({ value: o, label: rows.find((r) => r.action === o).actionText }))]} />
+      <FilterSelect label={t('audit.filter.action')} value={f4} onChange={setF4} allValue={ALL} options={[allOpt, ...uniq(rows.map((r) => r.action)).map((o) => ({ value: o, label: rows.find((r) => r.action === o)!.actionText }))]} />
     </>
   ) : (
     <>
       <FilterSelect label={t('audit.filter.user')} value={f1} onChange={setF1} allValue={ALL} options={[allOpt, ...uniq(rows.map((r) => r.user)).map((o) => ({ value: o, label: o }))]} />
       <FilterSelect label={t('audit.filter.type')} value={f2} onChange={setF2} allValue={ALL} options={[allOpt, ...uniq(rows.map((r) => r.type)).map((o) => ({ value: o, label: t(`audit.type.${o}`) }))]} />
       <FilterSelect label={t('audit.filter.object')} value={f3} onChange={setF3} allValue={ALL} options={[allOpt, ...uniq(rows.map((r) => r.objKind)).map((o) => ({ value: o, label: t(`audit.obj.${o}`, { defaultValue: t('audit.cat.other') }) }))]} />
-      <FilterSelect label={periodLabel} value={period} allValue={period} onChange={pickPeriod} options={periodOpts} />
+      <FilterSelect label={periodLabel!} value={period} allValue={period} onChange={pickPeriod} options={periodOpts} />
     </>
   );
 
@@ -187,7 +225,7 @@ export default function AuditLog({ role }) {
 }
 
 /** « Détail de l’action » panel (Super Admin): sentence, before/after, reason, source, request id, IP */
-function DetailPanel({ row, t }) {
+function DetailPanel({ row, t }: { row: AuditRow | null; t: TFunction<'logs'>; tc?: TFunction }) {
   const head = (
     <div className="flex flex-wrap justify-between items-center gap-2.5 mb-3">
       <h2 className="m-0 text-[17px] font-bold">{t('audit.detail.title')}</h2>
@@ -196,7 +234,7 @@ function DetailPanel({ row, t }) {
   );
   if (!row) return <Card className="!p-[22px]">{head}<p className="m-0 text-[13px] text-muted">{t('audit.detail.pick')}</p></Card>;
   const src = row.src;
-  const line = (x) => (x.k === 'endTrial' ? t('audit.detail.endTrial', { date: x.date }) : t(`audit.detail.${x.k}`));
+  const line = (x: AuditChange) => (x.k === 'endTrial' ? t('audit.detail.endTrial', { date: x.date }) : t(`audit.detail.${x.k}`));
   const sentenceKey = src ? src.sentence : 'generic';
   const sentence = (
     <Trans t={t} i18nKey={`audit.detail.${sentenceKey}`} values={{ author: row.author, org: row.org, obj: row.obj, action: row.actionText }} components={B} />
@@ -209,7 +247,7 @@ function DetailPanel({ row, t }) {
       {src?.before ? (
         <div className="grid grid-cols-2 gap-2.5 text-[13px]">
           <div className="bg-danger-soft rounded-chip p-2.5"><div className="text-[11px] font-bold text-[#b23a43]">{t('audit.detail.before')}</div>{src.before.map((x, i) => <div key={i}>{line(x)}</div>)}</div>
-          <div className="bg-ok-soft rounded-chip p-2.5"><div className="text-[11px] font-bold text-[#11684a]">{t('audit.detail.after')}</div>{src.after.map((x, i) => <div key={i}>{line(x)}</div>)}</div>
+          <div className="bg-ok-soft rounded-chip p-2.5"><div className="text-[11px] font-bold text-[#11684a]">{t('audit.detail.after')}</div>{src.after!.map((x, i) => <div key={i}>{line(x)}</div>)}</div>
         </div>
       ) : null}
       <dl className="mt-3 mb-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-[12px]">

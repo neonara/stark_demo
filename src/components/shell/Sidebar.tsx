@@ -16,7 +16,7 @@ export default function Sidebar() {
   const pathname = usePathname();
   const [prefs] = useSlice('prefs');
   const cfg = ROLES[ctx.role];
-  const items = [...cfg.menu, ...(prefs.expert ? cfg.expertMenu || [] : [])];
+  const items = [...cfg.menu!, ...(prefs.expert ? cfg.expertMenu || [] : [])];
   const cur = activeItem(ctx.role, pathname);
   return (
     <nav aria-label={t('nav.mainMenu')} className="glass-nav flex-[1_1_240px] max-w-full box-border flex flex-col sm:min-w-[240px] sm:max-w-[260px]">

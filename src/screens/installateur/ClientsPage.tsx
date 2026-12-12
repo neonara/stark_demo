@@ -1,7 +1,11 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import type { ColumnDef } from '@tanstack/react-table';
 import { useForm } from 'react-hook-form';
+import type { FieldErrors } from 'react-hook-form';
+import type { InstClient, InstClientType } from '@/types/installateur';
+import type { Site } from '@/types/core';
 import { useTranslation } from 'react-i18next';
 import { Button, DataTable, Drawer, Field, Modal, SearchInput, Badge, notify } from '@/components/ui';
 import { Title } from '../_shared/opsui';
@@ -15,10 +19,13 @@ import { logAudit } from '@/mocks/audit';
 import { fmtDate } from '@/lib/format';
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
-const DEMO = { type: 'person', first: 'Mounir', last: 'Khelifi', mail: 'm.khelifi@exemple', tel: '+216 98 000 000', city: 'Nabeul', createSite: true };
-const EMPTY = { type: 'person', first: '', last: '', mail: '', tel: '', city: '', createSite: true };
+const DEMO: CreateAccessForm = { type: 'person', first: 'Mounir', last: 'Khelifi', mail: 'm.khelifi@exemple', tel: '+216 98 000 000', city: 'Nabeul', createSite: true };
+const EMPTY: CreateAccessForm = { type: 'person', first: '', last: '', mail: '', tel: '', city: '', createSite: true };
 
-export function CreateAccessDrawer({ open, onClose, demo }) {
+/** values of the « Créer un accès client » form */
+type CreateAccessForm = { type: InstClientType; first: string; last: string; mail: string; tel: string; city: string; createSite: boolean };
+type CreateAccessDrawerProps = { open: boolean; onClose: () => void; demo?: boolean };
+export function CreateAccessDrawer({ open, onClose, demo }: CreateAccessDrawerProps) {
   const { t } = useTranslation('installateur');
   const { t: tc } = useTranslation('common');
   const ctx = useRoleCtx();
@@ -30,13 +37,13 @@ export function CreateAccessDrawer({ open, onClose, demo }) {
     reset(demo ? DEMO : EMPTY);
     if (demo) setTimeout(() => trigger('mail'), 0); // the design opens with its invalid e-mail error
   }, [open, demo, reset, trigger]);
-  const onSubmit = (v) => {
+  const onSubmit = (v: CreateAccessForm) => {
     const c = createClient({ ...v, actor: ctx.user.name, role: ctx.role });
     notify.success(t('create.done', { name: c.name, email: v.mail }));
     onClose();
     if (v.createSite) router.push(`${hrefFor('installateur', 'sites/nouveau')}?client=${c.id}`);
   };
-  const onInvalid = (errs) => { const first = ['first', 'last', 'mail', 'tel'].find((k) => errs[k]); if (first) setFocus(first); };
+  const onInvalid = (errs: FieldErrors<CreateAccessForm>) => { const first = (['first', 'last', 'mail', 'tel'] satisfies (keyof CreateAccessForm)[]).find((k) => errs[k]); if (first) setFocus(first); };
   return (
     <Drawer open={open} onClose={onClose} title={t('create.title')} width={500}
       footer={<div className="flex justify-end gap-2.5"><Button variant="secondary" onClick={onClose}>{tc('actions.cancel')}</Button><Button write type="submit" form="create-access-form">{t('create.submit')}</Button></div>}>
@@ -77,7 +84,8 @@ export function CreateAccessDrawer({ open, onClose, demo }) {
   );
 }
 
-function ClientModal({ client, onClose, sites }) {
+type ClientModalProps = { client: InstClient | null; onClose: () => void; sites: Site[] };
+function ClientModal({ client, onClose, sites }: ClientModalProps) {
   const { t, i18n } = useTranslation('installateur');
   const own = client ? sites.filter((s) => s.client === client.name) : [];
   return (
@@ -105,20 +113,20 @@ export default function ClientsPage() {
   const [clients] = useSlice('instClients');
   const [etat, setEtat] = useQueryParam('etat');
   const [q, setQ] = useState('');
-  const [view, setView] = useState(null);
+  const [view, setView] = useState<InstClient | null>(null);
   const open = etat === 'creer-acces' || etat === 'creer-acces-vide';
 
-  const resend = (c) => {
+  const resend = (c: InstClient) => {
     logAudit({ actor: ctx.user.name, role: ctx.role, action: 'Invitation renvoyée', target: c.name, detail: c.mail });
     notify.success(t('clients.resent', { email: c.mail }));
   };
-  const columns = useMemo(() => [
+  const columns = useMemo((): ColumnDef<InstClient, unknown>[] => [
     { id: 'name', accessorKey: 'name', header: t('clients.col.client'), cell: ({ row: { original: c } }) => <><div className="font-bold">{c.name}</div><div className="text-[12px] text-muted" dir="ltr">{c.mail}</div></> },
-    { accessorKey: 'tel', header: t('clients.col.phone'), cell: ({ getValue }) => <bdi dir="ltr">{getValue()}</bdi> },
+    { accessorKey: 'tel', header: t('clients.col.phone'), cell: ({ getValue }) => <bdi dir="ltr">{getValue<string>()}</bdi> },
     { accessorKey: 'sites', header: t('clients.col.sites') },
-    { id: 'access', accessorKey: 'access', header: t('clients.col.access'), cell: ({ getValue }) => <Badge tone={getValue() === 'active' ? 'ok' : 'warn'} className="font-bold">{t(`clients.access.${getValue()}`)}</Badge> },
-    { id: 'ai', accessorKey: 'ai', header: t('clients.col.ai'), cell: ({ getValue }) => (getValue() === 'none' ? '—' : t(`clients.ai.${getValue()}`)) },
-    { accessorKey: 'created', header: t('clients.col.created'), cell: ({ getValue }) => <bdi>{fmtDate(getValue(), 'DD/MM/YYYY', lng)}</bdi> },
+    { id: 'access', accessorKey: 'access', header: t('clients.col.access'), cell: ({ getValue }) => <Badge tone={getValue() === 'active' ? 'ok' : 'warn'} className="font-bold">{t(`clients.access.${getValue<string>()}`)}</Badge> },
+    { id: 'ai', accessorKey: 'ai', header: t('clients.col.ai'), cell: ({ getValue }) => (getValue() === 'none' ? '—' : t(`clients.ai.${getValue<string>()}`)) },
+    { accessorKey: 'created', header: t('clients.col.created'), cell: ({ getValue }) => <bdi>{fmtDate(getValue<string>(), 'DD/MM/YYYY', lng)}</bdi> },
     { id: 'actions', header: t('clients.col.actions'), enableSorting: false, cell: ({ row: { original: c } }) => (c.access === 'invited'
       ? <Button write variant="ghost" size="sm" onClick={() => resend(c)}>{t('clients.resend')}</Button>
       : <button type="button" onClick={() => setView(c)} className="font-semibold text-brand-dark underline bg-transparent border-0 cursor-pointer min-h-[36px]">{t('clients.view')}</button>) },

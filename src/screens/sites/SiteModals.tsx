@@ -1,5 +1,7 @@
 'use client';
 import { useState } from 'react';
+import type { FormEvent } from 'react';
+import type { TFunction } from 'i18next';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Button, Modal, Notice, SelectField, TextField, notify } from '@/components/ui';
@@ -8,15 +10,22 @@ import { useRoleCtx } from '@/lib/session';
 import { useSlice } from '@/mocks/store';
 import { EXPLOITANTS, TECHNICIANS } from '@/mocks/sites-data';
 import { assignExploitant, assignTechnician, deactivateSite, requestIntervention, updateSite } from '@/mocks/sites';
+import type { RoleId } from '@/types/roles';
+import type { Assignee } from '@/types/sites';
+import type { Site, SitePhase } from '@/types/core';
 import { PHASES, phaseKey } from './siteModel';
 
-const num = (v) => Number(String(v).replace(',', '.'));
+const num = (v: unknown) => Number(String(v).replace(',', '.'));
+
+/** values of « Modifier le site » (kwc as typed, with a decimal comma) */
+type SiteFormValues = { name: string; city: string; kwc: string; phase: SitePhase; client: string };
+type SiteFormProps = { id: string; defaults: SiteFormValues; onSubmit: (v: SiteFormValues) => void };
 
 /** fields of « Modifier le site » */
-function SiteForm({ id, defaults, onSubmit }) {
+function SiteForm({ id, defaults, onSubmit }: SiteFormProps) {
   const { t } = useTranslation('sites');
   const { t: tc } = useTranslation('common');
-  const { register, handleSubmit, formState: { errors } } = useForm({ defaultValues: defaults });
+  const { register, handleSubmit, formState: { errors } } = useForm<SiteFormValues>({ defaultValues: defaults });
   const phases = PHASES.map((p) => ({ value: p, label: t(`phase.${phaseKey(p)}`) }));
   return (
     <form id={id} noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-3">
@@ -33,11 +42,12 @@ function SiteForm({ id, defaults, onSubmit }) {
 }
 
 /** « Modifier le site » (admin, installateur) / « Modifier les informations » (exploitant) */
-export function EditSiteModal({ site, onClose }) {
+type SiteModalProps = { site: Site; onClose: () => void };
+export function EditSiteModal({ site, onClose }: SiteModalProps) {
   const { t } = useTranslation('sites');
   const { t: tc } = useTranslation('common');
   const ctx = useRoleCtx();
-  const submit = (v) => {
+  const submit = (v: SiteFormValues) => {
     updateSite(ctx, site.id, { name: v.name, city: v.city, kwc: num(v.kwc), phase: v.phase, client: v.client });
     notify.success(t('edit.saved', { name: v.name }));
     onClose();
@@ -53,7 +63,7 @@ export function EditSiteModal({ site, onClose }) {
   );
 }
 
-function optionLine(t, o, current, count) {
+function optionLine(t: TFunction<'sites'>, o: Assignee, current: boolean, count: number) {
   if (o.kind === 'subcontractor') return t('assign.opt.subcontractor', { date: o.until });
   if (o.kind === 'technician') return `${t('assign.opt.technician', { count: o.week })}${current ? t('assign.opt.assigned') : ''}`;
   return `${t(o.fem ? 'assign.opt.exploitante' : 'assign.opt.exploitant', { count })}${current ? t(o.fem ? 'assign.opt.currentF' : 'assign.opt.current') : ''}`;
@@ -63,7 +73,8 @@ function optionLine(t, o, current, count) {
  * Admin: « Affecter un exploitant » · Exploitant: « Affecter un technicien » · Installateur: « Demander une intervention »
  * (the design keeps the exploitants list and the « Affecter » button for the installer's request).
  */
-export function AssignModal({ site, role, onClose }) {
+type AssignModalProps = SiteModalProps & { role: RoleId };
+export function AssignModal({ site, role, onClose }: AssignModalProps) {
   const { t } = useTranslation('sites');
   const { t: tc } = useTranslation('common');
   const ctx = useRoleCtx();
@@ -74,10 +85,10 @@ export function AssignModal({ site, role, onClose }) {
   const currentId = mode === 'technician' ? (ops.technician[site.id] || 'tech-rami') : site.exploitantId;
   const [choice, setChoice] = useState(options.some((o) => o.id === currentId) ? currentId : options[0].id);
   const [notifyPerson, setNotifyPerson] = useState(true);
-  const countOf = (o) => (o.base || 0) + all.filter((s) => s.exploitantId === o.id).length;
-  const picked = options.find((o) => o.id === choice);
+  const countOf = (o: Assignee) => (o.base || 0) + all.filter((s) => s.exploitantId === o.id).length;
+  const picked = options.find((o) => o.id === choice)!;
 
-  const submit = (e) => {
+  const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (mode === 'technician') {
       assignTechnician(ctx, site.id, choice);
@@ -120,12 +131,12 @@ export function AssignModal({ site, role, onClose }) {
 }
 
 /** « Désactiver le site ? » — reason required (a choice, « Contrat terminé » by default) */
-export function DisableModal({ site, onClose }) {
+export function DisableModal({ site, onClose }: SiteModalProps) {
   const { t } = useTranslation('sites');
   const { t: tc } = useTranslation('common');
   const ctx = useRoleCtx();
   const [reason, setReason] = useState('ended');
-  const submit = (e) => {
+  const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     deactivateSite(ctx, site.id, t(`disable.reasons.${reason}`));
     notify.success(t('disable.done', { name: site.name }));

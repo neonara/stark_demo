@@ -3,6 +3,10 @@
 // Everything is built from pickers / chips / checkboxes with FRIENDLY labels — no query box, and no database,
 // bucket or field name anywhere. Missing data is never zero: curves break and the period is hatched.
 import { useEffect, useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
+import type { TFunction } from 'i18next';
+import type { EnergyView } from '@/types/energy';
+import type { RoleId } from '@/types/roles';
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -16,11 +20,13 @@ import '@/mocks/energy';
 import { DEFAULT_MEASURES, EXPLORER_GROUPS, FUNCTIONS, MAX_CURVES, MAX_UNITS, MEASURES, STEPS, canAdd, explorerData, selectionStats, windowOf, fmtStamp } from '@/mocks/energy-explorer';
 import { isTri } from '@/mocks/energy-data';
 import { ExplorerChart, curveColor, curveDash } from './charts';
+import type { CellContext, ColumnDef } from '@tanstack/react-table';
+import type { ExplorerDataRow } from '@/mocks/energy-explorer';
 
 const PERIOD_KINDS = ['hour', '24h', '7d', '30d', '12m', 'custom'];
 const REFRESH = ['off', '30s', '1m', '5m'];
 
-function useExplorer(role) {
+function useExplorer(role: RoleId) {
   const { t } = useTranslation('energy');
   const ctx = useRoleCtx();
   const sites = ctx.perimeter;
@@ -28,8 +34,8 @@ function useExplorer(role) {
   const first = sites.find((s) => s.id === 'villa-hammamet') || sites[0];
   const [siteId, setSiteId] = useState(first?.id || '');
   const [equipment, setEquipment] = useState('all');
-  const [measureIds, setMeasureIds] = useState(DEFAULT_MEASURES);
-  const [phases, setPhases] = useState([1, 2]);
+  const [measureIds, setMeasureIds] = useState<string[]>(DEFAULT_MEASURES);
+  const [phases, setPhases] = useState<(number | string)[]>([1, 2]);
   const [kind, setKind] = useState('24h');
   const [offset, setOffset] = useState(0);
   const [custom, setCustom] = useState({ from: '2026-12-01', to: '2026-12-06' });
@@ -42,26 +48,26 @@ function useExplorer(role) {
 
   const tri = siteId ? isTri(siteId) : false;
   const period = useMemo(() => ({ kind, offset, ...custom }), [kind, offset, custom]);
-  const phasesEff = tri ? phases : ['total'];
+  const phasesEff: (number | string)[] = tri ? phases : ['total'];
   const data = useMemo(() => (siteId ? explorerData({ siteId, measureIds, phases: phasesEff, period, step, fn, compare }) : null),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [siteId, measureIds, phases, tri, period, step, fn, compare]);
   const stats = selectionStats(measureIds, phasesEff, siteId);
   const site = sites.find((s) => s.id === siteId);
 
-  const toggleMeasure = (id) => setMeasureIds((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : canAdd(id, cur, phasesEff, siteId) ? [...cur, id] : cur));
-  const togglePhase = (p) => setPhases((cur) => {
+  const toggleMeasure = (id: string) => setMeasureIds((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : canAdd(id, cur, phasesEff, siteId) ? [...cur, id] : cur));
+  const togglePhase = (p: number | 'total') => setPhases((cur) => {
     if (p === 'total') return [];
     const next = cur.includes(p) ? cur.filter((x) => x !== p) : [...cur, p].sort();
     return next;
   });
-  const curveLabel = (c) => `${t(`explorer.measure.${c.measureId}`)} · ${t(`explorer.group.${c.group}`)}${typeof c.phase === 'number' ? ` · ${t('analysis.phase', { n: c.phase })}` : ''}`;
+  const curveLabel = (c: { measureId: string; group: string; phase?: number | string | null }) => `${t(`explorer.measure.${c.measureId}`)} · ${t(`explorer.group.${c.group}`)}${typeof c.phase === 'number' ? ` · ${t('analysis.phase', { n: c.phase })}` : ''}`;
   const mine = views.filter((v) => v.owner === ctx.user.id);
-  const loadView = (v) => {
+  const loadView = (v: EnergyView) => {
     setSiteId(v.siteId); setMeasureIds(v.measureIds); setPhases(v.phases.filter((p) => p !== 'total')); setKind(v.period); setOffset(0);
     notify.success(t('explorer.viewLoaded', { name: v.name }));
   };
-  const saveView = (name) => {
+  const saveView = (name: string) => {
     setViews((l) => [...l, { id: `v${l.length + 1}-${Date.now() % 100000}`, name, siteId, measureIds, phases: phasesEff, period: kind === 'custom' ? '24h' : kind, owner: ctx.user.id }]);
     notify.success(t('explorer.viewSaved', { name }));
   };
@@ -78,16 +84,23 @@ function useExplorer(role) {
   return { t, ctx, role, sites, site, siteId, setSiteId, equipment, setEquipment, measureIds, toggleMeasure, phases, togglePhase, tri, kind, setKind, offset, setOffset, custom, setCustom, step, setStep, fn, setFn, compare, setCompare, refresh, setRefresh, view, setView, query, setQuery, data, stats, curveLabel, mine, loadView, saveView, copyLink, csv, period };
 }
 
-const limitHint = (ex) => (ex.stats.units >= MAX_UNITS ? ex.t('explorer.limitUnits') : ex.t('explorer.limitCurves'));
-const sinceOf = (lng) => (lng === 'fr' ? '11 h 35' : '11:35');
-const fmtVal = (v, unit, lng) => (v === null || v === undefined ? '—' : `${fmtNum(v, unit === 'cos φ' ? 3 : 2, lng)} ${unit}`);
+/** everything the explorer screens read (state, setters, data) */
+type Explorer = ReturnType<typeof useExplorer>;
+/** a curve of the result, with its statistics */
+type Curve = NonNullable<Explorer['data']>['curves'][number];
 
-function Swatch({ i, curve, wide = true }) {
+const limitHint = (ex: Explorer) => (ex.stats.units >= MAX_UNITS ? ex.t('explorer.limitUnits') : ex.t('explorer.limitCurves'));
+const sinceOf = (lng: string) => (lng === 'fr' ? '11 h 35' : '11:35');
+const fmtVal = (v: number | null | undefined, unit: string, lng: string) => (v === null || v === undefined ? '—' : `${fmtNum(v, unit === 'cos φ' ? 3 : 2, lng)} ${unit}`);
+
+type SwatchProps = { i: number; curve: { phase?: number | string | null }; wide?: boolean };
+function Swatch({ i, curve, wide = true }: SwatchProps) {
   const dash = curveDash(curve);
   return <svg width={wide ? 22 : 16} height="8" aria-hidden="true" className="flex-none"><line x1="0" y1="4" x2={wide ? 22 : 16} y2="4" stroke={curveColor(i)} strokeWidth="3" strokeDasharray={dash} /></svg>;
 }
 
-function StatCard({ c, i, lng, t, label }) {
+type StatCardProps = { c: Curve; i: number; lng: string; t: TFunction<'energy'>; label: string };
+function StatCard({ c, i, lng, t, label }: StatCardProps) {
   return (
     <div className="glass p-4 flex flex-col gap-1 min-w-0">
       <div className="flex items-center gap-2 text-[13px] font-semibold"><Swatch i={i} curve={c} />{label}</div>
@@ -104,17 +117,18 @@ function StatCard({ c, i, lng, t, label }) {
   );
 }
 
-function ResultTable({ ex, lng }) {
+function ResultTable({ ex, lng }: { ex: Explorer; lng: string }) {
   const { t, data } = ex;
-  const columns = useMemo(() => [
+  const columns = useMemo((): ColumnDef<ExplorerDataRow, unknown>[] => [
     { id: 'stamp', accessorFn: (r) => r.stamp, header: t('explorer.csvTime') },
-    ...data.curves.map((c) => ({ id: c.key, accessorFn: (r) => r[c.key], header: `${ex.curveLabel(c)} (${c.unit})`, cell: ({ getValue }) => { const v = getValue(); return v === null || v === undefined ? null : <bdi>{fmtNum(v, c.unit === 'cos φ' ? 3 : 2, lng)}</bdi>; } })),
+    ...data!.curves.map((c) => ({ id: c.key, accessorFn: (r: ExplorerDataRow) => r[c.key], header: `${ex.curveLabel(c)} (${c.unit})`, cell: ({ getValue }: CellContext<ExplorerDataRow, unknown>) => { const v = getValue<number | null | undefined>(); return v === null || v === undefined ? null : <bdi>{fmtNum(v, c.unit === 'cos φ' ? 3 : 2, lng)}</bdi>; } })),
   // eslint-disable-next-line react-hooks/exhaustive-deps
   ], [data, lng]);
-  return <DataTable columns={columns} data={data.rows} getRowId={(r) => String(r.t)} pageSize={12} dense caption={t('explorer.tableTitle')} />;
+  return <DataTable columns={columns} data={data!.rows} getRowId={(r) => String(r.t)} pageSize={12} dense caption={t('explorer.tableTitle')} />;
 }
 
-function SaveViewModal({ open, onClose, onSave, t }) {
+type SaveViewModalProps = { open: boolean; onClose: () => void; onSave: (name: string) => void; t: TFunction<'energy'> };
+function SaveViewModal({ open, onClose, onSave, t }: SaveViewModalProps) {
   const { register, handleSubmit, reset, formState: { errors } } = useForm({ defaultValues: { name: '' } });
   useEffect(() => { if (open) reset({ name: '' }); }, [open, reset]);
   return (
@@ -128,7 +142,7 @@ function SaveViewModal({ open, onClose, onSave, t }) {
 }
 
 // ───────────────────────── desktop ─────────────────────────
-function Desktop({ ex }) {
+function Desktop({ ex }: { ex: Explorer }) {
   const { t, data, site } = ex;
   const { lng } = useLanguage();
   const [prefs, setPrefs] = useSlice('prefs');
@@ -220,7 +234,7 @@ function Desktop({ ex }) {
             </div>
             {ex.kind === 'custom' ? (
               <div className="flex gap-2">
-                {['from', 'to'].map((k) => (
+                {(['from', 'to'] satisfies ('from' | 'to')[]).map((k) => (
                   <label key={k} className="flex-1 flex flex-col gap-1 text-[12px] font-semibold text-muted">{t(`sa.${k}`)}
                     <input type="date" className="field" value={ex.custom[k]} max="2026-12-07" onChange={(e) => { const c = { ...ex.custom, [k]: e.target.value }; if (c.from <= c.to) ex.setCustom(c); }} /></label>
                 ))}
@@ -252,7 +266,7 @@ function Desktop({ ex }) {
             <Button write onClick={() => setSaveOpen(true)}>{t('explorer.saveView')}</Button>
           </div>
 
-          {!ex.data || !ex.data.curves.length ? (
+          {!data || !data.curves.length ? (
             <Card><EmptyState icon="data" title={t('explorer.pickTitle')}>{t('explorer.pickText')}</EmptyState></Card>
           ) : (
             <>
@@ -285,13 +299,14 @@ function Desktop({ ex }) {
   );
 }
 
-const Step = ({ n }) => <span className="inline-flex items-center justify-center w-[22px] h-[22px] rounded-full bg-brand text-white text-[12px] font-extrabold" aria-hidden="true">{n}</span>;
-function PhaseBtn({ on, onClick, disabled, children }) {
+const Step = ({ n }: { n: number }) => <span className="inline-flex items-center justify-center w-[22px] h-[22px] rounded-full bg-brand text-white text-[12px] font-extrabold" aria-hidden="true">{n}</span>;
+type PhaseBtnProps = { on: boolean; onClick: () => void; disabled?: boolean; children?: ReactNode };
+function PhaseBtn({ on, onClick, disabled, children }: PhaseBtnProps) {
   return <button type="button" aria-pressed={on} disabled={disabled} onClick={onClick} className={cx('min-h-[38px] px-3.5 rounded-pill text-[13px] font-semibold border disabled:opacity-45 disabled:cursor-not-allowed', on ? 'bg-brand-soft text-brand border-brand' : 'bg-white text-ink-2 border-line')}>{children}</button>;
 }
 
 // ───────────────────────── phone (technicien) ─────────────────────────
-function Phone({ ex }) {
+function Phone({ ex }: { ex: Explorer }) {
   const { t, data, site, ctx } = ex;
   const { lng } = useLanguage();
   const [vue, setVue] = useQueryParam('vue');
@@ -299,7 +314,7 @@ function Phone({ ex }) {
   const [saveOpen, setSaveOpen] = useState(false);
   const curves = data?.curves || [];
   const sub = `${site?.name || ''} · ${t(`explorer.kind_${ex.kind}`)} · ${t('explorer.curves', { count: curves.length })}`;
-  const measureLabel = (m) => `${t(`explorer.measure.${m.id}`)} · ${t(`explorer.group.${m.group}`)}`;
+  const measureLabel = (m: { id: string; group: string }) => `${t(`explorer.measure.${m.id}`)} · ${t(`explorer.group.${m.group}`)}`;
   const all = Object.values(MEASURES);
 
   return (
@@ -314,7 +329,7 @@ function Phone({ ex }) {
           <button type="button" onClick={() => ex.setView(ex.view === 'chart' ? 'table' : 'chart')} aria-pressed={ex.view === 'table'} className="min-h-[48px] px-5 rounded-[16px] glass font-bold text-[14px]">{ex.view === 'chart' ? t('explorer.table') : t('explorer.chart')}</button>
         </div>
         <p className="m-0 text-[12px] text-th">{sub}</p>
-        {!curves.length ? <Card><EmptyState icon="data" title={t('explorer.pickTitle')}>{t('explorer.pickText')}</EmptyState></Card> : (
+        {!data || !curves.length ? <Card><EmptyState icon="data" title={t('explorer.pickTitle')}>{t('explorer.pickText')}</EmptyState></Card> : (
           <>
             <div className="flex gap-2.5 overflow-x-auto snap-x -mx-3.5 px-3.5 pb-1" tabIndex={0} aria-label={t('explorer.cards')}>
               {curves.map((c, i) => (
@@ -386,7 +401,7 @@ function Phone({ ex }) {
   );
 }
 
-export default function DataExplorer({ role }) {
+export default function DataExplorer({ role }: { role: RoleId }) {
   const ex = useExplorer(role);
   const { t } = ex;
   const [etat, setEtat] = useQueryParam('etat');

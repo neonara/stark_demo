@@ -9,13 +9,34 @@ import { useSlice } from '@/mocks/store';
 import { logAudit } from '@/mocks/audit';
 import { ATTACH_ROLES, TECHNICIANS_ELSEWHERE } from '@/mocks/admin';
 import { Pill } from '@/screens/logs/parts';
+import type { ReactNode } from 'react';
+import type { FieldErrors } from 'react-hook-form';
+import type { ColumnDef } from '@tanstack/react-table';
+import type { TFunction } from 'i18next';
+import type { OrgUser, OrgUserStatus } from '@/types/admin';
+import type { Updater } from '@/types/common';
 
-const ROLES = ['exploitant', 'installateur', 'technicien', 'client'];
-const STATUS_TONE = { active: 'ok', invited: 'warn', disabled: 'muted' };
-const initials = (n) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+/** Form values of the invite drawer. */
+type InviteForm = { email: string; firstName: string; lastName: string; role: OrgUser['role']; attachedId: string };
+type InviteDrawerProps = {
+  open: boolean;
+  onClose: () => void;
+  prefill: boolean;
+  users: OrgUser[];
+  setUsers: (v: Updater<OrgUser[]>) => OrgUser[];
+  actor: string;
+  t: TFunction<'admin'>;
+  tc: TFunction;
+  roleName: (r: OrgUser['role']) => string;
+};
+
+const ROLES: OrgUser['role'][] = ['exploitant', 'installateur', 'technicien', 'client'];
+const STATUS_TONE: Record<OrgUserStatus, string> = { active: 'ok', invited: 'warn', disabled: 'muted' };
+const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 
 /** inline text action of the « Actions » column (a write control: disabled with the read-only tooltip) */
-function ActionLink({ onClick, danger, children, label }) {
+type ActionLinkProps = { onClick: () => void; danger?: boolean; children: ReactNode; label: string };
+function ActionLink({ onClick, danger, children, label }: ActionLinkProps) {
   const w = useWriteProps(true);
   return <button type="button" onClick={onClick} title={label} {...w} className={`bg-transparent border-0 p-0 font-semibold cursor-pointer min-h-[24px] ${danger ? 'text-danger' : 'text-brand'} disabled:opacity-50 disabled:cursor-not-allowed`}>{children}</button>;
 }
@@ -31,27 +52,27 @@ export default function Users() {
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
   const [prefill, setPrefill] = useState(false);
-  const [confirm, setConfirm] = useState(null); // { kind: 'disable' | 'remove', user }
+  const [confirm, setConfirm] = useState<{ kind: 'disable' | 'remove'; user: OrgUser } | null>(null); // { kind: 'disable' | 'remove', user }
   const actor = ctx?.user?.name || 'Sana Ferchichi';
 
   useEffect(() => { if (invParam === 'ouvert') { setPrefill(true); setOpen(true); } }, [invParam]);
 
-  const byId = (id) => users.find((u) => u.id === id);
-  const roleName = (r) => t(`users.roleNames.${r}`);
+  const byId = (id: string) => users.find((u) => u.id === id);
+  const roleName = (r: OrgUser['role']) => t(`users.roleNames.${r}`);
   const counts = useMemo(() => ({
     all: users.length, invited: users.filter((u) => u.status === 'invited').length,
-    ...Object.fromEntries(ROLES.map((r) => [r, users.filter((u) => u.role === r).length])),
+    ...(Object.fromEntries(ROLES.map((r) => [r, users.filter((u) => u.role === r).length])) as Record<OrgUser['role'], number>),
   }), [users]);
   const visible = useMemo(() => users.filter((u) => chip === 'all' || (chip === 'invited' ? u.status === 'invited' : u.role === chip)), [users, chip]);
 
-  const audit = (type, user, detail) => logAudit({ actor, role: 'admin', action: `#${type}`, target: `${t('users.audit.objUser')} · ${user.name}`, detail });
-  const setStatus = (u, status) => setUsers((l) => l.map((x) => (x.id === u.id ? { ...x, status } : x)));
-  const disable = (u) => { setStatus(u, 'disabled'); notify.success(t('users.toast.disabled', { name: u.name })); audit('statut', u, t('users.audit.disable')); setConfirm(null); };
-  const enable = (u) => { setStatus(u, 'active'); notify.success(t('users.toast.enabled', { name: u.name })); audit('statut', u, t('users.audit.enable')); };
-  const resend = (u) => { notify.success(t('users.toast.resent', { email: u.email })); audit('invitation', u, t('users.audit.resend', { email: u.email })); };
-  const remove = (u) => { setUsers((l) => l.filter((x) => x.id !== u.id)); notify.success(t('users.toast.removed', { name: u.name })); audit('statut', u, t('users.audit.remove')); setConfirm(null); };
+  const audit = (type: string, user: OrgUser, detail: string) => logAudit({ actor, role: 'admin', action: `#${type}`, target: `${t('users.audit.objUser')} · ${user.name}`, detail });
+  const setStatus = (u: OrgUser, status: OrgUserStatus) => setUsers((l) => l.map((x) => (x.id === u.id ? { ...x, status } : x)));
+  const disable = (u: OrgUser) => { setStatus(u, 'disabled'); notify.success(t('users.toast.disabled', { name: u.name })); audit('statut', u, t('users.audit.disable')); setConfirm(null); };
+  const enable = (u: OrgUser) => { setStatus(u, 'active'); notify.success(t('users.toast.enabled', { name: u.name })); audit('statut', u, t('users.audit.enable')); };
+  const resend = (u: OrgUser) => { notify.success(t('users.toast.resent', { email: u.email })); audit('invitation', u, t('users.audit.resend', { email: u.email })); };
+  const remove = (u: OrgUser) => { setUsers((l) => l.filter((x) => x.id !== u.id)); notify.success(t('users.toast.removed', { name: u.name })); audit('statut', u, t('users.audit.remove')); setConfirm(null); };
 
-  const columns = useMemo(() => [
+  const columns = useMemo((): ColumnDef<OrgUser, unknown>[] => [
     { id: 'user', header: t('users.col.user'), accessorFn: (u) => u.name, cell: ({ row: { original: u } }) => (
       <div className="flex gap-2.5 items-center">
         <span className="w-8 h-8 rounded-full bg-brand-soft text-brand flex items-center justify-center font-semibold text-[12px] flex-none" aria-hidden="true">{initials(u.name)}</span>
@@ -64,7 +85,7 @@ export default function Users() {
     { id: 'last', header: t('users.col.lastLogin'), accessorFn: (u) => u.lastLogin || '', cell: ({ row: { original: u } }) => (u.lastLogin === 'now' ? t('users.justNow') : u.lastLogin ? <bdi>{u.lastLogin}</bdi> : '—') },
     { id: 'actions', header: t('users.col.actions'), enableSorting: false, cell: ({ row: { original: u } }) => {
       if (u.id === 'ou-sana') return <button type="button" onClick={() => notify.info(t('users.act.selfNote'))} title={t('users.act.selfNote')} className="bg-transparent border-0 p-0 font-semibold cursor-pointer min-h-[24px] text-ink">{t('users.act.none')}</button>;
-      const lbl = (a) => t('users.act.for', { action: t(`users.act.${a}`), name: u.name });
+      const lbl = (a: string) => t('users.act.for', { action: t(`users.act.${a}`), name: u.name });
       return (
         <span className="inline-flex gap-3">
           {u.status === 'invited' ? <ActionLink label={lbl('resend')} onClick={() => resend(u)}>{t('users.act.resend')}</ActionLink>
@@ -104,11 +125,11 @@ export default function Users() {
   );
 }
 
-const DEFAULTS = { email: '', firstName: '', lastName: '', role: 'technicien', attachedId: 'ou-med' };
-const PREFILL = { email: 'k.jebali@exemple.tn', firstName: 'Karim', lastName: 'Jebali', role: 'technicien', attachedId: 'ou-med' };
+const DEFAULTS: InviteForm = { email: '', firstName: '', lastName: '', role: 'technicien', attachedId: 'ou-med' };
+const PREFILL: InviteForm = { email: 'k.jebali@exemple.tn', firstName: 'Karim', lastName: 'Jebali', role: 'technicien', attachedId: 'ou-med' };
 
-function InviteDrawer({ open, onClose, prefill, users, setUsers, actor, t, tc, roleName }) {
-  const { register, handleSubmit, watch, reset, setValue, setFocus, formState: { errors } } = useForm({ defaultValues: DEFAULTS });
+function InviteDrawer({ open, onClose, prefill, users, setUsers, actor, t, tc, roleName }: InviteDrawerProps) {
+  const { register, handleSubmit, watch, reset, setValue, setFocus, formState: { errors } } = useForm<InviteForm>({ defaultValues: DEFAULTS });
   useEffect(() => { if (open) reset(prefill ? PREFILL : DEFAULTS); }, [open, prefill, reset]);
   const role = watch('role');
   const email = (watch('email') || '').trim().toLowerCase();
@@ -117,7 +138,7 @@ function InviteDrawer({ open, onClose, prefill, users, setUsers, actor, t, tc, r
   // keep the « attached to » choice valid when the role changes
   useEffect(() => { if (open && !options.some((o) => o.id === watch('attachedId'))) setValue('attachedId', options[0]?.id || ''); }, [role, open]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const onSubmit = (v) => {
+  const onSubmit = (v: InviteForm) => {
     const mail = v.email.trim();
     const existing = users.find((u) => u.email.toLowerCase() === mail.toLowerCase());
     if (existing && !elsewhere) { notify.error(t('users.drawer.alreadyMember')); setFocus('email'); return; }
@@ -127,7 +148,7 @@ function InviteDrawer({ open, onClose, prefill, users, setUsers, actor, t, tc, r
     logAudit({ actor, role: 'admin', action: '#invitation', target: t('users.audit.objUser'), detail: t('users.audit.invite', { email: mail, role: roleName(v.role) }) });
     onClose();
   };
-  const onInvalid = (errs) => { const k = Object.keys(errs)[0]; if (k) setFocus(k); };
+  const onInvalid = (errs: FieldErrors<InviteForm>) => { const k = Object.keys(errs)[0] as keyof InviteForm; if (k) setFocus(k); };
 
   return (
     <Drawer open={open} onClose={onClose} title={t('users.drawer.title')} width={480}

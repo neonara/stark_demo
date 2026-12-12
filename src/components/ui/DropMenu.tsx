@@ -1,16 +1,39 @@
 'use client';
+import type { MouseEventHandler, ReactNode } from 'react';
 import Link from 'next/link';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { useTranslation } from 'react-i18next';
 import { useRoleCtx } from '@/lib/session';
 import { cx } from './cx';
 
+type Placement = 'top' | 'right' | 'bottom' | 'left';
+type DropMenuItem = {
+  label?: ReactNode;
+  href?: string;
+  onClick?: MouseEventHandler<HTMLElement>;
+  danger?: boolean;
+  write?: boolean;
+  disabled?: boolean;
+  icon?: ReactNode;
+  separator?: boolean;
+  heading?: ReactNode;
+};
+type DropMenuProps = {
+  label?: string;
+  trigger?: ReactNode;
+  items: DropMenuItem[];
+  className?: string;
+  triggerClassName?: string;
+  panelClassName?: string;
+  anchor?: Placement | `${Placement} start` | `${Placement} end`;
+  width?: number | string;
+};
 /**
  * Dropdown / row ("⋯") menu. Keyboard: ↑/↓, Esc closes, Enter activates.
  * items: [{ label, href?, onClick?, danger?, write?, disabled?, icon? } | { separator: true } | { heading: 'text' }]
  *   write:true → disabled with « Compte en lecture seule » when the org is read-only.
  */
-export default function DropMenu({ label, trigger, items, className = '', triggerClassName = '', panelClassName = '', anchor = 'bottom end', width }) {
+export default function DropMenu({ label, trigger, items, className = '', triggerClassName = '', panelClassName = '', anchor = 'bottom end', width }: DropMenuProps) {
   const { t } = useTranslation();
   const ctx = useRoleCtx();
   const ro = !!ctx?.readOnly;
@@ -37,7 +60,7 @@ export default function DropMenu({ label, trigger, items, className = '', trigge
 }
 
 /** the « ⋯ » 36×36 button used at the end of table rows */
-export function RowMenu({ name, items }) {
+export function RowMenu({ name, items }: { name?: string; items: DropMenuItem[] }) {
   const { t } = useTranslation();
   return (
     <DropMenu label={t('actions.moreActions', { name })} items={items}

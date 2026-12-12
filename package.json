@@ -5,18 +5,18 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/rgpd-check.mjs",
+    "prebuild": "tsx scripts/rgpd-check.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "locales": "node scripts/gen-locales.mjs",
-    "inventory": "node scripts/inventory.mjs",
-    "parity": "node scripts/parity.mjs",
-    "i18n:check": "node scripts/i18n-check.mjs",
-    "screenshots": "node scripts/screenshots.mjs",
-    "routes": "node scripts/route-check.mjs",
-    "pwa": "node scripts/pwa-check.mjs",
-    "rgpd": "node scripts/rgpd-check.mjs"
+    "locales": "tsx scripts/gen-locales.ts",
+    "inventory": "tsx scripts/inventory.ts",
+    "parity": "tsx scripts/parity.ts",
+    "i18n:check": "tsx scripts/i18n-check.ts",
+    "screenshots": "tsx scripts/screenshots.ts",
+    "routes": "tsx scripts/route-check.ts",
+    "pwa": "tsx scripts/pwa-check.ts",
+    "rgpd": "tsx scripts/rgpd-check.ts"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.10",
@@ -39,10 +39,15 @@
     "tailwindcss": "^3.3.7"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
     "node-html-parser": "^9.0.17",
     "playwright": "^1.65.2",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3"
   }
 }

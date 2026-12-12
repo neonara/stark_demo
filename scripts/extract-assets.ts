@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = path.join(ROOT, 'design-export');
-const want = {
+const want: Record<string, string> = {
   // sha1[0..10] of the file  →  target (relative to public/)
   '1795f65060': 'fonts/inter-latin.woff2',
   'cd91c12515': 'fonts/inter-latin-ext.woff2',
@@ -20,12 +20,12 @@ const want = {
   '7e45571892': 'img/solar-hero.jpg',
   '9edd5272b9': 'img/assistant-mascot.svg',
 };
-const found = new Set();
+const found = new Set<string>();
 for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.html'))) {
   const s = fs.readFileSync(path.join(DIR, f), 'utf8');
   const m = s.match(/<script type="__bundler\/manifest">([\s\S]*?)<\/script>/);
   if (!m) continue;
-  const man = JSON.parse(m[1]);
+  const man: Record<string, { data: string; compressed?: boolean }> = JSON.parse(m[1]);
   for (const a of Object.values(man)) {
     let raw = Buffer.from(a.data, 'base64');
     if (a.compressed) raw = zlib.gunzipSync(raw);

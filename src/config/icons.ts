@@ -32,3 +32,6 @@ export const ICONS = {
   chevron: 'M9 6l6 6-6 6',
   plus: 'M12 5v14M5 12h14',
 };
+
+/** Name of an icon of ICONS. */
+export type IconName = keyof typeof ICONS;

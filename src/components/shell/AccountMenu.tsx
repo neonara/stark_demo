@@ -10,14 +10,15 @@ import notify from '@/components/ui/notify';
 import { cx } from '@/components/ui/cx';
 
 /** Account chip + menu: states of the current page (demo), reset sample data, sign out. */
-export default function AccountMenu({ tone = 'light', compact = false, className = '' }) {
+type AccountMenuProps = { tone?: string; compact?: boolean; className?: string };
+export default function AccountMenu({ tone = 'light', compact = false, className = '' }: AccountMenuProps) {
   const { t } = useTranslation();
   const ctx = useRoleCtx();
   const router = useRouter();
   const pathname = usePathname();
   const m = matchPath(ctx.role, pathname);
   const states = m?.entry.states || [];
-  const stateLabel = { vide: 'states.empty', chargement: 'states.loading', erreur: 'states.error', 'lecture-seule': 'states.readOnly', 'report-en-attente': 'states.waiting', comparee: 'states.compared', organisation: 'states.org' };
+  const stateLabel: Record<string, string> = { vide: 'states.empty', chargement: 'states.loading', erreur: 'states.error', 'lecture-seule': 'states.readOnly', 'report-en-attente': 'states.waiting', comparee: 'states.compared', organisation: 'states.org' };
   const u = ctx.user;
   const dark = tone === 'dark';
   return (

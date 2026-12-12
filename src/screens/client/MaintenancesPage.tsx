@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import type { MaintenanceVisit } from '@/types/client';
 import { useTranslation } from 'react-i18next';
 import { Modal, notify } from '@/components/ui';
 import { NOW_ISO } from '@/lib/clock';
@@ -9,7 +10,7 @@ import { downloadText } from '../_shared/phone/download';
 import { AssistantFab, DarkButton, DarkField, PageHead, useClient } from './ui';
 
 const glass = 'bg-white/10 border border-white/[.18]';
-const ics = (iso, title, desc) => {
+const ics = (iso: string, title: string, desc: string) => {
   const d = iso.replace(/-/g, '');
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//STARK//Client//FR', 'BEGIN:VEVENT', `UID:stark-${d}@exemple.tn`, `DTSTART;VALUE=DATE:${d}`, `SUMMARY:${title}`, `DESCRIPTION:${desc}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
 };
@@ -21,7 +22,7 @@ export default function MaintenancesPage() {
   const { setC, active, lng } = useClient();
   const { next, history } = active.maintenance;
   const [dateOpen, setDateOpen] = useState(false);
-  const [report, setReport] = useState(null);
+  const [report, setReport] = useState<MaintenanceVisit | null>(null);
   const { register, handleSubmit, reset, formState: { errors } } = useForm({ defaultValues: { date: next.date } });
   const tomorrow = new Date(new Date(NOW_ISO).getTime() + 86400000).toISOString().slice(0, 10);
 
@@ -29,7 +30,7 @@ export default function MaintenancesPage() {
     downloadText('entretien-stark.ics', ics(next.date, t(next.titleKey), t(next.descKey)), 'text/calendar;charset=utf-8');
     notify.success(t('maint.agendaToast'));
   };
-  const saveDate = ({ date }) => {
+  const saveDate = ({ date }: { date: string }) => {
     setC((s) => ({ ...s, installations: s.installations.map((i) => (i.id === active.id ? { ...i, maintenance: { ...i.maintenance, next: { ...i.maintenance.next, date } } } : i)) }));
     setDateOpen(false);
     notify.success(t('maint.dateToast', { date: fmtDayDate(date, lng) }));
@@ -89,8 +90,8 @@ export default function MaintenancesPage() {
         footer={<>
           <DarkButton variant="outline" onClick={() => setReport(null)}>{tc('actions.close')}</DarkButton>
           <DarkButton variant="sun" onClick={() => {
-            const items = t(`${report.reportKey}.items`, { returnObjects: true });
-            downloadText(`rapport-${report.date}.txt`, [t('maint.reportTitle', { title: t(report.titleKey) }), [active.name, dmy(report.date), report.tech].filter(Boolean).join(' · '), '', t(`${report.reportKey}.summary`), '', ...(Array.isArray(items) ? items.map((x) => `- ${x}`) : [])].join('\n'));
+            const items = t(`${report!.reportKey}.items`, { returnObjects: true });
+            downloadText(`rapport-${report!.date}.txt`, [t('maint.reportTitle', { title: t(report!.titleKey) }), [active.name, dmy(report!.date), report!.tech].filter(Boolean).join(' · '), '', t(`${report!.reportKey}.summary`), '', ...(Array.isArray(items) ? items.map((x) => `- ${x}`) : [])].join('\n'));
             notify.success(t('maint.reportToast'));
           }}>{t('maint.download')}</DarkButton>
         </>}>
@@ -99,7 +100,7 @@ export default function MaintenancesPage() {
             <div className="text-[12px] text-white/70">{active.name} · <bdi>{dmy(report.date)}</bdi>{report.tech ? <> · {report.tech}</> : null}</div>
             <p className="m-0 leading-[1.45]">{t(`${report.reportKey}.summary`)}</p>
             <ul className="m-0 ps-5 flex flex-col gap-1 text-[13px] text-white/85">
-              {[].concat(t(`${report.reportKey}.items`, { returnObjects: true })).map((x) => <li key={x}>{x}</li>)}
+              {([] as string[]).concat(t(`${report.reportKey}.items`, { returnObjects: true }) as string | string[]).map((x) => <li key={x}>{x}</li>)}
             </ul>
           </div>
         ) : null}

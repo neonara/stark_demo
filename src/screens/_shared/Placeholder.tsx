@@ -1,9 +1,10 @@
 'use client';
 import { useTranslation } from 'react-i18next';
 import { Card } from '@/components/ui';
+import type { RoleId } from '@/types/roles';
 
 /** Shown for a planned route whose screen is not converted yet (tracked in docs/PARITY.md). */
-export default function Placeholder({ title, role, path }) {
+export default function Placeholder({ title, role, path }: { title: string; role: RoleId; path: string }) {
   const { t } = useTranslation();
   return (
     <Card>

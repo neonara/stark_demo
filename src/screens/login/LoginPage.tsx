@@ -12,8 +12,12 @@ import Brand from '@/components/shell/Brand';
 import Icon from '@/components/ui/Icon';
 import notify from '@/components/ui/notify';
 import { cx } from '@/components/ui/cx';
+import type { AuthFailureReason } from '@/types/core';
+import type { RoleId } from '@/types/roles';
 
-const DEMO_ROLES = ['super-admin', 'admin', 'exploitant', 'installateur', 'technicien', 'client'];
+type LoginFormValues = { email: string; password: string; remember?: boolean };
+
+const DEMO_ROLES: RoleId[] = ['super-admin', 'admin', 'exploitant', 'installateur', 'technicien', 'client'];
 
 /**
  * /login — desktop (hero + card, 1440) and phone (390) layouts of the design.
@@ -34,12 +38,12 @@ export default function LoginPage() {
     f(); m.addEventListener('change', f);
     return () => m.removeEventListener('change', f);
   }, []);
-  const preset = etat === 'erreur' ? { email: 'sana.ferchichi@exemple.tn', password: 'motdepasse' } : etat === 'suspendu' ? { email: 'karim.jebali@exemple.tn', password: 'motdepasse' } : { email: '', password: '' };
-  const [submitError, setSubmitError] = useState(null);
-  const { register, handleSubmit, formState: { errors } } = useForm({ defaultValues: preset, values: preset });
+  const preset: LoginFormValues = etat === 'erreur' ? { email: 'sana.ferchichi@exemple.tn', password: 'motdepasse' } : etat === 'suspendu' ? { email: 'karim.jebali@exemple.tn', password: 'motdepasse' } : { email: '', password: '' };
+  const [submitError, setSubmitError] = useState<AuthFailureReason | null>(null);
+  const { register, handleSubmit, formState: { errors } } = useForm<LoginFormValues>({ defaultValues: preset, values: preset });
   const error = submitError || (etat === 'erreur' ? 'invalid' : etat === 'suspendu' ? 'suspended' : null);
 
-  const onSubmit = ({ email, password }) => {
+  const onSubmit = ({ email, password }: LoginFormValues) => {
     const r = authenticate(email, password);
     if (!r.ok) { setSubmitError(r.reason); return; }
     setSubmitError(null);
@@ -92,7 +96,7 @@ export default function LoginPage() {
         <span>{t('demo.hint', { pwd: DEMO_PASSWORD })}</span>
         <div className="flex flex-wrap gap-1.5">
           {DEMO_ROLES.map((r) => {
-            const p = PEOPLE.find((x) => x.role === r);
+            const p = PEOPLE.find((x) => x.role === r)!; // every demo role has a person
             return (
               <button key={r} type="button" onClick={() => { const a = authenticate(p.email, DEMO_PASSWORD); if (a.ok) { notify.success(t('welcome', { name: p.name })); router.push(homeOf(r)); } }}
                 className="min-h-[44px] px-3 rounded-pill bg-white border border-line font-semibold">

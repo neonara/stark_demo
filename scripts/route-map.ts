@@ -9,7 +9,19 @@
 
 const sa = '/v2/super-admin', ad = '/v2/admin', ex = '/v2/exploitant', ins = '/v2/installateur', te = '/v2/technicien', cl = '/v2/client';
 
-export const ROUTE_MAP = {
+/** One design screen (or added page) → where it lives in the app. */
+export interface RouteEntry {
+  role: string;
+  route: string;
+  query?: string;
+  state?: string;
+  shared?: string;
+  kind?: 'screen' | 'spec';
+  /** reason the design screen was removed on purpose (e.g. 'rgpd') */
+  removed?: string;
+}
+
+export const ROUTE_MAP: Record<string, RouteEntry> = {
   // ───────────── Commun ─────────────
   'Commun — Connexion': { role: 'commun', route: '/login', query: 'etat=erreur', state: 'erreur d’identifiants (design)' },
   'Commun — Connexion · mobile 390': { role: 'commun', route: '/login', query: 'etat=suspendu', state: 'mobile 390 px · accès suspendu' },
@@ -111,7 +123,7 @@ export const ROUTE_MAP = {
 // Screens of the design removed on purpose (RGPD: STARK staff never sees a company's data) — see docs/DECISIONS.md.
 export const REMOVED = Object.keys(ROUTE_MAP).filter((k) => ROUTE_MAP[k].removed);
 // Pages added after the design export (revised specification): they have no design counterpart.
-export const ADDED = {
+export const ADDED: Record<string, RouteEntry> = {
   'Ajout — Codes alarme (Admin client)': { role: 'admin', route: '/v2/admin/codes-alarme' },
   'Ajout — Codes alarme (Exploitant, lecture seule)': { role: 'exploitant', route: '/v2/exploitant/codes-alarme' },
   'Ajout — Créer un site (Admin client)': { role: 'admin', route: '/v2/admin/sites/nouveau' },
@@ -121,7 +133,7 @@ export const ADDED = {
 Object.assign(ROUTE_MAP, ADDED);
 
 /** URL of a screen (route + optional query). `null` for a screen removed by the RGPD decision. */
-export const urlOf = (stem) => {
+export const urlOf = (stem: string) => {
   const m = ROUTE_MAP[stem];
   if (!m || m.removed) return null;
   return m.query ? `${m.route}?${m.query}` : m.route;

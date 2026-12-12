@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Button, Card, EmptyState } from '@/components/ui';
 
 /** « Accès refusé » — every company page requested by the Super Admin (RGPD: STARK has no access to an organisation's data). */
-export default function AccessDenied({ role }) {
+export default function AccessDenied({ role }: { role?: string }) {
   const { t } = useTranslation('common');
   return (
     <Card>

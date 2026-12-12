@@ -3,15 +3,25 @@
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/components/I18nProvider';
 import { cloneElement, isValidElement, useId } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { DropMenu, cx } from '@/components/ui';
 import { fmtDate } from '@/lib/format';
 import { NOW } from '@/lib/clock';
 import { trialLeft } from '@/mocks/sa';
+import type { OrgStatus as OrgStatusId } from '@/types/core';
+import type { SaOrg } from '@/types/sa';
 
 export const BASE = '/v2/super-admin';
 
 /** page title row — the h1 sizes differ from page to page in the design (28/30/34 px) */
-export function SaHeader({ title, tag, sub, actions, size = 'md' }) {
+type SaHeaderProps = {
+  title: ReactNode;
+  tag?: ReactNode;
+  sub?: ReactNode;
+  actions?: ReactNode;
+  size?: 'sm' | 'md' | 'lg';
+};
+export function SaHeader({ title, tag, sub, actions, size = 'md' }: SaHeaderProps) {
   const cls = { sm: 'text-[28px] leading-9 font-semibold', md: 'text-[30px] leading-[38px] font-extrabold', lg: 'text-[34px] leading-[42px] font-extrabold tracking-[-.01em]' }[size];
   return (
     <div className="flex flex-wrap justify-between items-end gap-4">
@@ -27,7 +37,14 @@ export function SaHeader({ title, tag, sub, actions, size = 'md' }) {
 }
 
 /** rounded « chip » tabs (Référentiels / IA et conformité): the selected one has a 2 px brand border */
-export function PillTabs({ value, onChange, tabs, label }) {
+type PillTab<V extends string = string> = { value: V; label: ReactNode; count?: ReactNode };
+type PillTabsProps<V extends string = string> = {
+  value: V;
+  onChange: (value: V) => void;
+  tabs: PillTab<V>[];
+  label?: string;
+};
+export function PillTabs<V extends string = string>({ value, onChange, tabs, label }: PillTabsProps<V>) {
   return (
     <div role="tablist" aria-label={label} className="flex flex-wrap gap-2">
       {tabs.map((tb) => {
@@ -43,12 +60,13 @@ export function PillTabs({ value, onChange, tabs, label }) {
   );
 }
 
-const STATUS_STYLE = {
+const STATUS_STYLE: Record<OrgStatusId, [string, string]> = {
   trial: ['#edf3ff', '#3f65ae'], active: ['#e9f8f2', '#168760'], 'read-only': ['#fff5e6', '#a8661a'], suspended: ['#fff0f1', '#c3454e'],
 };
-export const STATUS_DOT = { trial: '#3f65ae', active: '#168760', 'read-only': '#d78a24', suspended: '#c3454e' };
+export const STATUS_DOT: Record<OrgStatusId, string> = { trial: '#3f65ae', active: '#168760', 'read-only': '#d78a24', suspended: '#c3454e' };
 /** organisation status pill (dot + label) — `big` is the 13 px variant of the fiche */
-export function OrgStatus({ status, big = false, className = '' }) {
+type OrgStatusProps = { status: OrgStatusId; big?: boolean; className?: string };
+export function OrgStatus({ status, big = false, className = '' }: OrgStatusProps) {
   const { t } = useTranslation('sa');
   const [bg, fg] = STATUS_STYLE[status] || STATUS_STYLE.trial;
   return (
@@ -58,7 +76,8 @@ export function OrgStatus({ status, big = false, className = '' }) {
   );
 }
 
-export function TypeTag({ type, dark = false }) {
+type TypeTagProps = { type: ReactNode; dark?: boolean };
+export function TypeTag({ type, dark = false }: TypeTagProps) {
   return <span className={cx('text-[11px] px-2 py-0.5 rounded-[10px] border', dark ? 'border-[#3a4f7a] text-[#c8d3ea]' : 'bg-white/50 border-line text-muted')}>{type}</span>;
 }
 
@@ -66,7 +85,7 @@ export function TypeTag({ type, dark = false }) {
 export function useTrialLabel() {
   const { t } = useTranslation('sa');
   const { lng } = useLanguage();
-  return (org, short = false) => {
+  return (org: Pick<SaOrg, 'status' | 'trialEndsAt' | 'expiredAt'>, short = false) => {
     if (org.status === 'trial') {
       const n = trialLeft(org);
       return short ? t('dayCount', { count: n }) : t('orgs.daysLeft', { count: n });
@@ -76,21 +95,24 @@ export function useTrialLabel() {
   };
 }
 
-export const nowLabel = (lng, withTime = false) => `${fmtDate(NOW, 'ddd DD/MM/YYYY', lng)}${withTime ? `, ${fmtDate(NOW, 'HH:mm', lng)}` : ''}`;
+export const nowLabel = (lng: string, withTime = false) => `${fmtDate(NOW, 'ddd DD/MM/YYYY', lng)}${withTime ? `, ${fmtDate(NOW, 'HH:mm', lng)}` : ''}`;
 
-export function Avatar({ name, initials }) {
+type AvatarProps = { name?: string; initials: ReactNode };
+export function Avatar({ name, initials }: AvatarProps) {
   return <span className="w-[30px] h-[30px] rounded-full bg-brand-soft text-brand flex items-center justify-center font-bold text-[11px] flex-none" aria-hidden="true">{initials}</span>;
 }
 
 /** coloured dot + text (statuses of the « État de la collecte » card, severities…) */
-export function Dot({ color, className = '' }) {
+type DotProps = { color: string; className?: string };
+export function Dot({ color, className = '' }: DotProps) {
   return <span className={cx('inline-block w-2 h-2 rounded-full flex-none', className)} style={{ background: color }} aria-hidden="true" />;
 }
 
 export const triggerBtn = 'h-11 px-3.5 rounded-field border border-line bg-white text-[14px] cursor-pointer hover:bg-[#f6f8fc] aria-expanded:border-brand';
 
 /** « · 25 par page ▾ » — footer control next to the « 1–25 sur 28 » counter */
-export function PageSize({ value, onChange, options = [10, 25, 50] }) {
+type PageSizeProps = { value: number; onChange: (n: number) => void; options?: number[] };
+export function PageSize({ value, onChange, options = [10, 25, 50] }: PageSizeProps) {
   const { t } = useTranslation('sa');
   const text = `${t('common.perPage', { count: value })} ▾`;
   return (
@@ -107,11 +129,22 @@ export function PageSize({ value, onChange, options = [10, 25, 50] }) {
  * accessible name matches the design (« Matricule fiscal Format attendu… »). Selects keep their label
  * apart (their option list must not leak into the name). Inline-block boxes keep innerText on one line.
  */
-export function SaField({ label, hint, error, required, children, className = '', select = false }) {
+/** ARIA attributes SaField hands to its control. */
+export type SaFieldAria = { id: string; 'aria-invalid'?: boolean; 'aria-describedby'?: string; 'aria-required'?: boolean };
+type SaFieldProps = {
+  label: ReactNode;
+  hint?: ReactNode;
+  error?: ReactNode;
+  required?: boolean;
+  children: ReactNode | ((aria: SaFieldAria) => ReactNode);
+  className?: string;
+  select?: boolean;
+};
+export function SaField({ label, hint, error, required, children, className = '', select = false }: SaFieldProps) {
   const id = useId();
   const note = error || hint;
-  const aria = { id, 'aria-invalid': error ? true : undefined, 'aria-describedby': note ? `${id}-note` : undefined, 'aria-required': required || undefined };
-  const control = typeof children === 'function' ? children(aria) : isValidElement(children) ? cloneElement(children, aria) : children;
+  const aria: SaFieldAria = { id, 'aria-invalid': error ? true : undefined, 'aria-describedby': note ? `${id}-note` : undefined, 'aria-required': required || undefined };
+  const control = typeof children === 'function' ? children(aria) : isValidElement(children) ? cloneElement(children as ReactElement<SaFieldAria>, aria) : children;
   const noteEl = note ? <span id={`${id}-note`} role={error ? 'alert' : undefined} className={cx('inline-block w-full mt-1.5 text-[12px]', error ? 'font-semibold text-danger' : 'font-normal text-muted')}>{note}</span> : null;
   const text = <span className="inline-block w-full mb-1.5">{label}{required ? <span className="text-danger" aria-hidden="true"> *</span> : null}</span>;
   if (select) {

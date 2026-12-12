@@ -6,13 +6,18 @@ import { useRoleCtx } from '@/lib/session';
 import { useQueryParam } from '@/lib/query';
 import { useSlice } from '@/mocks/store';
 import { nameOf } from '@/mocks/tickets';
+import type { RoleId } from '@/types/roles';
+import type { Ticket } from '@/types/tickets';
+import type { ColumnDef } from '@tanstack/react-table';
+import type { CsvData } from '@/lib/csv';
+import type { ChipTab } from './parts';
 import { ChipTabs, FLAT_TABLE, SevBadge, StatusPill, TopKpi } from './parts';
 import { CreateTicketModal } from './TicketModals';
 import TicketPanel from './TicketPanel';
 import { L, SEV_RANK, SEVERITIES, hoursBetween, isOpen, fmtDM, fmtDMHM, minutesSince, useAge, useDuration, useLng, useScopedTickets } from './common';
 
 /** rows with every displayed text already resolved (so the table search sees what the user sees) */
-function useRows(tickets) {
+function useRows(tickets: Ticket[]) {
   const { t } = useTranslation('tickets');
   const [sites] = useSlice('sites');
   return useMemo(() => tickets.map((tk) => ({
@@ -21,19 +26,24 @@ function useRows(tickets) {
     titleText: L(t, tk.title),
     kindText: t(`kind.${tk.kind}`),
     kindExText: t(`kindEx.${tk.kind}`),
-    assigneeName: nameOf(tk.assignee),
+    assigneeName: tk.assignee ? nameOf(tk.assignee) : null,
     sevRank: SEV_RANK[tk.severity],
   })), [tickets, sites, t]);
 }
 
-export default function TicketsPage({ role }) {
+type TicketRow = ReturnType<typeof useRows>[number];
+type OfficeTab = 'open' | 'unassigned' | 'inProgress' | 'resolved' | 'all';
+type ExTab = 'toAssign' | 'assigned' | 'inProgress' | 'waiting' | 'resolved';
+
+type TicketsPageProps = { role: RoleId };
+export default function TicketsPage({ role }: TicketsPageProps) {
   const [etat] = useQueryParam('etat');
   if (etat === 'chargement') return <div className="flex flex-col gap-4"><Skeleton className="h-10 w-64" /><Skeleton className="h-40" /><Skeleton className="h-72" /></div>;
   return role === 'exploitant' ? <ExploitantTickets /> : <OfficeTickets role={role} />;
 }
 
 /* ───────────────────────── admin client + installateur ───────────────────────── */
-function OfficeTickets({ role }) {
+function OfficeTickets({ role }: TicketsPageProps) {
   const { t } = useTranslation('tickets');
   const lng = useLng();
   const age = useAge();
@@ -42,24 +52,24 @@ function OfficeTickets({ role }) {
   const tickets = useScopedTickets();
   const rows = useRows(tickets);
   const [people] = useSlice('people');
-  const [tab, setTab] = useState('open');
+  const [tab, setTab] = useState<OfficeTab>('open');
   const [q, setQ] = useState('');
   const [site, setSite] = useState('all');
   const [sev, setSev] = useState('all');
   const [exp, setExp] = useState('all');
-  const [openId, setOpenId] = useState(null);
+  const [openId, setOpenId] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
 
   const open = rows.filter(isOpen);
   const unassigned = rows.filter((r) => r.status === 'new');
   const inProgress = rows.filter((r) => r.status === 'in_progress');
-  const resolved = rows.filter((r) => r.status === 'closed' && minutesSince(r.closedAt) <= 30 * 1440);
+  const resolved = rows.filter((r) => r.status === 'closed' && minutesSince(r.closedAt!) <= 30 * 1440);
   const inField = rows.filter((r) => r.status === 'in_progress' || r.status === 'planned');
   const oldest = unassigned.reduce((m, r) => Math.max(m, minutesSince(r.openedAt)), 0);
-  const avgH = resolved.length ? resolved.reduce((s, r) => s + hoursBetween(r.openedAt, r.closedAt), 0) / resolved.length : null;
+  const avgH = resolved.length ? resolved.reduce((s, r) => s + hoursBetween(r.openedAt, r.closedAt!), 0) / resolved.length : null;
 
   const exploitants = useMemo(() => {
-    const ids = [...new Set(ctx.perimeter.map((s) => s.exploitantId).filter(Boolean))];
+    const ids = [...new Set<string>(ctx.perimeter.map((s) => s.exploitantId).filter(Boolean))];
     return ids.map((id) => ({ value: id, label: people.find((p) => p.id === id)?.name || id }));
   }, [ctx.perimeter, people]);
   const siteOpts = [{ value: 'all', label: t('filter.allSites') }, ...ctx.perimeter.map((s) => ({ value: s.id, label: s.name }))];
@@ -70,7 +80,7 @@ function OfficeTickets({ role }) {
   const data = byTab.filter((r) => (site === 'all' || r.siteId === site) && (sev === 'all' || r.severity === sev)
     && (exp === 'all' || ctx.perimeter.find((s) => s.id === r.siteId)?.exploitantId === exp));
 
-  const columns = useMemo(() => [
+  const columns = useMemo((): ColumnDef<TicketRow, unknown>[] => [
     { id: 'severity', header: t('col.severity'), accessorFn: (r) => r.sevRank, cell: ({ row }) => <SevBadge severity={row.original.severity} /> },
     { id: 'ticket', header: t('col.ticket'), accessorFn: (r) => r.titleText, cell: ({ row: { original: r } }) => (
       <><div className="font-bold">{r.titleText}{role === 'installateur' && r.warranty ? ` ${t('warranty')}` : ''}</div><div className="text-[12px] text-muted">{r.ref} · {r.kindText}</div></>) },
@@ -84,14 +94,14 @@ function OfficeTickets({ role }) {
       <button type="button" onClick={() => setOpenId(r.id)} className="font-bold text-[13px] text-brand underline-offset-2 hover:underline min-h-[24px]">{t('openLink')}</button>) },
   ], [t, lng, age, role]);
 
-  const tabs = [
+  const tabs: ChipTab<OfficeTab>[] = [
     { value: 'open', label: t('tab.open'), count: open.length },
     { value: 'unassigned', label: t('tab.unassigned'), count: unassigned.length },
     { value: 'inProgress', label: t('tab.inProgress'), count: inProgress.length },
     { value: 'resolved', label: t('tab.resolved'), count: resolved.length },
     { value: 'all', label: t('tab.all') },
   ];
-  const csv = () => ({
+  const csv = (): CsvData<TicketRow> => ({
     columns: [
       { label: t('col.ticket'), key: 'ref' }, { label: t('col.severity'), value: (r) => t(`severity.${r.severity}`) }, { label: t('csv.title'), key: 'titleText' }, { label: t('col.site'), key: 'siteName' },
       { label: t('col.opened'), value: (r) => fmtDMHM(r.openedAt, lng) }, { label: t('col.status'), value: (r) => t(`status.${r.status}`) }, { label: t('col.assignee'), value: (r) => r.assigneeName },
@@ -141,7 +151,7 @@ function ExploitantTickets() {
   const tickets = useScopedTickets();
   const rows = useRows(tickets);
   // no card selected = every open ticket (the design list shows them all); a card filters, a second click clears
-  const [tab, setTab] = useState(null);
+  const [tab, setTab] = useState<ExTab | null>(null);
   const [selId, setSelId] = useState('tk-1042');
   const [creating, setCreating] = useState(false);
 
@@ -150,13 +160,13 @@ function ExploitantTickets() {
     assigned: rows.filter((r) => r.status === 'assigned' || r.status === 'planned'),
     inProgress: rows.filter((r) => r.status === 'in_progress'),
     waiting: rows.filter((r) => r.status === 'waiting'),
-    resolved: rows.filter((r) => r.status === 'closed' && minutesSince(r.closedAt) <= 7 * 1440),
+    resolved: rows.filter((r) => r.status === 'closed' && minutesSince(r.closedAt!) <= 7 * 1440),
   };
-  const tabs = ['toAssign', 'assigned', 'inProgress', 'waiting', 'resolved'].map((k) => ({ value: k, label: t(`tabEx.${k}`), count: groups[k].length }));
+  const tabs = (['toAssign', 'assigned', 'inProgress', 'waiting', 'resolved'] satisfies ExTab[]).map((k) => ({ value: k, label: t(`tabEx.${k}`), count: groups[k].length }));
   const data = tab ? groups[tab] : [...groups.toAssign, ...groups.assigned, ...groups.inProgress, ...groups.waiting];
   const sel = rows.find((r) => r.id === selId) || data[0] || null;
 
-  const columns = useMemo(() => [
+  const columns = useMemo((): ColumnDef<TicketRow, unknown>[] => [
     { id: 'severity', header: t('col.severity'), accessorFn: (r) => r.sevRank, cell: ({ row }) => <SevBadge severity={row.original.severity} /> },
     { id: 'ticket', header: t('col.ticket'), accessorFn: (r) => r.titleText, cell: ({ row: { original: r } }) => (
       <><div className="font-bold">{r.titleText}</div><div className="text-[12px] text-muted">{r.ref} · {r.kindExText}</div></>) },

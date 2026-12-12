@@ -3,13 +3,27 @@ import { DialogTitle } from '@headlessui/react';
 import { useTranslation } from 'react-i18next';
 import { Button, Drawer, Icon } from '@/components/ui';
 import { useLanguage } from '@/components/I18nProvider';
+import type { RoleId } from '@/types/roles';
 import { buildCheck } from './siteChecks';
+import type { CheckTone } from './siteChecks';
 import { roleHref } from './siteModel';
+import type { SiteRow } from './siteModel';
 
-const SUMMARY = { ok: ['#e9f8f2', '#11724f'], ko: ['#fff0f1', '#9b2d35'], warn: ['#fff5e6', '#8a5414'] };
+const SUMMARY: Record<CheckTone, string[]> = { ok: ['#e9f8f2', '#11724f'], ko: ['#fff0f1', '#9b2d35'], warn: ['#fff5e6', '#8a5414'] };
 
 /** « Résultat de la vérification » drawer — reads the measurements received, changes nothing. */
-export default function VerifyDrawer({ site, role, target, run, onRerun, onClose }) {
+/** what is checked: every source, or the source at index `i` */
+export type CheckTarget = { kind: 'all' } | { kind: 'source'; i: number };
+type VerifyDrawerProps = {
+  site: SiteRow;
+  role: RoleId;
+  target: CheckTarget | null;
+  /** number of « Relancer » clicks (changes the check time) */
+  run: number;
+  onRerun: () => void;
+  onClose: () => void;
+};
+export default function VerifyDrawer({ site, role, target, run, onRerun, onClose }: VerifyDrawerProps) {
   const { t } = useTranslation('sites');
   const { t: tc } = useTranslation('common');
   const { lng } = useLanguage();

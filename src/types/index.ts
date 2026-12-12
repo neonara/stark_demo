@@ -1,0 +1,21 @@
+// Barrel: `import type { Site, Person } from '@/types'`.
+export type * from './common';
+export type * from './roles';
+export type * from './core';
+export type * from './session';
+export type * from './store';
+export type * from './tickets';
+export type * from './planning';
+export type * from './bills';
+export type * from './admin';
+export type * from './alarm';
+export type * from './sa';
+export type * from './support';
+export type * from './exploitant';
+export type * from './installateur';
+export type * from './technicien';
+export type * from './client';
+export type * from './energy';
+export type * from './notifications';
+export type * from './sites';
+export type * from './logs';

@@ -4,24 +4,34 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/ui';
 import { cx } from '@/components/ui/cx';
 import { STATUS_COLOR } from '@/mocks/sites-data';
+import type { Site } from '@/types/core';
 import { PlanArt, SatArt } from './mapArt';
 
 const PIN = { x: 53.8, y: 50 }; // the site is drawn at this point of the illustrative map
 
 /** Localisation map of the fiche site: « Plan » / « Satellite », zoom, full screen. Illustrative drawing — no tiles, no provider. */
-export default function FicheMap({ site, street, sea, seaM = null }) {
+type FicheMapProps = {
+  site: Pick<Site, 'name' | 'city' | 'status'>;
+  /** street name (place name, already translated) */
+  street: string;
+  /** sea name (already translated) */
+  sea: string;
+  /** distance to the sea in metres (null = not shown) */
+  seaM?: number | null;
+};
+export default function FicheMap({ site, street, sea, seaM = null }: FicheMapProps) {
   const { t } = useTranslation('sites');
   const [kind, setKind] = useState('plan');
   const [zoom, setZoom] = useState(1);
   const [full, setFull] = useState(false);
   useEffect(() => {
     if (!full) return undefined;
-    const onKey = (e) => { if (e.key === 'Escape') setFull(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setFull(false); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [full]);
   const ariaMap = kind === 'plan' ? (seaM ? t('file.map.ariaPlanSea', { name: site.name, street: street.toLocaleLowerCase(), dist: seaM }) : t('file.map.ariaPlan', { name: site.name })) : t('file.map.ariaSat', { name: site.name });
-  const tab = (k) => cx('h-8 min-w-[44px] px-3.5 rounded-[10px] border-0 text-[13px] font-bold cursor-pointer', kind === k ? 'bg-brand text-white' : 'bg-transparent text-ink');
+  const tab = (k: string) => cx('h-8 min-w-[44px] px-3.5 rounded-[10px] border-0 text-[13px] font-bold cursor-pointer', kind === k ? 'bg-brand text-white' : 'bg-transparent text-ink');
 
   return (
     <>

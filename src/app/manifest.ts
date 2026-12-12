@@ -1,5 +1,7 @@
 // Web app manifest (Next built-in metadata route → /manifest.webmanifest)
-export default function manifest() {
+import type { MetadataRoute } from 'next';
+
+export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'STARK Renewable Energy',
     short_name: 'STARK',

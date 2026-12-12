@@ -4,6 +4,9 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
+import type { EnergyMetric, PhaseFilter } from '@/types/energy';
+import type { CsvData } from '@/lib/csv';
+import type { RoleId } from '@/types/roles';
 import { Button, Card, CardHeader, DataTable, EmptyState, ExportMenu, Notice, PageHeader, SelectField, Skeleton, StatusBadge } from '@/components/ui';
 import { useLanguage } from '@/components/I18nProvider';
 import { useRoleCtx } from '@/lib/session';
@@ -12,25 +15,28 @@ import { fmtNum } from '@/lib/format';
 import { ROLES } from '@/config/roles';
 import { METRICS, PERIOD_OPTIONS, SITE_QUALITY, dailyRows, periodId, rangeDates, seriesFor, isTri } from '@/mocks/energy-data';
 import { BalanceChart } from './charts';
+import type { BalanceMode } from './charts';
 import { ChipButton, KpiTile, SeriesLegend, StepTitle, balanceLegend, num } from './shared';
 import { incompleteNotes, periodText, rate, siteName, totalsOf } from './model';
 import { COLORS } from './charts';
 
-const ACTIONS = ['bilan', 'production', 'consumption', 'selfConsumption', 'injection', 'stegSupplement'];
-const PHASES = ['all', 1, 2, 3];
+const ACTIONS: BalanceMode[] = ['bilan', 'production', 'consumption', 'selfConsumption', 'injection', 'stegSupplement'];
+const PHASES: PhaseFilter[] = ['all', 1, 2, 3];
 const STEP_OPTIONS = ['day', 'week'];
+/** one CSV line: a site over one bucket of the period (a missing value is null) */
+type EnergyCsvRow = { site: string; label: string; status: string } & Partial<Record<EnergyMetric, number | null>>;
 
-export default function EnergyAnalysis({ role }) {
+export default function EnergyAnalysis({ role }: { role: RoleId }) {
   const { t } = useTranslation('energy');
   const { lng } = useLanguage();
   const ctx = useRoleCtx();
   const [etat, setEtat] = useQueryParam('etat');
   const sites = ctx.perimeter;
-  const [action, setAction] = useState('bilan');
+  const [action, setAction] = useState<BalanceMode>('bilan');
   const [siteSel, setSiteSel] = useState('all');
   const [periodSel, setPeriodSel] = useState(periodId(PERIOD_OPTIONS[0]));
   const [step, setStep] = useState('day');
-  const [phase, setPhase] = useState('all');
+  const [phase, setPhase] = useState<PhaseFilter>('all');
 
   const period = PERIOD_OPTIONS.find((p) => periodId(p) === periodSel) || PERIOD_OPTIONS[0];
   const allIds = useMemo(() => sites.map((s) => s.id), [sites]);
@@ -51,8 +57,8 @@ export default function EnergyAnalysis({ role }) {
 
   const roleBase = ROLES[role].base;
   const unitKwh = 'kWh';
-  const metricLabel = (m) => t(`series.${m}`);
-  const kpis = [
+  const metricLabel = (m: string) => t(`series.${m}`);
+  const kpis: { key: EnergyMetric; sub: string }[] = [
     { key: 'production', sub: flaggedDays ? t('kpi.incomplete', { count: flaggedDays }) : t('kpi.complete') },
     { key: 'consumption', sub: t('kpi.sites', { count: siteIds.length }) },
     { key: 'selfConsumption', sub: rate(totals.selfConsumption, totals.production) === null ? '' : t('kpi.ofProduction', { pct: fmtNum(rate(totals.selfConsumption, totals.production), 0, lng) }) },
@@ -64,7 +70,7 @@ export default function EnergyAnalysis({ role }) {
   const aria = `${title}${t('chart.ariaRange', { from: rows[0]?.label ?? '', to: rows[rows.length - 1]?.label ?? '' })}`;
   const notes = step === 'day' ? incompleteNotes(t, rows, siteIds) : [];
 
-  const csv = () => ({
+  const csv = (): CsvData<EnergyCsvRow> => ({
     columns: [
       { label: t('table.site'), key: 'site' }, { label: t('csv.period'), key: 'label' },
       ...METRICS.map((m) => ({ label: `${metricLabel(m)} (kWh)`, key: m })), { label: t('csv.status'), key: 'status' },
@@ -78,9 +84,9 @@ export default function EnergyAnalysis({ role }) {
   const lead = role === 'installateur' ? t('lead.installateur', { org: ctx.org?.name || '' }) : t(`lead.${role}`, { count: allIds.length });
 
   const columns = useMemo(() => [
-    { accessorKey: 'name', header: t('table.site'), cell: ({ row }) => <Link href={`${roleBase}/sites/${row.original.id}`} className="font-semibold underline text-brand">{row.original.name}</Link> },
-    ...METRICS.map((m) => ({ accessorKey: m, header: metricLabel(m), cell: ({ getValue }) => { const v = getValue(); return v === null || v === undefined ? null : <bdi>{fmtNum(v, 0, lng)} {unitKwh}</bdi>; } })),
-    { accessorKey: 'status', header: t('table.data'), cell: ({ getValue }) => { const s = getValue(); return <StatusBadge status={s === 'complete' ? 'ok' : s === 'na' ? 'offline' : 'estimated'}>{t(`status.${s}`)}</StatusBadge>; } },
+    { accessorKey: 'name', header: t('table.site'), cell: ({ row }: { row: { original: { id: string; name: string } } }) => <Link href={`${roleBase}/sites/${row.original.id}`} className="font-semibold underline text-brand">{row.original.name}</Link> },
+    ...METRICS.map((m) => ({ accessorKey: m, header: metricLabel(m), cell: ({ getValue }: { getValue: () => number | null | undefined }) => { const v = getValue(); return v === null || v === undefined ? null : <bdi>{fmtNum(v, 0, lng)} {unitKwh}</bdi>; } })),
+    { accessorKey: 'status', header: t('table.data'), cell: ({ getValue }: { getValue: () => string }) => { const s = getValue(); return <StatusBadge status={s === 'complete' ? 'ok' : s === 'na' ? 'offline' : 'estimated'}>{t(`status.${s}`)}</StatusBadge>; } },
   // eslint-disable-next-line react-hooks/exhaustive-deps
   ], [t, lng, roleBase]);
 
@@ -153,4 +159,4 @@ export default function EnergyAnalysis({ role }) {
   );
 }
 
-function allPhasesOf(id) { return isTri(id) ? [1, 2, 3] : [1]; }
+function allPhasesOf(id: string): number[] { return isTri(id) ? [1, 2, 3] : [1]; }

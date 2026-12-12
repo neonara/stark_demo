@@ -1,5 +1,9 @@
 'use client';
 import { useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
+import type { TFunction } from 'i18next';
+import type { BillActor, BillEstimate, BillReport, ReportStatus } from '@/types/bills';
+import type { RoleId } from '@/types/roles';
 import { DialogTitle } from '@headlessui/react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -13,11 +17,12 @@ import { computeEstimate, fmtDay, fmtDayTime, kwh, periodLabel } from './calc';
 import AddReportModal from './AddReportModal';
 
 const ST = { provisional: ['#fff4d6', '#5b4a12'], validated: ['#e9f8f2', '#11724f'], compared: ['#edf3ff', '#315493'] };
-const REP_COLOR = { pending: '#a8661a', todo: '#a8661a', validated: '#11724f', rejected: '#c3454e' };
+const REP_COLOR: Partial<Record<ReportStatus, string>> = { pending: '#a8661a', todo: '#a8661a', validated: '#11724f', rejected: '#c3454e' };
 const card = 'bg-white rounded-[18px] shadow-[0_6px_20px_rgba(22,42,82,.06)]';
 
 /** Line of the calculation detail: label (+ small sub-line) on the start side, amount on the end side. */
-function Line({ label, sub, value, strong = false, border = false }) {
+type LineProps = { label: ReactNode; sub?: ReactNode; value: ReactNode; strong?: boolean; border?: boolean };
+function Line({ label, sub, value, strong = false, border = false }: LineProps) {
   return (
     <div className={`flex justify-between gap-3 py-1.5 ${strong ? 'font-extrabold' : ''} ${border ? 'border-b border-line' : ''}`}>
       <span>{label}{sub ? <span className="block text-[11px] font-medium text-muted">{sub}</span> : null}</span>
@@ -27,16 +32,17 @@ function Line({ label, sub, value, strong = false, border = false }) {
 }
 
 /** Detail drawer of one estimate: amount, 4 key figures, calculation, REPORT history, validate / reject (reason required). */
-export default function EstimateDrawer({ row, role, onClose }) {
+type EstimateDrawerProps = { row: BillEstimate | null | undefined; role: RoleId; onClose: () => void };
+export default function EstimateDrawer({ row, role, onClose }: EstimateDrawerProps) {
   const { t, i18n } = useTranslation('bills');
   const { t: tc } = useTranslation();
   const lng = i18n.language;
   const ctx = useRoleCtx();
   const [bills] = useSlice('bills');
   const [rejecting, setRejecting] = useState(false);
-  const [refusing, setRefusing] = useState(null); // id of the pending REPORT being refused
+  const [refusing, setRefusing] = useState<string | null>(null); // id of the pending REPORT being refused
   const [adding, setAdding] = useState(false);
-  const who = { name: ctx?.user?.name || '—', role };
+  const who: BillActor = { name: ctx?.user?.name || '—', role };
 
   useEffect(() => { setRejecting(false); setRefusing(null); }, [row?.id]);
 
@@ -51,29 +57,29 @@ export default function EstimateDrawer({ row, role, onClose }) {
 
   /* ───────── REPORT history (non-replaced versions; see mocks/bills.js) ───────── */
   const history = reports.filter((r) => r.status !== 'replaced');
-  const byLine = (r) => {
+  const byLine = (r: BillReport) => {
     const group = reports.filter((x) => x.billStart === r.billStart);
     if (r.status === 'todo') return t('rep.by.todoHint');
     if (r.status === 'rejected') return t('rep.by.rejected', { by: r.rejection?.by, date: fmtDay(r.rejection?.at.slice(0, 10), lng), reason: r.rejection?.reason });
     if (r.status === 'pending') {
       const cur = group.find((x) => x.status === 'validated');
-      return cur ? t('rep.by.pending', { name: r.enteredBy.name, date: fmtDayTime(r.at, lng), v: cur.version, kwh: kwh(cur.kwh, lng) }) : t('rep.by.pendingFirst', { name: r.enteredBy.name, date: fmtDayTime(r.at, lng) });
+      return cur ? t('rep.by.pending', { name: r.enteredBy!.name, date: fmtDayTime(r.at, lng), v: cur.version, kwh: kwh(cur.kwh, lng) }) : t('rep.by.pendingFirst', { name: r.enteredBy!.name, date: fmtDayTime(r.at, lng) });
     }
     if (r.justNow) {
       const old = group.find((x) => x.replacedByVersion === r.version);
       return old ? t('rep.by.justNow', { v: old.version, kwh: kwh(old.kwh, lng) }) : t('rep.by.justNowFirst');
     }
-    const old = group.find((x) => x.status === 'replaced' && x.version === r.version - 1);
-    if (old) return t('rep.by.replaces', { v: old.version, kwh: kwh(old.kwh, lng), date: fmtDay(old.replacedAt.slice(0, 10), lng) });
-    if (r.enteredBy.kind === 'exploitant') return t('rep.by.exploitant', { name: r.enteredBy.name, date: fmtDay(r.at.slice(0, 10), lng), note: r.noteShort || r.note });
-    return t(r.proof ? 'rep.by.clientProof' : 'rep.by.client', { name: r.enteredBy.name, date: fmtDay(r.at.slice(0, 10), lng) });
+    const old = group.find((x) => x.status === 'replaced' && x.version === r.version! - 1);
+    if (old) return t('rep.by.replaces', { v: old.version, kwh: kwh(old.kwh, lng), date: fmtDay(old.replacedAt!.slice(0, 10), lng) });
+    if (r.enteredBy!.kind === 'exploitant') return t('rep.by.exploitant', { name: r.enteredBy!.name, date: fmtDay(r.at!.slice(0, 10), lng), note: r.noteShort || r.note });
+    return t(r.proof ? 'rep.by.clientProof' : 'rep.by.client', { name: r.enteredBy!.name, date: fmtDay(r.at!.slice(0, 10), lng) });
   };
 
   const doValidate = () => {
-    if (!row.complete) return;
-    if (validateEstimate(row.id, who)) { notify.success(t('toast.validated', { client: row.client, period: label })); onClose(); }
+    if (!row!.complete) return;
+    if (validateEstimate(row!.id, who)) { notify.success(t('toast.validated', { client: row!.client, period: label })); onClose(); }
   };
-  const doValidateReport = (r) => { const rec = validateReport(r.id, who); if (rec) notify.success(t('toast.reportValidated', { client: rec.enteredBy.name, kwh: kwh(rec.kwh, lng) })); };
+  const doValidateReport = (r: BillReport) => { const rec = validateReport(r.id, who); if (rec) notify.success(t('toast.reportValidated', { client: rec.enteredBy!.name, kwh: kwh(rec.kwh, lng) })); };
 
   const byDisplay = row ? (row.self ? t('drawer.byYou') : t('drawer.by', { name: row.by, date: fmtDayTime(row.byAt, lng) })) : '';
   const rej = row?.rejection;
@@ -203,7 +209,7 @@ export default function EstimateDrawer({ row, role, onClose }) {
                         </>
                       ) : null}
                       {pend && refusing === h.id ? (
-                        <RefuseForm t={t} onCancel={() => setRefusing(null)} onConfirm={(reason) => { const rec = rejectReport(h.id, reason, who); if (rec) { notify.success(t('toast.reportRefused', { client: rec.enteredBy.name, kwh: kwh(rec.kwh, lng) })); setRefusing(null); } }} />
+                        <RefuseForm t={t} onCancel={() => setRefusing(null)} onConfirm={(reason) => { const rec = rejectReport(h.id, reason, who); if (rec) { notify.success(t('toast.reportRefused', { client: rec.enteredBy!.name, kwh: kwh(rec.kwh, lng) })); setRefusing(null); } }} />
                       ) : null}
                     </div>
                   );
@@ -220,7 +226,8 @@ export default function EstimateDrawer({ row, role, onClose }) {
 }
 
 /** reason box (estimate rejection): the reason is REQUIRED, error in French, focus goes to the field */
-function RejectForm({ t, onCancel, onConfirm }) {
+type ReasonFormProps = { t: TFunction<'bills'>; onCancel: () => void; onConfirm: (reason: string) => void };
+function RejectForm({ t, onCancel, onConfirm }: ReasonFormProps) {
   const { register, handleSubmit, formState: { errors } } = useForm({ defaultValues: { reason: '' } });
   return (
     <form noValidate onSubmit={handleSubmit(({ reason }) => onConfirm(reason.trim()))} className="bg-danger-soft border border-[#f2c5c9] rounded-[14px] p-3 flex flex-col gap-2">
@@ -238,7 +245,7 @@ function RejectForm({ t, onCancel, onConfirm }) {
 }
 
 /** reason box (REPORT refusal): « Un refus demande un motif, envoyé au client. » */
-function RefuseForm({ t, onCancel, onConfirm }) {
+function RefuseForm({ t, onCancel, onConfirm }: ReasonFormProps) {
   const { register, handleSubmit, formState: { errors } } = useForm({ defaultValues: { reason: '' } });
   return (
     <form noValidate onSubmit={handleSubmit(({ reason }) => onConfirm(reason.trim()))} className="mt-2 bg-danger-soft border border-[#f2c5c9] rounded-[14px] p-3 flex flex-col gap-2">

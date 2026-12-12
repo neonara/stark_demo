@@ -1,12 +1,14 @@
 'use client';
 // Hero header of the Technicien pages (design: .tech-head — logo, organisation pill, avatar, kicker + H1, optional stats).
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { useRoleCtx } from '@/lib/session';
 import { LogoMark } from '@/components/shell/Brand';
 
 export const ORG_HREF = '/v2/technicien/plus?etat=organisation';
 
-export default function TechHeader({ kicker, title, children }) {
+type TechHeaderProps = { kicker?: ReactNode; title: ReactNode; children?: ReactNode };
+export default function TechHeader({ kicker, title, children }: TechHeaderProps) {
   const { org, user } = useRoleCtx();
   return (
     <header className="tech-head text-white px-4 pt-5 pb-[18px] flex flex-col gap-3.5">

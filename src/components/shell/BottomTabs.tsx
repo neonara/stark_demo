@@ -20,7 +20,7 @@ export default function BottomTabs() {
   return (
     <nav aria-label={t('nav.navigation')} className={cx('fixed bottom-0 inset-x-0 mx-auto max-w-phone z-40', dark ? 'px-3 pb-4' : '')}>
       <div className={cx('flex gap-0.5', dark ? 'glass-dock-dark p-1.5' : 'glass-dock px-2 pt-1.5 pb-[calc(8px+env(safe-area-inset-bottom))]')}>
-        {cfg.tabs.map((i) => {
+        {cfg.tabs!.map((i) => {
           const on = cur?.key === i.key;
           const badge = ctx.role === 'technicien' && i.key === 'alarms' ? (Number.isFinite(alarms) ? alarms : 3) : null;
           return (

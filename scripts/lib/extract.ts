@@ -1,12 +1,87 @@
-// Shared DOM collector used by BOTH scripts/inventory.mjs (on the design) and
-// scripts/parity.mjs (on the built app), so the two element lists are directly
+// Shared DOM collector used by BOTH scripts/inventory.ts (on the design) and
+// scripts/parity.ts (on the built app), so the two element lists are directly
 // comparable. The `*InPage` functions are serialised and run inside the browser,
 // so they must be self-contained (no closures over module scope).
 
+/**
+ * tsx compiles with esbuild `keepNames`, which wraps every named inner function of the `*InPage`
+ * collectors in `__name(fn, "name")`. Playwright ships their source (Function.prototype.toString) to
+ * the browser, where that helper does not exist (« __name is not defined »). This init script defines
+ * it there with esbuild's own definition. Install it on every context that evaluates them:
+ * `await ctx.addInitScript(NAME_SHIM)`. Kept a string so that it is not itself rewritten by tsx.
+ */
+export const NAME_SHIM = "if (typeof globalThis.__name !== 'function') globalThis.__name = (target, value) => Object.defineProperty(target, 'name', { value, configurable: true });";
+
+/** Page globals the `*InPage` functions leave behind between two evaluate() calls. */
+declare global {
+  interface Window {
+    __clickables: HTMLElement[];
+    __seen: WeakSet<Element>;
+    __seenText: Set<string>;
+    __seenAttrs: Map<Element, string>;
+  }
+}
+
+/** One interactive element found by collectInPage(). */
+export interface ElementRecord {
+  idx: number;
+  kind: string;
+  label: string;
+  loc: string;
+  visible: boolean;
+  text?: string;
+  ariaLabel?: string | null;
+  href?: string | null;
+  type?: string;
+  placeholder?: string | null;
+  required?: boolean;
+  name?: string | null;
+  options?: string[];
+  value?: string;
+  checked?: boolean;
+  'aria-haspopup'?: string | null;
+  'aria-expanded'?: string | null;
+  'aria-pressed'?: string | null;
+  'aria-selected'?: string | null;
+  'aria-current'?: string | null;
+  'aria-controls'?: string | null;
+  'aria-disabled'?: string | null;
+  'aria-sort'?: string | null;
+  role?: string | null;
+  disabled?: boolean;
+  title?: string | null;
+  box: number[];
+  phase?: string;
+  badge?: string;
+  nav?: boolean;
+  navName?: string;
+  rowMenu?: boolean;
+  export?: string[];
+  inTable?: boolean;
+  inHead?: boolean;
+  rowText?: string;
+  group?: number;
+  groupIndex?: number;
+  sub?: string;
+}
+
+/** A visible string and, for attribute strings, the attribute it came from. */
+export interface StringEntry {
+  s: string;
+  src?: string;
+}
+
+/** Everything collectInPage() returns. */
+export type Collected = ReturnType<typeof collectInPage>;
+/** What diffSeenInPage() returns. */
+export type SeenDiff = ReturnType<typeof diffSeenInPage>;
+/** One overlay (dialog / drawer / menu / toast / panel) of a SeenDiff. */
+export type Overlay = SeenDiff['added'][number];
+
 export const collectInPage = () => {
-  const norm = (s) => (s || '').replace(/[  ]/g, ' ').replace(/\s+/g, ' ').trim();
-  const txt = (el) => norm(el.innerText || el.textContent || '');
-  const isVisible = (el) => {
+  const norm = (s: string | null | undefined) => (s || '').replace(/[  ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const txt = (el: Element) => norm((el as HTMLElement).innerText || el.textContent || '');
+  const isVisible = (el: Element) => {
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden') return false;
     const r = el.getBoundingClientRect();
@@ -16,10 +91,10 @@ export const collectInPage = () => {
     'button,a[href],input,select,textarea,summary,[role=button],[role=tab],[role=switch],[role=menuitem],[role=checkbox],[role=radio],[role=option],[role=link]';
   const LANDMARK = new Set(['nav', 'header', 'footer', 'aside', 'section', 'article', 'form', 'dialog', 'fieldset', 'table', 'main']);
   const LROLE = new Set(['dialog', 'alertdialog', 'menu', 'tablist', 'toolbar', 'region', 'group', 'status', 'alert']);
-  const isPtr = (c) => c.matches(NATIVE) || getComputedStyle(c).cursor === 'pointer';
+  const isPtr = (c: Element) => c.matches(NATIVE) || getComputedStyle(c).cursor === 'pointer';
 
-  const locOf = (el) => {
-    const parts = [];
+  const locOf = (el: Element) => {
+    const parts: string[] = [];
     let n = el.parentElement;
     while (n && n !== document.body && parts.length < 3) {
       const tag = n.tagName.toLowerCase();
@@ -35,7 +110,7 @@ export const collectInPage = () => {
     return parts.join(' › ');
   };
 
-  const labelOf = (el) => {
+  const labelOf = (el: Element) => {
     let t = '';
     if (el.id) {
       const l = document.querySelector(`label[for="${CSS.escape(el.id)}"]`);
@@ -44,16 +119,16 @@ export const collectInPage = () => {
     if (!t) {
       const l = el.closest('label');
       if (l) {
-        const c = l.cloneNode(true);
+        const c = l.cloneNode(true) as HTMLLabelElement;
         c.querySelectorAll('input,select,textarea').forEach((x) => x.remove());
         t = norm(c.textContent);
       }
     }
     if (!t && el.getAttribute('aria-labelledby')) {
       t = el
-        .getAttribute('aria-labelledby')
+        .getAttribute('aria-labelledby')!
         .split(/\s+/)
-        .map((i) => document.getElementById(i))
+        .map((i) => document.getElementById(i)!)
         .filter(Boolean)
         .map(txt)
         .join(' ');
@@ -70,7 +145,7 @@ export const collectInPage = () => {
     return norm(t);
   };
 
-  const classify = (el) => {
+  const classify = (el: Element) => {
     const tag = el.tagName.toLowerCase();
     const role = el.getAttribute('role');
     const type = (el.getAttribute('type') || '').toLowerCase();
@@ -96,9 +171,9 @@ export const collectInPage = () => {
   const FIELD = new Set(['input', 'select', 'textarea', 'checkbox', 'radio', 'range', 'file']);
 
   // ---- interactive elements ----------------------------------------------
-  const all = [...document.querySelectorAll('body *')];
+  const all = [...document.querySelectorAll<HTMLElement>('body *')];
   const nativeSet = new Set([...document.querySelectorAll(NATIVE)]);
-  const clickables = [];
+  const clickables: { el: HTMLElement; nat: boolean }[] = [];
   for (const el of all) {
     if (el.closest('svg')) continue;
     if (nativeSet.has(el)) clickables.push({ el, nat: true });
@@ -110,23 +185,23 @@ export const collectInPage = () => {
   const elements = clickables.map(({ el, nat }, idx) => {
     const kind = nat ? classify(el) : 'clickable';
     const label = FIELD.has(kind) ? labelOf(el) : el.getAttribute('aria-label') || txt(el) || el.getAttribute('title') || '';
-    const a = (n) => el.getAttribute(n);
-    const out = { idx, kind, label: norm(label).slice(0, 140), loc: locOf(el), visible: isVisible(el) };
+    const a = (n: string) => el.getAttribute(n);
+    const out = { idx, kind, label: norm(label).slice(0, 140), loc: locOf(el), visible: isVisible(el) } as ElementRecord;
     if (!FIELD.has(kind)) out.text = txt(el).slice(0, 140);
     if (a('aria-label')) out.ariaLabel = a('aria-label');
     if (el.tagName === 'A') out.href = a('href');
     if (kind === 'input' || kind === 'textarea' || kind === 'select') {
       out.type = el.tagName === 'SELECT' ? 'select' : el.tagName === 'TEXTAREA' ? 'textarea' : a('type') || 'text';
       if (a('placeholder')) out.placeholder = a('placeholder');
-      if (el.required || a('aria-required') === 'true') out.required = true;
+      if ((el as HTMLInputElement).required || a('aria-required') === 'true') out.required = true;
       if (a('name')) out.name = a('name');
-      if (el.tagName === 'SELECT') out.options = [...el.options].map((o) => norm(o.textContent));
-      else if (el.value) out.value = el.value.slice(0, 80);
+      if (el.tagName === 'SELECT') out.options = [...(el as HTMLSelectElement).options].map((o) => norm(o.textContent));
+      else if ((el as HTMLInputElement).value) out.value = (el as HTMLInputElement).value.slice(0, 80);
     }
-    if (kind === 'checkbox' || kind === 'radio' || kind === 'toggle') out.checked = el.checked ?? a('aria-checked') === 'true';
-    for (const n of ['aria-haspopup', 'aria-expanded', 'aria-pressed', 'aria-selected', 'aria-current', 'aria-controls', 'aria-disabled', 'aria-sort', 'role'])
+    if (kind === 'checkbox' || kind === 'radio' || kind === 'toggle') out.checked = (el as HTMLInputElement).checked ?? a('aria-checked') === 'true';
+    for (const n of ['aria-haspopup', 'aria-expanded', 'aria-pressed', 'aria-selected', 'aria-current', 'aria-controls', 'aria-disabled', 'aria-sort', 'role'] as const)
       if (a(n) != null) out[n] = a(n);
-    if (el.disabled) out.disabled = true;
+    if ((el as HTMLInputElement).disabled) out.disabled = true;
     if (a('title')) out.title = a('title');
     const w = el.getBoundingClientRect();
     out.box = [Math.round(w.x), Math.round(w.y + scrollY), Math.round(w.width), Math.round(w.height)];
@@ -179,7 +254,7 @@ export const collectInPage = () => {
       return { label: label.replace(/\s*[▲▼↑↓↕⇅]+\s*$/, ''), sortable, ariaSort: th.getAttribute('aria-sort') || undefined };
     });
     const rows = [...t.querySelectorAll('tbody tr')];
-    const rowActs = new Map();
+    const rowActs = new Map<string, number>();
     for (const r of rows)
       for (const c of r.querySelectorAll(NATIVE)) {
         const l = norm(c.getAttribute('aria-label') || txt(c)) || '(sans libellé)';
@@ -201,8 +276,8 @@ export const collectInPage = () => {
   });
 
   // ---- charts ---------------------------------------------------------------
-  const SERIES = { '#3f65ae': 'Production', '#f6c344': 'Consommation', '#168760': 'Autoconsommation', '#7f64c5': 'Injection', '#c3454e': 'Complément STEG' };
-  const hex = (c) => {
+  const SERIES: Record<string, string> = { '#3f65ae': 'Production', '#f6c344': 'Consommation', '#168760': 'Autoconsommation', '#7f64c5': 'Injection', '#c3454e': 'Complément STEG' };
+  const hex = (c: string | null | undefined) => {
     if (!c || c === 'none' || c.startsWith('url(')) return null;
     const m = c.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
     if (m) return '#' + [m[1], m[2], m[3]].map((n) => (+n).toString(16).padStart(2, '0')).join('');
@@ -224,15 +299,15 @@ export const collectInPage = () => {
     else if (rects >= 4 && lines.length) type = 'bar+line';
     else if (areas.length && lines.length) type = 'area';
     else if (lines.length) type = 'line';
-    const colors = new Set();
+    const colors = new Set<string>();
     for (const s of shapes) {
-      for (const k of ['stroke', 'fill']) {
+      for (const k of ['stroke', 'fill'] as const) {
         const c = hex(getComputedStyle(s)[k]);
         if (c && SERIES[c]) colors.add(c);
       }
     }
     const card = svg.closest('section,article,div[style*="border-radius"]');
-    const legend = [];
+    const legend: { color: string; label: string }[] = [];
     if (card)
       for (const sp of card.querySelectorAll('span,i,div')) {
         if (sp.children.length) continue;
@@ -261,7 +336,7 @@ export const collectInPage = () => {
   for (const el of document.querySelectorAll('dialog,[role=dialog],[role=alertdialog],[aria-modal],[role=status],[role=alert],[aria-live],[aria-busy=true]')) {
     regions.push({ kind: el.getAttribute('role') || (el.tagName === 'DIALOG' ? 'dialog' : el.hasAttribute('aria-live') ? 'live' : 'busy'), label: el.getAttribute('aria-label') || '', text: txt(el).slice(0, 160), visible: isVisible(el) });
   }
-  const STATE_RX = [
+  const STATE_RX: [string, RegExp][] = [
     ['empty', /aucun[e]?\b|pas encore|première fois|rien à afficher|no results|vide\b/i],
     ['loading', /chargement|loading|skeleton/i],
     ['error', /erreur|impossible de|échec|réessayer/i],
@@ -277,9 +352,9 @@ export const collectInPage = () => {
   }
 
   // ---- all visible strings --------------------------------------------------
-  const strings = [];
-  const seen = new Set();
-  const add = (s, src) => {
+  const strings: StringEntry[] = [];
+  const seen = new Set<string>();
+  const add = (s: string | null, src?: string) => {
     s = norm(s);
     if (!s || seen.has(s)) return;
     seen.add(s);
@@ -305,33 +380,33 @@ export const collectInPage = () => {
 /** Mark every current node as "seen" so a later diff finds what a click added. */
 export const markSeenInPage = () => {
   window.__seen = new WeakSet(document.querySelectorAll('*'));
-  const tx = [];
+  const tx: string[] = [];
   const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = tw.nextNode(); n; n = tw.nextNode()) {
     const p = n.parentElement;
     if (p && !/^(SCRIPT|STYLE)$/.test(p.tagName)) {
-      const t = n.textContent.replace(/\s+/g, ' ').trim();
+      const t = n.textContent!.replace(/\s+/g, ' ').trim();
       if (t) tx.push(t);
     }
   }
   window.__seenText = new Set(tx);
-  window.__seenAttrs = new Map([...document.querySelectorAll('[aria-expanded],[aria-pressed],[aria-selected],[aria-checked]')].map((e, i) => [e, ['aria-expanded', 'aria-pressed', 'aria-selected', 'aria-checked'].map((a) => e.getAttribute(a)).join('|')]));
+  window.__seenAttrs = new Map([...document.querySelectorAll('[aria-expanded],[aria-pressed],[aria-selected],[aria-checked]')].map((e, i): [Element, string] => [e, ['aria-expanded', 'aria-pressed', 'aria-selected', 'aria-checked'].map((a) => e.getAttribute(a)).join('|')]));
 };
 
 /** After an action: what appeared? Classified as dialog/drawer/menu/toast/panel. */
 export const diffSeenInPage = () => {
-  const norm = (s) => (s || '').replace(/[  ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const norm = (s: string | null | undefined) => (s || '').replace(/[  ]/g, ' ').replace(/\s+/g, ' ').trim();
   const NATIVE = 'button,a[href],input,select,textarea,summary,[role=button],[role=tab],[role=switch],[role=menuitem],[role=checkbox],[role=radio]';
   const vw = innerWidth, vh = innerHeight;
   const added = [...document.querySelectorAll('*')].filter((e) => !window.__seen.has(e) && !/^(SCRIPT|STYLE)$/.test(e.tagName));
-  const addedSet = new Set(added);
+  const addedSet = new Set<Element | null>(added);
   const roots = added.filter((e) => !addedSet.has(e.parentElement));
-  const newText = [];
+  const newText: string[] = [];
   const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = tw.nextNode(); n; n = tw.nextNode()) {
     const p = n.parentElement;
     if (!p || /^(SCRIPT|STYLE)$/.test(p.tagName)) continue;
-    const t = n.textContent.replace(/\s+/g, ' ').trim();
+    const t = n.textContent!.replace(/\s+/g, ' ').trim();
     if (t && !window.__seenText.has(t)) newText.push(t);
   }
   const attrChanges = [];
@@ -342,8 +417,8 @@ export const diffSeenInPage = () => {
   }
   const out = [];
   for (const r of roots) {
-    let anc = r, pos = 'static', fixedEl = null;
-    for (let e = r; e && e !== document.body; e = e.parentElement) {
+    let anc = r, pos = 'static', fixedEl: Element | null = null;
+    for (let e: Element | null = r; e && e !== document.body; e = e.parentElement) {
       const p = getComputedStyle(e).position;
       if (p === 'fixed' || p === 'absolute' || p === 'sticky') { pos = p; fixedEl = e; break; }
     }
@@ -366,7 +441,7 @@ export const diffSeenInPage = () => {
       box: [Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)],
       text: norm(host.textContent).slice(0, 400),
       heading: norm((host.querySelector('h1,h2,h3,h4,[role=heading]') || {}).textContent || '').slice(0, 80),
-      items: items.map((i) => ({ kind: i.tagName.toLowerCase(), label: norm(i.getAttribute('aria-label') || i.textContent || i.getAttribute('placeholder') || '').slice(0, 80), type: i.getAttribute('type') || undefined, required: i.required || undefined })),
+      items: items.map((i) => ({ kind: i.tagName.toLowerCase(), label: norm(i.getAttribute('aria-label') || i.textContent || i.getAttribute('placeholder') || '').slice(0, 80), type: i.getAttribute('type') || undefined, required: (i as HTMLInputElement).required || undefined })),
     });
   }
   // dedupe identical hosts

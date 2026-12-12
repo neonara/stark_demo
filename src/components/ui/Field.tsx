@@ -1,8 +1,19 @@
 'use client';
 import { cloneElement, forwardRef, isValidElement, useId } from 'react';
+import type { ComponentPropsWithoutRef, ReactElement, ReactNode } from 'react';
 import { cx } from './cx';
 import { useWriteProps } from './Button';
 
+type FieldAria = { id: string; 'aria-invalid'?: boolean; 'aria-describedby'?: string; 'aria-required'?: boolean };
+type FieldProps = {
+  label?: ReactNode;
+  hint?: ReactNode;
+  error?: ReactNode;
+  required?: boolean;
+  children?: ReactNode | ((aria: FieldAria) => ReactNode);
+  className?: string;
+  labelClassName?: string;
+};
 /**
  * Labelled form control with an error message (react-hook-form friendly).
  *   <Field label="Nom" required error={errors.name?.message}><input {...register('name',{required:'…'})} /></Field>
@@ -10,11 +21,11 @@ import { useWriteProps } from './Button';
  * (or pass a render function: {(p) => <input {...p} />}).
  * Or use the ready-made <TextField/>, <SelectField/>, <TextareaField/> below.
  */
-export default function Field({ label, hint, error, required, children, className = '', labelClassName = '' }) {
+export default function Field({ label, hint, error, required, children, className = '', labelClassName = '' }: FieldProps) {
   const id = useId();
   const describedBy = [error ? `${id}-err` : null, hint && !error ? `${id}-hint` : null].filter(Boolean).join(' ') || undefined;
   const aria = { id, 'aria-invalid': error ? true : undefined, 'aria-describedby': describedBy, 'aria-required': required || undefined };
-  const control = typeof children === 'function' ? children(aria) : isValidElement(children) ? cloneElement(children, aria) : children;
+  const control = typeof children === 'function' ? children(aria) : isValidElement(children) ? cloneElement(children as ReactElement<FieldAria>, aria) : children;
   return (
     <div className={cx('flex flex-col gap-1.5', className)}>
       <label htmlFor={id} className={cx('text-[13px] font-semibold text-ink', labelClassName)}>
@@ -27,7 +38,20 @@ export default function Field({ label, hint, error, required, children, classNam
   );
 }
 
-export const TextField = forwardRef(function TextField({ label, error, hint, required, write = true, className = '', type = 'text', ...rest }, ref) {
+type FieldControlProps = {
+  label?: ReactNode;
+  error?: ReactNode;
+  hint?: ReactNode;
+  required?: boolean;
+  write?: boolean;
+  className?: string;
+};
+type TextFieldProps = FieldControlProps & Omit<ComponentPropsWithoutRef<'input'>, keyof FieldControlProps>;
+type TextareaFieldProps = FieldControlProps & Omit<ComponentPropsWithoutRef<'textarea'>, keyof FieldControlProps>;
+// options accept plain strings or { value, label } objects (callers pass both)
+type SelectFieldProps = FieldControlProps & { placeholder?: string; options?: any[] } & Omit<ComponentPropsWithoutRef<'select'>, keyof FieldControlProps | 'placeholder'>;
+
+export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField({ label, error, hint, required, write = true, className = '', type = 'text', ...rest }, ref) {
   const guard = useWriteProps(write);
   return (
     <Field label={label} error={error} hint={hint} required={required} className={className}>
@@ -35,7 +59,7 @@ export const TextField = forwardRef(function TextField({ label, error, hint, req
     </Field>
   );
 });
-export const TextareaField = forwardRef(function TextareaField({ label, error, hint, required, write = true, className = '', rows = 4, ...rest }, ref) {
+export const TextareaField = forwardRef<HTMLTextAreaElement, TextareaFieldProps>(function TextareaField({ label, error, hint, required, write = true, className = '', rows = 4, ...rest }, ref) {
   const guard = useWriteProps(write);
   return (
     <Field label={label} error={error} hint={hint} required={required} className={className}>
@@ -43,7 +67,7 @@ export const TextareaField = forwardRef(function TextareaField({ label, error, h
     </Field>
   );
 });
-export const SelectField = forwardRef(function SelectField({ label, error, hint, required, write = true, options = [], placeholder, className = '', ...rest }, ref) {
+export const SelectField = forwardRef<HTMLSelectElement, SelectFieldProps>(function SelectField({ label, error, hint, required, write = true, options = [], placeholder, className = '', ...rest }, ref) {
   const guard = useWriteProps(write);
   return (
     <Field label={label} error={error} hint={hint} required={required} className={className}>
