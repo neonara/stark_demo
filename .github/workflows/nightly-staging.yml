@@ -1,0 +1,111 @@
+name: Nightly staging
+
+# dast-full, nuclei and perf-smoke run against a deployed staging environment.
+# Needs repository variable STAGING_URL (and, for the authenticated ZAP scan, secrets
+# STAGING_<ROLE>_USER / STAGING_<ROLE>_PASSWORD). Without STAGING_URL every job is skipped.
+# nuclei also runs before each release (workflow_dispatch, or call this workflow from the release one).
+
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write # dast-full opens a ticket on a high alert
+
+env:
+  STAGING_URL: ${{ vars.STAGING_URL }}
+
+jobs:
+  # ZAP scan of the staging site. High alert → ticket opened, blocks the next release.
+  # API scan (OpenAPI + GraphQL) and per-role auth are added when the backend exists:
+  # use zap-api-scan.py -f openapi / -f graphql with a ZAP auth script per role.
+  dast-full:
+    if: vars.STAGING_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: ZAP full scan
+        id: zap
+        continue-on-error: true
+        run: |
+          mkdir -p .zap zap-out && chmod 777 zap-out
+          [ -f .zap/zap-rules.tsv ] || : > .zap/zap-rules.tsv
+          docker run --rm -v "$PWD/.zap:/zap/wrk-rules:ro" -v "$PWD/zap-out:/zap/wrk:rw" \
+            ghcr.io/zaproxy/zaproxy:stable zap-full-scan.py \
+            -t "$STAGING_URL" -c wrk-rules/zap-rules.tsv -r zap-report.html -J zap-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zap-full
+          path: zap-out/
+          if-no-files-found: ignore
+      - name: Open ticket on failure
+        if: steps.zap.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "DAST: high alert on staging ($(date -u +%F))" \
+            --label security,release-blocker \
+            --body "ZAP full scan failed. Report: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+      - name: Fail the job
+        if: steps.zap.outcome == 'failure'
+        run: exit 1
+
+  # Medium severity or higher blocks the release. STARK templates in .nuclei/ (optional).
+  nuclei:
+    if: vars.STAGING_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nuclei
+        run: |
+          mkdir -p .nuclei
+          docker run --rm -v "$PWD:/work" -w /work projectdiscovery/nuclei:latest \
+            -u "$STAGING_URL" -severity medium,high,critical \
+            -t http/ -t /work/.nuclei \
+            -jsonl-export nuclei.jsonl -silent
+          test ! -s nuclei.jsonl || { cat nuclei.jsonl; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nuclei
+          path: nuclei.jsonl
+          if-no-files-found: ignore
+
+  # k6, 20 users, 2 min. p95 > 3 s → warning only (job stays green, annotation is raised).
+  perf-smoke:
+    if: vars.STAGING_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write k6 script
+        run: |
+          mkdir -p perf
+          [ -f perf/energy-dashboard.js ] || cat > perf/energy-dashboard.js <<'JS'
+          import http from 'k6/http';
+          import { check, sleep } from 'k6';
+          export const options = {
+            vus: 20,
+            duration: '2m',
+            thresholds: { http_req_duration: ['p(95)<3000'] },
+          };
+          // Adjust the path (and add login) once the staging route of the energy dashboard is fixed.
+          export default function () {
+            const r = http.get(`${__ENV.BASE_URL}/v2/admin/energie`);
+            check(r, { 'status < 400': (x) => x.status < 400 });
+            sleep(1);
+          }
+          JS
+      - name: k6
+        id: k6
+        continue-on-error: true
+        run: docker run --rm -e BASE_URL="$STAGING_URL" -v "$PWD/perf:/perf" grafana/k6:latest run /perf/energy-dashboard.js
+      - name: Warn on slow p95
+        if: steps.k6.outcome == 'failure'
+        run: echo "::warning title=perf-smoke::p95 > 3 s (or checks failed) on the energy dashboard"

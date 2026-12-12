@@ -1,0 +1,184 @@
+name: CI
+
+# Front-end jobs of the STARK CI plan (tests and security).
+# Not wired here because this repository has no backend / Docker / unit-test setup yet:
+#   py-lint, py-test, py-migrations, isolation, graphql-schema, ts-test (Vitest), Docker images.
+# Staging-only jobs (dast-full, nuclei, perf-smoke) live in nightly-staging.yml.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 2 * * *' # nightly: deps only
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NODE_VERSION: '22'
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  # ESLint + tsc --noEmit (Prettier is not configured in this repo yet).
+  ts-lint:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: ESLint
+        run: npm run lint
+      - name: Type-check
+        run: npx tsc --noEmit
+
+  # ST-31. Warning until W6, then blocking: flip CONTINUE to 'false' at W6.
+  i18n-check:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      CONTINUE: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: i18n completeness
+        continue-on-error: ${{ env.CONTINUE == 'true' }}
+        run: npm run i18n:check
+
+  # Production build (runs the RGPD check as `prebuild`). Build output is reused by e2e-smoke.
+  build:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+  # Semgrep: public rules + STARK rules (.semgrep/, optional). ERROR blocks, WARNING is shown only.
+  sast:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    container:
+      image: semgrep/semgrep:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Semgrep (WARNING, non-blocking)
+        run: |
+          set -- --config p/default --config p/typescript --config p/react --config p/nextjs
+          [ -d .semgrep ] && set -- "$@" --config .semgrep
+          semgrep scan "$@" --severity WARNING --exclude design-export --exclude docs --exclude node_modules --exclude .next || true
+      - name: Semgrep (ERROR, blocking)
+        run: |
+          set -- --config p/default --config p/typescript --config p/react --config p/nextjs
+          [ -d .semgrep ] && set -- "$@" --config .semgrep
+          semgrep scan "$@" --severity ERROR --error --exclude design-export --exclude docs --exclude node_modules --exclude .next
+
+  # Every PR + nightly. High/critical advisories and committed secrets block.
+  deps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # gitleaks scans history
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: npm audit (high and above)
+        run: npm audit --audit-level=high
+      # pip-audit applies once a Python backend lands in this repository.
+      - name: gitleaks
+        run: |
+          docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:latest \
+            detect --source /repo --redact --verbose --exit-code 1
+
+  # Playwright against the production build: every role's routes load without console error,
+  # raw i18n key or horizontal overflow (scripts/route-check.ts). Smoke = FR only.
+  e2e-smoke:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PORT: '3100'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Start app
+        run: |
+          npx next start -p "$PORT" > next.log 2>&1 &
+          npx --yes wait-on "http://localhost:$PORT" --timeout 60000
+      - name: Route smoke (FR)
+        run: npm run routes -- --base="http://localhost:$PORT" --langs=fr --concurrency=4
+      - name: Upload report and server log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-smoke
+          path: |
+            docs/ROUTES.md
+            next.log
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+
+  # OWASP ZAP baseline (passive) on the running app. Rules marked FAIL in .zap/zap-rules.tsv block.
+  dast-baseline:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PORT: '3100'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Start app
+        run: |
+          npx next start -p "$PORT" > next.log 2>&1 &
+          npx --yes wait-on "http://localhost:$PORT" --timeout 60000
+      - name: ZAP baseline
+        run: |
+          mkdir -p .zap zap-out && chmod 777 zap-out
+          [ -f .zap/zap-rules.tsv ] || : > .zap/zap-rules.tsv
+          docker run --rm --network host -v "$PWD/.zap:/zap/wrk-rules:ro" -v "$PWD/zap-out:/zap/wrk:rw" \
+            ghcr.io/zaproxy/zaproxy:stable zap-baseline.py \
+            -t "http://localhost:$PORT" -c wrk-rules/zap-rules.tsv -r zap-report.html -J zap-report.json
+      - name: Upload ZAP report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-baseline
+          path: zap-out/
+          if-no-files-found: ignore
